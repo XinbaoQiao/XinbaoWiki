@@ -48,6 +48,11 @@ const browseViewLabels = {
   zh: { cube: '魔方', group: '浏览视图', list: '列表' }
 } satisfies Record<SearchLanguage, Record<BrowseView | 'group', string>>;
 
+const browseStatusLabels = {
+  en: { error: 'The directory is temporarily unavailable.', loading: 'Loading the directory…', retry: 'Retry' },
+  zh: { error: '目录暂时不可用。', loading: '正在加载目录……', retry: '重试' }
+} satisfies Record<SearchLanguage, { error: string; loading: string; retry: string }>;
+
 const cubePinLabels = {
   en: { pin: 'Pin current face', unpin: 'Pin: unpin current face' },
   zh: { pin: 'Pin：固定当前面', unpin: 'Pin：取消固定当前面' }
@@ -108,6 +113,15 @@ const updatesViewLabels = {
 function withBasePath(pathname: string) {
   const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
   return basePath ? `${basePath}${pathname}` : pathname;
+}
+
+async function fetchPortalDirectory() {
+  const response = await fetch(withBasePath('/portal-directory.json'), {
+    cache: 'force-cache',
+    credentials: 'same-origin'
+  });
+  if (!response.ok) throw new Error(`directory ${response.status}`);
+  return (await response.json()) as PortalSection[];
 }
 
 export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
@@ -653,16 +667,23 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   }, [language]);
 
+  const reloadDirectory = useCallback(() => {
+    setDirectoryStatus('loading');
+    void fetchPortalDirectory()
+      .then((payload) => {
+        setDirectorySections(payload);
+        setDirectoryStatus('ready');
+      })
+      .catch(() => {
+        setDirectoryStatus('error');
+      });
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     const loadDirectory = async () => {
       try {
-        const response = await fetch(withBasePath('/portal-directory.json'), {
-          cache: 'force-cache',
-          credentials: 'same-origin'
-        });
-        if (!response.ok) throw new Error(`directory ${response.status}`);
-        const payload = (await response.json()) as PortalSection[];
+        const payload = await fetchPortalDirectory();
         if (cancelled) return;
         setDirectorySections(payload);
         setDirectoryStatus('ready');
@@ -994,6 +1015,7 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
         />
 
         <details
+          aria-busy={directoryStatus === 'loading' ? true : undefined}
           className="wiki-portal-directory"
           data-directory-status={directoryStatus}
           id="portal-directory"
@@ -1034,6 +1056,18 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
               ))}
             </SlidingSelection>
           </div>
+          {directoryStatus !== 'ready' ? (
+            <div className="wiki-portal-directory-status-row">
+              <p aria-live="polite" className="wiki-portal-directory-status" role="status">
+                {browseStatusLabels[language][directoryStatus === 'error' ? 'error' : 'loading']}
+              </p>
+              {directoryStatus === 'error' ? (
+                <button className="wiki-portal-directory-retry" onClick={reloadDirectory} type="button">
+                  {browseStatusLabels[language].retry}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <div
             className={'wiki-portal-cube-stage wiki-portal-cube-stage-' + browseView}
             data-active-face={browseView === 'cube' ? activeCubeFace ?? undefined : undefined}

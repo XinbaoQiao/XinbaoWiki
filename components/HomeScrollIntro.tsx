@@ -29,32 +29,40 @@ const WHEEL_THRESHOLD_EXPANDED = 260;
 const WHEEL_THRESHOLD_COLLAPSED = 96;
 /** Touch progress when a portal section is expanded. */
 const TOUCH_PROGRESS_THRESHOLD_EXPANDED = 132;
-/** Touch progress when fully collapsed - one short swipe finishes. */
-const TOUCH_PROGRESS_THRESHOLD_COLLAPSED = 56;
+/** Touch progress when fully collapsed - one committed swipe finishes, not a nudge. */
+const TOUCH_PROGRESS_THRESHOLD_COLLAPSED = 100;
 /** Ignore trackpad/wheel jitter below this (px after deltaMode scale). */
 const WHEEL_MIN_DELTA = 10;
 /** Cap per wheel event so one flick cannot finish the gesture alone. */
 const WHEEL_MAX_STEP = 52;
 /** Cap per wheel event on the collapsed landing (snappier). */
 const WHEEL_MAX_STEP_COLLAPSED = 64;
-/** Desktop-ish touch: long swipe still required; mobile uses the softer path. */
+/** Desktop-ish touch: long swipe still required; mobile uses a shorter but still decisive path. */
 const TOUCH_THRESHOLD = 110;
-/** Mobile / coarse pointer: shorter swipe commits more readily. */
-const TOUCH_THRESHOLD_MOBILE = 48;
-/** Collapsed mobile: even shorter end-of-swipe commit. */
-const TOUCH_THRESHOLD_MOBILE_COLLAPSED = 36;
+/** Mobile / coarse pointer: a clear upward swipe commits. */
+const TOUCH_THRESHOLD_MOBILE = 88;
+/** Collapsed mobile: slightly shorter than expanded, still decisive. */
+const TOUCH_THRESHOLD_MOBILE_COLLAPSED = 80;
 /** Finger must move this far up before touch progress starts (desktop touchpads). */
 const TOUCH_ARM_PX = 20;
-/** Mobile: arm sooner - small swipes still count. */
-const TOUCH_ARM_PX_MOBILE = 8;
+/** Mobile: ignore small finger jitter before arming progress. */
+const TOUCH_ARM_PX_MOBILE = 24;
 /** Expanded: consecutive qualifying downward events at bottom before progress starts. */
 const DOWN_STREAK_NEEDED_EXPANDED = 2;
 /** Collapsed: first clear downward tick already builds progress. */
 const DOWN_STREAK_NEEDED_COLLAPSED = 1;
 /** After upward scroll or leaving bottom, ignore downs briefly. */
 const COOLDOWN_MS = 280;
-/** Shorter cooldown on phones so a second swipe is not swallowed. */
-const COOLDOWN_MS_MOBILE = 120;
+/** After a cancelled mobile swipe, ignore a brief bounce without swallowing a retry. */
+const COOLDOWN_MS_MOBILE = 200;
+/** Reject swipes whose horizontal travel exceeds this ratio of upward travel. */
+const TOUCH_HORIZONTAL_RATIO = 0.85;
+/** A downward dip this large blocks the shorter flick shortcut. */
+const TOUCH_DOWN_DIP_CANCEL_PX = 24;
+/** Fast flick may commit at this fraction of the distance threshold. */
+const TOUCH_FLICK_DISTANCE_RATIO = 0.75;
+/** Fast flick minimum speed in px/ms. */
+const TOUCH_FLICK_VELOCITY_PX_PER_MS = 0.65;
 /** Page must be within this many px of the bottom before intro can arm. */
 const BOTTOM_SLACK_PX = 16;
 /** Mobile address-bar / rubber-band slack for "at bottom". */
@@ -72,7 +80,7 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Phones / coarse pointers / narrow viewports — softer swipe + clearer cue. */
+/** Phones / coarse pointers / narrow viewports — touch swipe + clearer cue. */
 function prefersTouchScrollUi() {
   if (typeof window === 'undefined') return false;
   return (
@@ -114,6 +122,31 @@ function isNestedScrollableTarget(target: EventTarget | null, deltaY: number) {
 /** True while wheel/touch is over the portal updates scroller (even at its edge). */
 function isOverPortalUpdatesWindow(target: EventTarget | null) {
   return Boolean(target instanceof Element && target.closest('.wiki-portal-updates-window'));
+}
+
+/** Ignore swipes that begin on interactive chrome (search, controls, chat, cube). */
+function isIntroGestureIgnoredTarget(target: EventTarget | null) {
+  if (!(target instanceof Element)) return false;
+  // The scroll hint is itself the swipe affordance.
+  if (target.closest('.wiki-home-scroll-intro')) return false;
+  if (target.closest('.wiki-portal-name-button')) return true;
+  if (
+    target.closest(
+      '.wiki-search, .lang-toggle, .site-palette-root, .site-custom-bg-panel, .site-ocean-panel, .chat-owner-shell, .chat-owner-minimized, .chat-owner-backdrop, .wiki-portal-cube-stage, .wiki-portal-cube-touch-angles, .wiki-portal-cube-touch-return, .wiki-portal-cube-pin, .wiki-portal-view-switcher'
+    )
+  ) {
+    return true;
+  }
+  if (target.closest('input, textarea, select, option, [contenteditable=true]')) return true;
+  if (target.closest('button, summary, [role=button], [role=menuitem], [role=tab], [role=slider], [role=switch]')) {
+    return true;
+  }
+  if (target.closest('a')) return true;
+  return false;
+}
+
+function isMostlyHorizontalSwipe(deltaX: number, swipeUp: number) {
+  return Math.abs(deltaX) > Math.max(24, Math.max(0, swipeUp) * TOUCH_HORIZONTAL_RATIO);
 }
 
 /** Top-level portal sections only (Browse / News / Activity) — not nested
@@ -322,6 +355,10 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
     /** Sticky: once a swipe begins at bottom, rubber-band jitter must not cancel it. */
     let touchGestureFromBottom = false;
     let touchLastY: number | null = null;
+    let touchStartX: number | null = null;
+    let touchStartedAt = 0;
+    let touchMaxY = 0;
+    let touchIgnored = false;
 
     const resetProgress = () => {
       downStreak = 0;
@@ -399,21 +436,28 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
     const onTouchStart = (event: TouchEvent) => {
       if (navigatingRef.current || event.touches.length !== 1) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest('.wiki-portal-name-button')) {
+      if (isIntroGestureIgnoredTarget(target)) {
         touchStartY.current = null;
+        touchStartX = null;
         touchArmed = false;
         touchGestureFromBottom = false;
         touchLastY = null;
+        touchIgnored = true;
         return;
       }
-      touchStartY.current = event.touches[0].clientY;
-      touchLastY = event.touches[0].clientY;
+      const touch = event.touches[0];
+      touchIgnored = false;
+      touchStartY.current = touch.clientY;
+      touchStartX = touch.clientX;
+      touchStartedAt = performance.now();
+      touchMaxY = touch.clientY;
+      touchLastY = touch.clientY;
       touchArmed = false;
       touchGestureFromBottom = !shouldBlockIntroGesture();
     };
 
     const onTouchMove = (event: TouchEvent) => {
-      if (navigatingRef.current || touchStartY.current == null || event.touches.length !== 1) return;
+      if (touchIgnored || navigatingRef.current || touchStartY.current == null || event.touches.length !== 1) return;
       if (isNestedScrollableTarget(event.target, 1)) return;
       // Rubber-band can briefly leave "bottom"; keep a gesture that started there.
       if (!touchGestureFromBottom) {
@@ -424,8 +468,16 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
         touchGestureFromBottom = true;
       }
       if (performance.now() < cooldownUntil) return;
-      const currentY = event.touches[0].clientY;
+      const touch = event.touches[0];
+      const currentX = touch.clientX;
+      const currentY = touch.clientY;
+      touchMaxY = Math.max(touchMaxY, currentY);
       const swipeUp = touchStartY.current - currentY;
+      const deltaX = touchStartX == null ? 0 : currentX - touchStartX;
+      if (isMostlyHorizontalSwipe(deltaX, swipeUp)) {
+        touchLastY = currentY;
+        return;
+      }
       const mobile = prefersTouchScrollUi();
       const armPx = mobile ? TOUCH_ARM_PX_MOBILE : TOUCH_ARM_PX;
       // Ignore small finger jitter; only arm after a deliberate upward drag.
@@ -438,29 +490,49 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
       const deltaUp = Math.max(0, lastY - currentY);
       touchLastY = currentY;
       if (deltaUp <= 0) return;
-      // Mobile / collapsed: count nearly full finger travel; expanded desktop touch stays conservative.
+      // Mobile: count most of the travel but cap each event so a single nudge cannot finish.
+      // Expanded desktop touch stays conservative.
       const collapsed = !hasOpenPortalSection();
-      const scale = mobile ? 1.15 : collapsed ? 0.7 : 0.28;
-      const cap = mobile ? 56 : collapsed ? 48 : 36;
+      const scale = mobile ? 0.9 : collapsed ? 0.7 : 0.28;
+      const cap = mobile ? 36 : collapsed ? 48 : 36;
       addProgress(Math.min(cap, deltaUp * scale));
       window.clearTimeout(decayTimer);
       decayTimer = window.setTimeout(decayProgress, mobile || collapsed ? 420 : 300);
     };
 
     const onTouchEnd = (event: TouchEvent) => {
+      if (touchIgnored) {
+        touchIgnored = false;
+        touchStartY.current = null;
+        touchStartX = null;
+        touchLastY = null;
+        return;
+      }
       if (touchStartY.current == null) return;
-      const endY = event.changedTouches[0]?.clientY;
+      const endTouch = event.changedTouches[0];
+      const endY = endTouch?.clientY;
+      const endX = endTouch?.clientX;
       const startY = touchStartY.current;
+      const startX = touchStartX;
+      const startedAt = touchStartedAt;
+      const maxY = touchMaxY;
       const fromBottom = touchGestureFromBottom;
+      const armed = touchArmed;
       touchStartY.current = null;
+      touchStartX = null;
       touchLastY = null;
       touchGestureFromBottom = false;
+      touchArmed = false;
       if (endY == null || navigatingRef.current) return;
       if (!fromBottom && shouldBlockIntroGesture()) {
         resetProgress();
         return;
       }
       const swipeUp = startY - endY;
+      const deltaX = startX == null || endX == null ? 0 : endX - startX;
+      const dipDown = Math.max(0, maxY - startY);
+      const durationMs = Math.max(1, performance.now() - startedAt);
+      const velocity = swipeUp / durationMs;
       const mobile = prefersTouchScrollUi();
       const collapsed = !hasOpenPortalSection();
       const threshold = mobile
@@ -470,22 +542,36 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
         : collapsed
           ? Math.round(TOUCH_THRESHOLD * 0.55)
           : TOUCH_THRESHOLD;
-      const cancelPx = mobile ? 22 : collapsed ? 28 : 36;
+      const cancelPx = mobile ? 28 : collapsed ? 28 : 36;
       const wheelFloor = collapsed
         ? WHEEL_THRESHOLD_COLLAPSED * 0.25
         : WHEEL_THRESHOLD_EXPANDED * 0.3;
-      // Mobile / collapsed: a clear upward flick at bottom finishes even if move events were sparse.
-      if (swipeUp >= threshold && touchArmed && (mobile || collapsed || progressRef.current >= wheelFloor)) {
+      const horizontal = isMostlyHorizontalSwipe(deltaX, swipeUp);
+      const dipBlocksFlick = dipDown > TOUCH_DOWN_DIP_CANCEL_PX;
+      const clearPath = !horizontal;
+      // Require an armed, mostly vertical swipe. Mobile no longer commits unarmed short flicks.
+      if (
+        clearPath &&
+        swipeUp >= threshold &&
+        armed &&
+        (mobile || collapsed || progressRef.current >= wheelFloor)
+      ) {
         addProgress(progressThreshold());
-      } else if (mobile && swipeUp >= threshold * 1.25 && fromBottom) {
+      } else if (
+        mobile &&
+        clearPath &&
+        !dipBlocksFlick &&
+        armed &&
+        swipeUp >= threshold * TOUCH_FLICK_DISTANCE_RATIO &&
+        velocity >= TOUCH_FLICK_VELOCITY_PX_PER_MS
+      ) {
         addProgress(progressThreshold());
-      } else if (collapsed && swipeUp >= threshold * 1.15 && fromBottom) {
+      } else if (!mobile && collapsed && clearPath && swipeUp >= threshold * 1.15 && fromBottom) {
         addProgress(progressThreshold());
-      } else if (swipeUp < cancelPx) {
+      } else if (swipeUp < cancelPx || !clearPath) {
         resetProgress();
         armCooldown();
       }
-      touchArmed = false;
     };
 
     window.addEventListener('wheel', onWheel, { passive: true });
