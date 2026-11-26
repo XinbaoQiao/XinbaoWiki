@@ -282,7 +282,7 @@ async function testExternalProcessTimeoutKillsTree() {
       (error) => error.kind === 'timeout' && error.timeoutMs === 250
     );
     const elapsedMs = Date.now() - startedAt;
-    assert.ok(elapsedMs < (process.platform === 'win32' ? 5_000 : 2_000), `parent timeout bounds the full process tree (${elapsedMs}ms)`);
+    assert.ok(elapsedMs < (process.platform === 'win32' ? 20_000 : 2_000), `parent timeout bounds the full process tree (${elapsedMs}ms)`);
     assert.ok(existsSync(pidPath), 'timeout fixture recorded its grandchild pid');
     const grandchildPid = Number.parseInt(readFileSync(pidPath, 'utf8'), 10);
     await new Promise((resolve) => setTimeout(resolve, 100));

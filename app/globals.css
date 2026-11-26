@@ -2014,8 +2014,6 @@ body:has(.wiki-portal) .wiki-topbar {
   outline-offset: 1px;
 }
 
-/* Homepage portal: never show the floating Contents
-
 html[data-site-custom-bg="on"] .wiki-toc-return {
   background: color-mix(in srgb, var(--wiki-bg) 55%, transparent);
   border-color: color-mix(in srgb, var(--wiki-border) 40%, transparent);
@@ -2027,7 +2025,9 @@ html[data-site-custom-bg="on"] .wiki-article-contents {
   border-color: color-mix(in srgb, var(--wiki-border-subtle) 70%, transparent);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-} /* 目录 return chip. */
+}
+
+/* Homepage portal: never show the floating Contents / 目录 return chip. */
 body:has(.wiki-portal) .wiki-toc-return {
   display: none !important;
 }
@@ -4420,6 +4420,45 @@ details[data-animated-disclosure]::details-content {
   list-style: none;
 }
 
+.wiki-portal-directory-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  width: min(100%, 620px);
+  margin: 16px auto 12px;
+}
+
+.wiki-portal-directory-status {
+  margin: 0;
+  color: var(--wiki-text-soft);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.wiki-portal-directory-retry {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--site-theme-chrome-border);
+  border-radius: 1px;
+  background: var(--wiki-bg);
+  color: var(--site-theme-action-ink);
+  cursor: pointer;
+  font: 700 12px/1.2 var(--font-sans);
+}
+
+.wiki-portal-directory-retry:hover {
+  background: var(--site-theme-chrome-surface-strong);
+}
+
+.wiki-portal-directory-retry:focus-visible {
+  outline: 2px solid var(--site-theme-action-ink);
+  outline-offset: 2px;
+}
+
 .wiki-portal-directory summary::-webkit-details-marker {
   display: none;
 }
@@ -5710,12 +5749,12 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .wiki-contents-mobile a {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    width: 100%;
+    width: fit-content;
     max-width: 100%;
     min-height: 44px;
-    padding: 8px 0;
+    padding: 8px 8px 8px 6px;
     overflow-wrap: anywhere;
   }
 

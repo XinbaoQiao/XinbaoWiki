@@ -2321,6 +2321,7 @@ assert.doesNotMatch(styles, /\.wiki-portal-emblem/, 'homepage no longer styles a
 assert.match(styles, /\.wiki-search-portal input \{[\s\S]*height: 44px;[\s\S]*font-size: 16px;[\s\S]*\}/, 'homepage search input is larger than the topbar search');
 assert.match(styles, /\.wiki-search-portal \.wiki-search-language-select \{[\s\S]*width: 112px;[\s\S]*height: 44px;[\s\S]*\}/, 'homepage search includes a language selector');
 assert.match(wikiSearch, /wiki-search-language-seg[\s\S]*\['en', 'EN'\][\s\S]*\['zh', '中文'\]/, 'homepage search uses an EN/中文 segment control instead of a crowded select');
+assert.match(wikiSearch, /event\.nativeEvent\.isComposing \|\| event\.key === 'Process' \|\| event\.keyCode === 229/, 'wiki search does not submit or move through results while IME composition is active');
 assert.match(styles, /\.wiki-search-language-seg \{[\s\S]*grid-template-columns: 1fr 1fr;/, 'homepage language segment is a two-equal control');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*--fs-body: 16px;[\s\S]*--wiki-search-control-size: 48px;/, 'phone layouts bump body type and search touch targets to 48px');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-search \{[\s\S]*border-radius: 18px;[\s\S]*box-shadow: 0 10px 28px/, 'homepage search becomes a distinct elevated card on phones');
@@ -2336,6 +2337,8 @@ assert.match(articleContents, /scrollIntoView\(\{ behavior:[\s\S]*auto[\s\S]*\}\
 assert.match(styles, /@keyframes wiki-heading-flash/, 'heading flash animation is defined for Contents navigation');
 assert.match(styles, /@keyframes wiki-heading-flash[\s\S]*--site-theme-accent/, 'heading flash uses the active site theme accent');
 assert.match(styles, /\.wiki-article-contents a,[\s\S]*display: inline-block;[\s\S]*width: fit-content;[\s\S]*max-width: 100%;/, 'Contents current-item highlight hugs the link text instead of filling the column');
+assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-contents-mobile a \{[\s\S]*display: inline-flex;[\s\S]*width: fit-content;[\s\S]*max-width: 100%;/, 'phone Contents current-item highlight hugs the link text instead of filling the row');
+assert.match(styles, /\/\* Homepage portal: never show the floating Contents \/ 目录 return chip\. \*\/\s*body:has\(\.wiki-portal\) \.wiki-toc-return \{/, 'homepage portal comment does not swallow neighboring Contents rules');
 assert.match(styles, /\.wiki-main :is\(h2, h3\)\.wiki-heading-flash \.wiki-heading-text/, 'heading flash highlight is applied to the heading text, not the full-width heading box');
 assert.match(wikiMarkdownTsx, /className="wiki-heading-text"/, 'article headings wrap title text so the flash highlight can hug it');
 assert.match(styles, /@media \(max-width: 640px\) \{[\s\S]*Publications[\s\S]*\.wiki-body tr \{[\s\S]*padding: 14px 14px 12px;[\s\S]*border-radius: 14px;/, 'Publications mobile rows render as padded cards with radius');
@@ -2394,6 +2397,8 @@ assert.match(portalDirectoryRoute, /export const dynamic = 'force-static'/, 'dir
 assert.match(homePage, /pathWithBasePath\('\/portal-directory\.json'\)/, 'homepage preloads the directory JSON after the first HTML');
 assert.doesNotMatch(homePage, /directorySections/, 'homepage document no longer inlines the bilingual directory');
 assert.match(homepagePortal, /fetch\(withBasePath\('\/portal-directory\.json'\)/, 'homepage portal loads the directory after paint');
+assert.match(homepagePortal, /data-directory-status=\{directoryStatus\}[\s\S]*wiki-portal-directory-status[\s\S]*browseStatusLabels/, 'homepage Browse shows a visible loading or error status while the directory is not ready');
+assert.match(styles, /\.wiki-portal-directory-status \{[\s\S]*text-align: center;/, 'homepage Browse status copy is a centered, readable status line');
 assert.doesNotMatch(homePage, hiddenManuscriptPattern, 'homepage directory does not expose the hidden under-review manuscript');
 assert.doesNotMatch(portalDirectory, hiddenManuscriptPattern, 'directory builder does not expose the hidden under-review manuscript');
 assert.match(portalDirectory, /if \(!page\) \{[\s\S]*throw new Error\(`Homepage directory slug must resolve to a public wiki page: \$\{slug\}`\);[\s\S]*\}/, 'homepage directory refuses missing or hidden wiki pages instead of generating fallback links');
@@ -2406,6 +2411,14 @@ assert.match(siteUpdates, /Academic biography and research overview[\s\S]*个人
 assert.match(homepagePortal, /<WikiSearch[\s\S]*language=\{language\}[\s\S]*onLanguageChange=\{setLanguage\}[\s\S]*showLanguageSelect[\s\S]*variant="portal"/, 'homepage search controls the portal language state');
 assert.match(homepagePortal, /<HomeScrollIntro language=\{language\} withBasePath=\{withBasePath\} \/>/, 'homepage scroll-down intro destination language follows the portal search language toggle');
 assert.match(homeScrollIntro + siteHomeIntro, /HOME_SCROLL_INTRO_BY_LANG/, 'scroll intro resolves EN/ZH wiki paths from the shared bilingual destination map');
+
+assert.match(homeScrollIntro, /const TOUCH_THRESHOLD_MOBILE = 88;/, 'mobile swipe-into-intro requires a decisive upward distance');
+assert.match(homeScrollIntro, /const TOUCH_THRESHOLD_MOBILE_COLLAPSED = 80;/, 'collapsed mobile swipe-into-intro stays decisive rather than a short nudge');
+assert.match(homeScrollIntro, /const TOUCH_ARM_PX_MOBILE = 24;/, 'mobile swipe-into-intro ignores small finger jitter before arming');
+assert.match(homeScrollIntro, /const TOUCH_PROGRESS_THRESHOLD_COLLAPSED = 100;/, 'collapsed touch progress does not finish on a short nudge');
+assert.doesNotMatch(homeScrollIntro, /mobile && swipeUp >= threshold \* 1\.25 && fromBottom/, 'mobile swipe-into-intro no longer commits unarmed short flicks');
+assert.match(homeScrollIntro, /isIntroGestureIgnoredTarget/, 'mobile swipe-into-intro ignores interactive chrome as a gesture origin');
+assert.match(homeScrollIntro, /isMostlyHorizontalSwipe/, 'mobile swipe-into-intro rejects mostly horizontal swipes');
 assert.match(siteHomeIntro, /Qiao_Xinbao_zh/, 'Chinese scroll intro targets the Chinese biography page');
 assert.doesNotMatch(homepagePortal, /searchIndex|items=\{/, 'homepage does not receive or serialize the full search index');
 assert.match(homepagePortal, /function withBasePath\(pathname: string\)/, 'homepage portal keeps static logo assets base-path aware');

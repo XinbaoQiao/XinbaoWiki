@@ -157,6 +157,7 @@ export function WikiSearch({
   const [active, setActive] = useState(0);
   const [items, setItems] = useState<SearchIndexItem[]>([]);
   const [loadState, setLoadState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const [composing, setComposing] = useState(false);
 
   const preferredLanguage: SearchLanguage = pathname?.includes('_zh') || pathname?.includes('/Qiao_Xinbao_zh/') ? 'zh' : 'en';
   const [selectedLanguage, setSelectedLanguage] = useState<SearchLanguage>(preferredLanguage);
@@ -243,6 +244,7 @@ export function WikiSearch({
         className="wiki-search-form"
         onSubmit={(event) => {
           event.preventDefault();
+          if (composing) return;
           goTo(results[active] || results[0]);
         }}
       >
@@ -260,11 +262,15 @@ export function WikiSearch({
               setOpen(true);
               void loadItems();
             }}
+            onCompositionEnd={() => setComposing(false)}
+            onCompositionStart={() => setComposing(true)}
             onFocus={() => {
               setOpen(true);
               void loadItems();
             }}
             onKeyDown={(event) => {
+              const isIme = event.nativeEvent.isComposing || event.key === 'Process' || event.keyCode === 229;
+              if (isIme) return;
               if (event.key === 'Escape') {
                 setOpen(false);
                 return;
