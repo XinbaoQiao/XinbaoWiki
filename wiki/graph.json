@@ -715,7 +715,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:d4eceeb64f58ffc20ad153ccdc89da64e467711822a7b307faecee6d8ada9cc0",
+      "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -725,12 +725,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-03T23:11:07+09:00",
-        "reviewDue": "2027-02-01",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-03T14:10:44.475Z",
+      "modifiedAt": "2026-11-30T17:26:41.756Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "NUSRI_CQ",
@@ -774,12 +774,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-11-03T23:11:07+09:00",
-      "reviewDue": "2027-02-01",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d4eceeb64f58ffc20ad153ccdc89da64e467711822a7b307faecee6d8ada9cc0",
+        "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
         "textFields": [
           "title",
           "aliases",
@@ -829,7 +829,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:a9fb7f517b4b09c771de3a6a0c5ccbfd4c96683d7b546d2ba9f462b89b65d676",
+      "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -839,12 +839,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-03T23:11:07+09:00",
-        "reviewDue": "2027-02-01",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-03T14:10:44.464Z",
+      "modifiedAt": "2026-11-30T17:26:41.755Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "NUSRI_CQ_zh",
@@ -888,12 +888,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-11-03T23:11:07+09:00",
-      "reviewDue": "2027-02-01",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a9fb7f517b4b09c771de3a6a0c5ccbfd4c96683d7b546d2ba9f462b89b65d676",
+        "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
         "textFields": [
           "title",
           "aliases",
@@ -3574,8 +3574,8 @@
         "confidence": 0.55,
         "review": "manual before publication",
         "retention": "exclude from public bundle until explicitly unhidden",
-        "reviewedAt": "2026-10-27T13:23:10.000Z",
-        "reviewDue": "2026-11-26",
+        "reviewedAt": "2026-11-30T17:49:43.796Z",
+        "reviewDue": "2026-12-30",
         "pendingReview": false,
         "overdue": false
       },
@@ -3602,8 +3602,8 @@
       "timestamp": "2026-05-06T06:22:22+08:00",
       "title": "Learn What Matters: Data Pruning for Efficient Decentralized Learning",
       "type": "publication",
-      "reviewedAt": "2026-10-27T13:23:10.000Z",
-      "reviewDue": "2026-11-26",
+      "reviewedAt": "2026-11-30T17:49:43.796Z",
+      "reviewDue": "2026-12-30",
       "retrieval": {
         "documentId": "wiki:Learn_What_Matters_Data_Pruning_for_Efficient_Decentralized_Learning",
         "chunking": "markdown-heading-v1",
@@ -5258,7 +5258,7 @@
         "src-e1d67502167d29ad",
         "src-f6009f51f54778f6"
       ],
-      "contentHash": "sha256:7db8c260e7b80b97e57759b84ddc60d856e0c8eec1b9cab281fbf567572af018",
+      "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5275,12 +5275,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
+      "modifiedAt": "2026-11-30T17:26:41.781Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5337,12 +5337,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7db8c260e7b80b97e57759b84ddc60d856e0c8eec1b9cab281fbf567572af018",
+        "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
         "textFields": [
           "title",
           "aliases",
@@ -7557,7 +7557,7 @@
         "src-e1d67502167d29ad",
         "src-f6009f51f54778f6"
       ],
-      "contentHash": "sha256:0b4cb742bd6a00717170430bc7e3c842027b7f6fd0e88f621ec2c8e48196ce11",
+      "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7574,12 +7574,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
+      "modifiedAt": "2026-11-30T17:26:41.792Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7636,12 +7636,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0b4cb742bd6a00717170430bc7e3c842027b7f6fd0e88f621ec2c8e48196ce11",
+        "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
         "textFields": [
           "title",
           "aliases",

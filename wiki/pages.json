@@ -250,10 +250,10 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-11-03T14:10:44.475Z",
-      "contentHash": "sha256:d4eceeb64f58ffc20ad153ccdc89da64e467711822a7b307faecee6d8ada9cc0",
-      "reviewedAt": "2026-11-03T23:11:07+09:00",
-      "reviewDue": "2027-02-01",
+      "modifiedAt": "2026-11-30T17:26:41.756Z",
+      "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -304,7 +304,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d4eceeb64f58ffc20ad153ccdc89da64e467711822a7b307faecee6d8ada9cc0",
+        "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
         "textFields": [
           "title",
           "aliases",
@@ -1979,10 +1979,10 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
-      "contentHash": "sha256:0b4cb742bd6a00717170430bc7e3c842027b7f6fd0e88f621ec2c8e48196ce11",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "modifiedAt": "2026-11-30T17:26:41.792Z",
+      "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2022,7 +2022,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0b4cb742bd6a00717170430bc7e3c842027b7f6fd0e88f621ec2c8e48196ce11",
+        "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
         "textFields": [
           "title",
           "aliases",
@@ -2578,10 +2578,10 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
-      "contentHash": "sha256:7db8c260e7b80b97e57759b84ddc60d856e0c8eec1b9cab281fbf567572af018",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "modifiedAt": "2026-11-30T17:26:41.781Z",
+      "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2621,7 +2621,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7db8c260e7b80b97e57759b84ddc60d856e0c8eec1b9cab281fbf567572af018",
+        "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
         "textFields": [
           "title",
           "aliases",
@@ -3750,10 +3750,10 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-11-03T14:10:44.464Z",
-      "contentHash": "sha256:a9fb7f517b4b09c771de3a6a0c5ccbfd4c96683d7b546d2ba9f462b89b65d676",
-      "reviewedAt": "2026-11-03T23:11:07+09:00",
-      "reviewDue": "2027-02-01",
+      "modifiedAt": "2026-11-30T17:26:41.755Z",
+      "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
+      "reviewedAt": "2026-11-30T17:28:05.000Z",
+      "reviewDue": "2027-02-28",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -3804,7 +3804,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a9fb7f517b4b09c771de3a6a0c5ccbfd4c96683d7b546d2ba9f462b89b65d676",
+        "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
         "textFields": [
           "title",
           "aliases",

@@ -914,7 +914,7 @@
     "footnoteCoverage": 0.3409
   },
   "reviewFreshness": {
-    "asOf": "2026-11-23",
+    "asOf": "2026-11-30",
     "policy": "review status is recalculated at the start of each UTC week",
     "currentPages": 88,
     "overduePages": [],
@@ -993,17 +993,17 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-11-03T14:10:44.475Z",
-        "reviewedAt": "2026-11-03T23:11:07+09:00",
-        "reviewDue": "2027-02-01"
+        "modifiedAt": "2026-11-30T17:26:41.756Z",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-11-03T14:10:44.464Z",
-        "reviewedAt": "2026-11-03T23:11:07+09:00",
-        "reviewDue": "2027-02-01"
+        "modifiedAt": "2026-11-30T17:26:41.755Z",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28"
       },
       {
         "slug": "Data_Centric_Machine_Learning",
@@ -1393,9 +1393,9 @@
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-11-30T17:26:41.781Z",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28"
       },
       {
         "slug": "Random_Forest",
@@ -1593,9 +1593,9 @@
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-11-30T17:26:41.792Z",
+        "reviewedAt": "2026-11-30T17:28:05.000Z",
+        "reviewDue": "2027-02-28"
       },
       {
         "slug": "Zhejiang_University",

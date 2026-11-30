@@ -1842,10 +1842,12 @@ function footnoteDefs(body) {
 }
 
 assert.deepEqual(footnoteDefs(home).sort(), ['cuhk-ie', 'qiao-ciao', 'xinbao-name', 'xinbao-qiao-bridge'].sort(), 'English biography keeps only essential footnotes');
-assert.match(home, /\*\*\[Top Reviewer at NeurIPS 2026\]\(\/files\/NeurIPS2026_TopReviewer_XinbaoQiao\.pdf\)\*\*/, 'English biography keeps the NeurIPS Top Reviewer PDF as an inline link');
+assert.match(home, /Recognized as a Top Reviewer at NeurIPS 2026\./, 'English biography keeps the NeurIPS Top Reviewer recognition in plain text');
+assert.doesNotMatch(home, /NeurIPS2026_TopReviewer_XinbaoQiao\.pdf|\*\*\[?Top Reviewer at NeurIPS 2026/, 'English biography does not bold or link the NeurIPS Top Reviewer recognition');
 assert.doesNotMatch(home, /dated October 8, 2026/, 'English biography drops the NeurIPS certificate footnote copy');
 assert.deepEqual(footnoteDefs(zhHome).sort(), ['cuhk-ie-zh', 'qiao-ciao-zh', 'xinbao-name-zh', 'xinbao-qiao-bridge-zh'].sort(), 'Chinese biography keeps only essential footnotes');
-assert.match(zhHome, /\*\*\[NeurIPS 2026 Top Reviewer\]\(\/files\/NeurIPS2026_TopReviewer_XinbaoQiao\.pdf\)\*\*/, 'Chinese biography keeps the NeurIPS Top Reviewer PDF as an inline link');
+assert.match(zhHome, /获 NeurIPS 2026 Top Reviewer 荣誉。/, 'Chinese biography keeps the NeurIPS Top Reviewer recognition in plain text');
+assert.doesNotMatch(zhHome, /NeurIPS2026_TopReviewer_XinbaoQiao\.pdf|\*\*\[?NeurIPS 2026 Top Reviewer/, 'Chinese biography does not bold or link the NeurIPS Top Reviewer recognition');
 assert.deepEqual(footnoteRefs(home).slice(0, 3), ['xinbao-name', 'qiao-ciao', 'xinbao-qiao-bridge'], 'English biography orders visible name footnotes as Xinbao, Ciao, bridge');
 assert.deepEqual(footnoteRefs(zhHome).slice(0, 3), ['xinbao-name-zh', 'qiao-ciao-zh', 'xinbao-qiao-bridge-zh'], 'Chinese biography orders visible name footnotes as Xinbao, Ciao, bridge');
 assert.match(home, /\*\*Xinbao Qiao\*\*\[\^xinbao-name\]\[\^qiao-ciao\]\[\^xinbao-qiao-bridge\]/, 'English biography attaches the reordered name footnotes to the romanized name');

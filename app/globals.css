@@ -2156,6 +2156,18 @@ body:has(.wiki-portal) .wiki-toc-return {
   background: var(--wiki-bg);
 }
 
+/* Single infobox images (seals, emblems, diagrams): show the full asset
+   inside the frame. Portrait galleries keep cover via the frame img rule. */
+.wiki-infobox-image > img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+}
+
 .wiki-portrait-gallery-frame {
   position: relative;
   overflow: hidden;

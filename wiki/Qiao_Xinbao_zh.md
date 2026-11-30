@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:7db8c260e7b80b97e57759b84ddc60d856e0c8eec1b9cab281fbf567572af018'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-01-21'
+modified: '2026-11-30T17:26:41.781Z'
+content_hash: 'sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113'
+reviewed_at: '2026-11-30T17:28:05.000Z'
+review_due: '2027-02-28'
 name: 乔鑫宝
 summary: 香港中文大学信息工程系博士生；研究方向包括数据中心 ML、AI for Networks、Networks for AI、机器遗忘和合成数据可靠性
 aliases:
@@ -114,7 +114,7 @@ ICML 2026 论文[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sa
 
 ## 学术服务
 
-- **2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 **[NeurIPS 2026 Top Reviewer](/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf)** 荣誉。
+- **2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 NeurIPS 2026 Top Reviewer 荣誉。
 - **2025 年**：担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。
 
 ## 参见

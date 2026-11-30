@@ -11,7 +11,7 @@
   "source": {
     "directory": "wiki",
     "files": 92,
-    "contentHash": "962eeb6af77c882c4ca3b7bc8997834e6d149fc720e1aca9fe747f4af93b5475",
+    "contentHash": "d9d73a2083c8e6088821febc18b6212887318ac249bd189d431fcaf7dbc7ab50",
     "hashAlgorithm": "sha256"
   },
   "bundle": {
@@ -30,6 +30,6 @@
     "pages": "pages.json",
     "sources": "sources.json",
     "qualityReport": "quality-report.json",
-    "reviewAsOf": "2026-11-23"
+    "reviewAsOf": "2026-11-30"
   }
 }

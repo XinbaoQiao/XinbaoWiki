@@ -8,10 +8,10 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-11-03T14:10:44.464Z'
-content_hash: 'sha256:a9fb7f517b4b09c771de3a6a0c5ccbfd4c96683d7b546d2ba9f462b89b65d676'
-reviewed_at: '2026-11-03T23:11:07+09:00'
-review_due: '2027-02-01'
+modified: '2026-11-30T17:26:41.755Z'
+content_hash: 'sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe'
+reviewed_at: '2026-11-30T17:28:05.000Z'
+review_due: '2027-02-28'
 name: 简历
 language: zh
 summary: 乔鑫宝的学术简历摘要。
@@ -59,7 +59,7 @@ translation_of: CV
 
 - **研究代码发布**：公开认证遗忘、软加权遗忘与模型坍缩相关代码。
 - **Xinbaopedia**：公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。
-- **学术审稿，2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 **[NeurIPS 2026 Top Reviewer](/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf)** 荣誉。
+- **学术审稿，2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 NeurIPS 2026 Top Reviewer 荣誉。
 - **学术审稿，2025 年**：担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。
 
 ## 论文

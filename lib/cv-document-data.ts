@@ -125,7 +125,7 @@ const en: CvDocumentModel = {
   service: [
     { icon: 'github', href: 'https://github.com/XinbaoQiao', title: 'Research code releases', detail: 'public code for certified unlearning, soft-weighted unlearning, and model-collapse work.' },
     { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: 'public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.' },
-    { icon: 'scholar', title: 'Academic service, 2026', detail: 'reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.', titleHref: '/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf' },
+    { icon: 'scholar', title: 'Academic service, 2026', detail: 'reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.' },
     { icon: 'scholar', title: 'Academic service, 2025', detail: 'reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.' }
   ],
   authorshipNote: 'Asterisks (*) denote co-first authorship; daggers (†) denote corresponding authors.',
@@ -294,7 +294,7 @@ const zh: CvDocumentModel = {
   service: [
     { icon: 'github', href: 'https://github.com/XinbaoQiao', title: '研究代码发布', detail: '公开认证遗忘、软加权遗忘与模型坍缩相关代码。' },
     { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: '公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。' },
-    { icon: 'scholar', title: '学术审稿，2026 年', detail: '担任 ICML、NeurIPS 和 AAAI 审稿人；NeurIPS 2026 Top Reviewer。', titleHref: '/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf' },
+    { icon: 'scholar', title: '学术审稿，2026 年', detail: '担任 ICML、NeurIPS 和 AAAI 审稿人；NeurIPS 2026 Top Reviewer。' },
     { icon: 'scholar', title: '学术审稿，2025 年', detail: '担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。' }
   ],
   authorshipNote: '星号（*）表示共同第一作者；剑号（†）表示通讯作者。',

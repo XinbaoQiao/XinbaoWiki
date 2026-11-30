@@ -11,10 +11,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:0b4cb742bd6a00717170430bc7e3c842027b7f6fd0e88f621ec2c8e48196ce11'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-01-21'
+modified: '2026-11-30T17:26:41.792Z'
+content_hash: 'sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84'
+reviewed_at: '2026-11-30T17:28:05.000Z'
+review_due: '2027-02-28'
 name: Xinbao Qiao
 summary: >-
   PhD student in Information Engineering at The Chinese University of Hong Kong;
@@ -118,7 +118,7 @@ The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|Whe
 
 ## Academic service
 
-- **2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a **[Top Reviewer at NeurIPS 2026](/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf)**.
+- **2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.
 - **2025**: reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.
 
 ## See also

@@ -8,18 +8,18 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-11-03T14:10:44.475Z'
-content_hash: 'sha256:d4eceeb64f58ffc20ad153ccdc89da64e467711822a7b307faecee6d8ada9cc0'
-reviewed_at: '2026-11-03T23:11:07+09:00'
-review_due: '2027-02-01'
+modified: '2026-11-30T17:26:41.756Z'
+content_hash: 'sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898'
+reviewed_at: '2026-11-30T17:28:05.000Z'
+review_due: '2027-02-28'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-11-03T23:11:07+09:00'
-  reviewDue: '2027-02-01'
+  reviewedAt: '2026-11-30T17:28:05.000Z'
+  reviewDue: '2027-02-28'
   pendingReview: false
   overdue: false
 retrieval:
@@ -89,7 +89,7 @@ Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](
 
 - **Research code releases**: public code for certified unlearning, soft-weighted unlearning, and model-collapse work.
 - **Xinbaopedia**: public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.
-- **Academic service, 2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a **[Top Reviewer at NeurIPS 2026](/files/NeurIPS2026_TopReviewer_XinbaoQiao.pdf)**.
+- **Academic service, 2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.
 - **Academic service, 2025**: reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.
 
 ## Publications
