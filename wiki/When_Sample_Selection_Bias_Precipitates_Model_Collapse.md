@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  ICML 2026 paper on low-resource verification regimes, sample-selection bias,
-  model collapse, and collaborative Wasserstein-geometry proxies.
+  ICML 2026 paper on how limited local data can lead a verifier to reject rare
+  but valid examples across generations of training.
 tags:
   - en
   - publication
@@ -12,14 +12,14 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-10-24T12:24:21.671Z'
-content_hash: 'sha256:5304eab3f3a264aa918eb8152811a03bb32702536ef2600708fba5e749786ee9'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-10-24'
+modified: '2026-12-18T13:23:24.168Z'
+content_hash: 'sha256:42680c9deedf54a194eaecd43f86ad2c692036de08fdd1daf7dede2b7d7e94c0'
+reviewed_at: '2026-12-18T13:25:32.242Z'
+review_due: '2027-12-18'
 name: When Sample Selection Bias Precipitates Model Collapse
 summary: >-
-  ICML 2026 paper on low-resource verification regimes, sample-selection bias,
-  model collapse, and collaborative Wasserstein-geometry proxies.
+  ICML 2026 paper on how limited local data can lead a verifier to reject rare
+  but valid examples across generations of training.
 occupation: ICML 2026 paper
 dates: 6-11 July 2026
 authors:

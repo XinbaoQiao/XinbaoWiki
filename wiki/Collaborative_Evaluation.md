@@ -1,19 +1,23 @@
 ---
 type: Research concept
 title: Collaborative Evaluation
-description: Evaluation of models and data processes using evidence from multiple parties.
+description: >-
+  How several parties can assess generated samples when each sees only part of
+  the underlying distribution.
 tags:
   - en
   - research
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-07T07:07:23.816Z'
-content_hash: 'sha256:4e5e84fafa00db7b2bcb8408d677f1c2d4c3f6fcd8cb540ea75839f7dceab75c'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-18T13:23:23.999Z'
+content_hash: 'sha256:d2fd970be6635147ef5c47b3f999249e7c5b25a01e926bcbd9607a9a4a1e978d'
+reviewed_at: '2026-12-18T13:25:32.244Z'
+review_due: '2027-06-16'
 name: Collaborative Evaluation
-summary: Evaluation of models and data processes using evidence from multiple parties.
+summary: >-
+  How several parties can assess generated samples when each sees only part of
+  the underlying distribution.
 occupation: Research concept
 ---
 **Collaborative Evaluation** refers to evaluation procedures in which multiple parties contribute evidence about model behavior, data quality, or distributional drift. In cross-silo settings, each participant has local observations but no participant has complete access to the global distribution.

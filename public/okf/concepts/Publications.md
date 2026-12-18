@@ -8,9 +8,9 @@ tags:
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-12-18T12:39:19.517Z'
-content_hash: 'sha256:3fa9583d616b873c2c570aac807c8ad6c128925c60d4a958a23767d08d419057'
-reviewed_at: '2026-12-18T12:39:36.837Z'
+modified: '2026-12-18T13:16:29.497Z'
+content_hash: 'sha256:bad8135c522fc6c0e48245f067f2a3894a002728551f4d41871c4ac7f7e29e5c'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T12:39:36.837Z'
+  reviewedAt: '2026-12-18T13:16:29.690Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -40,6 +40,7 @@ source_ids:
   - src-94b169d5c233e588
   - src-998b6c4324199ad3
   - src-9add4ecb1d909f27
+  - src-9c87e838427e2bfd
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
   - src-af06ca5886446072
@@ -54,7 +55,7 @@ source_path: wiki/Publications.md
 
 | Publication | Venue |
 |---|---|
-| **[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md)**<br />**Xinbao Qiao**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.<br />*Learns the locations of barycenter support points through exchanges between neighboring nodes, without pooling their local distributions.*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) | [ICLR 2027](https://iclr.cc/Conferences/2027),<br /> 26-30 April 2027,<br /> San Francisco, CA, USA. |
+| **[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md)**<br />**Xinbao Qiao**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.<br />*Learns the locations of barycenter support points through exchanges between neighboring nodes, without pooling their local distributions.*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) · [Code](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter) | [ICLR 2027](https://iclr.cc/Conferences/2027),<br /> 26-30 April 2027,<br /> San Francisco, CA, USA. |
 | **[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md)**<br />Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.<br />*Tests when a language model benefits from a peer’s answer and when faulty evidence leads it to abandon a correct answer.*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027),<br /> 26-30 April 2027,<br /> San Francisco, CA, USA. |
 | **[Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md)**<br />Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou, Yan Pang.<br />*Compares LLM and human illusory pattern perception across three psychological tasks, with SAE analysis of associated internal features.*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026),<br /> 6-12 December 2026,<br /> Sydney, Australia (main site). |
 | **[When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md)**<br />**Xinbao Qiao**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.<br />*Low-resource verification regimes can turn local sample selection into persistent tail pruning.*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026),<br /> 6-11 July 2026,<br /> Seoul, South Korea. |

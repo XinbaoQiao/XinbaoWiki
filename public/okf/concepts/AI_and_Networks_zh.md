@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: AI 与网络
-description: 乔鑫宝当前主要研究专题，涵盖网络化数据与通信约束下的 AI 系统。
+description: 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
 tags:
   - zh
   - research
@@ -9,9 +9,9 @@ tags:
   - 研究专题
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.035Z'
-content_hash: 'sha256:fee4e801444864b556cd6e6e7db5cbf8422ce3cfe2eebe0703dec73c7fd312c9'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:24:35.178Z'
+content_hash: 'sha256:04640878f53271b6d54d97e9ff364f338a4c4da1f490ba3c973d752e8eeb481b'
+reviewed_at: '2026-12-18T13:25:32.239Z'
 review_due: '2027-06-16'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.239Z'
   reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
@@ -29,6 +29,7 @@ retrieval:
 source_ids:
   - src-5ffca2a581311c27
   - src-766234e11681dad2
+  - src-ea6243f5808c707b
 source_path: wiki/AI_and_Networks_zh.md
 ---
 **AI 与网络** 是 [乔鑫宝](./Qiao_Xinbao_zh.md) 当前的主要研究方向。这里的“网络”并不只指通信网络本身，也包括数据所在位置、信息如何流动、哪些机构可以评估模型，以及学习系统在通信、隐私和数据孤岛约束下如何保持可靠。[^sources]
@@ -50,13 +51,11 @@ AI 与网络研究关注学习过程如何被数据分布、通信成本、边�
 | 论文 | 会议/状态 |
 | --- | --- |
 | [样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) | ICML 2026，2026年7月6日至11日，首尔。 |
-| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) | ICLR 2027（已录用） |
-
-获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，旧金山。 |
 
 ## 与乔鑫宝工作的关系
 
-[样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) 把问题放在合成数据与数据孤岛中，研究低资源参与方只有碎片化本地证据时，单个本地验证者如何造成递归训练分布变窄。分布式 [Wasserstein barycenter](./Distributed_Wasserstein_Barycenter_zh.md) 方法仍是这一脉络中的技术路径之一：参考分布不是默认集中存在的对象，而可能需要跨网络计算出来。早期 [机器遗忘](./Machine_Unlearning_zh.md) 工作也体现同一系统视角：算法不仅要准确，还要在删除、更新、通信和延迟成本上可用。
+在[ICML 2026 的研究](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中，本地验证器可能误删自己很少见到的有效样本。利用多方数据构建参考分布，可以扩大验证器的比较范围。ICLR 2027 的工作进一步研究只有相邻节点能够通信时，如何共同计算这样的参考分布。两项研究都关注通信成本如何影响判断所能依据的信息。
 
 ## 参见
 

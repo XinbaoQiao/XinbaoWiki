@@ -2,8 +2,8 @@
 type: Research topic
 title: AI and Networks
 description: >-
-  Xinbao Qiao’s research on AI for networks and learning under communication and
-  data-access constraints.
+  How network connectivity and communication costs affect what participants can
+  learn from one another.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - research-topic
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.037Z'
-content_hash: 'sha256:f6d551571e36c88a809852647d8efb5d14a6902d1c779bb1bc0b7722dd753366'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:24:35.187Z'
+content_hash: 'sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56'
+reviewed_at: '2026-12-18T13:25:32.238Z'
 review_due: '2027-06-16'
 name: AI and Networks
 summary: >-
-  Xinbao Qiao’s research on AI for networks and learning under communication and
-  data-access constraints.
+  How network connectivity and communication costs affect what participants can
+  learn from one another.
 occupation: Research topic
 image: /topics/ai-and-networks.webp
 image_caption: AI and networks topic diagram
@@ -42,13 +42,11 @@ At CUHK, Qiao brings [[Data_Centric_Machine_Learning|data-centric machine learni
 | Paper | Venue/status |
 | --- | --- |
 | [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | ICML 2026, 6-11 July 2026, Seoul. |
-| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | ICLR 2027 (accepted). |
-
-[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco. |
 
 ## Connection to Qiao's work
 
-The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] studies collaborative verification when low-resource parties only hold fragmented local evidence. Distributed [[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]] methods remain one technical route for treating a reference distribution as something computed across a network rather than assumed to exist centrally. Earlier work in [[Machine_Unlearning|machine unlearning]] reflects the same systems perspective: algorithms are evaluated not only by accuracy, but also by latency, communication, and the cost of changing data after training.
+In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|the ICML 2026 study]], a local verifier can reject valid examples that are rare in its own data. A reference distribution drawn from several parties gives the verifier a broader basis for comparison. The ICLR 2027 study examines how to compute that reference when only neighboring nodes can communicate. In both settings, the cost of communication affects which evidence is available for a decision.
 
 ## See also
 

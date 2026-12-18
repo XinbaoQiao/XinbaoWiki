@@ -1,7 +1,9 @@
 ---
 type: Research topic
 title: Machine Unlearning
-description: Research topic on removing or correcting data influence from trained models.
+description: >-
+  How to remove the influence of training data while limiting the cost of
+  updating a model.
 tags:
   - en
   - research
@@ -9,12 +11,14 @@ tags:
   - research-topic
   - machine-unlearning
 timestamp: '2026-05-05T22:09:30+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:afffaa03ea50a36c2d7452fce82b194c708df93d05347707d0dec2e34f172647'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.102Z'
+content_hash: 'sha256:f9816ff78ece522828aed6b395edba1e550df8386dffaf85a460ac4443320ae9'
+reviewed_at: '2026-12-18T13:25:32.240Z'
+review_due: '2027-06-16'
 name: Machine Unlearning
-summary: Research topic on removing or correcting data influence from trained models.
+summary: >-
+  How to remove the influence of training data while limiting the cost of
+  updating a model.
 occupation: Research topic
 image: /topics/machine-unlearning.webp
 image_caption: Machine unlearning topic diagram

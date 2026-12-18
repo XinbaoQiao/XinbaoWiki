@@ -340,17 +340,20 @@ for (const slug of ['CV', 'CV_zh']) {
       const cv = page.locator('[data-cv-document]');
       await expect(cv).toHaveCount(1);
       await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
-      for (let index = 0; index < 5; index++) {
+      for (let index = 2; index < 7; index++) {
         const row = cv.locator('[data-cv-paper]').nth(index);
         await expect(row.locator('a.publication-resource-link svg')).toHaveCount(3);
         const icons = await row.locator('a.publication-resource-link svg').evaluateAll(elements => elements.map(element => element.dataset.linkIcon));
-        expect(icons).toEqual(['openreview', 'arxiv', index === 2 ? 'publisher' : 'code']);
+        expect(icons).toEqual(['openreview', 'arxiv', index === 4 ? 'publisher' : 'code']);
       }
-      await expect(cv.locator('[data-cv-paper="6"] a.publication-resource-link')).toHaveCount(0);
-      for (const [number, id] of [[7, 'F6JfzMBdJT'], [8, 'hPMK4TNqK6']]) {
+      await expect(cv.locator('[data-cv-paper="8"] a.publication-resource-link')).toHaveCount(0);
+      for (const [number, id] of [[1, 'F6JfzMBdJT'], [2, 'hPMK4TNqK6']]) {
         const row = cv.locator('[data-cv-paper="' + number + '"]');
         await expect(row).toContainText('ICLR 2027');
-        await expect(row.locator('a.publication-resource-link')).toHaveAttribute('href', 'https://openreview.net/forum?id=' + id);
+        const resources = row.locator('a.publication-resource-link');
+        await expect(resources).toHaveCount(number === 1 ? 2 : 1);
+        await expect(resources.first()).toHaveAttribute('href', 'https://openreview.net/forum?id=' + id);
+        if (number === 1) await expect(resources.nth(1)).toHaveAttribute('href', 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter');
       }
       const expectedName = slug === 'CV_zh' ? '乔鑫宝' : 'Xinbao Qiao';
       await expect(cv.locator('h2')).toContainText(expectedName);
@@ -358,8 +361,8 @@ for (const slug of ['CV', 'CV_zh']) {
       await expect(cv.getByRole('heading', { name: slug === 'CV_zh' ? '研究经历' : 'Experience' })).toHaveCount(1);
       await expect(cv.getByRole('heading', { name: slug === 'CV_zh' ? '精选论文' : 'Selected Publications' })).toHaveCount(1);
       if (slug === 'CV_zh') {
-        await expect(cv.locator('[data-cv-paper="5"]')).toContainText('沈卓洋');
-        await expect(cv.locator('[data-cv-paper="5"]')).not.toContainText('Zhuoyang Shen');
+        await expect(cv.locator('[data-cv-paper="7"]')).toContainText('沈卓洋');
+        await expect(cv.locator('[data-cv-paper="7"]')).not.toContainText('Zhuoyang Shen');
       } else {
         await expect(cv).toContainText('NUSRI CQ');
         await expect(cv).toContainText('Research Areas');

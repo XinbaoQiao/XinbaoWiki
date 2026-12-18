@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T12:33:32.589Z'
-content_hash: 'sha256:e6eee9b59207865c504fed205a11901444e13e96618fdeec9318f9cc01178079'
-reviewed_at: '2026-12-18T12:33:36.711Z'
+modified: '2026-12-18T13:16:29.434Z'
+content_hash: 'sha256:4887bc07a24493d2b93b2049f2f4aad2a8b6e527be2cc7524ac54092b7b4c3f7'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -35,6 +35,9 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+  - label: Code
+    url: >-
+      https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
     各节点用本地最优传输计算支撑点的更新，再通过邻居间的 gossip
@@ -85,6 +88,6 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 ## 发表信息
 
-已获国际学习表征会议（ICLR 2027）录用。[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)。
+已获国际学习表征会议（ICLR 2027）录用。[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 
 [^manuscript]: 作者提供的稿件，包括摘要、引言、方法、理论、实验与结论；论文元数据由作者于 2026 年 10 月 7 日提供。

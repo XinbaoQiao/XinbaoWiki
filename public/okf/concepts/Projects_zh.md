@@ -1,16 +1,16 @@
 ---
 type: 项目概览
 title: 项目
-description: AI 与网络、机器遗忘、合成数据及语言模型可靠性研究项目。
+description: 研究项目包括跨节点计算共享分布、更新已训练的模型，以及检验同伴意见对语言模型判断的影响。
 tags:
   - zh
   - project
   - overview
   - 项目概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.089Z'
-content_hash: 'sha256:3283d3c50e866ee7f75f4b6bb56fd763766e613f9ec811886e16b0731ae33c44'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.110Z'
+content_hash: 'sha256:3b7b5ba68bd66e4d875249896e73d0999edd8755bee93168efb693c082a94d0c'
+reviewed_at: '2026-12-18T13:25:32.242Z'
 review_due: '2027-03-18'
 language: zh
 lifecycle:
@@ -18,14 +18,15 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.242Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:
   document_id: 'wiki:Projects_zh'
   chunking: markdown-heading-v1
-source_ids: []
+source_ids:
+  - src-9c87e838427e2bfd
 source_path: wiki/Projects_zh.md
 ---
 ## 研究项目
@@ -38,7 +39,7 @@ source_path: wiki/Projects_zh.md
 
 [分布式 Wasserstein barycenter](./Distributed_Wasserstein_Barycenter_zh.md) 是 AI 与网络方向的研究项目之一。它研究多方如何从局部经验分布计算或近似共享的分布参考，并服务于协作评估、样本打分和合成数据验证。
 
-获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
+在 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)（ICLR 2027）中，各节点先根据本地数据调整代表点的位置，再与邻居交换更新结果并取平均。实验在合成分布、图像和三维点云上比较了可移动支撑点和固定网格。[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 
 ### 机器遗忘
 
@@ -46,7 +47,7 @@ source_path: wiki/Projects_zh.md
 
 ### 协作评估
 
-[协作评估](./Collaborative_Evaluation_zh.md) 研究不交换原始数据的验证。它在 ICML 2026 模型坍缩工作中用于以多方 Wasserstein 几何代理替代单一低资源、有偏验证器。
+本地验证器可能因为没有见过类似记录而拒绝有效样本。ICML 2026 的研究采用[协作评估](./Collaborative_Evaluation_zh.md)，利用多方数据构建参考分布来判断这类样本的质量，各方的原始记录保留在本地。
 
 ### 合成数据
 
@@ -56,4 +57,4 @@ source_path: wiki/Projects_zh.md
 
 [大语言模型可靠性](./LLM_Reliability_zh.md) 研究语言模型是否在缺乏充分证据时推断关联。获 NeurIPS 2026 录用的[《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)通过三个心理任务比较大语言模型与人类的错觉模式感知。
 
-获 ICLR 2027 录用的 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md) 研究其他智能体提供的证据何时能帮助语言模型作出正确判断，何时反而会误导它们。
+[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)（ICLR 2027）在五个模型上比较三种同伴消息。实验分别让同伴只给出答案、附上可靠证据或附上错误证据，再观察模型在每种情况下如何修改最初的判断。

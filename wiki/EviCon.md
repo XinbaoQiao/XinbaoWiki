@@ -4,8 +4,8 @@ title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 description: >-
-  Tests when a language model benefits from a peer’s answer and when faulty
-  evidence leads it to abandon a correct answer.
+  ICLR 2027 paper on how the quality of evidence from a peer affects whether a
+  language model corrects a mistake or abandons a correct answer.
 tags:
   - en
   - publication
@@ -13,16 +13,16 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-18T12:33:32.612Z'
-content_hash: 'sha256:2dc455b9cc47ad19faeca8b4fd49a98c30429a1c0cfb96a5975fee3054430193'
-reviewed_at: '2026-12-18T12:33:36.711Z'
+modified: '2026-12-18T13:23:24.050Z'
+content_hash: 'sha256:25138770bd09ef9521ca2260d93831271641f95a43421aa258308dfd4b3f6b99'
+reviewed_at: '2026-12-18T13:25:32.242Z'
 review_due: '2027-03-18'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 summary: >-
-  Tests when a language model benefits from a peer’s answer and when faulty
-  evidence leads it to abandon a correct answer.
+  ICLR 2027 paper on how the quality of evidence from a peer affects whether a
+  language model corrects a mistake or abandons a correct answer.
 dates: 26-30 April 2027
 authors:
   - Xin Liu
@@ -45,11 +45,11 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    EviCon separates when a language model corrects a mistake after seeing a
-    peer’s answer from when it abandons a correct answer. It varies evidence
-    quality, pressure direction, and ambiguity across five models; ARBITER
-    evaluates a peer’s answer and its supporting evidence separately to preserve
-    useful corrections while resisting misleading influence.
+    A peer can help a language model correct a mistake or persuade it to abandon
+    a correct answer. Across five models, grounded evidence generally helped
+    correction, while faulty evidence could reinforce biased answers. ARBITER
+    evaluates a peer’s answer and its evidence separately to help models resist
+    misleading advice.
   image: /papers/evicon-iclr-2027/framework.webp
   image_alt: >-
     Figure 2: EviCon combines case context, controlled peer messages, and
@@ -76,11 +76,15 @@ paper_highlight:
       width: 1100
       height: 231
 ---
-The paper asks what makes a language model change its answer after seeing a peer’s response. Agreement can correct an initial mistake, but it can also turn a correct answer into an error. The study distinguishes these outcomes rather than treating agreement itself as a sign of reliability.
+**EviCon** examines how the evidence behind a peer’s answer influences a language model’s decision to revise its own. Agreement can increase both when a model corrects a mistake and when it abandons a correct answer. The authors measure these changes separately.
 
 ## Overview
 
-Across five language models, the authors compare three kinds of peer input: an answer alone, an answer accompanied by grounded evidence, and an answer accompanied by erroneous evidence. The comparison isolates the role of the evidence behind a peer’s answer. The paper also introduces ARBITER as part of its study of evidence-sensitive collaboration.
+The authors compare five language models under three conditions. A peer supplies an answer alone, an answer with grounded evidence, or an answer with erroneous evidence. The study also varies how ambiguous the context is and whether the peer encourages or challenges a biased judgment.
+
+## Results
+
+Across the tested models, grounded evidence generally helped models correct mistakes. Erroneous evidence could make them more likely to adopt a peer’s biased answer. The authors report that ARBITER, a strategy that evaluates the answer and its supporting evidence separately, improved resistance to misleading advice while preserving useful corrections. [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
 
 ## Key takeaways
 
@@ -90,6 +94,6 @@ Across five language models, the authors compare three kinds of peer input: an a
 
 ## Publication
 
-Xin Liu, Hao Zheng, Peihua Mai, **[[Xinbao_Qiao|Xinbao Qiao]]**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren. Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
+Xin Liu, Hao Zheng, Peihua Mai, **[[Xinbao_Qiao|Xinbao Qiao]]**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren. Accepted at the International Conference on Learning Representations (ICLR), 2027.
 
 Related topic: [[LLM_Reliability|LLM reliability]]. See the [[Publications|publication list]] for other papers.

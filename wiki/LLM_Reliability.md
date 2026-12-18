@@ -1,7 +1,9 @@
 ---
 type: Research concept
 title: LLM Reliability
-description: Reliability of large language model systems in realistic use.
+description: >-
+  When language models infer patterns from noise or revise correct answers in
+  response to misleading evidence.
 tags:
   - en
   - research
@@ -9,12 +11,14 @@ tags:
   - research-concept
   - llm
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-18T03:54:15.083Z'
-content_hash: 'sha256:b7d3d7b5543b03de804d330452baedc72bd1607a94a9e660ebd113f9a7ad1d03'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.088Z'
+content_hash: 'sha256:1340e4bc4490a732493c4c02a33d3d5524aae5c36e807e12b526e606ee173ee4'
+reviewed_at: '2026-12-18T13:25:32.241Z'
 review_due: '2027-06-16'
 name: LLM Reliability
-summary: Reliability of large language model systems in realistic use.
+summary: >-
+  When language models infer patterns from noise or revise correct answers in
+  response to misleading evidence.
 occupation: Research concept
 ---
 **LLM reliability** asks whether large language models behave consistently, safely, and truthfully in practice. It includes recognizing when the available evidence cannot support an answer.
@@ -29,7 +33,7 @@ Recent evidence sharpens two distinctions. First, false but fluent outputs are n
 
 Qiao's [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 paper]] compares LLM and human susceptibility to unsupported relational inference from random, unrelated, or insufficient evidence. It connects his LLM-reliability work to a broader research concern: whether AI systems ground their conclusions in adequate evidence when that evidence is limited, distributed, generated, or potentially misleading.
 
-[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]], accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
+In [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] (ICLR 2027), the source of a misleading inference can be another model. The study tracks the direction of each answer change. Two groups with the same final agreement rate can differ in how often their members abandon correct answers.
 
 ## See also
 

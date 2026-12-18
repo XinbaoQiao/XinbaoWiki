@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-18T03:54:15.044Z'
-content_hash: 'sha256:3f33a4ab06c765bb52316c4bef87dc37a7e48fea29d0ac8c14f7fae3b4ad4fa3'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:16:29.415Z'
+content_hash: 'sha256:e4c996a4fefb1ab1f3f413cbae85c3d003601e2ea8dbd31d5bf814e948a0517d'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:16:29.690Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -41,6 +41,7 @@ source_ids:
   - src-94b169d5c233e588
   - src-9add4ecb1d909f27
   - src-9b2be44d3f13005a
+  - src-9c87e838427e2bfd
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
   - src-af06ca5886446072
@@ -78,18 +79,18 @@ source_path: wiki/CV_zh.md
 ## 研究经历
 
 - **博士阶段研究 @ 香港中文大学**，香港。2026年8月 ∼ 至今。研究分布式 AI 中数据生命周期管理，覆盖获取、使用、删除与联邦学习。
-  - Paper #6：提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。
+  - Paper #8：提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。
 - **硕士阶段的数据中心机器学习系统研究 @ 浙江大学**，浙江。2023年3月 ∼ 2025年12月。构建面向连续影响控制、在线认证删除与动态树集成的数据删除方法。
-  - Paper #3：将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。
-  - Paper #4：基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。
-  - Paper #5：通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。
+  - Paper #5：将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。
+  - Paper #6：基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。
+  - Paper #7：通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。
 - **可信 LLM 系统科研实习 @ NUSRI CQ**，重庆。2025年6月 ∼ 2025年12月。研究合成数据反馈回路与缺乏支持的关系推断中的 LLM 可靠性问题。
-  - Paper #1：说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。
-  - Paper #2：通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。
+  - Paper #4：说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。
+  - Paper #3：通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。
 
 ## 开源贡献与学术服务
 
-- **研究代码发布**：公开认证遗忘、软加权遗忘与模型坍缩相关代码。
+- **研究代码发布**：公开 Wasserstein 重心、认证遗忘、软加权遗忘与模型坍缩相关代码。
 - **Xinbaopedia**：公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。
 - **学术审稿，2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 NeurIPS 2026 Top Reviewer 荣誉。
 - **学术审稿，2025 年**：担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。
@@ -100,42 +101,42 @@ source_path: wiki/CV_zh.md
 
 链接图标：OpenReview · arXiv · 代码（GitHub）· 出版论文页。
 
-- **Paper #1: When Sample Selection Bias Precipitates Model Collapse**。\
-  **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
-  说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。\
-  ICML 2026。\
-  链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
-- **Paper #2: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**。\
+- **Paper #1: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
+  **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
+  通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。\
+  ICLR 2027。\
+  链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
+- **Paper #2: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
+  Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。\
+  研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。\
+  ICLR 2027。\
+  链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
+- **Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
   比较 LLM 与人类的错觉模式感知，并用 SAE 分析相关特征。\
   NeurIPS 2026，已录用。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
-- **Paper #3: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**。\
+- **Paper #4: When Sample Selection Bias Precipitates Model Collapse**。\
+  **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
+  说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。\
+  ICML 2026。\
+  链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
+- **Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
   将二元删除推广为连续影响控制，以支持针对性的公平性与鲁棒性干预。\
   AAAI 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
-- **Paper #4: Hessian-Free Online Certified Unlearning**。\
+- **Paper #6: Hessian-Free Online Certified Unlearning**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
   用 recollected trajectory statistics 替代显式 Hessian 求逆，实现可扩展的认证删除。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
-- **Paper #5: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**。\
+- **Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
   通过更新受影响树统计量，在动态环境中实现精确的随机森林遗忘。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
-- **Paper #6: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**。\
+- **Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**。\
   **乔鑫宝**、闫文静†、张颖珺。\
   在通信约束下，将联邦学习表述为最优传输，并构建 barycentric multi-prototype classification。\
   在审。
-- **Paper #7: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
-  **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
-  通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。\
-  ICLR 2027。\
-  链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)。
-- **Paper #8: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
-  Xin Liu, Hao Zheng, Peihua Mai, **乔鑫宝**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren。\
-  研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。\
-  ICLR 2027。\
-  链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。

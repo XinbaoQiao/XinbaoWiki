@@ -1,20 +1,20 @@
 ---
 type: 研究概念
 title: 协作评估
-description: 利用多方证据评估模型与数据处理过程。
+description: 各方仅掌握部分数据时，如何共同判断生成样本是否可信。
 tags:
   - zh
   - research
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-07T07:07:23.814Z'
-content_hash: 'sha256:ad442fd1332465ff099ad95e917cf558450b50e1c1c0c5f86ee076cdbebfe8ab'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-18T13:23:23.991Z'
+content_hash: 'sha256:f13d553a21664d98a738306a9ffdd56dd7cf4285e9f3d435a7135b1c4ea0f257'
+reviewed_at: '2026-12-18T13:25:32.244Z'
+review_due: '2027-06-16'
 name: 协作评估
 language: zh
-summary: 利用多方证据评估模型与数据处理过程。
+summary: 各方仅掌握部分数据时，如何共同判断生成样本是否可信。
 occupation: 研究概念
 translation_of: Collaborative_Evaluation
 ---

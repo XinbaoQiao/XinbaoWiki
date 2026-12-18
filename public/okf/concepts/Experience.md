@@ -1,16 +1,18 @@
 ---
 type: Research experience
 title: Experience
-description: Research experience and affiliations.
+description: >-
+  Doctoral research at CUHK, machine unlearning at Zhejiang University, and a
+  research internship at NUSRI-CQ.
 tags:
   - en
   - experience
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.073Z'
-content_hash: 'sha256:dfe0ac1d4fa3b475695b18a30f5c039eeb74b213153a9d78a4d675c706b32e70'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.063Z'
+content_hash: 'sha256:074cde15ed924eec66ab1557e4f0e61425492707127fe30bde36f7b6bbb02690'
+reviewed_at: '2026-12-18T13:25:32.243Z'
 review_due: '2027-03-18'
 language: en
 lifecycle:
@@ -18,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.243Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false

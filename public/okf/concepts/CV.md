@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-18T03:54:15.047Z'
-content_hash: 'sha256:f070ec43e127cbd9a4a98fe28eeddc3fa70d9a239bf4a505fda2da291b65b050'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:16:29.426Z'
+content_hash: 'sha256:b8a311bea371e804f47033da2e7b46f1fd38f63eb8a40b79446006393e36d323'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:16:29.690Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -41,6 +41,7 @@ source_ids:
   - src-94b169d5c233e588
   - src-9add4ecb1d909f27
   - src-9b2be44d3f13005a
+  - src-9c87e838427e2bfd
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
   - src-af06ca5886446072
@@ -78,18 +79,18 @@ Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](
 ## Experience
 
 - **Doctoral Research @ The Chinese University of Hong Kong**, Hong Kong. Aug 2026 ∼ present. Studies data acquisition, use, and removal in distributed AI, including federated learning.
-  - Paper #6: Proposed optimal-transport federated learning with barycentric multi-prototype classification.
+  - Paper #8: Proposed optimal-transport federated learning with barycentric multi-prototype classification.
 - **Master's Research on Data-Centric ML Systems @ Zhejiang University**, Zhejiang. Mar 2023 ∼ Dec 2025. Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.
-  - Paper #3: Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.
-  - Paper #4: Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.
-  - Paper #5: Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.
+  - Paper #5: Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.
+  - Paper #6: Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.
+  - Paper #7: Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.
 - **Research Internship on Trustworthy LLM Systems @ NUSRI CQ**, Chongqing. Jun 2025 ∼ Dec 2025. Studied LLM reliability in synthetic-data feedback loops and unsupported relational inference.
-  - Paper #1: Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.
-  - Paper #2: Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.
+  - Paper #4: Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.
+  - Paper #3: Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.
 
 ## Open-Source Contributions and Academic Service
 
-- **Research code releases**: public code for certified unlearning, soft-weighted unlearning, and model-collapse work.
+- **Research code releases**: code for Wasserstein barycenters, certified and soft-weighted unlearning, and model collapse.
 - **Xinbaopedia**: public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.
 - **Academic service, 2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.
 - **Academic service, 2025**: reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.
@@ -100,42 +101,42 @@ Asterisks (*) denote co-first authorship; daggers (†) denote corresponding aut
 
 Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
 
-- **Paper #1: When Sample Selection Bias Precipitates Model Collapse**.\
-  **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
-  Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.\
-  ICML 2026.\
-  Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
-- **Paper #2: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**.\
-  Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou†, Yan Pang†.\
-  Compares LLM and human illusory pattern perception with SAE analysis of associated features.\
-  NeurIPS 2026, accepted.\
-  Links: [OpenReview](https://openreview.net/forum?id=VLcmdFfRQc), [arXiv](https://arxiv.org/abs/2610.07791), [GitHub](https://github.com/NusIoraPrivacy/illusory).
-- **Paper #3: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**.\
-  **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
-  Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.\
-  AAAI 2026.\
-  Links: [OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7), [arXiv](https://arxiv.org/abs/2505.18783), [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681).
-- **Paper #4: Hessian-Free Online Certified Unlearning**.\
-  **Xinbao Qiao**, Meng Zhang†, Ming Tang, Ermin Wei.\
-  Replaces explicit Hessian inversion with recollected trajectory statistics for scalable certified deletion.\
-  ICLR 2025.\
-  Links: [OpenReview](https://openreview.net/forum?id=C3TrHWanh5), [arXiv](https://arxiv.org/abs/2404.01712), [GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning).
-- **Paper #5: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**.\
-  Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang†.\
-  Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.\
-  ICLR 2025.\
-  Links: [OpenReview](https://openreview.net/forum?id=nsCOeCLR8e), [arXiv](https://arxiv.org/abs/2410.01588), [GitHub](https://github.com/shurongwang/DynFrs).
-- **Paper #6: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**.\
-  **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\
-  Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.\
-  Under review.
-- **Paper #7: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md)**.\
+- **Paper #1: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md)**.\
   **Xinbao Qiao**, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang.\
   Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.\
   ICLR 2027.\
-  Links: [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT).
-- **Paper #8: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md)**.\
+  Links: [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
+- **Paper #2: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md)**.\
   Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.\
   Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.\
   ICLR 2027.\
   Links: [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
+- **Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**.\
+  Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou†, Yan Pang†.\
+  Compares LLM and human illusory pattern perception with SAE analysis of associated features.\
+  NeurIPS 2026, accepted.\
+  Links: [OpenReview](https://openreview.net/forum?id=VLcmdFfRQc), [arXiv](https://arxiv.org/abs/2610.07791), [GitHub](https://github.com/NusIoraPrivacy/illusory).
+- **Paper #4: When Sample Selection Bias Precipitates Model Collapse**.\
+  **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
+  Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.\
+  ICML 2026.\
+  Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
+- **Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**.\
+  **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
+  Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.\
+  AAAI 2026.\
+  Links: [OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7), [arXiv](https://arxiv.org/abs/2505.18783), [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681).
+- **Paper #6: Hessian-Free Online Certified Unlearning**.\
+  **Xinbao Qiao**, Meng Zhang†, Ming Tang, Ermin Wei.\
+  Replaces explicit Hessian inversion with recollected trajectory statistics for scalable certified deletion.\
+  ICLR 2025.\
+  Links: [OpenReview](https://openreview.net/forum?id=C3TrHWanh5), [arXiv](https://arxiv.org/abs/2404.01712), [GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning).
+- **Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**.\
+  Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang†.\
+  Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.\
+  ICLR 2025.\
+  Links: [OpenReview](https://openreview.net/forum?id=nsCOeCLR8e), [arXiv](https://arxiv.org/abs/2410.01588), [GitHub](https://github.com/shurongwang/DynFrs).
+- **Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**.\
+  **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\
+  Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.\
+  Under review.

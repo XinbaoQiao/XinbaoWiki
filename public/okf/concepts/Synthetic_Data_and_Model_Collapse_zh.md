@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 合成数据
-description: 关于合成数据、递归训练、低资源验证、选择偏差和模型坍缩的研究专题。
+description: 反复用生成数据训练模型时，筛选过程为何会让罕见但有效的样本逐渐消失。
 tags:
   - zh
   - research
@@ -9,10 +9,10 @@ tags:
   - 研究专题
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:244fb83a2fb5b29b620e8771f05e4ba05909e538dd9207e842a376d3a9e08ed6'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.143Z'
+content_hash: 'sha256:aa13930cbccd4758b98daa2a578011f0bcd7c80fc7c242a6ef4038460ada06e1'
+reviewed_at: '2026-12-18T13:25:32.241Z'
+review_due: '2027-06-16'
 language: zh
 aliases:
   - Synthetic Data and Model Collapse
@@ -25,8 +25,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-04-21'
+  reviewedAt: '2026-12-18T13:25:32.241Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:

@@ -2,17 +2,17 @@
 type: Research overview
 title: Research
 description: >-
-  Xinbao Qiao's research on data-centric machine learning, AI and networks, and
-  trustworthy AI.
+  How the data available to each participant shape what a model learns, how it
+  is evaluated, and what it can forget.
 tags:
   - en
   - research
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.096Z'
-content_hash: 'sha256:6e28bede4a18a73f45ef39c9ac16103837b13e7cbee59839701ebacf72174545'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:24:06.844Z'
+content_hash: 'sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627'
+reviewed_at: '2026-12-18T13:25:32.238Z'
 review_due: '2027-03-18'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.238Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -30,35 +30,35 @@ retrieval:
 source_ids: []
 source_path: wiki/Research.md
 ---
-Xinbao Qiao studies [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md), including how AI can improve networks and how networks can support AI.
+Xinbao Qiao studies how a learning system can make reliable decisions when each participant sees only part of the data. His work connects [data-centric machine learning](./Data_Centric_Machine_Learning.md) with [AI and networks](./AI_and_Networks.md) through the question of which information participants need to exchange.
 
 ## Research thesis
 
-His research combines theory and system design to make AI more reliable, interpretable, and controllable across heterogeneous environments with limited computation and communication. It follows data through three stages:
+A training example raises different questions at each stage of the data lifecycle.
 
-1. **Acquire data:** Generate synthetic data and assess its effects on quality, privacy, and generalization.
-2. **Use data:** Model data and design collaborative optimization and distributed or federated learning systems.
-3. **Delete data:** Measure how training data influence models and study how to honor removal requests while preserving performance and privacy.
+1. **Data acquisition.** How can a verifier distinguish a rare observation from a faulty synthetic example?
+2. **Data use.** What can participants learn together when communication is limited and each keeps its own records?
+3. **Data deletion.** How much of a trained model must change when a participant withdraws an example?
 
 ## AI and networks
 
 In [AI and networks](./AI_and_Networks.md), his doctoral work connects decentralized learning, data pruning, and collaborative evaluation. For example, [distributed Wasserstein barycenters](./Distributed_Wasserstein_Barycenter.md) combine local distributions into a shared reference without pooling raw data.
 
-[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) (ICLR 2027) separates two goals. The network may already have a useful average estimate while individual nodes still disagree. In the reported experiments, further communication often brought local estimates closer together with little change in the quality of the average.
 
 ## Machine unlearning
 
-[Machine Unlearning](./Machine_Unlearning.md) studies certified data removal and low-cost update mechanisms after deletion requests. Related work includes [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md), [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md), [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md), [Influence Functions](./Influence_Functions.md), and [Certified Data Removal](./Certified_Data_Removal.md).
+After a deletion request, [influence functions](./Influence_Functions.md) can help estimate how much a record affected a model. [Certified data removal](./Certified_Data_Removal.md) asks what guarantees an update can provide. Qiao’s [machine unlearning](./Machine_Unlearning.md) research covers [online certified deletion](./Hessian_Free_Online_Certified_Unlearning.md), [random forest updates](./DynFrs.md), and [adjusting sample weights](./Soft_Weighted_Machine_Unlearning.md) to improve fairness and robustness.
 
 ## Synthetic data
 
-[Synthetic Data](./Synthetic_Data_and_Model_Collapse.md) studies recursive synthetic-data training, [Data Selection](./Data_Selection.md), [Sample Selection Bias](./Sample_Selection_Bias.md), [Model Collapse](./Model_Collapse.md), and collaborative mitigation in low-resource [data silos](./Data_Silos.md). The central paper is [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md), which frames model collapse as especially risky when real-data coverage is scarce or fragmented.
+A verifier working within a single [data silo](./Data_Silos.md) may rarely encounter certain valid examples. If each round of [selection](./Data_Selection.md) excludes them, models trained on the remaining [synthetic data](./Synthetic_Data_and_Model_Collapse.md) can gradually lose the ability to generate them. The [ICML 2026 study](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) examines how this [selection bias](./Sample_Selection_Bias.md) can accelerate [model collapse](./Model_Collapse.md).
 
 ## LLM reliability
 
 Research on [LLM reliability](./LLM_Reliability.md) asks whether model responses remain grounded in adequate evidence. The NeurIPS 2026 paper [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) uses three psychological tasks to compare illusory pattern perception in LLMs and humans.
 
-[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md), accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
+[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) (ICLR 2027) extends this question to social influence. A model that readily accepts good advice may also follow a peer into error. Measuring these two kinds of revision separately reveals a trade-off that a single agreement rate conceals.
 
 ## Data centric ML and trustworthy AI
 

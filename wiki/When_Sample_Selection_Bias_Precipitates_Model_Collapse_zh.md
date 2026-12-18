@@ -1,7 +1,7 @@
 ---
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
-description: ICML 2026 论文，研究低资源验证场景、样本选择偏差、模型坍缩与协作 Wasserstein 几何代理。
+description: ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-10-24T12:24:21.670Z'
-content_hash: 'sha256:ee377d6c91c6ffa3203c4df44eaa83293aa371d911ce4581eae9e5cf618e3c19'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-10-24'
+modified: '2026-12-18T13:23:24.159Z'
+content_hash: 'sha256:b34bc8759a45e5caf247931fe010c1f9f9b63588cfed1031674c149b703c3567'
+reviewed_at: '2026-12-18T13:25:32.243Z'
+review_due: '2027-12-18'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
-summary: ICML 2026 论文，研究低资源验证场景、样本选择偏差、模型坍缩与协作 Wasserstein 几何代理。
+summary: ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
 occupation: ICML 2026 paper
 dates: 2026年7月6日至11日
 authors:

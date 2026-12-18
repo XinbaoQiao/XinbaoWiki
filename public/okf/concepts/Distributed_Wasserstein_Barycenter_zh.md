@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.056Z'
-content_hash: 'sha256:d5669083eb1f2a4b2a4511a0d357265b1c33c627b403e9400666f4808bde3dac'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.026Z'
+content_hash: 'sha256:bb5d8cf0d943e9b1c5974f305b174e3597feb538abde580219f00f617e13b82b'
+reviewed_at: '2026-12-18T13:25:32.245Z'
 review_due: '2027-06-16'
 language: zh
 aliases:
@@ -23,7 +23,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.245Z'
   reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
@@ -58,7 +58,7 @@ $$
 
 该问题连接 [AI 与网络](./AI_and_Networks_zh.md)，因为计算对象会被通信模式塑造；也连接 [合成数据](./Synthetic_Data_and_Model_Collapse_zh.md)，因为递归生成需要分布检查；同时连接 [数据中心 ML](./Data_Centric_Machine_Learning_zh.md)，因为 barycenter 可以成为跨参与方判断数据或样本重要性的工具。
 
-获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
+[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)（ICLR 2027）固定每个支撑点的质量，允许其位置随数据分布移动。这样，有限的支撑点就能适应数据的几何结构。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间差异的上界，尚不能据此保证达到驻点。
 
 ## 参见
 

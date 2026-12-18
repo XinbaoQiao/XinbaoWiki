@@ -2,18 +2,18 @@
 type: Research topic
 title: Data Centric ML
 description: >-
-  Research topic focused on data quality, selection, valuation, correction, and
-  governance.
+  How selecting, weighting, and correcting training examples changes model
+  behavior.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:757c53f77b6c26b3643eba976171fe33c987c81b7a2de400e021f5152e10ded4'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.015Z'
+content_hash: 'sha256:f7318fa084ff469431cff2bdfe81de0756a4d51c6782ce9dab83673f54a81dd9'
+reviewed_at: '2026-12-18T13:25:32.239Z'
+review_due: '2027-06-16'
 language: en
 aliases:
   - Data-Centric Machine Learning
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-04-21'
+  reviewedAt: '2026-12-18T13:25:32.239Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:

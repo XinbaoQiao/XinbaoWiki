@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 机器遗忘
-description: 研究如何从已训练模型中删除、降低或纠正数据影响。
+description: 如何消除指定训练数据对模型的影响，并降低模型更新成本。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - 研究专题
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:1e2899a3cb7b4f7b2cb15976c010654c90b9d23573f581fc9c9316ae3e21f787'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.094Z'
+content_hash: 'sha256:fde193790790dbf9f50a04f5ec71bda22e049cfc984b191357a7813f026a484e'
+reviewed_at: '2026-12-18T13:25:32.240Z'
+review_due: '2027-06-16'
 name: 机器遗忘
 language: zh
-summary: 研究如何从已训练模型中删除、降低或纠正数据影响。
+summary: 如何消除指定训练数据对模型的影响，并降低模型更新成本。
 occupation: 研究专题
 image: /topics/machine-unlearning.webp
 image_caption: 机器遗忘主题图

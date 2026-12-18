@@ -8,9 +8,9 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-18T12:39:19.517Z'
-content_hash: 'sha256:2c4220987e9df4c618a640c6e217f99f2d20bc65a05f9c3c9a0dddd415b02665'
-reviewed_at: '2026-12-18T12:39:36.837Z'
+modified: '2026-12-18T13:16:29.487Z'
+content_hash: 'sha256:469aaccd527a0ed4356af12843c34fa0dfd3977bc05992611837258030764445'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T12:39:36.837Z'
+  reviewedAt: '2026-12-18T13:16:29.690Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -40,6 +40,7 @@ source_ids:
   - src-94b169d5c233e588
   - src-998b6c4324199ad3
   - src-9add4ecb1d909f27
+  - src-9c87e838427e2bfd
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
   - src-af06ca5886446072
@@ -54,8 +55,8 @@ source_path: wiki/Publications_zh.md
 
 | 论文 | 会议 |
 |---|---|
-| **[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**<br />**乔鑫宝**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。<br />*各节点在不汇集本地分布的情况下交换信息，共同学习 Wasserstein 重心的支撑点位置。*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
-| **[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**<br />Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren。<br />*比较不同质量的同伴证据，分析语言模型何时能借助同伴纠错、何时反而放弃正确答案。*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
+| **[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**<br />**乔鑫宝**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。<br />*各节点在不汇集本地分布的情况下交换信息，共同学习 Wasserstein 重心的支撑点位置。*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) · [Code](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
+| **[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**<br />Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。<br />*比较不同质量的同伴证据，分析语言模型何时能借助同伴纠错、何时反而放弃正确答案。*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
 | **[Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)**<br />麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅、庞严。<br />*通过社群关联、投资关联与阴谋信念任务，比较大语言模型与人类的错觉模式感知，并用 SAE 分析相关内部特征。*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026)，<br /> 2026年12月6日至12日，<br /> 澳大利亚悉尼（主会场）。 |
 | **[When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)**<br />**乔鑫宝**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。<br />*研究低资源验证机制如何把局部样本选择变成持续的尾部剪枝。*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026)，<br /> 2026年7月6日至11日，<br /> 韩国首尔。 |
 | **[Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)**<br />**乔鑫宝**、丁宁宁、程雨诗、张萌。<br />*研究面向非二元公平性与鲁棒性干预的软加权修正遗忘。*<br />[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7) · [arXiv](https://arxiv.org/abs/2505.18783) · [Publisher](https://ojs.aaai.org/index.php/AAAI/article/view/39681) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/)，<br /> 2026年1月20日至27日，<br /> 新加坡。 |

@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:9bb098d480d584aebaccea729a56db4a8fca6741d72c1b4b0fa705253dacfe70",
+  "contentHash": "sha256:1f30986f770e86915f35af6d618107894c6682c8a485bb702535983809e3de9b",
   "sources": [
     {
       "id": "src-03b02edf8ea59d6e",
@@ -2416,6 +2416,101 @@
       ]
     },
     {
+      "id": "src-9c87e838427e2bfd",
+      "url": "https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter",
+      "kind": "code-repository",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:9c87e838427e2bfdbd92576609445997a31faa812857f42f5bbaa40b4731c828"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 90
+      },
+      "pages": [
+        "CV",
+        "CV_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Projects",
+        "Projects_zh",
+        "Publications",
+        "Publications_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "CV",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "CV_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
+          "locations": [
+            "body",
+            "frontmatter.links[2].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+          "locations": [
+            "body",
+            "frontmatter.links[2].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        }
+      ]
+    },
+    {
       "id": "src-9d0661fee6814e6f",
       "url": "https://scholar.google.com/citations?user=nhC_OfEAAAAJ&hl=en",
       "kind": "bibliographic-profile",
@@ -3432,6 +3527,8 @@
         "maxAgeDays": 30
       },
       "pages": [
+        "AI_and_Networks",
+        "AI_and_Networks_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "EviCon",
@@ -3440,6 +3537,22 @@
         "Publications_zh"
       ],
       "evidence": [
+        {
+          "slug": "AI_and_Networks",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "AI_and_Networks_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
           "locations": [

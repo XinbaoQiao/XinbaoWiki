@@ -99,7 +99,7 @@ const en: CvDocumentModel = {
       when: 'Hong Kong. Aug 2026 ∼ present',
       brief: 'Studies data acquisition, use, and removal in distributed AI, including federated learning.',
       papers: [
-        { label: 'Paper #6', text: 'Proposed optimal-transport federated learning with barycentric multi-prototype classification.' }
+        { label: 'Paper #8', text: 'Proposed optimal-transport federated learning with barycentric multi-prototype classification.' }
       ]
     },
     {
@@ -107,9 +107,9 @@ const en: CvDocumentModel = {
       when: 'Zhejiang. Mar 2023 ∼ Dec 2025',
       brief: 'Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.',
       papers: [
-        { label: 'Paper #3', text: 'Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.' },
-        { label: 'Paper #4', text: 'Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.' },
-        { label: 'Paper #5', text: 'Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.' }
+        { label: 'Paper #5', text: 'Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.' },
+        { label: 'Paper #6', text: 'Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.' },
+        { label: 'Paper #7', text: 'Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.' }
       ]
     },
     {
@@ -117,13 +117,13 @@ const en: CvDocumentModel = {
       when: 'Chongqing. Jun 2025 ∼ Dec 2025',
       brief: 'Studied LLM reliability in synthetic-data feedback loops and unsupported relational inference.',
       papers: [
-        { label: 'Paper #1', text: 'Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.' },
-        { label: 'Paper #2', text: 'Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.' }
+        { label: 'Paper #4', text: 'Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.' },
+        { label: 'Paper #3', text: 'Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.' }
       ]
     }
   ],
   service: [
-    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: 'Research code releases', detail: 'public code for certified unlearning, soft-weighted unlearning, and model-collapse work.' },
+    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: 'Research code releases', detail: 'code for Wasserstein barycenters, certified and soft-weighted unlearning, and model collapse.' },
     { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: 'public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.' },
     { icon: 'scholar', title: 'Academic service, 2026', detail: 'reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.' },
     { icon: 'scholar', title: 'Academic service, 2025', detail: 'reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.' }
@@ -133,19 +133,29 @@ const en: CvDocumentModel = {
     {
       number: 1,
       titleParts: [
-        { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
+        { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
-      authors: 'Xinbao Qiao†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†',
-      summary: 'Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.',
-      venue: 'ICML 2026.',
+      authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
+      summary: 'Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.',
+      venue: 'ICLR 2027.',
       links: [
-        { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
-        { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
-        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+        { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
+        { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
       ]
     },
     {
       number: 2,
+      titleParts: [
+        { text: 'EviCon', emph: true },
+        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
+      ],
+      authors: 'Xin Liu, Hao Zheng, Peihua Mai, Xinbao Qiao, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
+      summary: 'Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
+    },
+    {
+      number: 3,
       titleParts: [
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
@@ -159,7 +169,21 @@ const en: CvDocumentModel = {
       ]
     },
     {
-      number: 3,
+      number: 4,
+      titleParts: [
+        { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
+      ],
+      authors: 'Xinbao Qiao†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†',
+      summary: 'Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.',
+      venue: 'ICML 2026.',
+      links: [
+        { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
+        { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
+        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+      ]
+    },
+    {
+      number: 5,
       titleParts: [
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
@@ -173,7 +197,7 @@ const en: CvDocumentModel = {
       ]
     },
     {
-      number: 4,
+      number: 6,
       titleParts: [
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
@@ -187,7 +211,7 @@ const en: CvDocumentModel = {
       ]
     },
     {
-      number: 5,
+      number: 7,
       titleParts: [
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
@@ -201,7 +225,7 @@ const en: CvDocumentModel = {
       ]
     },
     {
-      number: 6,
+      number: 8,
       titleParts: [
         { text: 'Federated Learning as Optimal Transport', emph: true }, { text: ': Barycentric Multi-Prototype Classification' }
       ],
@@ -209,27 +233,6 @@ const en: CvDocumentModel = {
       summary: 'Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.',
       venue: 'Under review.',
       links: []
-    },
-    {
-      number: 7,
-      titleParts: [
-        { text: 'Decentralized Free-Support Wasserstein Barycenter', emph: true }
-      ],
-      authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
-      summary: 'Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.',
-      venue: 'ICLR 2027.',
-      links: [{ href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' }]
-    },
-    {
-      number: 8,
-      titleParts: [
-        { text: 'EviCon', emph: true },
-        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
-      ],
-      authors: 'Xin Liu, Hao Zheng, Peihua Mai, Xinbao Qiao, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
-      summary: 'Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.',
-      venue: 'ICLR 2027.',
-      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     }
   ]
 };
@@ -279,7 +282,7 @@ const zh: CvDocumentModel = {
       when: '香港。2026年8月 ∼ 至今',
       brief: '研究分布式 AI 中数据生命周期管理，覆盖获取、使用、删除与联邦学习。',
       papers: [
-        { label: 'Paper #6', text: '提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。' }
+        { label: 'Paper #8', text: '提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。' }
       ]
     },
     {
@@ -287,9 +290,9 @@ const zh: CvDocumentModel = {
       when: '浙江。2023年3月 ∼ 2025年12月',
       brief: '构建面向连续影响控制、在线认证删除与动态树集成的数据删除方法。',
       papers: [
-        { label: 'Paper #3', text: '将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。' },
-        { label: 'Paper #4', text: '基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。' },
-        { label: 'Paper #5', text: '通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。' }
+        { label: 'Paper #5', text: '将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。' },
+        { label: 'Paper #6', text: '基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。' },
+        { label: 'Paper #7', text: '通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。' }
       ]
     },
     {
@@ -297,13 +300,13 @@ const zh: CvDocumentModel = {
       when: '重庆。2025年6月 ∼ 2025年12月',
       brief: '研究合成数据反馈回路与缺乏支持的关系推断中的 LLM 可靠性问题。',
       papers: [
-        { label: 'Paper #1', text: '说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。' },
-        { label: 'Paper #2', text: '通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。' }
+        { label: 'Paper #4', text: '说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。' },
+        { label: 'Paper #3', text: '通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。' }
       ]
     }
   ],
   service: [
-    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: '研究代码发布', detail: '公开认证遗忘、软加权遗忘与模型坍缩相关代码。' },
+    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: '研究代码发布', detail: '公开 Wasserstein 重心、认证遗忘、软加权遗忘与模型坍缩相关代码。' },
     { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: '公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。' },
     { icon: 'scholar', title: '学术审稿，2026 年', detail: '担任 ICML、NeurIPS 和 AAAI 审稿人；NeurIPS 2026 Top Reviewer。' },
     { icon: 'scholar', title: '学术审稿，2025 年', detail: '担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。' }
@@ -313,19 +316,29 @@ const zh: CvDocumentModel = {
     {
       number: 1,
       titleParts: [
-        { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
+        { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
-      authors: '乔鑫宝†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†',
-      summary: '说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。',
-      venue: 'ICML 2026.',
+      authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
+      summary: '通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。',
+      venue: 'ICLR 2027.',
       links: [
-        { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
-        { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
-        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+        { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
+        { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
       ]
     },
     {
       number: 2,
+      titleParts: [
+        { text: 'EviCon', emph: true },
+        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
+      ],
+      authors: 'Xin Liu、Hao Zheng、麦佩华、乔鑫宝、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren',
+      summary: '研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
+    },
+    {
+      number: 3,
       titleParts: [
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
@@ -339,7 +352,21 @@ const zh: CvDocumentModel = {
       ]
     },
     {
-      number: 3,
+      number: 4,
+      titleParts: [
+        { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
+      ],
+      authors: '乔鑫宝†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†',
+      summary: '说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。',
+      venue: 'ICML 2026.',
+      links: [
+        { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
+        { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
+        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+      ]
+    },
+    {
+      number: 5,
       titleParts: [
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
@@ -353,7 +380,7 @@ const zh: CvDocumentModel = {
       ]
     },
     {
-      number: 4,
+      number: 6,
       titleParts: [
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
@@ -367,7 +394,7 @@ const zh: CvDocumentModel = {
       ]
     },
     {
-      number: 5,
+      number: 7,
       titleParts: [
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
@@ -381,7 +408,7 @@ const zh: CvDocumentModel = {
       ]
     },
     {
-      number: 6,
+      number: 8,
       titleParts: [
         { text: 'Federated Learning as Optimal Transport', emph: true }, { text: ': Barycentric Multi-Prototype Classification' }
       ],
@@ -389,27 +416,6 @@ const zh: CvDocumentModel = {
       summary: '在通信约束下，将联邦学习表述为最优传输，并构建 barycentric multi-prototype classification。',
       venue: '在审。',
       links: []
-    },
-    {
-      number: 7,
-      titleParts: [
-        { text: 'Decentralized Free-Support Wasserstein Barycenter', emph: true }
-      ],
-      authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
-      summary: '通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。',
-      venue: 'ICLR 2027.',
-      links: [{ href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' }]
-    },
-    {
-      number: 8,
-      titleParts: [
-        { text: 'EviCon', emph: true },
-        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
-      ],
-      authors: 'Xin Liu, Hao Zheng, Peihua Mai, 乔鑫宝, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
-      summary: '研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。',
-      venue: 'ICLR 2027.',
-      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     }
   ]
 };

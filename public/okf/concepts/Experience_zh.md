@@ -1,25 +1,25 @@
 ---
 type: 研究经历
 title: 研究经历
-description: 研究经历与机构关系。
+description: 香港中文大学的博士研究、浙江大学的机器遗忘研究和新加坡国立大学重庆研究院的科研实习。
 tags:
   - zh
   - experience
   - profile
   - 研究经历
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-12T04:54:44.298Z'
-content_hash: 'sha256:66cd91d0b4d90bc97eec9774dcbba4f434864e2a051db43f7c2b09f4da04ca11'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-01-10'
+modified: '2026-12-18T13:23:24.058Z'
+content_hash: 'sha256:b897ac9137f07745066a6952efe88f3d37092a8aedc2f7aa8ae930c4f03917fd'
+reviewed_at: '2026-12-18T13:25:32.243Z'
+review_due: '2027-03-18'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-12T04:55:39.589Z'
-  reviewDue: '2027-01-10'
+  reviewedAt: '2026-12-18T13:25:32.243Z'
+  reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:

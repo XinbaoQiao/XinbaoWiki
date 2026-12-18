@@ -1,17 +1,17 @@
 ---
 type: 研究专题
 title: 数据中心 ML
-description: 关注数据质量、选择、估值、修正和治理的研究专题。
+description: 选择训练样本、调整样本权重和修正数据如何改变模型行为。
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:c18da584d1a0af325445d9078939e8de1a5b33ca52deb5d58092fe411a685d85'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.009Z'
+content_hash: 'sha256:e8472260021c7586ee6eaa0995c205173b61ba26212a6bf39c9e8cd384f36623'
+reviewed_at: '2026-12-18T13:25:32.239Z'
+review_due: '2027-06-16'
 language: zh
 aliases:
   - Data-Centric Machine Learning
@@ -20,8 +20,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-04-21'
+  reviewedAt: '2026-12-18T13:25:32.239Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:

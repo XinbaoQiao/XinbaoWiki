@@ -2,8 +2,8 @@
 type: Research topic
 title: AI and Networks
 description: >-
-  Xinbao Qiao’s research on AI for networks and learning under communication and
-  data-access constraints.
+  How network connectivity and communication costs affect what participants can
+  learn from one another.
 tags:
   - en
   - research
@@ -11,9 +11,9 @@ tags:
   - research-topic
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.037Z'
-content_hash: 'sha256:f6d551571e36c88a809852647d8efb5d14a6902d1c779bb1bc0b7722dd753366'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:24:35.187Z'
+content_hash: 'sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56'
+reviewed_at: '2026-12-18T13:25:32.238Z'
 review_due: '2027-06-16'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.238Z'
   reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
@@ -31,6 +31,7 @@ retrieval:
 source_ids:
   - src-5ffca2a581311c27
   - src-766234e11681dad2
+  - src-ea6243f5808c707b
 source_path: wiki/AI_and_Networks.md
 ---
 **AI and Networks** is a primary research direction of [Xinbao Qiao](./Xinbao_Qiao.md). It covers AI for Networks, Networks for AI, and learning algorithms whose behavior depends on communication, decentralization, edge devices, institutional data silos, or cross-party evaluation.[^sources]
@@ -52,13 +53,11 @@ At CUHK, Qiao brings [data-centric machine learning](./Data_Centric_Machine_Lear
 | Paper | Venue/status |
 | --- | --- |
 | [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) | ICML 2026, 6-11 July 2026, Seoul. |
-| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) | ICLR 2027 (accepted). |
-
-[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco. |
 
 ## Connection to Qiao's work
 
-The ICML 2026 paper [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) studies collaborative verification when low-resource parties only hold fragmented local evidence. Distributed [Wasserstein barycenter](./Distributed_Wasserstein_Barycenter.md) methods remain one technical route for treating a reference distribution as something computed across a network rather than assumed to exist centrally. Earlier work in [machine unlearning](./Machine_Unlearning.md) reflects the same systems perspective: algorithms are evaluated not only by accuracy, but also by latency, communication, and the cost of changing data after training.
+In [the ICML 2026 study](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md), a local verifier can reject valid examples that are rare in its own data. A reference distribution drawn from several parties gives the verifier a broader basis for comparison. The ICLR 2027 study examines how to compute that reference when only neighboring nodes can communicate. In both settings, the cost of communication affects which evidence is available for a decision.
 
 ## See also
 

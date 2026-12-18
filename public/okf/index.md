@@ -49,11 +49,11 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### PhD student
 
-- [Xinbao Qiao](concepts/Xinbao_Qiao.md) - PhD student in Information Engineering at The Chinese University of Hong Kong, working on data-centric machine learning, AI and networks, and trustworthy AI.
+- [Xinbao Qiao](concepts/Xinbao_Qiao.md) - PhD student in Information Engineering at The Chinese University of Hong Kong studying how distributed data and communication limits shape machine learning.
 
 ### Project overview
 
-- [Projects](concepts/Projects.md) - Research projects in AI and networks, machine unlearning, synthetic data, and reliable language models.
+- [Projects](concepts/Projects.md) - From computing a shared distribution across a network to testing how language models respond to peer advice.
 
 ### Public research university
 
@@ -69,14 +69,14 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 - [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) - ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
 - [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs.md) - ICLR 2025 paper on efficient machine unlearning for random forests.
 - [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs_zh.md) - ICLR 2025 论文，研究随机森林中的高效机器遗忘。
-- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon.md) - Tests when a language model benefits from a peer’s answer and when faulty evidence leads it to abandon a correct answer.
-- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon_zh.md) - 比较不同质量的同伴证据，分析语言模型何时能借助同伴纠错、何时反而放弃正确答案。
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon.md) - ICLR 2027 paper on how the quality of evidence from a peer affects whether a language model corrects a mistake or abandons a correct answer.
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon_zh.md) - ICLR 2027 论文，研究同伴提供的证据如何影响语言模型纠正错误或放弃正确答案的概率。
 - [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning.md) - ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
 - [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning_zh.md) - ICLR 2025 论文，研究无显式 Hessian 求逆的高效认证机器遗忘。
 - [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) - NeurIPS 2026 paper comparing LLM and human illusory pattern perception across three psychological tasks, with sparse autoencoder feature analysis.
 - [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md) - NeurIPS 2026 论文，通过三个心理任务比较大语言模型与人类的错觉模式感知，并用稀疏自编码器分析相关特征。
-- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) - ICML 2026 paper on low-resource verification regimes, sample-selection bias, model collapse, and collaborative Wasserstein-geometry proxies.
-- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) - ICML 2026 论文，研究低资源验证场景、样本选择偏差、模型坍缩与协作 Wasserstein 几何代理。
+- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) - ICML 2026 paper on how limited local data can lead a verifier to reject rare but valid examples across generations of training.
+- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) - ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
 
 ### Publication list
 
@@ -85,7 +85,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 ### Research concept
 
 - [Certified Data Removal](concepts/Certified_Data_Removal.md) - Deletion guarantees in machine unlearning.
-- [Collaborative Evaluation](concepts/Collaborative_Evaluation.md) - Evaluation of models and data processes using evidence from multiple parties.
+- [Collaborative Evaluation](concepts/Collaborative_Evaluation.md) - How several parties can assess generated samples when each sees only part of the underlying distribution.
 - [Data Selection](concepts/Data_Selection.md) - Selection of training or evaluation data under reliability constraints.
 - [Data Silos](concepts/Data_Silos.md) - Learning and evaluation across institutions with limited data sharing.
 - [Distributed Learning](concepts/Distributed_Learning.md) - Learning with data, computation, or evaluation distributed across participants.
@@ -93,7 +93,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 - [Fairness and Robustness](concepts/Fairness_and_Robustness.md) - Fairness and robustness as goals of data-driven model correction.
 - [Influence Functions](concepts/Influence_Functions.md) - Methods for estimating how training examples affect learned models.
 - [Interpretability](concepts/Interpretability.md) - Understanding model behavior and the influence of training data.
-- [LLM Reliability](concepts/LLM_Reliability.md) - Reliability of large language model systems in realistic use.
+- [LLM Reliability](concepts/LLM_Reliability.md) - When language models infer patterns from noise or revise correct answers in response to misleading evidence.
 - [Model Collapse](concepts/Model_Collapse.md) - Distributional degradation during recursive model training.
 - [Recursive Synthetic Data Training](concepts/Recursive_Synthetic_Data_Training.md) - Repeated training on data generated by earlier models.
 - [Sample Selection Bias](concepts/Sample_Selection_Bias.md) - How data selection can distort the distribution used for learning or evaluation.
@@ -102,7 +102,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Research experience
 
-- [Experience](concepts/Experience.md) - Research experience and affiliations.
+- [Experience](concepts/Experience.md) - Doctoral research at CUHK, machine unlearning at Zhejiang University, and a research internship at NUSRI-CQ.
 
 ### Research institute
 
@@ -110,14 +110,14 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Research overview
 
-- [Research](concepts/Research.md) - Xinbao Qiao's research on data-centric machine learning, AI and networks, and trustworthy AI.
+- [Research](concepts/Research.md) - How the data available to each participant shape what a model learns, how it is evaluated, and what it can forget.
 
 ### Research topic
 
-- [AI and Networks](concepts/AI_and_Networks.md) - Xinbao Qiao’s research on AI for networks and learning under communication and data-access constraints.
-- [Data Centric ML](concepts/Data_Centric_Machine_Learning.md) - Research topic focused on data quality, selection, valuation, correction, and governance.
-- [Machine Unlearning](concepts/Machine_Unlearning.md) - Research topic on removing or correcting data influence from trained models.
-- [Synthetic Data](concepts/Synthetic_Data_and_Model_Collapse.md) - Research topic on synthetic data, recursive training, low-resource verification, selection bias, and model collapse.
+- [AI and Networks](concepts/AI_and_Networks.md) - How network connectivity and communication costs affect what participants can learn from one another.
+- [Data Centric ML](concepts/Data_Centric_Machine_Learning.md) - How selecting, weighting, and correcting training examples changes model behavior.
+- [Machine Unlearning](concepts/Machine_Unlearning.md) - How to remove the influence of training data while limiting the cost of updating a model.
+- [Synthetic Data](concepts/Synthetic_Data_and_Model_Collapse.md) - Why filtering generated data can gradually erase rare examples over successive rounds of training.
 - [Trustworthy AI](concepts/Trustworthy_AI.md) - Research topic covering reliability, deletion, fairness, robustness, interpretability, and evaluation.
 
 ### Resource inventory
@@ -144,7 +144,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 博士生
 
-- [乔鑫宝](concepts/Qiao_Xinbao_zh.md) - 香港中文大学信息工程系博士生；研究方向包括数据中心 ML、AI for Networks、Networks for AI、机器遗忘和合成数据可靠性
+- [乔鑫宝](concepts/Qiao_Xinbao_zh.md) - 香港中文大学信息工程系博士生，研究数据分散和通信受限时如何训练、评估和更新模型。
 
 ### 技术技能
 
@@ -160,11 +160,11 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 研究专题
 
-- [AI 与网络](concepts/AI_and_Networks_zh.md) - 乔鑫宝当前主要研究专题，涵盖网络化数据与通信约束下的 AI 系统。
+- [AI 与网络](concepts/AI_and_Networks_zh.md) - 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
 - [可信 AI](concepts/Trustworthy_AI_zh.md) - 覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。
-- [合成数据](concepts/Synthetic_Data_and_Model_Collapse_zh.md) - 关于合成数据、递归训练、低资源验证、选择偏差和模型坍缩的研究专题。
-- [数据中心 ML](concepts/Data_Centric_Machine_Learning_zh.md) - 关注数据质量、选择、估值、修正和治理的研究专题。
-- [机器遗忘](concepts/Machine_Unlearning_zh.md) - 研究如何从已训练模型中删除、降低或纠正数据影响。
+- [合成数据](concepts/Synthetic_Data_and_Model_Collapse_zh.md) - 反复用生成数据训练模型时，筛选过程为何会让罕见但有效的样本逐渐消失。
+- [数据中心 ML](concepts/Data_Centric_Machine_Learning_zh.md) - 选择训练样本、调整样本权重和修正数据如何改变模型行为。
+- [机器遗忘](concepts/Machine_Unlearning_zh.md) - 如何消除指定训练数据对模型的影响，并降低模型更新成本。
 
 ### 研究概念
 
@@ -172,10 +172,10 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 - [公平性与鲁棒性](concepts/Fairness_and_Robustness_zh.md) - 以公平性与鲁棒性为目标的数据驱动模型修正。
 - [分布式 Wasserstein Barycenter](concepts/Distributed_Wasserstein_Barycenter_zh.md) - 根据各方本地数据计算共享的 Wasserstein 参考分布。
 - [分布式学习](concepts/Distributed_Learning_zh.md) - 数据、计算或评估分散于多个参与方的学习方式。
-- [协作评估](concepts/Collaborative_Evaluation_zh.md) - 利用多方证据评估模型与数据处理过程。
+- [协作评估](concepts/Collaborative_Evaluation_zh.md) - 各方仅掌握部分数据时，如何共同判断生成样本是否可信。
 - [可解释性](concepts/Interpretability_zh.md) - 理解模型行为及训练数据的影响。
 - [合成数据（概念）](concepts/Synthetic_Data_zh.md) - 用于训练、评估与协作的生成数据。
-- [大语言模型可靠性](concepts/LLM_Reliability_zh.md) - 大语言模型系统在真实使用中的可靠性。
+- [大语言模型可靠性](concepts/LLM_Reliability_zh.md) - 语言模型何时会从噪声中推断出关联，又为何会在误导性证据面前放弃正确答案。
 - [影响函数](concepts/Influence_Functions_zh.md) - 估计训练样本对已训练模型影响的方法。
 - [数据孤岛](concepts/Data_Silos_zh.md) - 数据共享受限时的跨机构学习与评估。
 - [数据选择](concepts/Data_Selection_zh.md) - 可靠性约束下的训练与评估数据选择。
@@ -186,11 +186,11 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 研究概览
 
-- [研究](concepts/Research_zh.md) - 乔鑫宝在数据中心机器学习、AI 与网络及可信 AI 领域的研究。
+- [研究](concepts/Research_zh.md) - 数据分散在不同参与方手中时，如何选择训练样本、共同评估模型并消除特定数据的影响。
 
 ### 研究经历
 
-- [研究经历](concepts/Experience_zh.md) - 研究经历与机构关系。
+- [研究经历](concepts/Experience_zh.md) - 香港中文大学的博士研究、浙江大学的机器遗忘研究和新加坡国立大学重庆研究院的科研实习。
 
 ### 研究院
 
@@ -210,4 +210,4 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 项目概览
 
-- [项目](concepts/Projects_zh.md) - AI 与网络、机器遗忘、合成数据及语言模型可靠性研究项目。
+- [项目](concepts/Projects_zh.md) - 研究项目包括跨节点计算共享分布、更新已训练的模型，以及检验同伴意见对语言模型判断的影响。

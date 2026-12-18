@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 大语言模型可靠性
-description: 大语言模型系统在真实使用中的可靠性。
+description: 语言模型何时会从噪声中推断出关联，又为何会在误导性证据面前放弃正确答案。
 tags:
   - zh
   - research
@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - llm
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-18T03:54:15.082Z'
-content_hash: 'sha256:8dddbbc7d7f25a1b39c24bfdb155bad7f2ac8d53c90dea487dbecd9ed1d52ef3'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.079Z'
+content_hash: 'sha256:2c551674769f4e8db0074c14c16f59ee342881c47e28b4cc7baa3dde7b7460b6'
+reviewed_at: '2026-12-18T13:25:32.241Z'
 review_due: '2027-06-16'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.241Z'
   reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
@@ -44,7 +44,7 @@ source_path: wiki/LLM_Reliability_zh.md
 
 乔鑫宝的[NeurIPS 2026 论文](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)比较大语言模型与人类从随机、无关或不足的证据中作出无依据关系推断的倾向。这项工作与其更广泛的研究关注相连：当证据有限、分散、由模型生成或可能具有误导性时，AI 系统能否基于充分证据作出结论。
 
-获 ICLR 2027 录用的 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md) 研究其他智能体提供的证据何时能帮助语言模型作出正确判断，何时反而会误导它们。
+在 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)（ICLR 2027）中，误导信息可能来自另一个模型。研究追踪每次改答的方向。即使两组模型最终的一致率相同，它们因听从同伴而放弃正确答案的频率也可能不同。
 
 ## 参见
 

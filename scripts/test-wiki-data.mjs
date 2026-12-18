@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -2798,40 +2798,40 @@ assert.match(cvTex, /Academic service, 2026\}\{reviewer for ICML, NeurIPS, and A
 assert.match(cvTex, /Academic service, 2025\}\{reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS\.\}/, 'CV PDF source lists 2025 academic service by year');
 assert.match(cvTex, /When[\s\S]*Sample Selection Bias[\s\S]*Model Collapse[\s\S]*ICML,? 2026/, 'CV updates model-collapse paper status');
 assert.doesNotMatch(cvTex, /withheld\s+LLM\s+manuscript/i, 'CV omits withheld manuscript notes');
-assert.match(cvTex, /arxiv\.org\/abs\/2606\.13732/, 'CV PDF source links Paper #1 arXiv page');
-assert.match(cvTex, /ojs\.aaai\.org\/index\.php\/AAAI\/article\/view\/39681/, 'CV PDF source links Paper #3 AAAI article page');
-assert.doesNotMatch(cvTex, /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'CV PDF source excludes the confirmed 404 Paper #3 code URL');
+assert.match(cvTex, /arxiv\.org\/abs\/2606\.13732/, 'CV PDF source links Paper #4 arXiv page');
+assert.match(cvTex, /ojs\.aaai\.org\/index\.php\/AAAI\/article\/view\/39681/, 'CV PDF source links Paper #5 AAAI article page');
+assert.doesNotMatch(cvTex, /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'CV PDF source excludes the confirmed 404 Paper #5 code URL');
 assert.match(cvTex, /\\newcommand\{\\corrauthor\}\{\\textsuperscript\{\\textdagger\}\}/, 'CV defines one consistent corresponding-author dagger macro');
 assert.match(cvTex, /\\newcommand\{\\cofirst\}\{\\textsuperscript\{\*\}\}/, 'CV defines a co-first-author marker');
 assert.match(cvTex, /Asterisks \(\*\) denote co-first authorship; daggers \(\\textdagger\) denote corresponding authors\./, 'CV note defines co-first and corresponding-author symbols');
 assert.doesNotMatch(cvTex, /Accepted papers are listed before under-review manuscripts\./, 'CV removes the accepted-paper ordering sentence');
-assert.match(cvTex, /\\textbf\{Xinbao Qiao\}\\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\\corrauthor, Yan Pang\\corrauthor/, 'CV Paper #1 marks Xinbao Qiao, Meng Zhang, and Yan Pang as corresponding authors');
-assert.match(cvTex, /Peihua Mai\\cofirst, Zhuoyan Shao\\cofirst, \\textbf\{Xinbao Qiao\}\\cofirst, Meng Zhang, Xinyue Zhou\\corrauthor, Yan Pang\\corrauthor/, 'CV Paper #2 marks all three co-first authors and both corresponding authors');
-assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Ningning Ding, Yushi Cheng, Meng Zhang\\corrauthor/, 'CV Paper #3 marks Meng Zhang as corresponding author');
-assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Meng Zhang\\corrauthor, Ming Tang, Ermin Wei/, 'CV Paper #4 marks Meng Zhang as corresponding author');
-assert.match(cvTex, /Shurong Wang, Zhuoyang Shen, \\textbf\{Xinbao Qiao\}, Tongning Zhang, Meng Zhang\\corrauthor/, 'CV Paper #5 marks Meng Zhang as corresponding author');
-assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Wenjing Yan\\corrauthor, Ying-Jun Angela Zhang/, 'CV Paper #6 marks Wenjing Yan as corresponding author');
-assert.match(cvTex, /Illusory Pattern Perception[\s\S]*\{NeurIPS 2026\.\}/, 'downloadable CV source records Paper #2 as NeurIPS 2026');
+assert.match(cvTex, /\\textbf\{Xinbao Qiao\}\\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\\corrauthor, Yan Pang\\corrauthor/, 'CV Paper #4 marks Xinbao Qiao, Meng Zhang, and Yan Pang as corresponding authors');
+assert.match(cvTex, /Peihua Mai\\cofirst, Zhuoyan Shao\\cofirst, \\textbf\{Xinbao Qiao\}\\cofirst, Meng Zhang, Xinyue Zhou\\corrauthor, Yan Pang\\corrauthor/, 'CV Paper #3 marks all three co-first authors and both corresponding authors');
+assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Ningning Ding, Yushi Cheng, Meng Zhang\\corrauthor/, 'CV Paper #5 marks Meng Zhang as corresponding author');
+assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Meng Zhang\\corrauthor, Ming Tang, Ermin Wei/, 'CV Paper #6 marks Meng Zhang as corresponding author');
+assert.match(cvTex, /Shurong Wang, Zhuoyang Shen, \\textbf\{Xinbao Qiao\}, Tongning Zhang, Meng Zhang\\corrauthor/, 'CV Paper #7 marks Meng Zhang as corresponding author');
+assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Wenjing Yan\\corrauthor, Ying-Jun Angela Zhang/, 'CV Paper #8 marks Wenjing Yan as corresponding author');
+assert.match(cvTex, /Illusory Pattern Perception[\s\S]*\{NeurIPS 2026\.\}/, 'downloadable CV source records Paper #3 as NeurIPS 2026');
 assert.match(cvTex, /scholar\.google\.com\/citations\?view_op=search_authors\\&mauthors=Xinbao\+Qiao/, 'CV PDF source links Google Scholar without exposing the author ID');
 const cvPublicationBlock = cvTex.slice(cvTex.indexOf('\\cvsection{Selected Publications}'));
 assert.doesNotMatch(cvPublicationBlock, /icml\.cc|iclr\.cc|underline\.io|Distributed_Wasserstein_Barycenter|LLM_Reliability/, 'CV publication icons only link arXiv, GitHub, OpenReview, or official paper pages');
 const cvPublicationOrder = [
-  'When \\red{Sample Selection Bias}',
+  'Decentralized \\red{Free-Support Wasserstein Barycenter}',
+  '\\red{EviCon}',
   '\\red{Illusory Pattern Perception}',
+  'When \\red{Sample Selection Bias}',
   'Beyond Binary Erasure:',
   '\\red{Hessian-Free}',
   '\\red{DynFrs}',
   '\\red{Federated Learning as Optimal Transport}',
-  '\\red{Decentralized Free-Support Wasserstein Barycenter}',
-  '\\red{EviCon}',
 ];
 const cvPublicationPositions = cvPublicationOrder.map((marker) => cvPublicationBlock.indexOf('\\pubentry{' + marker));
 assert.ok(cvPublicationPositions.every((position) => position >= 0), 'CV contains all eight selected publications');
-assert.deepEqual(cvPublicationPositions, [...cvPublicationPositions].sort((a, b) => a - b), 'CV retains existing paper numbers and adds the two ICLR 2027 acceptances as #7 and #8');
+assert.deepEqual(cvPublicationPositions, [...cvPublicationPositions].sort((a, b) => a - b), 'CV lists the newest accepted sole-first-author paper first, then accepted work by recency, then manuscripts under review');
 assert.doesNotMatch(cvPublicationBlock.slice(cvPublicationPositions[0], cvPublicationPositions[1]), /\\cofirst/, 'CV Paper #1 is sole first-author work');
-assert.equal(cvPublicationBlock.lastIndexOf('\\pubentry{'), cvPublicationPositions.at(-1), 'CV EviCon is the final entry');
-assert.match(cvPublicationBlock.slice(cvPublicationPositions[5], cvPublicationPositions[6]), /\{Under review\.\}/, 'CV keeps paper #6 under review');
-assert.match(cvPublicationBlock.slice(cvPublicationPositions[6], cvPublicationPositions[7]), /Peihua Mai\\corrauthor[\s\S]*Wenjing Yan\\corrauthor/, 'CV identifies both DWB corresponding authors');
+assert.equal(cvPublicationBlock.lastIndexOf('\\pubentry{'), cvPublicationPositions.at(-1), 'CV ends with the manuscript under review');
+assert.match(cvPublicationBlock.slice(cvPublicationPositions[7]), /\{Under review\.\}/, 'CV keeps paper #8 under review');
+assert.match(cvPublicationBlock.slice(cvPublicationPositions[0], cvPublicationPositions[1]), /Peihua Mai\\corrauthor[\s\S]*Wenjing Yan\\corrauthor/, 'CV identifies both DWB corresponding authors');
 const barycenterSlug = 'Decentralized_Free_Support_Wasserstein_Barycenter';
 const barycenterAuthors = ['Xinbao Qiao', 'Bokai Hou', 'Peihua Mai', 'Wenqian Li', 'Wenjing Yan', 'Ying-Jun Angela Zhang'];
 const eviconAuthors = ['Xin Liu', 'Hao Zheng', 'Peihua Mai', 'Xinbao Qiao', 'Tianqi Shan', 'Fei Ma', 'Li Liu', 'Wenqi Ren'];
@@ -2869,33 +2869,33 @@ assert.match(read('CV.md'), /M\.Eng\. in Artificial Intelligence/, 'English CV p
 assert.match(read('CV_zh.md'), /人工智能工学硕士/, 'Chinese CV page records the ZJU AI degree as 工学硕士');
 assert.match(read('CV.md'), /Asterisks \(\*\) denote co-first authorship; daggers \(†\) denote corresponding authors\./, 'English wiki CV explains corresponding-author daggers');
 assert.match(read('CV_zh.md'), /星号（\*）表示共同第一作者；剑号（†）表示通讯作者。/, 'Chinese wiki CV explains corresponding-author daggers');
-assert.match(read('CV.md'), /\*\*Xinbao Qiao\*\*†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†/, 'English wiki CV marks Paper #1 corresponding authors');
-assert.ok(read('CV.md').includes('Peihua Mai\\*, Zhuoyan Shao\\*, **Xinbao Qiao**\\*'), 'English wiki CV marks all three co-first authors of Paper #2');
-assert.match(read('CV.md'), /Xinyue Zhou†, Yan Pang†/, 'English wiki CV marks Paper #2 corresponding authors');
-assert.match(read('CV.md'), /Wenjing Yan†, Ying-Jun Angela Zhang/, 'English wiki CV marks Paper #6 corresponding author');
-assert.match(read('CV_zh.md'), /\*\*乔鑫宝\*\*†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†/, 'Chinese wiki CV marks Paper #1 corresponding authors');
-assert.ok(read('CV_zh.md').includes('麦佩华\\*、邵卓妍\\*、**乔鑫宝**\\*'), 'Chinese wiki CV marks all three co-first authors of Paper #2');
-assert.match(read('CV_zh.md'), /周欣悅†、庞严†/, 'Chinese wiki CV marks Paper #2 corresponding authors');
-assert.match(read('CV_zh.md'), /闫文静†、张颖珺/, 'Chinese wiki CV marks Paper #6 corresponding author');
-assert.match(read('CV.md'), /Paper #2: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026, accepted\./, 'English wiki CV records Paper #2 acceptance');
-assert.match(read('CV_zh.md'), /Paper #2: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026，已录用。/, 'Chinese wiki CV records Paper #2 acceptance');
+assert.match(read('CV.md'), /\*\*Xinbao Qiao\*\*†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†/, 'English wiki CV marks Paper #4 corresponding authors');
+assert.ok(read('CV.md').includes('Peihua Mai\\*, Zhuoyan Shao\\*, **Xinbao Qiao**\\*'), 'English wiki CV marks all three co-first authors of Paper #3');
+assert.match(read('CV.md'), /Xinyue Zhou†, Yan Pang†/, 'English wiki CV marks Paper #3 corresponding authors');
+assert.match(read('CV.md'), /Wenjing Yan†, Ying-Jun Angela Zhang/, 'English wiki CV marks Paper #8 corresponding author');
+assert.match(read('CV_zh.md'), /\*\*乔鑫宝\*\*†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†/, 'Chinese wiki CV marks Paper #4 corresponding authors');
+assert.ok(read('CV_zh.md').includes('麦佩华\\*、邵卓妍\\*、**乔鑫宝**\\*'), 'Chinese wiki CV marks all three co-first authors of Paper #3');
+assert.match(read('CV_zh.md'), /周欣悅†、庞严†/, 'Chinese wiki CV marks Paper #3 corresponding authors');
+assert.match(read('CV_zh.md'), /闫文静†、张颖珺/, 'Chinese wiki CV marks Paper #8 corresponding author');
+assert.match(read('CV.md'), /Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026, accepted\./, 'English wiki CV records Paper #3 acceptance');
+assert.match(read('CV_zh.md'), /Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026，已录用。/, 'Chinese wiki CV records Paper #3 acceptance');
 const cvWikiPublicationOrder = [
-  'Paper #1: When Sample Selection Bias Precipitates Model Collapse',
-  'Paper #2: Illusory Pattern Perception Drives Spurious Inference in Large Language Models',
-  'Paper #3: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness',
-  'Paper #4: Hessian-Free Online Certified Unlearning',
-  'Paper #5: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest',
-  'Paper #6: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification',
-  'Paper #7: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]',
-  'Paper #8: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]',
+  'Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]',
+  'Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]',
+  'Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models',
+  'Paper #4: When Sample Selection Bias Precipitates Model Collapse',
+  'Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness',
+  'Paper #6: Hessian-Free Online Certified Unlearning',
+  'Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest',
+  'Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification',
 ];
 for (const page of ['CV.md', 'CV_zh.md']) {
   const content = read(page);
   const positions = cvWikiPublicationOrder.map((title) => content.indexOf(title));
   assert.ok(positions.every((position) => position >= 0), page + ' contains all numbered CV papers');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b), page + ' follows the selected-publication order');
-  assert.ok(content.slice(positions[5], positions[6]).includes(page === 'CV.md' ? 'Under review.' : '在审。'), page + ' keeps #6 under review');
-  for (const entry of [content.slice(positions[6], positions[7]), content.slice(positions[7])]) assert.ok(entry.includes('ICLR 2027'), page + ' includes both ICLR acceptances');
+  assert.ok(content.slice(positions[7]).includes(page === 'CV.md' ? 'Under review.' : '在审。'), page + ' keeps #8 under review');
+  for (const entry of [content.slice(positions[0], positions[1]), content.slice(positions[1], positions[2])]) assert.ok(entry.includes('ICLR 2027'), page + ' includes both ICLR acceptances');
 }
 assert.ok(read('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md').includes('Peihua Mai\\*, Zhuoyan Shao\\*, **[[Xinbao_Qiao|Xinbao Qiao]]**\\*'), 'English paper page marks all three co-first authors');
 assert.ok(read('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md').includes('麦佩华\\*、邵卓妍\\*、**[[Xinbao_Qiao|乔鑫宝]]**\\*'), 'Chinese paper page marks all three co-first authors');
@@ -2933,29 +2933,29 @@ assert.match(read('CV_zh.md'), /\*\*学术审稿，2026 年\*\*：担任 ICML、
 assert.doesNotMatch(read('CV_zh.md'), /Research on Data-Centric ML Systems|Research on Trustworthy LLM systems|Research code releases|Peer-reviewing/, 'Chinese CV avoids English section labels inside the Chinese summary');
 assert.doesNotMatch(read('CV.md'), /\[XinbaoQiao_CV\.pdf\]\(\/files\/XinbaoQiao_CV\.pdf\)/, 'English CV page avoids exposing the PDF filename as link text');
 assert.doesNotMatch(read('CV_zh.md'), /\[XinbaoQiao_CV\.pdf\]\(\/files\/XinbaoQiao_CV\.pdf\)/, 'Chinese CV page avoids exposing the PDF filename as link text');
-assert.doesNotMatch(read('CV.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'English CV page excludes the confirmed 404 Paper #3 code URL');
-assert.doesNotMatch(read('CV_zh.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Chinese CV page excludes the confirmed 404 Paper #3 code URL');
-assert.match(read('CV.md'), /2606\.13732[\s\S]*39681/, 'English CV page links Paper #1 arXiv and Paper #3 AAAI article');
-assert.match(read('CV_zh.md'), /2606\.13732[\s\S]*39681/, 'Chinese CV page links Paper #1 arXiv and Paper #3 AAAI article');
-assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse.md'), /label: arXiv[\s\S]*2606\.13732/, 'Paper #1 English page metadata links arXiv');
-assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md'), /label: arXiv[\s\S]*2606\.13732/, 'Paper #1 Chinese page metadata links arXiv');
-assert.match(read('Soft_Weighted_Machine_Unlearning.md'), /label: AAAI article[\s\S]*39681/, 'Paper #3 English page metadata keeps the official AAAI article');
-assert.match(read('Soft_Weighted_Machine_Unlearning_zh.md'), /label: AAAI article[\s\S]*39681/, 'Paper #3 Chinese page metadata keeps the official AAAI article');
-assert.doesNotMatch(read('Soft_Weighted_Machine_Unlearning.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Paper #3 English metadata excludes the confirmed 404 code URL');
-assert.doesNotMatch(read('Soft_Weighted_Machine_Unlearning_zh.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Paper #3 Chinese metadata excludes the confirmed 404 code URL');
+assert.doesNotMatch(read('CV.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'English CV page excludes the confirmed 404 Paper #5 code URL');
+assert.doesNotMatch(read('CV_zh.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Chinese CV page excludes the confirmed 404 Paper #5 code URL');
+assert.match(read('CV.md'), /2606\.13732[\s\S]*39681/, 'English CV page links Paper #4 arXiv and Paper #5 AAAI article');
+assert.match(read('CV_zh.md'), /2606\.13732[\s\S]*39681/, 'Chinese CV page links Paper #4 arXiv and Paper #5 AAAI article');
+assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse.md'), /label: arXiv[\s\S]*2606\.13732/, 'Paper #4 English page metadata links arXiv');
+assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md'), /label: arXiv[\s\S]*2606\.13732/, 'Paper #4 Chinese page metadata links arXiv');
+assert.match(read('Soft_Weighted_Machine_Unlearning.md'), /label: AAAI article[\s\S]*39681/, 'Paper #5 English page metadata keeps the official AAAI article');
+assert.match(read('Soft_Weighted_Machine_Unlearning_zh.md'), /label: AAAI article[\s\S]*39681/, 'Paper #5 Chinese page metadata keeps the official AAAI article');
+assert.doesNotMatch(read('Soft_Weighted_Machine_Unlearning.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Paper #5 English metadata excludes the confirmed 404 code URL');
+assert.doesNotMatch(read('Soft_Weighted_Machine_Unlearning_zh.md'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Paper #5 Chinese metadata excludes the confirmed 404 code URL');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/okf/concepts/CV.md'), 'utf8'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'English OKF CV concept excludes the confirmed 404 code URL');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/okf/concepts/CV_zh.md'), 'utf8'), /github\.com\/XinbaoQiao\/Soft-Weighted-Machine-Unlearning/, 'Chinese OKF CV concept excludes the confirmed 404 code URL');
-assert.match(fs.readFileSync(path.join(root, 'public/okf/concepts/CV.md'), 'utf8'), /2606\.13732[\s\S]*39681/, 'English OKF CV concept links Paper #1 arXiv and Paper #3 AAAI article');
-assert.match(fs.readFileSync(path.join(root, 'public/okf/concepts/CV_zh.md'), 'utf8'), /2606\.13732[\s\S]*39681/, 'Chinese OKF CV concept links Paper #1 arXiv and Paper #3 AAAI article');
+assert.match(fs.readFileSync(path.join(root, 'public/okf/concepts/CV.md'), 'utf8'), /2606\.13732[\s\S]*39681/, 'English OKF CV concept links Paper #4 arXiv and Paper #5 AAAI article');
+assert.match(fs.readFileSync(path.join(root, 'public/okf/concepts/CV_zh.md'), 'utf8'), /2606\.13732[\s\S]*39681/, 'Chinese OKF CV concept links Paper #4 arXiv and Paper #5 AAAI article');
 assert.doesNotMatch(read('CV.md'), /citations\?user=nhC_OfEAAAAJ/, 'English CV page avoids exposing the Google Scholar author ID');
 assert.doesNotMatch(read('CV_zh.md'), /citations\?user=nhC_OfEAAAAJ/, 'Chinese CV page avoids exposing the Google Scholar author ID');
 for (const file of ['CV.md', 'CV_zh.md']) {
   const cv = read(file);
-  const start = cv.indexOf('Paper #2: Illusory Pattern Perception');
-  const paper = cv.slice(start, cv.indexOf('Paper #3:', start));
+  const start = cv.indexOf('Paper #3: Illusory Pattern Perception');
+  const paper = cv.slice(start, cv.indexOf('Paper #4:', start));
   for (const url of ['https://arxiv.org/abs/2610.07791', 'https://openreview.net/forum?id=VLcmdFfRQc']) {
-    assert.ok(paper.includes(url), file + ' includes both Paper #2 source links');
-    assert.ok(cvTex.includes(url), 'downloadable CV source includes the Paper #2 source link');
+    assert.ok(paper.includes(url), file + ' includes both Paper #3 source links');
+    assert.ok(cvTex.includes(url), 'downloadable CV source includes the Paper #3 source link');
   }
 }
 assert.ok(read('CV.md').includes("Master's Research on Data-Centric ML Systems") && cvTex.includes("Master's Research on Data-Centric ML Systems"), 'CV identifies the verified ZJU master research phase');

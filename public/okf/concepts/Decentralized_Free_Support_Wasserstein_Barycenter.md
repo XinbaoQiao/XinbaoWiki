@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T12:33:32.590Z'
-content_hash: 'sha256:0689bc3f7188b1e0b40f3fe79f451a5cc891bbf2790f8337f6ff482770709ebf'
-reviewed_at: '2026-12-18T12:33:36.711Z'
+modified: '2026-12-18T13:16:29.461Z'
+content_hash: 'sha256:b27a6369c74e7b16c0156ec9fffd442f77533ebdb2d010a7154cf019e0df8f27'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T12:33:36.711Z'
+  reviewedAt: '2026-12-18T13:16:29.690Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -30,6 +30,7 @@ retrieval:
   chunking: markdown-heading-v1
 source_ids:
   - src-3c6b6ab4b4a87fc0
+  - src-9c87e838427e2bfd
   - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter.md
 ---
@@ -60,6 +61,6 @@ The paper connects [AI and Networks](./AI_and_Networks.md), [Distributed Wassers
 
 ## Publication
 
-Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT).
+Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 
 [^manuscript]: Author-provided manuscript, including the abstract, introduction, methodology, theory, experiments, and conclusion, with bibliographic metadata supplied by the author on 7 October 2026.

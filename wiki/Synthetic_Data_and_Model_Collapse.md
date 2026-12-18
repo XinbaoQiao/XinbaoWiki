@@ -2,8 +2,8 @@
 type: Research topic
 title: Synthetic Data
 description: >-
-  Research topic on synthetic data, recursive training, low-resource
-  verification, selection bias, and model collapse.
+  Why filtering generated data can gradually erase rare examples over successive
+  rounds of training.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - research-topic
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:5f20b4a2837c72d84d7e8163796ed6587875bd1e7fc3982c4318749ff3e342c6'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T13:23:24.151Z'
+content_hash: 'sha256:294528080815edeed1f589612fda095c8ae89f74552912a15519543d1220d340'
+reviewed_at: '2026-12-18T13:25:32.240Z'
+review_due: '2027-06-16'
 name: Synthetic Data
 summary: >-
-  Research topic on synthetic data, recursive training, low-resource
-  verification, selection bias, and model collapse.
+  Why filtering generated data can gradually erase rare examples over successive
+  rounds of training.
 aliases:
   - Synthetic Data and Model Collapse
 occupation: Research topic

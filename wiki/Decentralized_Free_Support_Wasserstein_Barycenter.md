@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T12:33:32.590Z'
-content_hash: 'sha256:0689bc3f7188b1e0b40f3fe79f451a5cc891bbf2790f8337f6ff482770709ebf'
-reviewed_at: '2026-12-18T12:33:36.711Z'
+modified: '2026-12-18T13:16:29.461Z'
+content_hash: 'sha256:b27a6369c74e7b16c0156ec9fffd442f77533ebdb2d010a7154cf019e0df8f27'
+reviewed_at: '2026-12-18T13:16:29.690Z'
 review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
@@ -38,6 +38,9 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+  - label: Code
+    url: >-
+      https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
     Each node uses local optimal transport to update movable support points and
@@ -100,6 +103,6 @@ The paper connects [[AI_and_Networks]], [[Distributed_Wasserstein_Barycenter]], 
 
 ## Publication
 
-Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT).
+Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 
 [^manuscript]: Author-provided manuscript, including the abstract, introduction, methodology, theory, experiments, and conclusion, with bibliographic metadata supplied by the author on 7 October 2026.

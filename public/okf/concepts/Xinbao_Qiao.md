@@ -2,17 +2,17 @@
 type: PhD student
 title: Xinbao Qiao
 description: >-
-  PhD student in Information Engineering at The Chinese University of Hong Kong,
-  working on data-centric machine learning, AI and networks, and trustworthy AI.
+  PhD student in Information Engineering at The Chinese University of Hong Kong
+  studying how distributed data and communication limits shape machine learning.
 tags:
   - en
   - person
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:57:18.874Z'
-content_hash: 'sha256:86f1782cf245522848535de291bada31a6e10d1178c66c01f11902362f5d78d9'
-reviewed_at: '2026-12-18T03:57:19.003Z'
+modified: '2026-12-18T13:25:32.049Z'
+content_hash: 'sha256:1ab7a293cfea38b020f8628566983e0652c5e7049935832a174805c7cc6782c6'
+reviewed_at: '2026-12-18T13:25:32.237Z'
 review_due: '2027-03-18'
 language: en
 aliases:
@@ -24,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T03:57:19.003Z'
+  reviewedAt: '2026-12-18T13:25:32.237Z'
   reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
@@ -46,9 +46,9 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Xinbao_Qiao.md
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His research focuses on [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md). He studies how to make AI systems more reliable, interpretable, and controllable when data are spread across parties and computation or communication is limited.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His work in [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md) examines how the data available to each participant shape the decisions a learning system makes.
 
-He organizes his research around three stages of the data lifecycle: **data generation**, assessing how synthetic data affect quality, privacy, and generalization; **data use**, designing data models, collaborative optimization methods, and learning systems; and **data deletion**, measuring and removing the influence of training data. See [Research areas](./Research.md) and [Publications](./Publications.md) for more, including papers at ICLR, ICML, NeurIPS, and AAAI.
+His [research](./Research.md) follows the data lifecycle through **data acquisition**, **data use**, and **data deletion**. He studies how filters used in synthetic data generation can discard rare but valid examples, how participants can evaluate data together without pooling their records, and how to remove the influence of individual examples after training. His [papers](./Publications.md) include work at ICLR, ICML, NeurIPS, and AAAI.
 
 ## Education
 
@@ -64,7 +64,7 @@ Qiao received a Bachelor of Engineering in Communication Engineering from [Shand
 
 From March 2023 to December 2025, Qiao worked on data-centric machine learning systems at [Zhejiang University](./Zhejiang_University.md) under the supervision of [Meng Zhang](./Meng_Zhang.md). This period centered on data influence attribution, machine unlearning, and trade-offs among fairness, robustness, privacy, and utility.
 
-This period includes work on [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md), [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md), and [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md).
+The projects addressed three kinds of updates. [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) handles successive deletion requests, [DynFrs](./DynFrs.md) updates the affected parts of a random forest, and [Beyond Binary Erasure](./Soft_Weighted_Machine_Unlearning.md) adjusts how much influence an example retains.
 
 ### Trustworthy LLM systems at NUSRI-CQ (2025)
 
@@ -80,9 +80,9 @@ At [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.m
 
 ### AI and networks (2024-present)
 
-[AI and networks](./AI_and_Networks.md) links decentralized learning and communication-aware evaluation with [data silos](./Data_Silos.md), [collaborative evaluation](./Collaborative_Evaluation.md), and [data-centric machine learning](./Data_Centric_Machine_Learning.md). It asks where evidence is stored, how it moves, and which parties can evaluate or maintain a model. For example, [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) examines why low-resource communities and institutions with fragmented data are especially vulnerable to model collapse under local sample-selection bias.
+[AI and networks](./AI_and_Networks.md) includes using AI to improve networks (AI for Networks) and using networks to support AI (Networks for AI). In the latter area, Qiao studies how communication can compensate for gaps in local data. A rare observation in one institution’s records may be common elsewhere. [Collaborative evaluation](./Collaborative_Evaluation.md) draws on evidence across [data silos](./Data_Silos.md) to help distinguish such observations from errors.
 
-[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+In [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) (ICLR 2027), Qiao and colleagues study how neighboring nodes can build a shared picture of their data. Each node keeps its observations locally and exchanges the locations of a small set of representative points.
 
 ### Machine unlearning (2023-2026)
 
@@ -90,11 +90,11 @@ Qiao's machine unlearning work studies how trained models can be updated after d
 
 ### Synthetic-data model collapse (2025-2026)
 
-The ICML 2026 paper [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) studies recursive synthetic-data training under low-resource verification and local sample-selection bias. The project connects [Synthetic Data and Model Collapse](./Synthetic_Data_and_Model_Collapse.md), [Sample Selection Bias](./Sample_Selection_Bias.md), [Data Silos](./Data_Silos.md), [Collaborative Evaluation](./Collaborative_Evaluation.md), and [Wasserstein Geometry](./Wasserstein_Geometry.md). Its central mechanism is that a local verifier can treat rare but valid samples as low-quality generations, pruning globally relevant tail modes and making low-resource communities more exposed to collapse.
+In [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) (ICML 2026), Qiao and colleagues study what happens when a model repeatedly trains on its own filtered output. A verifier with limited real data may reject valid examples that it rarely encounters. As this [selection bias](./Sample_Selection_Bias.md) recurs, later models see fewer examples of those cases and become less likely to generate them.
 
 ### LLM reliability
 
-[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md), accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
+Qiao’s work on [language model reliability](./LLM_Reliability.md) examines how models respond to weak or misleading evidence. In [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) (ICLR 2027), the authors track both mistakes corrected after peer advice and correct answers lost to peer pressure.
 
 ## Academic service
 

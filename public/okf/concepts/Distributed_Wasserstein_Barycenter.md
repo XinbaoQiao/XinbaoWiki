@@ -9,9 +9,9 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.057Z'
-content_hash: 'sha256:59b391692f6fe9392a644ca779b083365931cca81c7409aee53d5e434de0cd1d'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.033Z'
+content_hash: 'sha256:c1f727dd80754b3b3490ad8b2c76f1650964751124feb91dcf1608f910a1be94'
+reviewed_at: '2026-12-18T13:25:32.244Z'
 review_due: '2027-06-16'
 language: en
 aliases:
@@ -23,7 +23,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewedAt: '2026-12-18T13:25:32.244Z'
   reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
@@ -58,7 +58,7 @@ Qiao's ICML 2026 work on [sample-selection bias and model collapse](./When_Sampl
 
 This connects to [AI and networks](./AI_and_Networks.md) because the computational object is shaped by the communication pattern. It connects to [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md) because recursive generation needs distributional checks. It also connects to [Data Centric ML](./Data_Centric_Machine_Learning.md) because the barycenter can become a tool for deciding which data or samples matter across parties.
 
-[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) (ICLR 2027) fixes the mass of each point and lets its location move. This choice allows a small set of points to follow the geometry of the data. With a fixed number of neighbor exchanges per update, the analysis bounds disagreement but does not guarantee stationarity.
 
 ## See also
 

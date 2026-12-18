@@ -2,22 +2,22 @@
 type: Project overview
 title: Projects
 description: >-
-  Research projects in AI and networks, machine unlearning, synthetic data, and
-  reliable language models.
+  From computing a shared distribution across a network to testing how language
+  models respond to peer advice.
 tags:
   - en
   - project
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T03:54:15.089Z'
-content_hash: 'sha256:2a7e09b676469591c0888914930f4113845c07803eb3458a5e57b950c856b2a7'
-reviewed_at: '2026-12-18T03:54:30.340Z'
+modified: '2026-12-18T13:23:24.116Z'
+content_hash: 'sha256:328855727b38619eadeac00f931e949a552da7dc6ab006762987fd51f129523d'
+reviewed_at: '2026-12-18T13:25:32.241Z'
 review_due: '2027-03-18'
 name: Projects
 summary: >-
-  Research projects in AI and networks, machine unlearning, synthetic data, and
-  reliable language models.
+  From computing a shared distribution across a network to testing how language
+  models respond to peer advice.
 occupation: Project overview
 ---
 ## Research projects
@@ -30,7 +30,7 @@ occupation: Project overview
 
 [[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenters]] give multiple parties a way to compute or approximate a shared reference distribution from local empirical measures. That reference can support collaborative evaluation, sample scoring, and synthetic-data verification.
 
-[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
+In [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] (ICLR 2027), each node moves a set of representative points toward its local data and averages the updates with its neighbors. The experiments compare these movable points with fixed grids on synthetic distributions, images, and 3D point clouds. [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 
 ### Machine unlearning
 
@@ -38,7 +38,7 @@ occupation: Project overview
 
 ### Collaborative evaluation
 
-[[Collaborative_Evaluation]] studies verification without raw-data exchange. It is used in the ICML 2026 model-collapse work to replace a single low-resource, biased verifier with multi-party Wasserstein-geometry proxies.
+A local verifier may reject a valid sample because similar examples are missing from its records. In the ICML 2026 study, [[Collaborative_Evaluation|collaborative evaluation]] uses a reference distribution built from several parties to assess such samples while keeping raw observations local.
 
 ### Synthetic data
 
@@ -48,4 +48,4 @@ occupation: Project overview
 
 [[LLM_Reliability]] examines whether language models infer relations without adequate evidence. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares LLM and human illusory pattern perception across three psychological tasks.
 
-[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]], accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
+[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] (ICLR 2027) tests five models with three versions of a peer message. The peer gives an answer alone, supports it with accurate evidence, or supplies faulty evidence. The authors then examine how often each model revises its initial judgment.

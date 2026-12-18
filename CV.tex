@@ -201,7 +201,7 @@
 \newcounter{pubnum}
 \newcommand{\pubentry}[5]{%
   \stepcounter{pubnum}%
-  \noindent\begin{tabularx}{\linewidth}{@{\hspace{14.85pt}}>{\raggedleft\arraybackslash}p{7.42pt}@{\hspace{3.20pt}}X>{\raggedleft\arraybackslash}p{1.72in}@{}}
+  \noindent\begin{tabularx}{\linewidth}{@{\hspace{14.85pt}}>{\raggedleft\arraybackslash}p{7.42pt}@{\hspace{3.20pt}}X>{\raggedleft\arraybackslash}p{83pt}@{}}
     {\fontsize{8.42}{8.9}\selectfont\color{cvtext}\thepubnum.} &
     {\fontsize{8.42}{8.9}\selectfont\bfseries\color{cvtext}#1} &
     {\pubright{#4}{#5}}
@@ -226,21 +226,21 @@
 \cvsection{Experience}
 \cvrowstage{\entrytitle{Doctoral Research @ The Chinese University of Hong Kong}}{\entryright{Hong Kong. Aug 2026 \datesep{} present}}
 \stagebrief{Studies data acquisition, use, and removal in distributed AI, including federated learning.}
-\paperitem{Paper \#6}{Proposed optimal-transport federated learning with barycentric multi-prototype classification.}
+\paperitem{Paper \#8}{Proposed optimal-transport federated learning with barycentric multi-prototype classification.}
 \cvrowstage{\entrytitle{Master's Research on Data-Centric ML Systems @ Zhejiang University}}{\entryright{Zhejiang. Mar 2023 \datesep{} Dec 2025}}
 \stagebrief{Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.}
-\paperitem{Paper \#3}{Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.}
-\paperitem{Paper \#4}{Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.}
-\paperitem{Paper \#5}{Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.}
+\paperitem{Paper \#5}{Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.}
+\paperitem{Paper \#6}{Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.}
+\paperitem{Paper \#7}{Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.}
 \cvrowstage{\entrytitle{Research Internship on Trustworthy LLM Systems @ NUSRI CQ}}{\entryright{Chongqing. Jun 2025 \datesep{} Dec 2025}}
 \stagebrief{Studied LLM reliability in synthetic-data feedback loops and unsupported relational inference.}
-\paperitem{Paper \#1}{Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.}
-\paperitem{Paper \#2}{Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.}
+\paperitem{Paper \#4}{Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.}
+\paperitem{Paper \#3}{Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.}
 
 \vspace{9.0pt}
 \cvsection{Open-Source Contributions and Academic Service}
 \vspace{6.6pt}
-\servicerowicon{\iconlink{https://github.com/XinbaoQiao}{\icongithub{cvblue}}}{Research code releases}{public code for certified unlearning, soft-weighted unlearning, and model-collapse work.}
+\servicerowicon{\iconlink{https://github.com/XinbaoQiao}{\icongithub{cvblue}}}{Research code releases}{code for Wasserstein barycenters, certified and soft-weighted unlearning, and model collapse.}
 \servicerowicon{\iconlink{https://xinbaopedia.top/}{\iconhome{cvblue}}}{Xinbaopedia}{public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.}
 \servicerowicon{\iconscholar{cvblue}}{Academic service, 2026}{reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.}
 \servicerowicon{\iconscholar{cvblue}}{Academic service, 2025}{reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.}
@@ -252,16 +252,26 @@
 \vspace{-5.0pt}
 % Keep the numbered references used in the Experience section and on the web CV.
 \setcounter{pubnum}{0}
-\pubentry{When \red{Sample Selection Bias} Precipitates \red{Model Collapse}}
-{\textbf{Xinbao Qiao}\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\corrauthor, Yan Pang\corrauthor}
-{Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.}
-{\namediconlink{https://openreview.net/forum?id=FFXvnzM254}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2606.13732}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse}{Code (GitHub)}{\icongithub{cvblue}}}
-{ICML 2026.}
+\pubentry{Decentralized \red{Free-Support Wasserstein Barycenter}}
+{\textbf{Xinbao Qiao}, Bokai Hou, Peihua Mai\corrauthor, Wenqian Li, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
+{Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.}
+{\namediconlink{https://openreview.net/forum?id=F6JfzMBdJT}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter}{Code (GitHub)}{\icongithub{cvblue}}}
+{ICLR 2027.}
+\pubentry{\red{EviCon}: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems}
+{Xin Liu, Hao Zheng, Peihua Mai, \textbf{Xinbao Qiao}, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren}
+{Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.}
+{\namediconlink{https://openreview.net/forum?id=hPMK4TNqK6}{OpenReview}{\iconopenreview{cvblue}}}
+{ICLR 2027.}
 \pubentry{\red{Illusory Pattern Perception} Drives Spurious Inference in Large Language Models}
 {Peihua Mai\cofirst, Zhuoyan Shao\cofirst, \textbf{Xinbao Qiao}\cofirst, Meng Zhang, Xinyue Zhou\corrauthor, Yan Pang\corrauthor}
 {Compares LLM and human illusory pattern perception with SAE analysis of associated features.}
 {\namediconlink{https://openreview.net/forum?id=VLcmdFfRQc}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2610.07791}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/NusIoraPrivacy/illusory}{Code (GitHub)}{\icongithub{cvblue}}}
 {NeurIPS 2026.}
+\pubentry{When \red{Sample Selection Bias} Precipitates \red{Model Collapse}}
+{\textbf{Xinbao Qiao}\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\corrauthor, Yan Pang\corrauthor}
+{Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.}
+{\namediconlink{https://openreview.net/forum?id=FFXvnzM254}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2606.13732}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse}{Code (GitHub)}{\icongithub{cvblue}}}
+{ICML 2026.}
 \pubentry{Beyond Binary Erasure: \red{Soft-Weighted Unlearning} for Fairness and Robustness}
 {\textbf{Xinbao Qiao}, Ningning Ding, Yushi Cheng, Meng Zhang\corrauthor}
 {Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.}
@@ -282,17 +292,5 @@
 {Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.}
 {}
 {Under review.}
-
-\pubentry{\red{Decentralized Free-Support Wasserstein Barycenter}}
-{\textbf{Xinbao Qiao}, Bokai Hou, Peihua Mai\corrauthor, Wenqian Li, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
-{Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.}
-{\namediconlink{https://openreview.net/forum?id=F6JfzMBdJT}{OpenReview}{\iconopenreview{cvblue}}}
-{ICLR 2027.}
-
-\pubentry{\red{EviCon}: How Evidence Quality Shapes Beneficial and Harmful Conformity in\newline LLM-Based Multi-Agent Systems}
-{Xin Liu, Hao Zheng, Peihua Mai, \textbf{Xinbao Qiao}, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren}
-{Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.}
-{\namediconlink{https://openreview.net/forum?id=hPMK4TNqK6}{OpenReview}{\iconopenreview{cvblue}}}
-{ICLR 2027.}
 
 \end{document}
