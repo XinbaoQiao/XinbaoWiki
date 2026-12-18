@@ -16,7 +16,10 @@ export type AcceptedPaper = AcceptedPaperLink & {
   image: string;
   width: number;
   height: number;
-} & ({ pdf: string; firstPageOnly?: false } | { firstPageOnly: true; pdf?: never });
+  pdf?: string;
+  // An approved first-page snapshot may be shared without declaring it camera-ready.
+  pageKind?: 'first-page';
+};
 
 type LocalizedUpdate = Omit<SiteUpdate, 'dateTime'>;
 
@@ -47,7 +50,7 @@ function joinChineseTitles(titles: readonly string[]) {
 }
 
 function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
-  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || (!paper.firstPageOnly && !paper.pdf))) {
+  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || !paper.pdf)) {
     throw new Error(`Paper acceptance at ${venue} must list every paper's full title.`);
   }
   const titles = papers.map((paper) => paper.title);
