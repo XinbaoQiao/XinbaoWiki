@@ -32,7 +32,7 @@ for (const lang of ['en', 'zh']) {
     assert.ok(item.title.includes('ICLR 2027'));
     assert.ok(item.title.includes('Decentralized Free-Support Wasserstein Barycenter'));
     assert.ok(item.title.includes('EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems'));
-    assert.equal(item.date, lang === 'en' ? 'Dec 17, 2026' : '2026年12月17日');
+    assert.equal(item.date, lang === 'en' ? 'Dec 2026' : '2026年12月');
     assert.deepEqual(item.papers.map(({ slug }) => slug), ['Decentralized_Free_Support_Wasserstein_Barycenter', 'EviCon'], 'Both author-cleared first pages retain the published order');
     assert.equal(item.papers[0].pageKind, undefined);
     assert.equal(item.papers[1].pageKind, 'first-page', 'The unchanged EviCon snapshot is not identified as camera-ready');
@@ -51,9 +51,11 @@ assert.equal(papers.filter(paper => paper.pageKind === 'first-page').length, 1);
 for (const item of siteUpdates.en) {
   const m = item.dateTime.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
   assert.ok(m);
-  const [, year, month, day] = m;
+  const [, year, month] = m;
   const short = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)));
-  assert.equal(item.date, day ? short + ' ' + Number(day) + ', ' + year : short + ' ' + year, 'Consistent English date granularity');
+  assert.equal(item.date, short + ' ' + year, 'English month/year is uniform even when the exact day is known');
+  const localized = siteUpdates.zh.find(update => update.dateTime === item.dateTime);
+  assert.equal(localized?.date, year + '年' + Number(month) + '月', 'Chinese month/year is uniform even when the exact day is known');
 }
 const iclr = siteUpdates.en.find(item => item.dateTime === '2025-01');
 assert.deepEqual(iclr.papers.map(paper => paper.slug), ['Hessian_Free_Online_Certified_Unlearning', 'DynFrs'], 'Shared acceptances retain the specified left-to-right paper order');

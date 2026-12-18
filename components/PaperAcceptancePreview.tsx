@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
 import { PaperImageLightbox, type ExpandedPaperImage } from '@/components/PaperImageLightbox';
@@ -60,7 +60,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   }
 
   function imageButton(image: PaperHighlightImage, paper: AcceptedPaper, className: string, kind: string, options?: { priority?: boolean; sizes?: string }) {
-    const sizes = options?.sizes ?? (detailed ? '360px' : '(max-width: 720px) 45vw, 260px');
+    const sizes = options?.sizes ?? (detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px');
     const srcSet = gallerySrcSet(image.image, image.width);
     return <button className={className} type="button" aria-label={`${copy.figure}: ${image.image_alt}`} data-paper-image={kind} onClick={() => showImage(image, paper.title)}>
       <img
@@ -110,9 +110,9 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
           const isActive = !detailed || activePaper === index;
           const prioritize = Boolean(((visible && open) || retainContent) && isActive && index === (detailed ? activePaper : 0));
           return (
-            <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={detailed && activePaper !== index} style={{ '--paper-page-scale': paper.height / paper.width } as CSSProperties}>
+            <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={detailed && activePaper !== index}>
               {((visible && open) || retainContent) && isActive && <>
-              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: prioritize, sizes: detailed ? '360px' : '(max-width: 720px) 45vw, 260px' })}
+              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: prioritize, sizes: detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px' })}
               {detailed && highlight && <div className={styles.highlight} data-paper-highlight="">
                 <h3 className={styles.paperTitle} data-paper-title=""><WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink></h3>
                 <p className={styles.tldr}><strong>TL;DR</strong><span>{highlight.tldr}</span></p>
@@ -122,6 +122,8 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
                   {highlight.figures.map((image) => <div key={image.image}>{imageButton(image, paper, styles.supportingImage, 'supporting', { sizes: '(max-width: 720px) 42vw, 260px' })}</div>)}
                 </div>
                 </div></div>
+              </div>}
+              {detailed && highlight && resources.length > 0 && (
                 <div className={styles.resources} data-paper-resources="">
                   <span>{copy.links}</span>
                   {resources.map((resource) => <a className="publication-resource-link" key={resource.url} href={resource.url} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(resource.url, language) ?? resource.label}>
@@ -129,7 +131,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
                     {resource.label}
                   </a>)}
                 </div>
-              </div>}
+              )}
               {!detailed && <figcaption>
                 <WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink>
                 {paper.pageKind !== 'first-page' && <span>{copy.page}{paper.pdf && <> · <a className="publication-resource-link" href={paper.pdf} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(paper.pdf, language) ?? publicationResourceLabel(paper.pdf, language)}>

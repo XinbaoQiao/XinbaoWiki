@@ -6,6 +6,11 @@ const qaDirectory = path.resolve('.cache/updates-qa');
 fs.mkdirSync(qaDirectory, { recursive: true });
 let screenshotsAvailable = true;
 
+const updateDates = {
+  en: ['Dec 2026', 'Oct 2026', 'Sep 2026', 'Aug 2026', 'Apr 2026', 'Dec 2025', 'Nov 2025', 'Jun 2025', 'Jan 2025', 'Sep 2022', 'Jul 2022'],
+  zh: ['2026年12月', '2026年10月', '2026年9月', '2026年8月', '2026年4月', '2025年12月', '2025年11月', '2025年6月', '2025年1月', '2022年9月', '2022年7月']
+};
+
 // Content/layout QA has no live analytics dependency. Match the real v2 path,
 // including any configured base path and the production trailing slash.
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
@@ -57,17 +62,20 @@ for (const width of [1440, 390, 320]) {
     await page.goto('/', { waitUntil: 'networkidle' });
     const news = page.locator('#portal-news');
     const newsSummary = page.locator('#portal-news > summary');
+    await expect(newsSummary.locator('time')).toHaveText(updateDates.en[0]);
+    await expect(newsSummary.locator('time')).toHaveAttribute('datetime', '2026-12-17');
     await newsSummary.click();
     await expect(newsSummary).not.toContainText(/past 4 years/i);
     await expect(news).toHaveAttribute('data-updates-view', 'compact');
     const rows = page.locator('.wiki-portal-news-list > li');
-    await expect(rows).toHaveCount(9);
+    await expect(rows.locator('time')).toHaveText(updateDates.en.slice(0, 9));
     await expect(page.locator('#portal-news time[datetime^="2022-"]')).toHaveCount(0);
     const disclosures = page.locator('#portal-news [data-paper-acceptance]');
     await expect(disclosures).toHaveCount(5);
     const currentAcceptance = rows.filter({ has: page.locator('time[datetime="2026-12-17"]') });
     const currentPreview = currentAcceptance.locator('[data-paper-acceptance]');
-    await expect(currentAcceptance.locator('time')).toHaveText('Dec 17, 2026');
+    await expect(currentAcceptance.locator('time')).toHaveText(updateDates.en[0]);
+    await expect(rows.locator('time[datetime="2026-08-01"]')).toHaveText(updateDates.en[3]);
     await expect(currentPreview).toHaveAttribute('open', '');
     await expect(currentPreview.locator('summary')).toContainText('View first pages (2)');
     await expect(currentPreview.locator('summary')).not.toContainText('Camera-Ready');
@@ -165,6 +173,7 @@ for (const width of [1440, 390, 320]) {
     await expect(detailedButton).toHaveAttribute('aria-pressed', 'true');
     await expect(news).toHaveAttribute('open', '');
     await expect(news).toHaveAttribute('data-updates-view', 'detailed');
+    await expect(rows.locator('time')).toHaveText(updateDates.en.slice(0, 9));
     const detailedWidth = (await news.boundingBox()).width;
     const currentActive = currentPreview.locator('figure:not([hidden])');
     await expect(currentPreview.locator('[data-paper-navigation]')).toHaveCount(0);
@@ -225,7 +234,7 @@ for (const width of [1440, 390, 320]) {
     if (width > 760) {
       expect(overviewGeometry.highlight.left).toBeGreaterThan(overviewGeometry.page.right + 12);
       expect(Math.abs(overviewGeometry.highlight.top - overviewGeometry.page.top)).toBeLessThan(1);
-      expect(overviewGeometry.highlight.bottom - overviewGeometry.page.bottom).toBeGreaterThan(54);
+      expect(Math.abs(overviewGeometry.highlight.bottom - overviewGeometry.page.bottom)).toBeLessThan(2);
     } else {
       expect(overviewGeometry.highlight.top).toBeGreaterThan(overviewGeometry.page.bottom);
       expect(Math.abs(overviewGeometry.highlight.left - overviewGeometry.page.left)).toBeLessThan(1);
@@ -291,16 +300,19 @@ for (const width of [1440, 390, 320]) {
     await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
     await expect(newsSummary).toContainText('9 条动态');
     await expect(newsSummary).not.toContainText('近四年');
+    await expect(newsSummary.locator('time')).toHaveText(updateDates.zh[0]);
+    await expect(rows.locator('time')).toHaveText(updateDates.zh.slice(0, 9));
     const chineseViewControls = page.getByRole('group', { name: '动态视图', exact: true });
     await expect(chineseViewControls.getByRole('button', { name: '紧凑', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await chineseViewControls.getByRole('button', { name: '详细', exact: true }).click();
     await expect(news).toHaveAttribute('data-updates-view', 'detailed');
-    await expect(rows).toHaveCount(9);
+    await expect(rows.locator('time')).toHaveText(updateDates.zh.slice(0, 9));
     await expect(iclr.locator('summary')).toContainText('查看论文与概览');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     await expect(currentPreview).toHaveAttribute('open', '');
     await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
-    await expect(currentAcceptance.locator('time')).toHaveText('2026年12月17日');
+    await expect(currentAcceptance.locator('time')).toHaveText(updateDates.zh[0]);
+    await expect(rows.locator('time[datetime="2026-08-01"]')).toHaveText(updateDates.zh[3]);
     await expect(currentPreview.locator('summary')).toContainText('查看论文与概览');
     await currentAcceptance.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
@@ -365,7 +377,10 @@ for (const slug of ['CV', 'CV_zh']) {
 test('Updates archive retains the older bilingual events and all seven first-page previews', async ({ page }) => {
   const errors = captureErrors(page);
   await page.goto('/updates/', { waitUntil: 'networkidle' });
+  await expect(page.locator('#updates-en time')).toHaveText(updateDates.en);
+  await expect(page.locator('#updates-zh time')).toHaveText(updateDates.zh);
   await expect(page.locator('time[datetime="2026-12-17"]')).toHaveCount(2);
+  await expect(page.locator('time[datetime="2026-08-01"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-09"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-07"]')).toHaveCount(2);
   await expect(page.locator('[data-paper-acceptance]')).toHaveCount(10);

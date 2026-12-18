@@ -43,7 +43,7 @@ async function capture(page, filename) {
 }
 
 for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440, 'zh'], [1200, 'zh']]) {
-  test(`Detailed papers: ${language} titles, taller primary media and canonical resource links at ${width}px`, async ({ page }, testInfo) => {
+  test(`Detailed papers: ${language} titles, aligned natural-ratio media and canonical resource links at ${width}px`, async ({ page }, testInfo) => {
     const errors = captureErrors(page);
     await page.setViewportSize({ width, height: 1100 });
     await openDetailed(page, language);
@@ -91,6 +91,10 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
           range.selectNodeContents(title);
           return {
             slug: root.dataset.paperSlug, page: rect(root.querySelector('[data-paper-image="first-page"]')),
+            pageRatios: (() => {
+              const image = root.querySelector('[data-paper-image="first-page"] img');
+              return [image.getBoundingClientRect().width / image.getBoundingClientRect().height, image.naturalWidth / image.naturalHeight];
+            })(),
             highlight: rect(highlight), title: rect(title), titleText: rect(range),
             titleLineHeight: parseFloat(getComputedStyle(title).lineHeight),
             tldr: rect(highlight.querySelector('p')), primary: rect(root.querySelector('[data-paper-image="poster"], [data-paper-image="framework"]')),
@@ -104,18 +108,22 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
         });
         expect(layout.highlight.left).toBeGreaterThan(layout.page.right + 12);
         expect(Math.abs(layout.highlight.top - layout.page.top)).toBeLessThan(1);
-        // Enlarging the shared primary figure area must not resize the first-page thumbnail.
-        expect(layout.highlight.bottom - layout.page.bottom).toBeCloseTo(56, 0);
+        expect(Math.abs(layout.highlight.bottom - layout.page.bottom)).toBeLessThan(2);
+        expect(Math.abs(layout.pageRatios[0] - layout.pageRatios[1])).toBeLessThan(.01);
+        expect(layout.resources.top).toBeGreaterThanOrEqual(layout.page.bottom);
+        expect(Math.abs(layout.resources.left - layout.page.left)).toBeLessThan(1);
+        expect(Math.abs(layout.resources.right - layout.highlight.right)).toBeLessThan(1);
         expect(layout.primaryFit).toBe('contain');
         expect(layout.titleText.right).toBeLessThanOrEqual(layout.highlight.right + 1);
         expect(layout.titleText.height).toBeLessThanOrEqual(layout.titleLineHeight * 3 + 1);
-        expect(layout.page.width).toBeCloseTo(360, 0);
+        expect(layout.page.width).toBeGreaterThanOrEqual(390);
+        expect(layout.page.width).toBeLessThanOrEqual(421);
         expect(layout.highlight.width).toBeGreaterThan(400);
         expect(layout.highlight.width).toBeLessThanOrEqual(551);
         expect(layout.primary.height).toBeGreaterThanOrEqual(190);
         for (const item of layout.resourceItems) {
           expect(item.right).toBeLessThanOrEqual(layout.resources.right + 1);
-          expect(Math.abs((item.top + item.bottom) / 2 - (layout.resources.top + layout.resources.bottom) / 2)).toBeLessThan(1);
+          expect(Math.abs((item.top + item.bottom) / 2 - (layout.resourceItems[0].top + layout.resourceItems[0].bottom) / 2)).toBeLessThan(1);
         }
         expect(layout.title.bottom).toBeLessThan(layout.tldr.top);
         expect(layout.primary.bottom).toBeLessThan(layout.supporting.top);
