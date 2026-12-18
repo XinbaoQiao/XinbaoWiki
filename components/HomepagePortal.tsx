@@ -37,56 +37,6 @@ type Props = {
   updatesAsOf: string;
 };
 
-const academicIntro = {
-  en: {
-    role: 'PhD student in Information Engineering',
-    university: 'The Chinese University of Hong Kong',
-    summary: 'Xinbao Qiao studies how data shapes what AI systems learn and what they can reliably infer, especially when data and computation are distributed across networks.',
-    links: [
-      { title: 'Research', slug: 'Research' },
-      { title: 'Publications', slug: 'Publications' },
-      { title: 'CV', slug: 'CV' },
-      { title: 'About', slug: 'Xinbao_Qiao' }
-    ],
-    navigation: 'Academic pages',
-    latest: 'Recent research',
-    all: 'All publications',
-    publications: 'Publications',
-    affiliation: 'The_Chinese_University_of_Hong_Kong',
-    accepted: 'ICLR 2027 · Accepted'
-  },
-  zh: {
-    role: '信息工程博士生',
-    university: '香港中文大学',
-    summary: '乔鑫宝研究数据如何影响 AI 系统的学习与推理，尤其关注数据与计算分布在不同节点时，如何让学习与推理更可靠。',
-    links: [
-      { title: '研究', slug: 'Research_zh' },
-      { title: '论文', slug: 'Publications_zh' },
-      { title: '简历', slug: 'CV_zh' },
-      { title: '个人简介', slug: 'Qiao_Xinbao_zh' }
-    ],
-    navigation: '学术页面',
-    latest: '近期研究',
-    all: '全部论文',
-    publications: 'Publications_zh',
-    affiliation: 'The_Chinese_University_of_Hong_Kong_zh',
-    accepted: 'ICLR 2027 · 已录用'
-  }
-} satisfies Record<SearchLanguage, object>;
-
-const featuredResearch = [
-  {
-    slug: 'Decentralized_Free_Support_Wasserstein_Barycenter',
-    title: 'Decentralized Free-Support Wasserstein Barycenter',
-    topic: { en: 'Distributed optimization', zh: '分布式优化' }
-  },
-  {
-    slug: 'EviCon',
-    title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems',
-    topic: { en: 'LLM reliability', zh: '大语言模型可靠性' }
-  }
-] as const;
-
 const browseLabels: LocalizedText = {
   en: 'Browse Xinbaopedia',
   zh: '浏览 Xinbaopedia'
@@ -948,9 +898,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
     </>
   );
 
-  const intro = academicIntro[language];
-  const wikiHref = (slug: string) => withBasePath('/wiki/' + slug + '/');
-
   return (
     <article ref={portalRef} className={portalClassName} data-page-slug="Xinbao_Qiao">
       <section className="wiki-portal-hero" aria-labelledby="portal-title">
@@ -986,18 +933,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             </div>
           </div>
         </div>
-        <div className="wiki-portal-academic-intro" lang={language}>
-          <p className="wiki-portal-academic-role">
-            <span>{intro.role}</span>
-            <WikiLink href={wikiHref(intro.affiliation)}>{intro.university}</WikiLink>
-          </p>
-          <p className="wiki-portal-academic-summary">{intro.summary}</p>
-          <nav aria-label={intro.navigation} className="wiki-portal-academic-nav">
-            {intro.links.map(({ title, slug }) => (
-              <WikiLink key={slug} href={wikiHref(slug)}>{title}</WikiLink>
-            ))}
-          </nav>
-        </div>
         <div className="wiki-portal-search">
           <WikiSearch
             language={language}
@@ -1006,31 +941,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             variant="portal"
           />
         </div>
-      </section>
-
-      <section aria-labelledby="portal-featured-title" className="wiki-portal-featured" lang={language}>
-        <div className="wiki-portal-featured-heading">
-          <h2 id="portal-featured-title">{intro.latest}</h2>
-          <WikiLink href={wikiHref(intro.publications)}>
-            {intro.all}<span aria-hidden="true"> →</span>
-          </WikiLink>
-        </div>
-        <ul className="wiki-portal-featured-list">
-          {featuredResearch.map(({ slug, title, topic }) => {
-            const languageSlug = language === 'zh' ? slug + '_zh' : slug;
-            return (
-              <li key={slug}>
-                <p className="wiki-portal-featured-meta">
-                  <span>{topic[language]}</span>
-                  <span>{intro.accepted}</span>
-                </p>
-                <WikiLink href={wikiHref(languageSlug)} titleMorphSlug={languageSlug} titleMorphDestTitle={title}>
-                  <span lang="en">{title}</span>
-                </WikiLink>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
       <div className="wiki-portal-disclosures">
