@@ -9,18 +9,18 @@ tags:
   - 研究专题
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:fa2e7a8d55bd3659e24743dd504ece0cbc3f35eb8d05b5191aa5f092650635d6'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T03:54:15.035Z'
+content_hash: 'sha256:fee4e801444864b556cd6e6e7db5cbf8422ce3cfe2eebe0703dec73c7fd312c9'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-04-21'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:
@@ -50,10 +50,9 @@ AI 与网络研究关注学习过程如何被数据分布、通信成本、边�
 | 论文 | 会议/状态 |
 | --- | --- |
 | [样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) | ICML 2026，2026年7月6日至11日，首尔。 |
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) | ICLR 2027（已录用） |
 
-## 在审稿件
-
-在审稿件 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 将这一方向具体化为自由支撑重心计算：通过学习支撑点位置，让共享参考适应分布几何，同时区分重心质量与网络一致性的通信需求。
+获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
 
 ## 与乔鑫宝工作的关系
 

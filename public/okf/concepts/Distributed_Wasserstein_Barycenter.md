@@ -9,10 +9,10 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-07T07:07:23.871Z'
-content_hash: 'sha256:0cc32576ea6ab9dbb41a5cd044aec451883b92305a47942726591118ead54bdb'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-18T03:54:15.057Z'
+content_hash: 'sha256:59b391692f6fe9392a644ca779b083365931cca81c7409aee53d5e434de0cd1d'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 language: en
 aliases:
   - Distributed Wasserstein barycenters
@@ -23,8 +23,8 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-10-07T07:07:51.129Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:
@@ -58,7 +58,7 @@ Qiao's ICML 2026 work on [sample-selection bias and model collapse](./When_Sampl
 
 This connects to [AI and networks](./AI_and_Networks.md) because the computational object is shaped by the communication pattern. It connects to [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md) because recursive generation needs distributional checks. It also connects to [Data Centric ML](./Data_Centric_Machine_Learning.md) because the barycenter can become a tool for deciding which data or samples matter across parties.
 
-The under-review manuscript [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) develops this direction through free-support barycenter computation: learning support locations lets the shared reference adapt to distributional geometry, while separating the communication needed for barycenter quality from that needed for network agreement.
+[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ## See also
 

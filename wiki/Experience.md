@@ -8,10 +8,10 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-12T04:54:44.305Z'
-content_hash: 'sha256:3c8add78a2c445ccee5511e7b47f1274323a88c96017d320dd7319a9760e27c8'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-01-10'
+modified: '2026-12-18T03:54:15.073Z'
+content_hash: 'sha256:dfe0ac1d4fa3b475695b18a30f5c039eeb74b213153a9d78a4d675c706b32e70'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 name: Experience
 summary: Research experience and affiliations.
 occupation: Research experience
@@ -24,7 +24,7 @@ occupation: Research experience
 
 **PhD student**, 2026-08-01-present. Advisor: [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]], [[The_Chinese_University_of_Hong_Kong]].
 
-Qiao's current doctoral work is centered on [[Data_Centric_Machine_Learning|data-centric ML]] and [[AI_and_Networks|AI and networks]], including AI for Networks and Networks for AI. The research asks how learning systems should operate when data, computation, and evaluation signals are distributed across clients, institutions, or networked infrastructure. [[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenter]] computation remains one related method for constructing shared distributional references without assuming that all raw data can be pooled.
+Qiao's doctoral work focuses on [[Data_Centric_Machine_Learning|data-centric machine learning]] and [[AI_and_Networks|AI and networks]]. He studies how to design learning systems when data, computation, and evaluation signals are spread across devices or institutions. For example, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] provide a shared distributional reference without pooling raw data.
 
 Related research: [[AI_and_Networks]], [[Distributed_Learning]], [[Wasserstein_Geometry]], [[Distributed_Wasserstein_Barycenter]], and [[Collaborative_Evaluation]].
 
@@ -32,7 +32,7 @@ Related research: [[AI_and_Networks]], [[Distributed_Learning]], [[Wasserstein_G
 
 **M.Eng. / master's research student**, 2023-03 to 2025-12. Advisor: [[Meng_Zhang|Meng Zhang]], [[Zhejiang_University]].
 
-This line of work developed theoretically grounded approaches for data influence attribution, machine unlearning, and data-centric trade-offs in trustworthy AI. It also included cloud-edge collaborative human-space healthcare, where multimodal video, audio, and sensor signals were considered for real-time monitoring.
+His master’s research developed methods for attributing the influence of data, updating models through unlearning, and assessing trade-offs in trustworthy AI. He also explored using video, audio, and sensor signals for real-time healthcare monitoring in systems that combine cloud and edge computing.
 
 Related research: [[Machine_Unlearning]], [[Influence_Functions]], [[Certified_Data_Removal]], [[Trustworthy_AI]], and [[Data_Centric_Machine_Learning|Data Centric ML]].
 
@@ -40,6 +40,6 @@ Related research: [[Machine_Unlearning]], [[Influence_Functions]], [[Certified_D
 
 **Full-time research intern**, 2025-06 to 2025-12. Advisor: Pang Yan, James, [[NUSRI_CQ]].
 
-This research line studies trustworthy model behavior and synthetic-data evaluation, including distributed Wasserstein methods for low-resource synthetic-data evaluation when real data are limited or fragmented. The period also includes the NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]], which compares illusory pattern perception in LLMs and humans across three psychological tasks.
+During the internship, Qiao studied trustworthy model behavior and synthetic-data evaluation, including distributed Wasserstein methods for judging generated data when real data are scarce or fragmented. Related work includes the NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]], which compares illusory pattern perception in LLMs and humans across three psychological tasks.
 
 Related research: [[LLM_Reliability]], [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models]], [[Synthetic_Data_and_Model_Collapse|Synthetic Data]], and [[Wasserstein_Geometry]].

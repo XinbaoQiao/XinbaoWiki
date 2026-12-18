@@ -32,6 +32,8 @@ test('collapsed narrow viewport enters intro after a short wheel (touch threshol
   await page.goto('/', {waitUntil: 'networkidle'});
   await collapseHomepage(page);
   await expect(page.locator('.wiki-home-scroll-intro')).toHaveAttribute('data-touch-ui', '1');
+  // The academic landing page can scroll; the intro gesture starts at its bottom.
+  await page.evaluate(() => window.scrollTo(0, document.scrollingElement.scrollHeight));
 
   const nav = page.waitForURL(/\/wiki\/Xinbao_Qiao\/?$/, {timeout: 5000});
   await page.mouse.wheel(0, 100);
@@ -86,6 +88,8 @@ async function prepareCollapsedMobile(page) {
   await page.goto('/', {waitUntil: 'networkidle'});
   await collapseHomepage(page);
   await expect(page.locator('.wiki-home-scroll-intro')).toHaveAttribute('data-touch-ui', '1');
+  // The academic landing page can scroll; the intro gesture starts at its bottom.
+  await page.evaluate(() => window.scrollTo(0, document.scrollingElement.scrollHeight));
 }
 
 async function hintSwipeOrigin(page) {

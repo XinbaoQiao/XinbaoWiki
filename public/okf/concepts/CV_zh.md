@@ -8,18 +8,18 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-11-30T17:26:41.755Z'
-content_hash: 'sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe'
-reviewed_at: '2026-11-30T17:28:05.000Z'
-review_due: '2027-02-28'
+modified: '2026-12-18T03:54:15.044Z'
+content_hash: 'sha256:3f33a4ab06c765bb52316c4bef87dc37a7e48fea29d0ac8c14f7fae3b4ad4fa3'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-11-30T17:28:05.000Z'
-  reviewDue: '2027-02-28'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:
@@ -32,12 +32,14 @@ source_ids:
   - src-19cdc04d387acf77
   - src-19ed8d8ac2a744f7
   - src-3234eea5652932e1
+  - src-3c6b6ab4b4a87fc0
   - src-4144e3776ac496d0
   - src-53e1199f272a4df4
   - src-65d81b8aca549860
   - src-688381b8e9d8ad65
   - src-716564daa4b6397f
   - src-94b169d5c233e588
+  - src-9add4ecb1d909f27
   - src-9b2be44d3f13005a
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
@@ -51,7 +53,7 @@ source_path: wiki/CV_zh.md
 ---
 乔鑫宝的学术简历摘要，亦可下载 PDF [résumé](/files/XinbaoQiao_CV.pdf)。
 
-相关 wiki 页面：[浙江大学](./Zhejiang_University_zh.md)、[新加坡国立大学重庆研究院（NUSRI-CQ）](./NUSRI_CQ_zh.md)、[论文](./Publications_zh.md)，以及 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)。
+相关 wiki 页面：[浙江大学](./Zhejiang_University_zh.md)、[新加坡国立大学重庆研究院（NUSRI-CQ）](./NUSRI_CQ_zh.md)、[论文](./Publications_zh.md)，以及 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)、[EviCon](./EviCon_zh.md)。
 
 ## 联系方式
 
@@ -127,7 +129,13 @@ source_path: wiki/CV_zh.md
   **乔鑫宝**、闫文静†、张颖珺。\
   在通信约束下，将联邦学习表述为最优传输，并构建 barycentric multi-prototype classification。\
   在审。
-- **Paper #7: Decentralized Free-Support Wasserstein Barycenter**。\
-  **乔鑫宝**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。\
-  通过邻居 gossip 学习可移动的 barycenter supports，将几何质量与网络一致性分离。\
-  在审。
+- **Paper #7: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
+  **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
+  通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。\
+  ICLR 2027。\
+  链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)。
+- **Paper #8: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
+  Xin Liu, Hao Zheng, Peihua Mai, **乔鑫宝**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren。\
+  研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。\
+  ICLR 2027。\
+  链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。

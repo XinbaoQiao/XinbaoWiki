@@ -1,19 +1,19 @@
 ---
 type: Publication list
 title: Publications
-description: Publication list for Qiao Xinbao.
+description: 'Xinbao Qiao’s papers, with publication details and links to papers and code.'
 tags:
   - en
   - publication
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-10-12T14:14:29.825Z'
-content_hash: 'sha256:99520150227b3298058d99c5d4cd9ab408be1f6c04f1f958a018b4483532bddd'
-reviewed_at: '2026-10-12T14:15:25.457Z'
-review_due: '2027-01-10'
+modified: '2026-12-18T03:56:55.244Z'
+content_hash: 'sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836'
+reviewed_at: '2026-12-18T03:56:55.415Z'
+review_due: '2027-03-18'
 name: Publications
-summary: Publication list for Qiao Xinbao.
+summary: 'Xinbao Qiao’s papers, with publication details and links to papers and code.'
 occupation: Publication list
 show_summary: false
 ---
@@ -21,20 +21,15 @@ show_summary: false
 
 | Publication | Venue |
 |---|---|
-| **[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**.<br />Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou, Yan Pang.<br />*Compares LLM and human illusory pattern perception across three psychological tasks, with SAE analysis of associated internal features.*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026),<br />6-12 December 2026,<br />Sydney, Australia (main site). |
-| **[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**.<br />**Xinbao Qiao**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.<br />*Low-resource verification regimes can turn local sample selection into persistent tail pruning.*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026),<br />6-11 July 2026,<br />Seoul, South Korea. |
-| **[[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**.<br />**Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang.<br />*Soft-weighted corrective unlearning for non-binary fairness and robustness interventions.*<br />[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7) · [arXiv](https://arxiv.org/abs/2505.18783) · [Publisher](https://ojs.aaai.org/index.php/AAAI/article/view/39681) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/),<br />20-27 January 2026,<br />Singapore. |
-| **[[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**.<br />**Xinbao Qiao**, Meng Zhang, Ming Tang, Ermin Wei.<br />*Certified unlearning without explicit Hessian inversion; efficient removal through recollected statistics.*<br />[OpenReview](https://openreview.net/forum?id=C3TrHWanh5) · [arXiv](https://arxiv.org/abs/2404.01712) · [Code](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning) | [ICLR 2025](https://iclr.cc/Conferences/2025),<br />24-28 April 2025,<br />Singapore. |
-| **[[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**.<br />Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang.<br />*Exact and efficient random-forest unlearning in dynamic environments.*<br />[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e) · [arXiv](https://arxiv.org/abs/2410.01588) · [Code](https://github.com/shurongwang/DynFrs) | [ICLR 2025](https://iclr.cc/Conferences/2025),<br />24-28 April 2025,<br />Singapore. |
+| **[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**<br />**Xinbao Qiao**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.<br />*Learns the locations of barycenter support points through exchanges between neighboring nodes, without pooling their local distributions.*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) | [ICLR 2027](https://iclr.cc/Conferences/2027),<br /> 26-30 April 2027,<br /> California, USA. |
+| **[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**<br />Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.<br />*Tests when a language model benefits from a peer’s answer and when faulty evidence leads it to abandon a correct answer.*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027),<br /> 26-30 April 2027,<br /> California, USA. |
+| **[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**<br />Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou, Yan Pang.<br />*Compares LLM and human illusory pattern perception across three psychological tasks, with SAE analysis of associated internal features.*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026),<br /> 6-12 December 2026,<br /> Sydney, Australia (main site). |
+| **[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**<br />**Xinbao Qiao**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.<br />*Low-resource verification regimes can turn local sample selection into persistent tail pruning.*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026),<br /> 6-11 July 2026,<br /> Seoul, South Korea. |
+| **[[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**<br />**Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang.<br />*Soft-weighted corrective unlearning for non-binary fairness and robustness interventions.*<br />[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7) · [arXiv](https://arxiv.org/abs/2505.18783) · [Publisher](https://ojs.aaai.org/index.php/AAAI/article/view/39681) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/),<br /> 20-27 January 2026,<br /> Singapore. |
+| **[[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**<br />**Xinbao Qiao**, Meng Zhang, Ming Tang, Ermin Wei.<br />*Certified unlearning without explicit Hessian inversion; efficient removal through recollected statistics.*<br />[OpenReview](https://openreview.net/forum?id=C3TrHWanh5) · [arXiv](https://arxiv.org/abs/2404.01712) · [Code](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning) | [ICLR 2025](https://iclr.cc/Conferences/2025),<br /> 24-28 April 2025,<br /> Singapore. |
+| **[[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**<br />Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang.<br />*Exact and efficient random-forest unlearning in dynamic environments.*<br />[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e) · [arXiv](https://arxiv.org/abs/2410.01588) · [Code](https://github.com/shurongwang/DynFrs) | [ICLR 2025](https://iclr.cc/Conferences/2025),<br /> 24-28 April 2025,<br /> Singapore. |
 
 \* Co-first authors.
-
-## Manuscripts under review
-
-- **[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**.\
-  **Xinbao Qiao**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.\
-  Under review.\
-  *Movable supports build geometry-aware shared barycenters under network communication constraints.*
 
 ## Topic index
 

@@ -8,16 +8,20 @@ tags:
   - log
   - 维护日志
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-09-26T03:14:39.292Z'
-content_hash: 'sha256:1c42f2eb5cfaf81674c3ebbff17f5e39532d2106129ea185dee8752bb1d1b7e0'
-reviewed_at: '2026-09-26T03:15:12.636Z'
-review_due: '2027-09-26'
+modified: '2026-12-18T03:54:15.083Z'
+content_hash: 'sha256:aa47e146cc36482a2c2f27894f452c4379814bbae711e229670fc15f06840554'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-12-18'
 name: 日志
 language: zh
 summary: Wiki 的追加式维护日志。
 occupation: 维护日志
 translation_of: log
 ---
+## 2026-12-18
+
+- 在中英文站点同步 [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] 与 [[EviCon|EviCon]] 获 ICLR 2027 录用的信息，更新论文列表、简历、相关研究专题和首页，并保留 Wiki 目录与往期动态。
+
 ## 2026-09-26
 
 - 更新中英文人物主页、简历、论文索引、研究概览及相关页面，记录[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]获 NeurIPS 2026 录用；同步可下载 CV 与站点导航。

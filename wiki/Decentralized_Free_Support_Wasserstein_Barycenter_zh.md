@@ -1,22 +1,23 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 在审稿件，研究可移动支撑点如何在去中心化通信约束下构建共享几何参考。
+description: ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
 tags:
   - zh
   - publication
   - paper
-  - under-review
+  - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-10-13T11:36:03.385Z'
-content_hash: 'sha256:5080e7384b659bb4021914df5601284920f20e5b614b5ced0f611a0e4b239a3b'
-reviewed_at: '2026-11-17T11:34:28.142Z'
-review_due: '2026-12-17'
+modified: '2026-12-18T03:55:01.692Z'
+content_hash: 'sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c'
+reviewed_at: '2026-12-18T03:55:01.885Z'
+review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
-summary: 在审稿件，研究可移动支撑点如何在去中心化通信约束下构建共享几何参考。
-occupation: 在审稿件
+summary: ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
+occupation: 会议论文
+dates: 2027年4月26日至30日
 authors:
   - Xinbao Qiao
   - Bokai Hou
@@ -24,12 +25,19 @@ authors:
   - Wenqian Li
   - Wenjing Yan
   - Ying-Jun Angela Zhang
-year: 2026
-status: 在审（under review）
-publication_type: 在审稿件
+venue: ICLR 2027
+location: 美国加利福尼亚州
+year: 2027
+status: ICLR 2027 已录用
+publication_type: 会议论文
+links:
+  - label: ICLR 2027
+    url: 'https://iclr.cc/Conferences/2027'
+  - label: OpenReview
+    url: 'https://openreview.net/forum?id=F6JfzMBdJT'
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
-**Decentralized Free-Support Wasserstein Barycenter** 是 **[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静 和 张颖珺 的稿件，目前**在审（under review）**。论文研究网络中的多个参与方如何构建共享分布参考，并让这一参考适应各方本地数据的几何结构。[^manuscript]
+**Decentralized Free-Support Wasserstein Barycenter** 是 **[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合作完成的论文，已获 **ICLR 2027** 录用。论文研究网络中的多个参与方如何构建共享分布参考，并让这一参考适应各方本地数据的几何结构。[^manuscript]
 
 ## 概览
 
@@ -54,8 +62,8 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 该工作连接 [[AI_and_Networks|AI 与网络]]、[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]、[[Wasserstein_Geometry|Wasserstein 几何]]与[[Data_Centric_Machine_Learning|数据中心 ML]]。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
 
-## 审稿状态
+## 发表信息
 
-该稿件目前在审（under review）。
+已获国际学习表征会议（ICLR 2027）录用。[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)。
 
 [^manuscript]: 作者提供的稿件，包括摘要、引言、方法、理论、实验与结论；论文元数据由作者于 2026 年 10 月 7 日提供。

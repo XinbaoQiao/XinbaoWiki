@@ -8,10 +8,10 @@ tags:
   - navigation
   - wiki-index
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-10-06T16:11:19.340Z'
-content_hash: 'sha256:61f707f2bc084e6e3e9c92df691f017bde347d81c4eb56bbe969517b52eb26dc'
-reviewed_at: '2026-10-06T16:12:11.433874+00:00'
-review_due: '2027-10-06'
+modified: '2026-12-18T03:54:15.078Z'
+content_hash: 'sha256:c8925081d3ed78171c54a561441c6581cc0f8a72c06568d926d6b6d0b71713ab'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-12-18'
 name: Index
 summary: Navigation index for public Xinbaopedia pages.
 occupation: Wiki index
@@ -51,7 +51,8 @@ occupation: Wiki index
 
 ## Publications
 
-- [[Decentralized_Free_Support_Wasserstein_Barycenter]] — Under review.
+- [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] — ICLR 2027.
+- [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] — ICLR 2027.
 - [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models]]
 - [[When_Sample_Selection_Bias_Precipitates_Model_Collapse]]
 - [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]

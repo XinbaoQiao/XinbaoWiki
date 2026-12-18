@@ -2,8 +2,8 @@
 type: Research topic
 title: AI and Networks
 description: >-
-  Primary research topic for Qiao Xinbao, covering AI systems under networked
-  data and communication constraints.
+  Xinbao Qiao’s research on AI for networks and learning under communication and
+  data-access constraints.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - research-topic
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:c28a605b314c06a338435a613fa53f7e7d497bd6d9229acc468b1dfeb16d5e99'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-04-21'
+modified: '2026-12-18T03:54:15.037Z'
+content_hash: 'sha256:f6d551571e36c88a809852647d8efb5d14a6902d1c779bb1bc0b7722dd753366'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 name: AI and Networks
 summary: >-
-  Primary research topic for Qiao Xinbao, covering AI systems under networked
-  data and communication constraints.
+  Xinbao Qiao’s research on AI for networks and learning under communication and
+  data-access constraints.
 occupation: Research topic
 image: /topics/ai-and-networks.webp
 image_caption: AI and networks topic diagram
@@ -27,7 +27,7 @@ image_caption: AI and networks topic diagram
 
 ## Introduction
 
-AI and networks research examines how learning is shaped by where data live, how information moves, and which parties can evaluate a model. The topic therefore includes AI-assisted networked systems, network support for AI systems, decentralized learning, distributed computing, data pruning, collaborative evaluation, and synthetic-data verification under low-resource or siloed access.
+Where are the data stored, what can parties exchange, and who can evaluate the model? These questions shape decentralized learning, distributed computing, data pruning, collaborative evaluation, and synthetic-data verification when data are scarce or held in separate silos. The field also studies how AI can improve networks and how networks can support AI.
 
 ## Research context
 
@@ -35,17 +35,16 @@ Qiao's background in communication engineering connects with his later work on [
 
 ## Current doctoral focus
 
-In the CUHK doctoral stage, Qiao's recent work within this topic centers on [[Data_Centric_Machine_Learning|data-centric ML]], AI for Networks, and Networks for AI. The emphasis is on learning systems whose data and evaluation evidence are shaped by communication, network infrastructure, and decentralized access, rather than on centralized statistical objectives alone.
+At CUHK, Qiao brings [[Data_Centric_Machine_Learning|data-centric machine learning]] to these networking questions. His work considers how communication, network design, and decentralized access shape both the data a model can use and the evidence available to evaluate it.
 
 ## Publications
 
 | Paper | Venue/status |
 | --- | --- |
 | [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | ICML 2026, 6-11 July 2026, Seoul. |
+| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | ICLR 2027 (accepted). |
 
-## Manuscripts under review
-
-The under-review manuscript [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] develops this direction through free-support barycenter computation: learning support locations lets the shared reference adapt to distributional geometry, while separating the communication needed for barycenter quality from that needed for network agreement.
+[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ## Connection to Qiao's work
 

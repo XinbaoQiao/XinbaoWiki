@@ -102,6 +102,23 @@ export const patches = [
   // ---- Owner-specific UI copy comes from lib/site-config.ts (template override) ----
   ['lib/site-wallpaper-shared.ts', "['xinbao', 'site-wallpaper', 'v1']", "['site', 'wallpaper', 'v1']"],
   ['components/HomepagePortal.tsx', "import { WikiLink } from '@/components/WikiLink';\n", "import { WikiLink } from '@/components/WikiLink';\nimport { siteConfig } from '@/lib/site-config';\n"],
+  // Keep the academic landing components while replacing owner-specific facts and links.
+  ['components/HomepagePortal.tsx', /const academicIntro = \{[\s\S]*?const browseLabels:/, () => [
+    'const academicIntro = {',
+    "  en: { role: 'Researcher', university: 'Example University', summary: 'Explore current research, publications, and the connected academic wiki.',",
+    "    links: [{ title: 'Research', slug: 'Research' }, { title: 'Publications', slug: 'Publications' }, { title: 'CV', slug: 'CV' }, { title: 'About', slug: 'Your_Name' }],",
+    "    navigation: 'Academic pages', latest: 'Recent research', all: 'All publications', publications: 'Publications', affiliation: 'Example_University', accepted: 'Example Conference 2026' },",
+    "  zh: { role: '研究者', university: '示例大学', summary: '从这里浏览近期研究、论文和学术 Wiki。',",
+    "    links: [{ title: '研究', slug: 'Research_zh' }, { title: '论文', slug: 'Publications_zh' }, { title: '简历', slug: 'CV_zh' }, { title: '个人简介', slug: 'Your_Name_zh' }],",
+    "    navigation: '学术页面', latest: '近期研究', all: '全部论文', publications: 'Publications_zh', affiliation: 'Example_University_zh', accepted: '示例会议 2026' }",
+    '} satisfies Record<SearchLanguage, object>;',
+    "const featuredResearch = [{ slug: 'Example_Paper', title: 'An Example Paper Title for Your Template', topic: { en: 'Example research', zh: '示例研究' } }] as const;",
+    '',
+    'const browseLabels:'
+  ].join('\n')],
+  ['app/page.tsx', "import { pathWithBasePath } from '@/lib/wiki';\n", "import { pathWithBasePath } from '@/lib/wiki';\nimport { siteConfig } from '@/lib/site-config';\n"],
+  ['app/page.tsx', /^const title = .*;$/m, () => 'const title = siteConfig.ownerName.en + " | MyWiki";'],
+  ['app/page.tsx', /^const description = .*;$/m, 'const description = siteConfig.description;'],
   // Text wordmark tinted by the palette accent replaces the per-palette PNG wordmarks.
   ['components/HomepagePortal.tsx', /\n *<span\n *aria-hidden="true"\n *className="wiki-portal-name-logos"[\s\S]*?\n *<\/span>\n( *)<span className="wiki-portal-name-text">Your Name<\/span>/, '\n$1<span className="wiki-portal-name-text">{siteConfig.ownerName[language]}</span>'],
   ['app/globals.css', /\.wiki-portal-name-logos,[\s\S]*?html\[data-site-palette="text"\] \.wiki-portal-name-text \{[\s\S]*?\}\n\}/, `.wiki-portal-name-logos,

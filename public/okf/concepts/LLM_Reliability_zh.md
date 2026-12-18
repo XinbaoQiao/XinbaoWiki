@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - llm
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-12T04:54:44.413Z'
-content_hash: 'sha256:25a31123dec32422a6be825fa5e34b89c7a523d1a917885ee73716ba4557fa3a'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-18T03:54:15.082Z'
+content_hash: 'sha256:8dddbbc7d7f25a1b39c24bfdb155bad7f2ac8d53c90dea487dbecd9ed1d52ef3'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-10-12T04:55:39.589Z'
-  reviewDue: '2027-04-10'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:
@@ -43,6 +43,8 @@ source_path: wiki/LLM_Reliability_zh.md
 ## 与乔鑫宝工作的关系
 
 乔鑫宝的[NeurIPS 2026 论文](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)比较大语言模型与人类从随机、无关或不足的证据中作出无依据关系推断的倾向。这项工作与其更广泛的研究关注相连：当证据有限、分散、由模型生成或可能具有误导性时，AI 系统能否基于充分证据作出结论。
+
+获 ICLR 2027 录用的 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md) 研究其他智能体提供的证据何时能帮助语言模型作出正确判断，何时反而会误导它们。
 
 ## 参见
 

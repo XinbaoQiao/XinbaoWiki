@@ -53,31 +53,34 @@ function texArgs(text) {
   return entries;
 }
 const tex=texArgs(read('CV.tex').split('\\cvsection{Selected Publications}')[1]);
-const plainTitle=title=>title.replace(/\\red\{([^}]+)\}/g,'$1');
+const plainTitle=title=>title.replace(/\\red\{([^}]+)\}/g,'$1').replace(/\\newline\s+/g,' ');
 for(const suffix of ['', '_zh']) {
   const cv=read(`wiki/CV${suffix}.md`); const index=read(`wiki/Publications${suffix}.md`);
   const rows=index.split('\n').filter(line=>line.startsWith('| **[['));
-  assert.equal(rows.length,5,'All five published papers have a resource audit');
+  assert.equal(rows.length,7,'All seven accepted papers have a resource audit');
   for(const row of rows) {
     const slug=row.match(/^\| \*\*\[\[([^|\]]+)/)[1];
     const data=matter(read(`wiki/${slug}${suffix}.md`)).data;
     const metadata=selected(data.links || []);const expected=metadata.map(link=>link.url).sort();
-    assert.equal(expected.length,3,`${slug}: three available public resource types must be present`);
-    assert.equal(new Set(metadata.map(kind)).size,3,`${slug}: no duplicate resource types`);
-    assert.deepEqual(urls(row.split(' | ')[0]).sort(),expected,`${slug}: publication list follows resource selection and precedence`);
-    const englishTitle=matter(read(`wiki/${slug}.md`)).data.title;
-    const start=cv.indexOf(englishTitle);assert.ok(start>=0,`${slug}: numbered CV title exists`);
-    const end=cv.indexOf('\n- **Paper #',start);
-    assert.deepEqual(urls(cv.slice(start,end<0?cv.length:end)).sort(),expected,`${slug}: bilingual CV matches paper resources`);
-    const entry=tex.find(args=>plainTitle(args[0])===englishTitle);assert.ok(entry,`${slug}: PDF source entry exists`);
-    assert.deepEqual(urls(entry[3]).sort(),expected,`${slug}: PDF icon targets agree with canonical resources`);
+    const requiredTypes=['EviCon','Decentralized_Free_Support_Wasserstein_Barycenter'].includes(slug) ? 1 : 3;
+    assert.equal(expected.length,requiredTypes,slug + ': all available verified public resource types must be present');
+    if(requiredTypes===1) assert.deepEqual(metadata.map(kind),['OpenReview'],slug + ': only the verified paper forum is advertised');
+    assert.equal(new Set(metadata.map(kind)).size,requiredTypes,slug + ': no duplicate resource types');
+    assert.deepEqual(urls(row.split(' | ')[0]).sort(),expected,slug + ': publication list follows resource selection and precedence');
+    const englishTitle=matter(read('wiki/'+slug+'.md')).data.title;
+    const cvPapers=cv.split('\n- **Paper #').slice(1);
+    const cvPaper=cvPapers.find(paper=>paper.split('\n')[0].includes(englishTitle));
+    assert.ok(cvPaper,slug + ': numbered CV title exists');
+    assert.deepEqual(urls(cvPaper).sort(),expected,slug + ': bilingual CV matches paper resources');
+    const entry=tex.find(args=>plainTitle(args[0])===englishTitle);assert.ok(entry,slug + ': PDF source entry exists');
+    assert.deepEqual(urls(entry[3]).sort(),expected,slug + ': PDF icon targets agree with canonical resources');
     const pair=matter(read(`wiki/${slug}${suffix?'':'_zh'}.md`)).data;
     assert.deepEqual(selected(pair.links).map(link=>link.url).sort(),expected,`${slug}: bilingual detail metadata agrees`);
     assert.ok(!expected.some(url=>new URL(url).searchParams.has('referrer')),`${slug}: omit tracking parameters`);
   }
 }
 for(const entry of tex.filter(args=>args[4]==='Under review.')) assert.equal(urls(entry[3]).length,0,'Do not expose private code or invent unverified manuscript resources');
-assert.equal(tex.filter(args=>args[4]==='Under review.').length,2);
+assert.equal(tex.filter(args=>args[4]==='Under review.').length,1);
 assert.ok(read('wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md').includes('https://arxiv.org/pdf/2610.07791'),'Paper detail retains the supplementary PDF');
 assert.ok(!read('wiki/Soft_Weighted_Machine_Unlearning.md').includes('NusIoraPrivacy/illusory'),'Illusory code cannot be assigned to Beyond Binary');
-console.log('Publication resources: five bilingual published papers have three distinct consistent icon targets; two manuscripts have no verified public targets. OpenReview precedence and private/duplicate exclusions passed.');
+console.log('Publication resources: five prior papers retain three icon targets, two new acceptances use verified forums, and the remaining manuscript has no verified public target. OpenReview precedence and private/duplicate exclusions passed.');

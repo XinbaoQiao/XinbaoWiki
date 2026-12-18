@@ -2699,6 +2699,8 @@ body:has(.wiki-portal) .wiki-toc-return {
    Prefer content-visibility + size collapse over display:none so the
    disclosures / search style+layout cache stays warm — restoring
    from name-only then paints Latest Updates + Site Activity bars immediately. */
+.wiki-portal-name-only .wiki-portal-academic-intro,
+.wiki-portal-name-only .wiki-portal-featured,
 .wiki-portal-name-only .wiki-portal-search,
 .wiki-portal-name-only .wiki-portal-disclosures {
   content-visibility: hidden;
@@ -3245,9 +3247,10 @@ body:has(.wiki-portal-name-only) .wiki-home-scroll-intro {
     gap: 8px;
   }
 
-  /* Still discoverable while scrolling toward the bottom — not fully invisible. */
+  /* Keep the bottom cue off the content while the visitor reads or scrolls. */
   .wiki-home-scroll-intro.is-awaiting-bottom {
-    opacity: 0.42;
+    opacity: 0;
+    visibility: hidden;
     transform: translate3d(-50%, 6px, 0);
     pointer-events: none;
   }
@@ -3721,6 +3724,157 @@ html[data-site-palette="text"] .wiki-portal-name-text {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Academic landing page: a compact reading column framed by the original wiki search and tabs. */
+.wiki-portal-academic-intro {
+  margin: 0 auto;
+  color: var(--wiki-text);
+}
+
+.wiki-portal .wiki-portal-academic-role {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.68rem;
+  margin: 0;
+  font-size: clamp(.875rem, 1.8vw, 1rem);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.wiki-portal-academic-role a {
+  color: var(--site-theme-action-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--wiki-border-light);
+  text-underline-offset: .2em;
+}
+
+.wiki-portal-academic-role a:hover {
+  text-decoration-color: currentColor;
+}
+
+.wiki-portal .wiki-portal-academic-summary {
+  max-width: 52ch;
+  margin: 9px auto 10px;
+  color: var(--wiki-text);
+  font-size: clamp(.875rem, 1.7vw, 1rem);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.wiki-portal-academic-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.2rem;
+}
+
+.wiki-portal-academic-nav a,
+.wiki-portal-featured-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--site-theme-action-ink);
+  font-size: .875rem;
+  font-weight: 650;
+  text-underline-offset: .22em;
+}
+
+.wiki-portal-academic-nav a:hover,
+.wiki-portal-featured-heading a:hover,
+.wiki-portal-featured-list li > a:hover {
+  text-decoration: underline;
+}
+
+.wiki-portal-academic-intro a:focus-visible,
+.wiki-portal-featured a:focus-visible {
+  outline: 2px solid var(--site-theme-action-ink);
+  outline-offset: 3px;
+}
+
+.wiki-portal-featured {
+  width: 100%;
+  max-width: 690px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.wiki-portal-featured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+
+.wiki-portal-featured-heading h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 650 clamp(1.15rem, 2vw, 1.4rem)/1.3 var(--font-sans);
+}
+
+.wiki-portal-featured-heading a {
+  gap: .3em;
+}
+
+.wiki-portal .wiki-portal-featured-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-portal-featured-list li {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 0 12px;
+  border-top: 1px solid var(--wiki-border-light);
+}
+
+.wiki-portal .wiki-portal-featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+  align-items: baseline;
+  margin: 0 0 4px;
+  color: var(--wiki-text-soft);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+.wiki-portal-featured-meta span:last-child {
+  color: var(--site-theme-action-ink);
+  font-weight: 650;
+}
+
+.wiki-portal-featured-list li > a {
+  color: var(--wiki-text);
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+
+@media (max-width: 600px) {
+  .wiki-portal-academic-role {
+    display: grid;
+  }
+
+  .wiki-portal-academic-nav {
+    gap: 0 .9rem;
+  }
+
+  .wiki-portal .wiki-portal-featured-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -6005,9 +6159,9 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   .wiki-search-portal input {
     grid-area: input;
     height: 48px;
-    padding-left: 14px;
+    padding-left: 11px;
     border-right: 0;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .wiki-search-portal .wiki-search-language-select,

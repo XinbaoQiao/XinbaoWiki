@@ -1,5 +1,9 @@
 # Xinbaopedia OKF Update Log
 
+## 2026-12-18
+
+- Recorded the ICLR 2027 acceptances of [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) and [EviCon](./EviCon.md) in both languages. Updated the publication list, CV, research topics, and homepage, with direct links to each paper. The wiki directory and earlier updates remain available.
+
 ## 2026-09-26
 
 - Updated the bilingual biography, CV, publication index, research map, and related pages to record the NeurIPS 2026 acceptance of [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md); refreshed the downloadable CV and site navigation.

@@ -8,18 +8,18 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-11-30T17:26:41.756Z'
-content_hash: 'sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898'
-reviewed_at: '2026-11-30T17:28:05.000Z'
-review_due: '2027-02-28'
+modified: '2026-12-18T03:54:15.047Z'
+content_hash: 'sha256:f070ec43e127cbd9a4a98fe28eeddc3fa70d9a239bf4a505fda2da291b65b050'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-11-30T17:28:05.000Z'
-  reviewDue: '2027-02-28'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:
@@ -32,12 +32,14 @@ source_ids:
   - src-19cdc04d387acf77
   - src-19ed8d8ac2a744f7
   - src-3234eea5652932e1
+  - src-3c6b6ab4b4a87fc0
   - src-4144e3776ac496d0
   - src-53e1199f272a4df4
   - src-65d81b8aca549860
   - src-688381b8e9d8ad65
   - src-716564daa4b6397f
   - src-94b169d5c233e588
+  - src-9add4ecb1d909f27
   - src-9b2be44d3f13005a
   - src-a0a9b7171dc028d2
   - src-a78d76c8d4e4ee84
@@ -51,7 +53,7 @@ source_path: wiki/CV.md
 ---
 Academic CV summary for Xinbao Qiao, with a downloadable PDF [résumé](/files/XinbaoQiao_CV.pdf).
 
-Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](./NUSRI_CQ.md), [publications](./Publications.md), and [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md).
+Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](./NUSRI_CQ.md), [publications](./Publications.md), [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), and [EviCon](./EviCon.md).
 
 ## Contact
 
@@ -65,17 +67,17 @@ Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](
 ## Education
 
 - **The Chinese University of Hong Kong** Ph.D., Information Engineering. Advisor: [Angela Yingjun Zhang](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/). Aug 2026∼present.
-  - **Research Areas** My research primarily studies lifecycle management of data in AI models, focusing on theoretical methods and practical problems that arise as data are acquired, used, and deleted. My recent work aims to improve the reliability, interpretability, and controllability of AI models in heterogeneous, computation-constrained, and communication-constrained environments.
+  - **Research Areas** I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.
 - **Zhejiang University** M.Eng. in Artificial Intelligence. Advised by [Meng Zhang](https://person.zju.edu.cn/mengzhang). Zhejiang. Sep 2022 ∼ Dec 2025.
 - **Shandong University** B.Eng. in Communication Engineering. Shandong. Sep 2018 ∼ Jul 2022.
 
 ## Research interests
 
-- My research primarily studies lifecycle management of data in AI models, focusing on theoretical methods and practical problems that arise as data are acquired, used, and deleted. My recent work aims to improve the reliability, interpretability, and controllability of AI models in heterogeneous, computation-constrained, and communication-constrained environments.
+- I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.
 
 ## Experience
 
-- **Doctoral Research @ The Chinese University of Hong Kong**, Hong Kong. Aug 2026 ∼ present. Investigates data lifecycle management in distributed AI across acquisition, use, deletion, and federated learning.
+- **Doctoral Research @ The Chinese University of Hong Kong**, Hong Kong. Aug 2026 ∼ present. Studies data acquisition, use, and removal in distributed AI, including federated learning.
   - Paper #6: Proposed optimal-transport federated learning with barycentric multi-prototype classification.
 - **Master's Research on Data-Centric ML Systems @ Zhejiang University**, Zhejiang. Mar 2023 ∼ Dec 2025. Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.
   - Paper #3: Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.
@@ -127,7 +129,13 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
   **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\
   Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.\
   Under review.
-- **Paper #7: Decentralized Free-Support Wasserstein Barycenter**.\
-  **Xinbao Qiao**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.\
-  Learns movable barycenter supports through neighbor gossip, separating geometric quality from network agreement.\
-  Under review.
+- **Paper #7: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md)**.\
+  **Xinbao Qiao**, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang.\
+  Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.\
+  ICLR 2027.\
+  Links: [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT).
+- **Paper #8: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md)**.\
+  Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.\
+  Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.\
+  ICLR 2027.\
+  Links: [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).

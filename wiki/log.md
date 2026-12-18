@@ -8,14 +8,18 @@ tags:
   - log
   - maintenance-log
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:f3cb0f31b73fa57f20be02a1153f727fd45f68b930f5ecb9dcf1c2c68c058441'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-10-23'
+modified: '2026-12-18T03:54:15.084Z'
+content_hash: 'sha256:0036691d705f3b90d2e754e52d567a4eaef6fcd412228f44f4ed720c5b89a016'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-12-18'
 name: Log
 summary: Append-only maintenance log for the wiki.
 occupation: Maintenance log
 ---
+## 2026-12-18
+
+- Recorded the ICLR 2027 acceptances of [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] and [[EviCon|EviCon]] in both languages. Updated the publication list, CV, research topics, and homepage, with direct links to each paper. The wiki directory and earlier updates remain available.
+
 ## 2026-09-26
 
 - Updated the bilingual biography, CV, publication index, research map, and related pages to record the NeurIPS 2026 acceptance of [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]; refreshed the downloadable CV and site navigation.

@@ -8,7 +8,7 @@ const current = new Date('2026-10-19T03:00:00Z');
 for (const language of ['en', 'zh']) {
   const recent = getRecentSiteUpdates(language, current);
   assert.equal(recent.length, 8);
-  assert.equal(siteUpdates[language].length, 10, 'The full archive retains both 2022 milestones');
+  assert.equal(siteUpdates[language].length, 11, 'The full archive retains both 2022 milestones');
   assert.ok(!recent.some(item => item.dateTime.startsWith('2022-')));
   assert.ok(siteUpdates[language].some(item => item.dateTime === '2022-09'));
   assert.ok(getRecentSiteUpdates(language, new Date('2026-09-30T03:00:00Z')).some(item => item.dateTime === '2022-09'), 'A month-only event is retained while its month overlaps the window');
@@ -23,6 +23,17 @@ const staticAsOf = staticHomepageUpdatesAsOf();
 assert.match(staticAsOf, /^\d{4}-\d{2}-\d{2}T00:00:00\+09:00$/);
 assert.ok(getRecentSiteUpdates('en', new Date(staticAsOf)).some((item) => item.dateTime === siteUpdates.en[0].dateTime), 'the static homepage stamp includes the latest published update');
 
+for (const lang of ['en', 'zh']) {
+  const acceptances = siteUpdates[lang].filter(item => item.dateTime === '2026-12-17');
+  assert.equal(acceptances.length, 1);
+  for (const item of acceptances) {
+    assert.ok(item.title.includes('ICLR 2027'));
+    assert.ok(item.title.includes('Decentralized Free-Support Wasserstein Barycenter'));
+    assert.ok(item.title.includes('EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems'));
+    assert.equal(item.papers, undefined, 'No unapproved preview media is exposed');
+    assert.ok(fs.existsSync(item.href.slice(1, -1) + '.md'));
+  }
+}
 const papers = siteUpdates.en.flatMap(item => item.papers || []);
 assert.equal(papers.length, 5);
 const iclr = siteUpdates.en.find(item => item.dateTime === '2025-01');

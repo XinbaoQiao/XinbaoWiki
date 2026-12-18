@@ -1,25 +1,25 @@
 ---
 type: Technical skills
 title: Skills
-description: Technical skills listed in Qiao Xinbao's CV.
+description: Technical skills listed in Xinbao Qiao’s CV.
 tags:
   - en
   - skills
   - profile
   - technical-skills
 timestamp: '2026-05-05T00:55:59+08:00'
-modified: '2026-10-07T06:42:08.613Z'
-content_hash: 'sha256:0b5311edd27c2f3a3076adf8111a3d7205e8f1655fccc7441fcadf8107d8e86e'
-reviewed_at: '2026-10-07T06:43:53.160Z'
-review_due: '2027-04-05'
+modified: '2026-12-18T03:54:15.099Z'
+content_hash: 'sha256:a65f6cddb6a7210b9ecfbcd02125fd37983faf936abaec93bd28d45650c0a3bf'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-07T06:43:53.160Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-06-16'
   pendingReview: false
   overdue: false
 retrieval:

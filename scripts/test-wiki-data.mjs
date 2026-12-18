@@ -104,7 +104,7 @@ assert.match(affiliation, /Department of Information Engineering/, 'affiliation 
 assert.doesNotMatch(affiliation, /NUSRI/, 'affiliation excludes past institutions');
 assert.doesNotMatch(bio, /^native_name:/m, 'English infobox follows Colarpedia by folding native name into Born');
 assert.doesNotMatch(bio, /^birth_place:/m, 'birthplace is kept in prose rather than the infobox');
-assert.match(bio, /born: \|\n\s+September 2000 \(age 25\)\n\s+Xishuangbanna, Yunnan\n/, 'English Born row uses the requested month-and-place format');
+assert.match(bio, /born: \|\n\s+September 2000\n\s+Xishuangbanna, Yunnan\n/, 'English Born row uses the requested month-and-place format');
 assert.doesNotMatch(bio, /30 September 2000|Xishuangbanna, Yunnan, China/, 'English Born row omits day and country');
 assert.deepEqual(bioData.occupation, ['PhD student'], 'occupation uses PhD student');
 assert.equal(bioData.image, '/images/Portrait.webp', 'English portrait gallery keeps the studio portrait as its default');
@@ -128,7 +128,7 @@ assert.match(zhAffiliation, /信息工程系/, 'Chinese affiliation includes cur
 assert.doesNotMatch(zhAffiliation, /新加坡国立大学重庆研究院/, 'Chinese affiliation excludes past institutions');
 assert.doesNotMatch(zhBio, /^native_name:/m, 'Chinese infobox follows Colarpedia by folding English name into Born');
 assert.doesNotMatch(zhBio, /^birth_place:/m, 'Chinese birthplace is kept in prose rather than the infobox');
-assert.match(zhBio, /born: \|\n\s+乔鑫宝 \(Xinbao Qiao\)\n\s+2000年9月30日 \(25岁\)\n\s+中国云南西双版纳/, 'Chinese Born row is a multiline Colarpedia-style value');
+assert.match(zhBio, /born: \|\n\s+乔鑫宝 \(Xinbao Qiao\)\n\s+2000年9月30日\n\s+中国云南西双版纳/, 'Chinese Born row is a multiline Colarpedia-style value');
 assert.equal(zhBioData.image, '/images/Portrait.webp', 'Chinese portrait gallery keeps the studio portrait as its default');
 assert.equal(zhBioData.image_caption, undefined, 'Chinese default portrait has no visible caption');
 assert.deepEqual(zhBioData.image_gallery.map((item) => item.src), ['/images/Portrait-Singapore-ICLR-2025.webp', '/images/Portrait-Seoul-ICML-2026.webp'], 'Chinese portrait gallery keeps Singapore before Seoul');
@@ -1209,9 +1209,9 @@ const contextlessRetrieval = retrieveWikiContext('What does this work do?', { la
 assert.equal(contextlessRetrieval.shouldAbstain, true, 'current-page reference without a page context routes to conversation');
 assert.deepEqual(contextlessRetrieval.sources, [], 'contextless page reference does not retrieve unrelated wiki pages');
 const englishRecent = retrieveWikiContext('Whatever Xinbao is cooking up lately?', { language: 'en', limit: 8 });
-assert.ok(englishRecent.sources.some((source) => source.chunkId === 'log#2026-09-26'), 'English recent-work intent selects the newest matching log section');
+assert.ok(englishRecent.sources.some((source) => source.chunkId === 'log#2026-12-18'), 'English recent-work intent selects the newest matching log section');
 const chineseRecent = retrieveWikiContext('看看鑫宝最近又在折腾什么？', { language: 'zh', limit: 8 });
-assert.ok(chineseRecent.sources.some((source) => source.chunkId === 'log_zh#2026-09-26'), 'Chinese recent-work intent selects the newest matching log section');
+assert.ok(chineseRecent.sources.some((source) => source.chunkId === 'log_zh#2026-12-18'), 'Chinese recent-work intent selects the newest matching log section');
 const evaluatorCase = { id: 'integrity-fixture', language: 'en', category: 'citation', query: 'fixture', expectedSlugs: [] };
 assert.deepEqual(evaluateCase(evaluatorCase, cleanRetrieval, publicPages, chunkById).sourceIssues, [], 'production retrieval metadata matches indexed truth');
 const forgedHashRetrieval = structuredClone(cleanRetrieval);
@@ -1815,7 +1815,7 @@ assert.doesNotMatch(publications, /Soft-Weighted Machine Unlearning/, 'publicati
 assert.match(publications, /DynFrs: An Efficient Framework for Machine Unlearning in Random Forest/, 'publication index uses full DynFrs title');
 const publicationRows = publications.split('\n').filter((line) => line.startsWith('| **[[')).join('\n');
 assert.doesNotMatch(publicationRows, /(?<!\*)Xinbao Qiao(?!\*)/, 'publication index bolds Xinbao Qiao in author lists');
-assert.equal((publicationRows.match(/\*\*Xinbao Qiao\*\*/g) || []).length, 5, 'publication index bolds Xinbao Qiao in every visible listed paper');
+assert.equal((publicationRows.match(/\*\*Xinbao Qiao\*\*/g) || []).length, publicationRows.split('\n').length, 'publication index bolds Xinbao Qiao in every visible listed paper');
 
 for (const page of [
   'Xinbao_Qiao.md',
@@ -2508,7 +2508,7 @@ assert.ok(!homepagePortal.includes("withBasePath('/feed.xml')") && !sidebarClien
 assert.ok(updatesPage.includes('siteUpdates[language].map') && updatesPage.includes('XML source') && updatesPage.includes('Atom 订阅源'), 'updates page renders shared bilingual data and explains the optional Atom feed');
 assert.ok(updatesStyles.includes('grid-template-columns: repeat(2, minmax(0, 1fr))') && updatesStyles.includes('@media (max-width: 760px)'), 'updates archive has responsive bilingual layout styles');
 assert.ok(sitemapRoute.includes("SITE_URL + '/updates/'"), 'sitemap includes the readable updates archive');
-assert.match(homepagePortal, /className="wiki-portal-disclosures"[\s\S]*className="wiki-portal-news wiki-portal-timeline"[\s\S]*<VisitorAtlasDisclosure[\s\S]*className="wiki-portal-directory"/, 'homepage places Updates, Site activity, and Browse as sibling disclosure sections in that order');
+assert.match(homepagePortal, /className="wiki-portal-disclosures"[\s\S]*className="wiki-portal-news wiki-portal-timeline"[\s\S]*className="wiki-portal-directory"[\s\S]*<VisitorAtlasDisclosure/, 'homepage places Updates, Browse, and Site activity as sibling disclosure sections in that order');
 assert.match(styles, /\.wiki-portal-disclosures \{[\s\S]*--portal-search-width: 690px;[\s\S]*--portal-search-leading-width: 50px;[\s\S]*--portal-search-submit-width: 96px;[\s\S]*max-width: 920px;/, 'homepage restores the original 920px expanded Browse container while retaining search measurements');
 assert.match(styles, /\.wiki-portal-disclosures > details \{[\s\S]*interpolate-size: allow-keywords;[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details::details-content \{[\s\S]*block-size: 0;[\s\S]*opacity: 0;[\s\S]*transition:[\s\S]*block-size \.42s[\s\S]*opacity \.34s[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details\[open\]::details-content \{[\s\S]*block-size: auto;[\s\S]*opacity: 1;/, 'homepage disclosures animate their content smoothly in both directions');
 assert.doesNotMatch(styles, /\.wiki-portal-disclosures > details::details-content \{[^}]*content-visibility/s, 'homepage disclosure animation avoids the Chromium details-content visibility deadlock');
@@ -2823,27 +2823,37 @@ const cvPublicationOrder = [
   '\\red{DynFrs}',
   '\\red{Federated Learning as Optimal Transport}',
   '\\red{Decentralized Free-Support Wasserstein Barycenter}',
+  '\\red{EviCon}',
 ];
 const cvPublicationPositions = cvPublicationOrder.map((marker) => cvPublicationBlock.indexOf('\\pubentry{' + marker));
-assert.ok(cvPublicationPositions.every((position) => position >= 0), 'CV contains all seven selected publications');
-assert.deepEqual(cvPublicationPositions, [...cvPublicationPositions].sort((a, b) => a - b), 'CV orders the newest sole first-author paper first, then accepted papers by recency, with under-review work last');
+assert.ok(cvPublicationPositions.every((position) => position >= 0), 'CV contains all eight selected publications');
+assert.deepEqual(cvPublicationPositions, [...cvPublicationPositions].sort((a, b) => a - b), 'CV retains existing paper numbers and adds the two ICLR 2027 acceptances as #7 and #8');
 assert.doesNotMatch(cvPublicationBlock.slice(cvPublicationPositions[0], cvPublicationPositions[1]), /\\cofirst/, 'CV Paper #1 is sole first-author work');
-assert.equal(cvPublicationBlock.lastIndexOf('\\pubentry{'), cvPublicationPositions.at(-1), 'CV under-review paper is the final entry');
+assert.equal(cvPublicationBlock.lastIndexOf('\\pubentry{'), cvPublicationPositions.at(-1), 'CV EviCon is the final entry');
+assert.match(cvPublicationBlock.slice(cvPublicationPositions[5], cvPublicationPositions[6]), /\{Under review\.\}/, 'CV keeps paper #6 under review');
+assert.match(cvPublicationBlock.slice(cvPublicationPositions[6], cvPublicationPositions[7]), /Peihua Mai\\corrauthor[\s\S]*Wenjing Yan\\corrauthor/, 'CV identifies both DWB corresponding authors');
 const barycenterSlug = 'Decentralized_Free_Support_Wasserstein_Barycenter';
 const barycenterAuthors = ['Xinbao Qiao', 'Bokai Hou', 'Peihua Mai', 'Wenqian Li', 'Wenjing Yan', 'Ying-Jun Angela Zhang'];
+const eviconAuthors = ['Xin Liu', 'Hao Zheng', 'Peihua Mai', 'Xinbao Qiao', 'Tianqi Shan', 'Fei Ma', 'Li Liu', 'Wenqi Ren'];
 for (const zh of [false, true]) {
   const suffix = zh ? '_zh' : '';
-  const page = `${barycenterSlug}${suffix}.md`;
-  const metadata = frontmatterData(page);
-  assert.deepEqual(metadata.authors, barycenterAuthors, `${page} preserves the author-confirmed order`);
-  assert.match(metadata.status, /under review/, `${page} remains under review`);
-  for (const field of ['venue', 'dates', 'location']) assert.equal(metadata[field], undefined, `${page} omits conference arrangements for the under-review manuscript`);
-  assert.doesNotMatch(read(page), /ICLR|Conferences\/2027|California|加利福尼亚/, `${page} discloses only review status`);
-  assert.ok(read(page).includes(zh ? '## 关键启示' : '## Key takeaways'), `${page} gives portable takeaways`);
-  assert.doesNotMatch(read(page), /Antiquus|Cranberry|Natalia Cerebro|iclrfinalcopy/, `${page} excludes template placeholders`);
-  const index = read(`Publications${suffix}.md`);
-  assert.ok(index.indexOf(barycenterSlug) > index.indexOf(zh ? '## 在审稿件' : '## Manuscripts under review'), `${page} is indexed in the under-review section`);
-  assert.doesNotMatch(index.slice(index.indexOf(zh ? '## 在审稿件' : '## Manuscripts under review')), /ICLR|Conferences\/2027|California|加利福尼亚/, `${page} and publication index omit the submission venue`);
+  const index = read('Publications' + suffix + '.md');
+  for (const [slug, authors, forum] of [
+    [barycenterSlug, barycenterAuthors, 'https://openreview.net/forum?id=F6JfzMBdJT'],
+    ['EviCon', eviconAuthors, 'https://openreview.net/forum?id=hPMK4TNqK6']
+  ]) {
+    const page = slug + suffix + '.md';
+    const metadata = frontmatterData(page);
+    assert.deepEqual(metadata.authors, authors, page + ' preserves the author-confirmed order');
+    assert.equal(metadata.year, 2027, page + ' records the publication year');
+    assert.equal(metadata.venue, 'ICLR 2027', page + ' records the accepted venue');
+    assert.match(metadata.status, zh ? /已录用/ : /accepted/i, page + ' records acceptance');
+    assert.ok(metadata.links.some(link => link.url === forum), page + ' links the verified paper forum');
+    assert.ok(index.split('\n').some(row => row.startsWith('| **[[' + slug + '|') && row.includes('ICLR 2027') && row.includes(forum)), page + ' is in the accepted table with its forum');
+    assert.doesNotMatch(read(page), /Antiquus|Cranberry|Natalia Cerebro|iclrfinalcopy|under review|在审/, page + ' excludes placeholders and stale review status');
+  }
+  const page = barycenterSlug + suffix + '.md';
+  assert.ok(read(page).includes(zh ? '## 关键启示' : '## Key takeaways'), page + ' gives portable takeaways');
   for (const hub of ['Research', 'AI_and_Networks', 'Distributed_Wasserstein_Barycenter']) {
     assert.ok(read(`${hub}${suffix}.md`).includes(`[[${barycenterSlug}|`), `${hub}${suffix} connects the manuscript to its research context`);
   }
@@ -2876,14 +2886,16 @@ const cvWikiPublicationOrder = [
   'Paper #4: Hessian-Free Online Certified Unlearning',
   'Paper #5: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest',
   'Paper #6: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification',
-  'Paper #7: Decentralized Free-Support Wasserstein Barycenter',
+  'Paper #7: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]',
+  'Paper #8: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]',
 ];
 for (const page of ['CV.md', 'CV_zh.md']) {
   const content = read(page);
   const positions = cvWikiPublicationOrder.map((title) => content.indexOf(title));
   assert.ok(positions.every((position) => position >= 0), page + ' contains all numbered CV papers');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b), page + ' follows the selected-publication order');
-  assert.ok(content.lastIndexOf(page === 'CV.md' ? 'Under review.' : '在审。') > positions.at(-1), page + ' places the under-review manuscript last');
+  assert.ok(content.slice(positions[5], positions[6]).includes(page === 'CV.md' ? 'Under review.' : '在审。'), page + ' keeps #6 under review');
+  for (const entry of [content.slice(positions[6], positions[7]), content.slice(positions[7])]) assert.ok(entry.includes('ICLR 2027'), page + ' includes both ICLR acceptances');
 }
 assert.ok(read('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md').includes('Peihua Mai\\*, Zhuoyan Shao\\*, **[[Xinbao_Qiao|Xinbao Qiao]]**\\*'), 'English paper page marks all three co-first authors');
 assert.ok(read('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md').includes('麦佩华\\*、邵卓妍\\*、**[[Xinbao_Qiao|乔鑫宝]]**\\*'), 'Chinese paper page marks all three co-first authors');
@@ -2900,13 +2912,13 @@ for (const zh of [false, true]) {
     const page = `${slug}${zh ? '_zh' : ''}.md`;
     const data = frontmatterData(page);
     for (const field of ['venue', 'dates', 'location', 'status']) {
-      assert.ok(typeof data[field] === 'string' && data[field].trim(), `${page} supplies ${field}`);
+      assert.ok(typeof data[field] === 'string' && data[field].trim(), page + ' supplies ' + field);
     }
     const venueCell = row.split(' | ').at(-1).replace(/\s*\|$/, '');
-    assert.ok(venueCell.includes(data.dates), `${indexPage} dates agree with ${page}`);
-    assert.ok(venueCell.includes(data.venue), `${indexPage} venue agrees with ${page}`);
+    assert.ok(venueCell.includes(data.dates), indexPage + ' dates agree with ' + page);
+    assert.ok(venueCell.includes(data.venue), indexPage + ' venue agrees with ' + page);
     const conferenceLink = data.links.find((link) => link.label.startsWith(data.venue));
-    assert.ok(conferenceLink && venueCell.includes(conferenceLink.url), `${indexPage} cites the same official conference page as ${page}`);
+    assert.ok(conferenceLink && venueCell.includes(conferenceLink.url), indexPage + ' cites the same official conference page as ' + page);
   }
 }
 assert.ok(read('Publications.md').includes('Peihua Mai\\*, Zhuoyan Shao\\*, **Xinbao Qiao**\\*'), 'English publication index marks three co-first authors');

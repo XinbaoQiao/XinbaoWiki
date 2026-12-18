@@ -8,18 +8,18 @@ tags:
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-19T10:47:59.839Z'
-content_hash: 'sha256:a7d8eea64a34f6b41d28249ecee28e4636f853142782310099ac5bbf6f60472c'
-reviewed_at: '2026-10-19T10:48:47.060Z'
-review_due: '2027-01-17'
+modified: '2026-12-18T03:54:15.095Z'
+content_hash: 'sha256:4867f7d1869d76e2d25fdb873f463adb722511970b281ca40939e936e7bc7338'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-19T10:48:47.060Z'
-  reviewDue: '2027-01-17'
+  reviewedAt: '2026-12-18T03:54:30.340Z'
+  reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:
@@ -42,7 +42,7 @@ source_path: wiki/Research_zh.md
 
 [AI 与网络](./AI_and_Networks_zh.md) 覆盖 AI 与网络通信系统的交叉：AI for Networks、Networks for AI、去中心化学习、数据剪枝和协作评估。在当前 CUHK 博士阶段，这条主线与[数据中心 ML](./Data_Centric_Machine_Learning_zh.md)相结合，并包括[Wasserstein barycenter 的分布式计算](./Distributed_Wasserstein_Barycenter_zh.md)等工具，即在不默认汇总原始数据的前提下，把多方局部分布组合成共享的分布参考。
 
-在审稿件 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 将这一方向具体化为自由支撑重心计算：通过学习支撑点位置，让共享参考适应分布几何，同时区分重心质量与网络一致性的通信需求。
+获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
 
 ## 机器遗忘
 
@@ -55,6 +55,8 @@ source_path: wiki/Research_zh.md
 ## 大语言模型可靠性
 
 [大语言模型可靠性](./LLM_Reliability_zh.md) 研究模型回答能否获得充分证据支持。获 NeurIPS 2026 录用的[《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)通过三个心理任务比较大语言模型与人类的错觉模式感知。
+
+获 ICLR 2027 录用的 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md) 研究其他智能体提供的证据何时能帮助语言模型作出正确判断，何时反而会误导它们。
 
 ## 数据中心 ML 与可信 AI
 

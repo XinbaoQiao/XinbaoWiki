@@ -10,16 +10,16 @@
   "description": "Public, agent-readable OKF export of Xinbao Qiao academic wiki content.",
   "source": {
     "directory": "wiki",
-    "files": 92,
-    "contentHash": "d9d73a2083c8e6088821febc18b6212887318ac249bd189d431fcaf7dbc7ab50",
+    "files": 94,
+    "contentHash": "4880e7e4f9a650670e60175d179d67119d74ddaa7c0e53b85a2a57a4763c5a69",
     "hashAlgorithm": "sha256"
   },
   "bundle": {
     "root": "public/okf",
     "concepts": "concepts/*.md",
     "hiddenPagesExcluded": 4,
-    "publicPages": 88,
-    "sources": 59,
+    "publicPages": 90,
+    "sources": 62,
     "sourceRegistry": "sources.json"
   },
   "maintenance": {
@@ -30,6 +30,6 @@
     "pages": "pages.json",
     "sources": "sources.json",
     "qualityReport": "quality-report.json",
-    "reviewAsOf": "2026-11-30"
+    "reviewAsOf": "2026-12-14"
   }
 }

@@ -73,6 +73,23 @@ function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptanc
 // Canonical ordered event data for both the homepage Updates disclosure and
 // the readable Latest updates page linked under Contribute.
 const siteUpdateEvents: readonly SiteUpdateEvent[] = [
+  // Same decision batch, one News item. Rich previews require authorized
+  // camera-ready media; keep the two verified records in the publication list.
+  {
+    dateTime: '2026-12-17',
+    en: {
+      date: '17 Dec 2026',
+      detail: 'Two studies on distributed optimization and evidence quality in LLM collaboration.',
+      href: '/wiki/Publications/',
+      title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027'
+    },
+    zh: {
+      date: '2026年12月17日',
+      detail: '两项研究分别关注分布式优化，以及证据质量如何影响语言模型之间的协作。',
+      href: '/wiki/Publications_zh/',
+      title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用'
+    }
+  },
   {
     dateTime: '2026-10',
     en: {

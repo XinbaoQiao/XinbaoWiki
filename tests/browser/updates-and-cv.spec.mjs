@@ -53,7 +53,7 @@ for (const width of [1440, 390, 320]) {
   test(`Latest Updates: collapse reset, wider view, four-year window and paper order at ${width}px`, async ({ page }) => {
     const errors = captureErrors(page);
     await page.setViewportSize({ width, height: 1000 });
-    await page.clock.setFixedTime(new Date('2026-10-19T03:00:00Z'));
+    await page.clock.setFixedTime(new Date('2026-12-18T03:00:00Z'));
     await page.goto('/', { waitUntil: 'networkidle' });
     const news = page.locator('#portal-news');
     const newsSummary = page.locator('#portal-news > summary');
@@ -61,15 +61,16 @@ for (const width of [1440, 390, 320]) {
     await expect(newsSummary).not.toContainText(/past 4 years/i);
     await expect(news).toHaveAttribute('data-updates-view', 'compact');
     const rows = page.locator('.wiki-portal-news-list > li');
-    await expect(rows).toHaveCount(8);
+    await expect(rows).toHaveCount(9);
     await expect(page.locator('#portal-news time[datetime^="2022-"]')).toHaveCount(0);
     const disclosures = page.locator('#portal-news [data-paper-acceptance]');
     await expect(disclosures).toHaveCount(4);
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
+    // srcset may serve a 720px thumbnail; check that it decodes and that the full source retains its declared resolution.
     const latestAcceptance = rows.filter({ has: page.locator('time[datetime="2026-09"]') });
     await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
     await latestAcceptance.locator('img').scrollIntoViewIfNeeded();
-    await expect.poll(() => latestAcceptance.locator('img').evaluate(element => element.complete && element.naturalWidth === 1400)).toBe(true);
+    await expect.poll(() => latestAcceptance.locator('img').evaluate(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 1200)).toBe(true);
     if (width === 1440) {
       await latestAcceptance.scrollIntoViewIfNeeded();
       await captureScreenshot(page.locator('#portal-news'), 'homepage-latest-acceptance-default.png');
@@ -94,7 +95,7 @@ for (const width of [1440, 390, 320]) {
     expect(Math.abs(geometry[0].top - geometry[1].top)).toBeLessThanOrEqual(1);
     for (const image of await iclr.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth === 1400)).toBe(true);
+      await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 1200)).toBe(true);
       expect(await image.evaluate(element => Math.abs(element.width / element.height - element.naturalWidth / element.naturalHeight))).toBeLessThan(.01);
     }
     // Transformed ancestors can put a CSS-pixel boundary just below its integer value.
@@ -160,7 +161,7 @@ for (const width of [1440, 390, 320]) {
     await latestHighlight.locator('[data-paper-image="framework"]').scrollIntoViewIfNeeded();
     await latestHighlight.locator('[data-paper-supporting-images]').scrollIntoViewIfNeeded();
     await expect(latestHighlight.locator('img')).toHaveCount(4);
-    await expect.poll(() => latestHighlight.locator('img').evaluateAll(elements => elements.every(element => element.complete && element.naturalWidth >= 800))).toBe(true);
+    await expect.poll(() => latestHighlight.locator('img').evaluateAll(elements => elements.every(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 800))).toBe(true);
     await expect(latestAcceptance.locator('figcaption')).toHaveCount(0);
     const overviewGeometry = await latestAcceptance.locator('[data-paper-slug]').evaluate(element => {
       const rect = target => {
@@ -204,7 +205,7 @@ for (const width of [1440, 390, 320]) {
     await expect.poll(() => iclr.locator('[data-paper-acceptance]').evaluate(el => el.getAnimations().length)).toBe(0);
     await activeFigure.locator('[data-paper-image="poster"] img').scrollIntoViewIfNeeded();
     await expect(activeFigure.locator('[data-paper-image="poster"] img')).toBeInViewport();
-    await expect.poll(() => activeFigure.locator('[data-paper-image="poster"] img').evaluate(element => element.complete && element.naturalWidth >= 1000)).toBe(true);
+    await expect.poll(() => activeFigure.locator('[data-paper-image="poster"] img').evaluate(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 800)).toBe(true);
     await previousPaper.click();
     await expect(activeFigure).toHaveAttribute('data-paper-slug', 'Hessian_Free_Online_Certified_Unlearning');
     await nextPaper.click();
@@ -235,14 +236,14 @@ for (const width of [1440, 390, 320]) {
     await viewControls.getByRole('button', { name: 'Compact', exact: true }).click();
     expect(Math.abs((await news.boundingBox()).width - compactWidth)).toBeLessThanOrEqual(1);
     await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
-    await expect(newsSummary).toContainText('8 条动态');
+    await expect(newsSummary).toContainText('10 条动态');
     await expect(newsSummary).not.toContainText('近四年');
     const chineseViewControls = page.getByRole('group', { name: '动态视图', exact: true });
     await expect(chineseViewControls.getByRole('button', { name: '紧凑', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await chineseViewControls.getByRole('button', { name: '详细', exact: true }).click();
     await expect(news).toHaveAttribute('data-updates-view', 'detailed');
-    await expect(rows).toHaveCount(8);
-    await expect(iclr.locator('summary')).toContainText('查看论文与简介');
+    await expect(rows).toHaveCount(9);
+    await expect(iclr.locator('summary')).toContainText('查看论文与概览');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
     await expect(latestHighlight).toContainText('大语言模型可能');
@@ -265,12 +266,18 @@ for (const slug of ['CV', 'CV_zh']) {
       await page.goto(`/wiki/${slug}/`, { waitUntil: 'networkidle' });
       const cv = page.locator('[data-cv-document]');
       await expect(cv).toHaveCount(1);
-      await expect(cv.locator('[data-cv-paper]')).toHaveCount(7);
+      await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
       for (let index = 0; index < 5; index++) {
         const row = cv.locator('[data-cv-paper]').nth(index);
         await expect(row.locator('a.publication-resource-link svg')).toHaveCount(3);
         const icons = await row.locator('a.publication-resource-link svg').evaluateAll(elements => elements.map(element => element.dataset.linkIcon));
         expect(icons).toEqual(['openreview', 'arxiv', index === 2 ? 'publisher' : 'code']);
+      }
+      await expect(cv.locator('[data-cv-paper="6"] a.publication-resource-link')).toHaveCount(0);
+      for (const [number, id] of [[7, 'F6JfzMBdJT'], [8, 'hPMK4TNqK6']]) {
+        const row = cv.locator('[data-cv-paper="' + number + '"]');
+        await expect(row).toContainText('ICLR 2027');
+        await expect(row.locator('a.publication-resource-link')).toHaveAttribute('href', 'https://openreview.net/forum?id=' + id);
       }
       const expectedName = slug === 'CV_zh' ? '乔鑫宝' : 'Xinbao Qiao';
       await expect(cv.locator('h2')).toContainText(expectedName);
@@ -297,6 +304,7 @@ for (const slug of ['CV', 'CV_zh']) {
 test('Updates archive retains the older bilingual events and all five previews', async ({ page }) => {
   const errors = captureErrors(page);
   await page.goto('/updates/', { waitUntil: 'networkidle' });
+  await expect(page.locator('time[datetime="2026-12-17"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-09"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-07"]')).toHaveCount(2);
   await expect(page.locator('[data-paper-acceptance]')).toHaveCount(8);

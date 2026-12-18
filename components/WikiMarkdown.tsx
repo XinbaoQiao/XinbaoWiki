@@ -60,8 +60,13 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref }: Props) {
             }
             return <nav className={className}>{children}</nav>;
           },
-          a({ href, children, title }) {
+          a({ node: _node, href, children, title, ...attributes }) {
             const raw = href || '#';
+            // remark-gfm supplies IDs, ARIA labels, and data attributes for both
+            // directions of a footnote link. Preserve them for native hash navigation.
+            if (raw.startsWith('#user-content-fn')) {
+              return <a {...attributes} href={raw} title={title} className={[attributes.className, 'wiki-link-local'].filter(Boolean).join(' ')}>{children}</a>;
+            }
             const missing = raw.includes('missing=1');
             const pageLanguage = legendLanguage ?? (editLabel === '编辑' ? 'zh' : 'en');
             const kind = !raw.startsWith('#') ? publicationLinkKind(raw) : undefined;

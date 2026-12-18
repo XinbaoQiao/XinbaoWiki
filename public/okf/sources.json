@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:bfd71d5cc617d082dc37f4591b323c5ccfc8fb93ec65c5dc5cf79175a2e64b2a",
+  "contentHash": "sha256:135414c73bf08b20918110b88918f381e6697e9d74fb322f79bbcc45df031cfd",
   "sources": [
     {
       "id": "src-03bf1b2f9af65762",
@@ -875,6 +875,83 @@
             "frontmatter.links[1].url"
           ],
           "citation": false,
+          "footnote": false
+        }
+      ]
+    },
+    {
+      "id": "src-3c6b6ab4b4a87fc0",
+      "url": "https://openreview.net/forum?id=F6JfzMBdJT",
+      "kind": "scholarly-publication",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:3c6b6ab4b4a87fc0c30c0beb0041db70cfbbaa035bf9c33932dab3eb2c281442"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 180
+      },
+      "pages": [
+        "CV",
+        "CV_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Publications",
+        "Publications_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "CV",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "CV_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
+          "locations": [
+            "body",
+            "frontmatter.links[1].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+          "locations": [
+            "body",
+            "frontmatter.links[1].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
           "footnote": false
         }
       ]
@@ -2008,6 +2085,83 @@
       ]
     },
     {
+      "id": "src-9add4ecb1d909f27",
+      "url": "https://openreview.net/forum?id=hPMK4TNqK6",
+      "kind": "scholarly-publication",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:9add4ecb1d909f2771e7450ec69e3aed6ae381aaee7855c8fa180b2b461a2a46"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 180
+      },
+      "pages": [
+        "CV",
+        "CV_zh",
+        "EviCon",
+        "EviCon_zh",
+        "Publications",
+        "Publications_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "CV",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "CV_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "EviCon",
+          "locations": [
+            "body",
+            "frontmatter.links[1].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "EviCon_zh",
+          "locations": [
+            "body",
+            "frontmatter.links[1].url"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        }
+      ]
+    },
+    {
       "id": "src-9b2be44d3f13005a",
       "url": "https://github.com/XinbaoQiao",
       "kind": "code-repository",
@@ -2074,6 +2228,45 @@
         "algorithm": "sha256",
         "scope": "canonical-url",
         "value": "sha256:9d0661fee6814e6f673f5f7d8c2cf0533fa11ee8c746951331e539ed51581212"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 180
+      },
+      "pages": [
+        "Qiao_Xinbao_zh",
+        "Xinbao_Qiao"
+      ],
+      "evidence": [
+        {
+          "slug": "Qiao_Xinbao_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Xinbao_Qiao",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        }
+      ]
+    },
+    {
+      "id": "src-a0498267efc5501f",
+      "url": "https://dblp.org/pid/374/6619.html",
+      "kind": "web-reference",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:a0498267efc5501f9056f068b6fde7797fa6d66cfde78dcd155f1e2ff66fb032"
       },
       "check": {
         "method": "scheduled-http-head-or-get",
@@ -2911,6 +3104,81 @@
       ]
     },
     {
+      "id": "src-ea6243f5808c707b",
+      "url": "https://iclr.cc/Conferences/2027",
+      "kind": "conference-site",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:ea6243f5808c707be0daafb12614216854c7588be875e0296755c8a60da832b1"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 30
+      },
+      "pages": [
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "EviCon",
+        "EviCon_zh",
+        "Publications",
+        "Publications_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
+          "locations": [
+            "frontmatter.links[0].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+          "locations": [
+            "frontmatter.links[0].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "EviCon",
+          "locations": [
+            "frontmatter.links[0].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "EviCon_zh",
+          "locations": [
+            "frontmatter.links[0].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Publications",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        }
+      ]
+    },
+    {
       "id": "src-f1b03a6c505acdf9",
       "url": "https://www.gs.cuhk.edu.hk/admissions/programme/engineering",
       "kind": "institutional-source",
@@ -2945,45 +3213,6 @@
             "frontmatter.links[1].url"
           ],
           "citation": false,
-          "footnote": false
-        }
-      ]
-    },
-    {
-      "id": "src-f6009f51f54778f6",
-      "url": "https://dblp.uni-trier.de/pid/374/6619.html",
-      "kind": "bibliographic-profile",
-      "hash": {
-        "algorithm": "sha256",
-        "scope": "canonical-url",
-        "value": "sha256:f6009f51f54778f6144a16f4d79dfdb3c9994329afc271f6ca9e3f7d10958a62"
-      },
-      "check": {
-        "method": "scheduled-http-head-or-get",
-        "status": "not-checked",
-        "checkedAt": null,
-        "contentHash": null,
-        "maxAgeDays": 180
-      },
-      "pages": [
-        "Qiao_Xinbao_zh",
-        "Xinbao_Qiao"
-      ],
-      "evidence": [
-        {
-          "slug": "Qiao_Xinbao_zh",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
-          "footnote": false
-        },
-        {
-          "slug": "Xinbao_Qiao",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
           "footnote": false
         }
       ]

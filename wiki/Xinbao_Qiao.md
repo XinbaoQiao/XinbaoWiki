@@ -2,24 +2,22 @@
 type: PhD student
 title: Xinbao Qiao
 description: >-
-  PhD student in Information Engineering at The Chinese University of Hong Kong;
-  researcher in data-centric ML, AI for Networks, Networks for AI, machine
-  unlearning, and synthetic-data reliability
+  PhD student in Information Engineering at The Chinese University of Hong Kong,
+  working on data-centric machine learning, AI and networks, and trustworthy AI.
 tags:
   - en
   - person
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-11-30T17:26:41.792Z'
-content_hash: 'sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84'
-reviewed_at: '2026-11-30T17:28:05.000Z'
-review_due: '2027-02-28'
+modified: '2026-12-18T03:57:18.874Z'
+content_hash: 'sha256:86f1782cf245522848535de291bada31a6e10d1178c66c01f11902362f5d78d9'
+reviewed_at: '2026-12-18T03:57:19.003Z'
+review_due: '2027-03-18'
 name: Xinbao Qiao
 summary: >-
-  PhD student in Information Engineering at The Chinese University of Hong Kong;
-  researcher in data-centric ML, AI for Networks, Networks for AI, machine
-  unlearning, and synthetic-data reliability
+  PhD student in Information Engineering at The Chinese University of Hong Kong,
+  working on data-centric machine learning, AI and networks, and trustworthy AI.
 aliases:
   - Mr. Ciao
   - MrCiao
@@ -27,7 +25,7 @@ aliases:
 occupation:
   - PhD student
 born: |
-  September 2000 (age 25)
+  September 2000
   Xishuangbanna, Yunnan
 residence: Hong Kong
 affiliation:
@@ -64,19 +62,15 @@ links:
     url: 'https://github.com/XinbaoQiao'
 nationality: Chinese
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. His research primarily studies lifecycle management of data in AI models, focusing on theoretical methods and practical problems that arise as data are acquired, used, and deleted. His recent work aims to improve the reliability, interpretability, and controllability of AI models in heterogeneous, computation-constrained, and communication-constrained environments.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. His research focuses on [[Data_Centric_Machine_Learning|data-centric machine learning]] and [[AI_and_Networks|AI and networks]]. He studies how to make AI systems more reliable, interpretable, and controllable when data are spread across parties and computation or communication is limited.
 
-1. In data acquisition, he studies synthetic data generation and its effects on quality, privacy, and generalization.
-2. In data use, he focuses on data modeling, collaborative optimization, and system design in distributed learning, AI for Networks, and Networks for AI.
-3. In data deletion, he studies machine unlearning and data influence evaluation, exploring how to preserve model performance while protecting privacy and satisfying deletion requests.
-
-These directions connect [[Data_Centric_Machine_Learning|data-centric ML]], [[AI_and_Networks|AI and networks]], [[Machine_Unlearning|machine unlearning]], [[Synthetic_Data_and_Model_Collapse|synthetic-data reliability]], and [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenter]] methods for collaborative distributional references. Qiao previously received a Master of Engineering in Artificial Intelligence from [[Zhejiang_University|Zhejiang University]] and a Bachelor of Engineering in Communication Engineering from [[Shandong_University|Shandong University]]. His [[Publications]] include accepted or published papers at NeurIPS, ICML, AAAI, and ICLR.
+He organizes his research around three stages of the data lifecycle: **data generation**, assessing how synthetic data affect quality, privacy, and generalization; **data use**, designing data models, collaborative optimization methods, and learning systems; and **data deletion**, measuring and removing the influence of training data. See [[Research|Research areas]] and [[Publications|Publications]] for more, including papers at ICLR, ICML, NeurIPS, and AAAI.
 
 ## Education
 
-Since 2026-08-01, Qiao has been a PhD student in Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]].[^cuhk-ie] His doctoral-stage work is organized around distributed evidence, networked computation, and reliable AI evaluation.
+Qiao began his PhD in Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]] on August 1, 2026, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]].[^cuhk-ie]
 
-From 2022 to 2025, he studied Artificial Intelligence at [[Zhejiang_University|Zhejiang University]], where his master's transcript records a major GPA of 90/100 and a rank of 3/25. His master's research was advised by [[Meng_Zhang|Meng Zhang]].
+He earned a Master of Engineering in Artificial Intelligence from [[Zhejiang_University|Zhejiang University]] (2022–2025), advised by [[Meng_Zhang|Meng Zhang]]. His transcript records a major GPA of 90/100 and a rank of 3/25.
 
 Qiao received a Bachelor of Engineering in Communication Engineering from [[Shandong_University|Shandong University]] in 2022.
 
@@ -96,17 +90,15 @@ This period also includes [[Illusory_Pattern_Perception_Drives_Spurious_Inferenc
 
 ### The Chinese University of Hong Kong (2026-08-01-present)
 
-At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Qiao's doctoral work extends the same distributed-evidence thread into [[AI_and_Networks|AI and networks]]: how learning systems can be trained, evaluated, and maintained when data and computation are distributed rather than pooled.
-
-Within this stage, his recent work centers on [[Data_Centric_Machine_Learning|data-centric ML]] and the two-way [[AI_and_Networks|AI-and-networks]] problem: using AI to support networked systems, and using communication and network infrastructure to support AI systems. Distributed computation for [[Distributed_Wasserstein_Barycenter|Wasserstein barycenters]] remains one related method for building shared distributional references under decentralized data access.
+At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Qiao studies how to train, evaluate, and maintain learning systems when data and computation are distributed. His work considers both how AI can improve networked systems and how network infrastructure can support AI. For example, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] let nodes build a shared distributional reference from locally held data.
 
 ## Academic projects
 
 ### AI and networks (2024-present)
 
-Qiao's current primary line, [[AI_and_Networks|AI and networks]], studies learning systems whose behavior depends on communication, locality, or networked infrastructure. In this usage, "networks" includes both AI for Networks and Networks for AI: where evidence is stored, how it moves, and which parties can evaluate or maintain a model. The topic links decentralized learning, communication-aware evaluation, [[Data_Silos|data silos]], [[Collaborative_Evaluation|collaborative evaluation]], [[Data_Centric_Machine_Learning|data-centric ML]], and [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]]. Within this line, [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] examines why low-resource communities and institutions with fragmented data coverage are especially vulnerable to model collapse under local sample-selection bias.
+[[AI_and_Networks|AI and networks]] links decentralized learning and communication-aware evaluation with [[Data_Silos|data silos]], [[Collaborative_Evaluation|collaborative evaluation]], and [[Data_Centric_Machine_Learning|data-centric machine learning]]. It asks where evidence is stored, how it moves, and which parties can evaluate or maintain a model. For example, [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] examines why low-resource communities and institutions with fragmented data are especially vulnerable to model collapse under local sample-selection bias.
 
-The under-review manuscript [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] develops this direction through free-support barycenter computation: learning support locations lets the shared reference adapt to distributional geometry, while separating the communication needed for barycenter quality from that needed for network agreement.
+[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ### Machine unlearning (2023-2026)
 
@@ -115,6 +107,10 @@ Qiao's machine unlearning work studies how trained models can be updated after d
 ### Synthetic-data model collapse (2025-2026)
 
 The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] studies recursive synthetic-data training under low-resource verification and local sample-selection bias. The project connects [[Synthetic_Data_and_Model_Collapse]], [[Sample_Selection_Bias]], [[Data_Silos]], [[Collaborative_Evaluation]], and [[Wasserstein_Geometry]]. Its central mechanism is that a local verifier can treat rare but valid samples as low-quality generations, pruning globally relevant tail modes and making low-resource communities more exposed to collapse.
+
+### LLM reliability
+
+[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]], accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
 
 ## Academic service
 
@@ -136,7 +132,7 @@ The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|Whe
 - [GitHub](https://github.com/XinbaoQiao)
 - [OpenReview](https://openreview.net/profile?id=~Xinbao_Qiao1)
 - [ORCID](https://orcid.org/0009-0007-8359-7701)
-- [DBLP](https://dblp.uni-trier.de/pid/374/6619.html)
+- [DBLP](https://dblp.org/pid/374/6619.html)
 - [Hugging Face](https://huggingface.co/MrCiao)
 
 [^xinbao-name]: The romanized given name "Xinbao" is also used by the [San Diego Zoo's giant panda Xin Bao](https://zoo.sandiegozoo.org/giant-pandas), whose name the zoo glosses as "precious treasure of prosperity and abundance"; this note records a name coincidence, not a biographical relation.

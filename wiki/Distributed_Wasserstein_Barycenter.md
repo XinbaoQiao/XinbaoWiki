@@ -9,10 +9,10 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-07T07:07:23.871Z'
-content_hash: 'sha256:0cc32576ea6ab9dbb41a5cd044aec451883b92305a47942726591118ead54bdb'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-18T03:54:15.057Z'
+content_hash: 'sha256:59b391692f6fe9392a644ca779b083365931cca81c7409aee53d5e434de0cd1d'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-06-16'
 name: Distributed Wasserstein Barycenter
 summary: Computing a shared Wasserstein reference distribution from locally held data.
 aliases:
@@ -44,7 +44,7 @@ Qiao's ICML 2026 work on [[When_Sample_Selection_Bias_Precipitates_Model_Collaps
 
 This connects to [[AI_and_Networks|AI and networks]] because the computational object is shaped by the communication pattern. It connects to [[Synthetic_Data_and_Model_Collapse|Synthetic Data]] because recursive generation needs distributional checks. It also connects to [[Data_Centric_Machine_Learning|Data Centric ML]] because the barycenter can become a tool for deciding which data or samples matter across parties.
 
-The under-review manuscript [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] develops this direction through free-support barycenter computation: learning support locations lets the shared reference adapt to distributional geometry, while separating the communication needed for barycenter quality from that needed for network agreement.
+[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ## See also
 

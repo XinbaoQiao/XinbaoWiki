@@ -2,36 +2,38 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  Under-review manuscript on movable barycenter supports and shared geometric
-  references under decentralized communication.
+  ICLR 2027 paper on learning a shared Wasserstein barycenter through local
+  communication between nodes.
 tags:
   - en
   - publication
   - paper
-  - under-review
+  - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-10-07T07:07:23.846Z'
-content_hash: 'sha256:880653007652fbf48f1f36ddd63085d593512f97ebeefa5b48c7c036001989fb'
-reviewed_at: '2026-11-17T11:34:54.098Z'
-review_due: '2026-12-17'
+modified: '2026-12-18T03:55:01.694Z'
+content_hash: 'sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435'
+reviewed_at: '2026-12-18T03:55:01.887Z'
+review_due: '2027-03-18'
 language: en
 lifecycle:
   status: active
-  confidence: 0.8
-  review: periodic or when linked evidence changes
-  retention: semantic memory with quality warnings
-  reviewedAt: '2026-11-17T11:34:54.098Z'
-  reviewDue: '2026-12-17'
+  confidence: 0.9
+  review: periodic
+  retention: semantic memory
+  reviewedAt: '2026-12-18T03:55:01.887Z'
+  reviewDue: '2027-03-18'
   pendingReview: false
   overdue: false
 retrieval:
   document_id: 'wiki:Decentralized_Free_Support_Wasserstein_Barycenter'
   chunking: markdown-heading-v1
-source_ids: []
+source_ids:
+  - src-3c6b6ab4b4a87fc0
+  - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter.md
 ---
-**Decentralized Free-Support Wasserstein Barycenter** is a manuscript by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang, currently **under review**. It studies how a network can build a shared distributional reference while allowing that reference to adapt to the geometry of locally held data.[^manuscript]
+**Decentralized Free-Support Wasserstein Barycenter** is a paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang; it was accepted at **ICLR 2027**. It studies how a network can build a shared distributional reference while allowing that reference to adapt to the geometry of locally held data.[^manuscript]
 
 ## Overview
 
@@ -56,8 +58,8 @@ For the quadratic-cost analysis with exact local transport plans, exact aggregat
 
 The paper connects [AI and Networks](./AI_and_Networks.md), [Distributed Wasserstein Barycenter](./Distributed_Wasserstein_Barycenter.md), [Wasserstein Geometry](./Wasserstein_Geometry.md), and [Data Centric Machine Learning](./Data_Centric_Machine_Learning.md). It extends Qiao's work on collaborative distributional references from using such references for evaluation to computing them under decentralized access and communication constraints.
 
-## Review status
+## Publication
 
-The manuscript is currently under review.
+Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT).
 
 [^manuscript]: Author-provided manuscript, including the abstract, introduction, methodology, theory, experiments, and conclusion, with bibliographic metadata supplied by the author on 7 October 2026.

@@ -8,10 +8,10 @@ tags:
   - overview
   - 项目概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-12T04:54:44.515Z'
-content_hash: 'sha256:1c4974953a9ae4e06f207022bfb3a08cbb88f7de6f4c953262714317fe19b860'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-01-10'
+modified: '2026-12-18T03:54:15.089Z'
+content_hash: 'sha256:3283d3c50e866ee7f75f4b6bb56fd763766e613f9ec811886e16b0731ae33c44'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 name: 项目
 language: zh
 summary: AI 与网络、机器遗忘、合成数据及语言模型可靠性研究项目。
@@ -28,6 +28,8 @@ translation_of: Projects
 
 [[Distributed_Wasserstein_Barycenter|分布式 Wasserstein barycenter]] 是 AI 与网络方向的研究项目之一。它研究多方如何从局部经验分布计算或近似共享的分布参考，并服务于协作评估、样本打分和合成数据验证。
 
+获 ICLR 2027 录用的 [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] 从各节点的本地数据中学习可移动的支撑点，并区分构建高质量共享重心所需的通信与让各节点达成一致所需的通信。
+
 ### 机器遗忘
 
 [[Machine_Unlearning|机器遗忘]] 包括可微模型的近似认证遗忘，以及树集成的精确或高效遗忘。相关工作包括 [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]、[[Soft_Weighted_Machine_Unlearning|超越二元擦除]] 和 [[DynFrs|DynFrs]]。
@@ -43,3 +45,5 @@ translation_of: Projects
 ### 可信大语言模型系统
 
 [[LLM_Reliability|大语言模型可靠性]] 研究语言模型是否在缺乏充分证据时推断关联。获 NeurIPS 2026 录用的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]通过三个心理任务比较大语言模型与人类的错觉模式感知。
+
+获 ICLR 2027 录用的 [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] 研究其他智能体提供的证据何时能帮助语言模型作出正确判断，何时反而会误导它们。

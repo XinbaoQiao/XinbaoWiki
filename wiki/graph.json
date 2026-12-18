@@ -8,7 +8,7 @@
         "src-5ffca2a581311c27",
         "src-766234e11681dad2"
       ],
-      "contentHash": "sha256:c28a605b314c06a338435a613fa53f7e7d497bd6d9229acc468b1dfeb16d5e99",
+      "contentHash": "sha256:f6d551571e36c88a809852647d8efb5d14a6902d1c779bb1bc0b7722dd753366",
       "file": "AI_and_Networks.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -21,12 +21,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-04-21",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
+      "modifiedAt": "2026-12-18T03:54:15.037Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Data_Centric_Machine_Learning",
@@ -47,7 +47,7 @@
         "src-5ffca2a581311c27",
         "src-766234e11681dad2"
       ],
-      "summary": "Primary research topic for Qiao Xinbao, covering AI systems under networked data and communication constraints.",
+      "summary": "Xinbao Qiao’s research on AI for networks and learning under communication and data-access constraints.",
       "tags": [
         "en",
         "research",
@@ -58,12 +58,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI and Networks",
       "type": "Research topic",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-04-21",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c28a605b314c06a338435a613fa53f7e7d497bd6d9229acc468b1dfeb16d5e99",
+        "contentHash": "sha256:f6d551571e36c88a809852647d8efb5d14a6902d1c779bb1bc0b7722dd753366",
         "textFields": [
           "title",
           "aliases",
@@ -115,7 +115,7 @@
         "src-5ffca2a581311c27",
         "src-766234e11681dad2"
       ],
-      "contentHash": "sha256:fa2e7a8d55bd3659e24743dd504ece0cbc3f35eb8d05b5191aa5f092650635d6",
+      "contentHash": "sha256:fee4e801444864b556cd6e6e7db5cbf8422ce3cfe2eebe0703dec73c7fd312c9",
       "file": "AI_and_Networks_zh.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -128,12 +128,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-04-21",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
+      "modifiedAt": "2026-12-18T03:54:15.035Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -165,12 +165,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI 与网络",
       "type": "研究专题",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-04-21",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fa2e7a8d55bd3659e24743dd504ece0cbc3f35eb8d05b5191aa5f092650635d6",
+        "contentHash": "sha256:fee4e801444864b556cd6e6e7db5cbf8422ce3cfe2eebe0703dec73c7fd312c9",
         "textFields": [
           "title",
           "aliases",
@@ -699,12 +699,14 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
         "src-716564daa4b6397f",
         "src-94b169d5c233e588",
+        "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -715,7 +717,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
+      "contentHash": "sha256:f070ec43e127cbd9a4a98fe28eeddc3fa70d9a239bf4a505fda2da291b65b050",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -725,14 +727,15 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-30T17:28:05.000Z",
-        "reviewDue": "2027-02-28",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-30T17:26:41.756Z",
+      "modifiedAt": "2026-12-18T03:54:15.047Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "EviCon",
         "NUSRI_CQ",
         "Publications",
         "Zhejiang_University"
@@ -748,12 +751,14 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
         "src-716564daa4b6397f",
         "src-94b169d5c233e588",
+        "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -774,12 +779,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-11-30T17:28:05.000Z",
-      "reviewDue": "2027-02-28",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7e884099932a5ab5d3d56bcf5f364e87ee449cf18f45e7e3c49854be113da898",
+        "contentHash": "sha256:f070ec43e127cbd9a4a98fe28eeddc3fa70d9a239bf4a505fda2da291b65b050",
         "textFields": [
           "title",
           "aliases",
@@ -813,12 +818,14 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
         "src-716564daa4b6397f",
         "src-94b169d5c233e588",
+        "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -829,7 +836,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
+      "contentHash": "sha256:3f33a4ab06c765bb52316c4bef87dc37a7e48fea29d0ac8c14f7fae3b4ad4fa3",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -839,14 +846,15 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-30T17:28:05.000Z",
-        "reviewDue": "2027-02-28",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-30T17:26:41.755Z",
+      "modifiedAt": "2026-12-18T03:54:15.044Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "EviCon_zh",
         "NUSRI_CQ_zh",
         "Publications_zh",
         "Zhejiang_University_zh"
@@ -862,12 +870,14 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
         "src-716564daa4b6397f",
         "src-94b169d5c233e588",
+        "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -888,12 +898,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-11-30T17:28:05.000Z",
-      "reviewDue": "2027-02-28",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:31736e60dd760634054f5746774d77774b5baef870d9f1a8f5f97b7fea70cbbe",
+        "contentHash": "sha256:3f33a4ab06c765bb52316c4bef87dc37a7e48fea29d0ac8c14f7fae3b4ad4fa3",
         "textFields": [
           "title",
           "aliases",
@@ -1424,23 +1434,25 @@
     },
     {
       "aliases": [],
-      "citationSourceIds": [],
-      "contentHash": "sha256:880653007652fbf48f1f36ddd63085d593512f97ebeefa5b48c7c036001989fb",
+      "citationSourceIds": [
+        "src-3c6b6ab4b4a87fc0"
+      ],
+      "contentHash": "sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-11-17T11:34:54.098Z",
-        "reviewDue": "2026-12-17",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-18T03:55:01.887Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-07T07:07:23.846Z",
+      "modifiedAt": "2026-12-18T03:55:01.694Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -1452,24 +1464,27 @@
         "wikilink"
       ],
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
-      "sourceIds": [],
-      "summary": "Under-review manuscript on movable barycenter supports and shared geometric references under decentralized communication.",
+      "sourceIds": [
+        "src-3c6b6ab4b4a87fc0",
+        "src-ea6243f5808c707b"
+      ],
+      "summary": "ICLR 2027 paper on learning a shared Wasserstein barycenter through local communication between nodes.",
       "tags": [
         "en",
         "publication",
         "paper",
-        "under-review",
+        "iclr-2027",
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-11-17T11:34:54.098Z",
-      "reviewDue": "2026-12-17",
+      "reviewedAt": "2026-12-18T03:55:01.887Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:880653007652fbf48f1f36ddd63085d593512f97ebeefa5b48c7c036001989fb",
+        "contentHash": "sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435",
         "textFields": [
           "title",
           "aliases",
@@ -1491,6 +1506,8 @@
         "CV",
         "Distributed_Wasserstein_Barycenter",
         "index",
+        "log",
+        "Projects",
         "Publications",
         "Research",
         "Xinbao_Qiao"
@@ -1498,23 +1515,25 @@
     },
     {
       "aliases": [],
-      "citationSourceIds": [],
-      "contentHash": "sha256:5080e7384b659bb4021914df5601284920f20e5b614b5ced0f611a0e4b239a3b",
+      "citationSourceIds": [
+        "src-3c6b6ab4b4a87fc0"
+      ],
+      "contentHash": "sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-11-17T11:34:28.142Z",
-        "reviewDue": "2026-12-17",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-18T03:55:01.885Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-13T11:36:03.385Z",
+      "modifiedAt": "2026-12-18T03:55:01.692Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -1526,24 +1545,27 @@
         "wikilink"
       ],
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
-      "sourceIds": [],
-      "summary": "在审稿件，研究可移动支撑点如何在去中心化通信约束下构建共享几何参考。",
+      "sourceIds": [
+        "src-3c6b6ab4b4a87fc0",
+        "src-ea6243f5808c707b"
+      ],
+      "summary": "ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。",
       "tags": [
         "zh",
         "publication",
         "paper",
-        "under-review",
+        "iclr-2027",
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-11-17T11:34:28.142Z",
-      "reviewDue": "2026-12-17",
+      "reviewedAt": "2026-12-18T03:55:01.885Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:5080e7384b659bb4021914df5601284920f20e5b614b5ced0f611a0e4b239a3b",
+        "contentHash": "sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c",
         "textFields": [
           "title",
           "aliases",
@@ -1564,6 +1586,9 @@
         "AI_and_Networks_zh",
         "CV_zh",
         "Distributed_Wasserstein_Barycenter_zh",
+        "index_zh",
+        "log_zh",
+        "Projects_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh",
         "Research_zh"
@@ -1729,7 +1754,7 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "contentHash": "sha256:0cc32576ea6ab9dbb41a5cd044aec451883b92305a47942726591118ead54bdb",
+      "contentHash": "sha256:59b391692f6fe9392a644ca779b083365931cca81c7409aee53d5e434de0cd1d",
       "file": "Distributed_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [
         "src-0d6548913a8c228f",
@@ -1742,12 +1767,12 @@
         "confidence": 0.8,
         "review": "periodic or when linked evidence changes",
         "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-07T07:07:23.871Z",
+      "modifiedAt": "2026-12-18T03:54:15.057Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -1779,12 +1804,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Distributed Wasserstein Barycenter",
       "type": "Research concept",
-      "reviewedAt": "2026-10-07T07:07:51.129Z",
-      "reviewDue": "2027-04-05",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0cc32576ea6ab9dbb41a5cd044aec451883b92305a47942726591118ead54bdb",
+        "contentHash": "sha256:59b391692f6fe9392a644ca779b083365931cca81c7409aee53d5e434de0cd1d",
         "textFields": [
           "title",
           "aliases",
@@ -1824,7 +1849,7 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "contentHash": "sha256:a4dc1740e7975be08dc9b74f2e88194e15c1cfdfff93cae3380ed116ae99ce12",
+      "contentHash": "sha256:d5669083eb1f2a4b2a4511a0d357265b1c33c627b403e9400666f4808bde3dac",
       "file": "Distributed_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [
         "src-0d6548913a8c228f",
@@ -1837,12 +1862,12 @@
         "confidence": 0.8,
         "review": "periodic or when linked evidence changes",
         "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-07T07:07:23.864Z",
+      "modifiedAt": "2026-12-18T03:54:15.056Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -1874,12 +1899,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "分布式 Wasserstein Barycenter",
       "type": "研究概念",
-      "reviewedAt": "2026-10-07T07:07:51.129Z",
-      "reviewDue": "2027-04-05",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a4dc1740e7975be08dc9b74f2e88194e15c1cfdfff93cae3380ed116ae99ce12",
+        "contentHash": "sha256:d5669083eb1f2a4b2a4511a0d357265b1c33c627b403e9400666f4808bde3dac",
         "textFields": [
           "title",
           "aliases",
@@ -2077,7 +2102,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:6d886020cc64d21423a5d6c25db28081f7ad3f5e13281f28c2432c0ced3568b4",
+      "contentHash": "sha256:1ff47702d129f3363a88edff756b1a0cfb5bfa8b008f455e152a6e8455248d73",
       "file": "Education.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2087,12 +2112,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-07T06:42:08.563Z",
+      "modifiedAt": "2026-12-18T03:54:15.063Z",
       "outgoing": [
         "Angela_Yingjun_Zhang",
         "Meng_Zhang",
@@ -2105,7 +2130,7 @@
       ],
       "slug": "Education",
       "sourceIds": [],
-      "summary": "Education timeline for Qiao Xinbao.",
+      "summary": "Xinbao Qiao’s degrees, academic record, and selected coursework.",
       "tags": [
         "en",
         "education",
@@ -2115,12 +2140,12 @@
       "timestamp": "2026-05-06T23:05:52+08:00",
       "title": "Education",
       "type": "Education timeline",
-      "reviewedAt": "2026-10-07T06:43:53.160Z",
-      "reviewDue": "2027-04-05",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:Education",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6d886020cc64d21423a5d6c25db28081f7ad3f5e13281f28c2432c0ced3568b4",
+        "contentHash": "sha256:1ff47702d129f3363a88edff756b1a0cfb5bfa8b008f455e152a6e8455248d73",
         "textFields": [
           "title",
           "aliases",
@@ -2215,8 +2240,164 @@
     },
     {
       "aliases": [],
+      "citationSourceIds": [
+        "src-9add4ecb1d909f27"
+      ],
+      "contentHash": "sha256:bd463862961bdef15e3d0c63719a7e75bdcb3cf426d4ae682ac77b78948905a2",
+      "file": "EviCon.md",
+      "footnoteSourceIds": [],
+      "hidden": false,
+      "language": "en",
+      "lifecycle": {
+        "status": "active",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-18T04:58:22.895Z",
+        "reviewDue": "2027-03-18",
+        "pendingReview": false,
+        "overdue": false
+      },
+      "modifiedAt": "2026-12-18T04:58:22.249Z",
+      "outgoing": [
+        "LLM_Reliability",
+        "Publications",
+        "Xinbao_Qiao"
+      ],
+      "relationTypes": [
+        "wikilink"
+      ],
+      "slug": "EviCon",
+      "sourceIds": [
+        "src-9add4ecb1d909f27",
+        "src-ea6243f5808c707b"
+      ],
+      "summary": "Tests when a language model benefits from a peer’s answer and when faulty evidence leads it to abandon a correct answer.",
+      "tags": [
+        "en",
+        "publication",
+        "paper",
+        "iclr-2027",
+        "llm"
+      ],
+      "timestamp": "2026-12-17T00:00:00+08:00",
+      "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "type": "publication",
+      "reviewedAt": "2026-12-18T04:58:22.895Z",
+      "reviewDue": "2027-03-18",
+      "retrieval": {
+        "documentId": "wiki:EviCon",
+        "chunking": "markdown-heading-v1",
+        "contentHash": "sha256:bd463862961bdef15e3d0c63719a7e75bdcb3cf426d4ae682ac77b78948905a2",
+        "textFields": [
+          "title",
+          "aliases",
+          "summary",
+          "body"
+        ],
+        "metadataFields": [
+          "slug",
+          "language",
+          "type",
+          "tags",
+          "sourceIds",
+          "reviewedAt",
+          "reviewDue"
+        ]
+      },
+      "backlinks": [
+        "CV",
+        "index",
+        "LLM_Reliability",
+        "log",
+        "Projects",
+        "Publications",
+        "Research",
+        "Xinbao_Qiao"
+      ]
+    },
+    {
+      "aliases": [],
+      "citationSourceIds": [
+        "src-9add4ecb1d909f27"
+      ],
+      "contentHash": "sha256:26a627cc667cbe34136cef939110c800dd0a2adf0a2e96c9988bf3cbd9331087",
+      "file": "EviCon_zh.md",
+      "footnoteSourceIds": [],
+      "hidden": false,
+      "language": "zh",
+      "lifecycle": {
+        "status": "active",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-18T04:58:22.896Z",
+        "reviewDue": "2027-03-18",
+        "pendingReview": false,
+        "overdue": false
+      },
+      "modifiedAt": "2026-12-18T04:58:22.242Z",
+      "outgoing": [
+        "LLM_Reliability_zh",
+        "Publications_zh",
+        "Qiao_Xinbao_zh"
+      ],
+      "relationTypes": [
+        "wikilink"
+      ],
+      "slug": "EviCon_zh",
+      "sourceIds": [
+        "src-9add4ecb1d909f27",
+        "src-ea6243f5808c707b"
+      ],
+      "summary": "比较不同质量的同伴证据，分析语言模型何时能借助同伴纠错、何时反而放弃正确答案。",
+      "tags": [
+        "zh",
+        "publication",
+        "paper",
+        "iclr-2027",
+        "llm"
+      ],
+      "timestamp": "2026-12-17T00:00:00+08:00",
+      "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "type": "publication",
+      "reviewedAt": "2026-12-18T04:58:22.896Z",
+      "reviewDue": "2027-03-18",
+      "retrieval": {
+        "documentId": "wiki:EviCon_zh",
+        "chunking": "markdown-heading-v1",
+        "contentHash": "sha256:26a627cc667cbe34136cef939110c800dd0a2adf0a2e96c9988bf3cbd9331087",
+        "textFields": [
+          "title",
+          "aliases",
+          "summary",
+          "body"
+        ],
+        "metadataFields": [
+          "slug",
+          "language",
+          "type",
+          "tags",
+          "sourceIds",
+          "reviewedAt",
+          "reviewDue"
+        ]
+      },
+      "backlinks": [
+        "CV_zh",
+        "index_zh",
+        "LLM_Reliability_zh",
+        "log_zh",
+        "Projects_zh",
+        "Publications_zh",
+        "Qiao_Xinbao_zh",
+        "Research_zh"
+      ]
+    },
+    {
+      "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:3c8add78a2c445ccee5511e7b47f1274323a88c96017d320dd7319a9760e27c8",
+      "contentHash": "sha256:dfe0ac1d4fa3b475695b18a30f5c039eeb74b213153a9d78a4d675c706b32e70",
       "file": "Experience.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2226,12 +2407,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-01-10",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T04:54:44.305Z",
+      "modifiedAt": "2026-12-18T03:54:15.073Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -2267,12 +2448,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Experience",
       "type": "Research experience",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-01-10",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Experience",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3c8add78a2c445ccee5511e7b47f1274323a88c96017d320dd7319a9760e27c8",
+        "contentHash": "sha256:dfe0ac1d4fa3b475695b18a30f5c039eeb74b213153a9d78a4d675c706b32e70",
         "textFields": [
           "title",
           "aliases",
@@ -2871,7 +3052,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:61f707f2bc084e6e3e9c92df691f017bde347d81c4eb56bbe969517b52eb26dc",
+      "contentHash": "sha256:c8925081d3ed78171c54a561441c6581cc0f8a72c06568d926d6b6d0b71713ab",
       "file": "index.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2881,12 +3062,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-06T16:12:11.433874+00:00",
-        "reviewDue": "2027-10-06",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-12-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-06T16:11:19.340Z",
+      "modifiedAt": "2026-12-18T03:54:15.078Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -2901,6 +3082,7 @@
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
         "Education",
+        "EviCon",
         "Experience",
         "Fairness_and_Robustness",
         "Hessian_Free_Online_Certified_Unlearning",
@@ -2948,12 +3130,12 @@
       "timestamp": "2026-05-07T17:34:07+08:00",
       "title": "Index",
       "type": "Wiki index",
-      "reviewedAt": "2026-10-06T16:12:11.433874+00:00",
-      "reviewDue": "2027-10-06",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-12-18",
       "retrieval": {
         "documentId": "wiki:index",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:61f707f2bc084e6e3e9c92df691f017bde347d81c4eb56bbe969517b52eb26dc",
+        "contentHash": "sha256:c8925081d3ed78171c54a561441c6581cc0f8a72c06568d926d6b6d0b71713ab",
         "textFields": [
           "title",
           "aliases",
@@ -2975,7 +3157,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:dbe3f3853edc732a85f569def35e30196ef674dd764a596f2473624c264459b1",
+      "contentHash": "sha256:901d6fcc64734d101295e9587ae9aa131954137a3b515c1335973a54a737b184",
       "file": "index_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2985,12 +3167,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-09-26T03:15:12.636Z",
-        "reviewDue": "2027-09-26",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-12-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-09-26T03:14:39.283Z",
+      "modifiedAt": "2026-12-18T03:54:15.078Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -3000,10 +3182,12 @@
         "Data_Centric_Machine_Learning_zh",
         "Data_Selection_zh",
         "Data_Silos_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Learning_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
         "Education_zh",
+        "EviCon_zh",
         "Experience_zh",
         "Fairness_and_Robustness_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
@@ -3050,12 +3234,12 @@
       "timestamp": "2026-05-07T17:34:07+08:00",
       "title": "索引",
       "type": "Wiki 索引",
-      "reviewedAt": "2026-09-26T03:15:12.636Z",
-      "reviewDue": "2027-09-26",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-12-18",
       "retrieval": {
         "documentId": "wiki:index_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dbe3f3853edc732a85f569def35e30196ef674dd764a596f2473624c264459b1",
+        "contentHash": "sha256:901d6fcc64734d101295e9587ae9aa131954137a3b515c1335973a54a737b184",
         "textFields": [
           "title",
           "aliases",
@@ -3698,7 +3882,7 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "contentHash": "sha256:949bc75d7ca94482fad27338a7d930a2bc02574494d5c1d374e08eba47fdaee1",
+      "contentHash": "sha256:b7d3d7b5543b03de804d330452baedc72bd1607a94a9e660ebd113f9a7ad1d03",
       "file": "LLM_Reliability.md",
       "footnoteSourceIds": [
         "src-11be10768dbb7de0",
@@ -3712,14 +3896,15 @@
         "confidence": 0.8,
         "review": "periodic or when linked evidence changes",
         "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T04:54:44.424Z",
+      "modifiedAt": "2026-12-18T03:54:15.083Z",
       "outgoing": [
         "Collaborative_Evaluation",
+        "EviCon",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "NUSRI_CQ",
         "Synthetic_Data_and_Model_Collapse",
@@ -3745,12 +3930,12 @@
       "timestamp": "2026-05-05T20:55:21+08:00",
       "title": "LLM Reliability",
       "type": "Research concept",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-04-10",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:LLM_Reliability",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:949bc75d7ca94482fad27338a7d930a2bc02574494d5c1d374e08eba47fdaee1",
+        "contentHash": "sha256:b7d3d7b5543b03de804d330452baedc72bd1607a94a9e660ebd113f9a7ad1d03",
         "textFields": [
           "title",
           "aliases",
@@ -3768,6 +3953,7 @@
         ]
       },
       "backlinks": [
+        "EviCon",
         "Experience",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "index",
@@ -3785,7 +3971,7 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "contentHash": "sha256:25a31123dec32422a6be825fa5e34b89c7a523d1a917885ee73716ba4557fa3a",
+      "contentHash": "sha256:8dddbbc7d7f25a1b39c24bfdb155bad7f2ac8d53c90dea487dbecd9ed1d52ef3",
       "file": "LLM_Reliability_zh.md",
       "footnoteSourceIds": [
         "src-11be10768dbb7de0",
@@ -3799,14 +3985,15 @@
         "confidence": 0.8,
         "review": "periodic or when linked evidence changes",
         "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T04:54:44.413Z",
+      "modifiedAt": "2026-12-18T03:54:15.082Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
+        "EviCon_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "NUSRI_CQ_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
@@ -3832,12 +4019,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "大语言模型可靠性",
       "type": "研究概念",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-04-10",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:LLM_Reliability_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:25a31123dec32422a6be825fa5e34b89c7a523d1a917885ee73716ba4557fa3a",
+        "contentHash": "sha256:8dddbbc7d7f25a1b39c24bfdb155bad7f2ac8d53c90dea487dbecd9ed1d52ef3",
         "textFields": [
           "title",
           "aliases",
@@ -3855,6 +4042,7 @@
         ]
       },
       "backlinks": [
+        "EviCon_zh",
         "Experience_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "index_zh",
@@ -3868,7 +4056,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:f3cb0f31b73fa57f20be02a1153f727fd45f68b930f5ecb9dcf1c2c68c058441",
+      "contentHash": "sha256:0036691d705f3b90d2e754e52d567a4eaef6fcd412228f44f4ed720c5b89a016",
       "file": "log.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3878,19 +4066,21 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-10-23",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-12-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
+      "modifiedAt": "2026-12-18T03:54:15.084Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
         "CV",
         "Data_Centric_Machine_Learning",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
+        "EviCon",
         "Experience",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
@@ -3924,12 +4114,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Log",
       "type": "Maintenance log",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-10-23",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-12-18",
       "retrieval": {
         "documentId": "wiki:log",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f3cb0f31b73fa57f20be02a1153f727fd45f68b930f5ecb9dcf1c2c68c058441",
+        "contentHash": "sha256:0036691d705f3b90d2e754e52d567a4eaef6fcd412228f44f4ed720c5b89a016",
         "textFields": [
           "title",
           "aliases",
@@ -3953,7 +4143,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:1c42f2eb5cfaf81674c3ebbff17f5e39532d2106129ea185dee8752bb1d1b7e0",
+      "contentHash": "sha256:aa47e146cc36482a2c2f27894f452c4379814bbae711e229670fc15f06840554",
       "file": "log_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3963,17 +4153,19 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-09-26T03:15:12.636Z",
-        "reviewDue": "2027-09-26",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-12-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-09-26T03:14:39.292Z",
+      "modifiedAt": "2026-12-18T03:54:15.083Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "CV_zh",
         "Data_Centric_Machine_Learning_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
+        "EviCon_zh",
         "Experience_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "NUSRI_CQ_zh",
@@ -3999,12 +4191,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "日志",
       "type": "维护日志",
-      "reviewedAt": "2026-09-26T03:15:12.636Z",
-      "reviewDue": "2027-09-26",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-12-18",
       "retrieval": {
         "documentId": "wiki:log_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1c42f2eb5cfaf81674c3ebbff17f5e39532d2106129ea185dee8752bb1d1b7e0",
+        "contentHash": "sha256:aa47e146cc36482a2c2f27894f452c4379814bbae711e229670fc15f06840554",
         "textFields": [
           "title",
           "aliases",
@@ -4115,7 +4307,6 @@
         "Soft_Weighted_Machine_Unlearning",
         "The_Chinese_University_of_Hong_Kong",
         "Trustworthy_AI",
-        "Xinbao_Qiao",
         "Zhejiang_University"
       ]
     },
@@ -4848,7 +5039,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:1de0081d62f81710164c0badf94a42fe090541bbdde40a4c8bfc1661ff016557",
+      "contentHash": "sha256:2a7e09b676469591c0888914930f4113845c07803eb3458a5e57b950c856b2a7",
       "file": "Projects.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4858,17 +5049,19 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-01-10",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T04:54:44.521Z",
+      "modifiedAt": "2026-12-18T03:54:15.089Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
+        "EviCon",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
@@ -4892,12 +5085,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Projects",
       "type": "Project overview",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-01-10",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Projects",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1de0081d62f81710164c0badf94a42fe090541bbdde40a4c8bfc1661ff016557",
+        "contentHash": "sha256:2a7e09b676469591c0888914930f4113845c07803eb3458a5e57b950c856b2a7",
         "textFields": [
           "title",
           "aliases",
@@ -4924,7 +5117,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:1c4974953a9ae4e06f207022bfb3a08cbb88f7de6f4c953262714317fe19b860",
+      "contentHash": "sha256:3283d3c50e866ee7f75f4b6bb56fd763766e613f9ec811886e16b0731ae33c44",
       "file": "Projects_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4934,17 +5127,19 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-01-10",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T04:54:44.515Z",
+      "modifiedAt": "2026-12-18T03:54:15.089Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
+        "EviCon_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
@@ -4968,12 +5163,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "项目",
       "type": "项目概览",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-01-10",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Projects_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1c4974953a9ae4e06f207022bfb3a08cbb88f7de6f4c953262714317fe19b860",
+        "contentHash": "sha256:3283d3c50e866ee7f75f4b6bb56fd763766e613f9ec811886e16b0731ae33c44",
         "textFields": [
           "title",
           "aliases",
@@ -5005,6 +5200,7 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
@@ -5012,15 +5208,17 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
+        "src-9add4ecb1d909f27",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
         "src-af06ca5886446072",
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703",
         "src-da17eb3884244bd3",
+        "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:99520150227b3298058d99c5d4cd9ab408be1f6c04f1f958a018b4483532bddd",
+      "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5030,17 +5228,18 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-12T14:15:25.457Z",
-        "reviewDue": "2027-01-10",
+        "reviewedAt": "2026-12-18T03:56:55.415Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-12T14:14:29.825Z",
+      "modifiedAt": "2026-12-18T03:56:55.244Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "DynFrs",
+        "EviCon",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
@@ -5061,6 +5260,7 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
@@ -5068,15 +5268,17 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
+        "src-9add4ecb1d909f27",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
         "src-af06ca5886446072",
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703",
         "src-da17eb3884244bd3",
+        "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "summary": "Publication list for Qiao Xinbao.",
+      "summary": "Xinbao Qiao’s papers, with publication details and links to papers and code.",
       "tags": [
         "en",
         "publication",
@@ -5086,12 +5288,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-10-12T14:15:25.457Z",
-      "reviewDue": "2027-01-10",
+      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:99520150227b3298058d99c5d4cd9ab408be1f6c04f1f958a018b4483532bddd",
+        "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
         "textFields": [
           "title",
           "aliases",
@@ -5110,6 +5312,7 @@
       },
       "backlinks": [
         "CV",
+        "EviCon",
         "index",
         "log",
         "Machine_Unlearning",
@@ -5125,6 +5328,7 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
@@ -5132,15 +5336,17 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
+        "src-9add4ecb1d909f27",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
         "src-af06ca5886446072",
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703",
         "src-da17eb3884244bd3",
+        "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:acdeaad9e7bcf63748d9fef9850eb247b850c9030563f425e59f8bd723666185",
+      "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5150,17 +5356,18 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-19T10:48:47.060Z",
-        "reviewDue": "2027-01-17",
+        "reviewedAt": "2026-12-18T03:56:55.415Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-19T10:47:59.791Z",
+      "modifiedAt": "2026-12-18T03:56:55.243Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
+        "EviCon_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
@@ -5181,6 +5388,7 @@
         "src-19cdc04d387acf77",
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
+        "src-3c6b6ab4b4a87fc0",
         "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
@@ -5188,12 +5396,14 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
+        "src-9add4ecb1d909f27",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
         "src-af06ca5886446072",
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703",
         "src-da17eb3884244bd3",
+        "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
       "summary": "乔鑫宝的论文索引。",
@@ -5206,12 +5416,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-10-19T10:48:47.060Z",
-      "reviewDue": "2027-01-17",
+      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:acdeaad9e7bcf63748d9fef9850eb247b850c9030563f425e59f8bd723666185",
+        "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
         "textFields": [
           "title",
           "aliases",
@@ -5230,6 +5440,7 @@
       },
       "backlinks": [
         "CV_zh",
+        "EviCon_zh",
         "index_zh",
         "log_zh",
         "Machine_Unlearning_zh",
@@ -5252,13 +5463,13 @@
         "src-70ed6a3bfb603732",
         "src-9b2be44d3f13005a",
         "src-9d0661fee6814e6f",
+        "src-a0498267efc5501f",
         "src-cea294f51d3559e8",
         "src-cedf284f61bb39ae",
         "src-dac65e05df6e888f",
-        "src-e1d67502167d29ad",
-        "src-f6009f51f54778f6"
+        "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
+      "contentHash": "sha256:2cdf48565743d7b4c4a1c7763ec67d24f0ce4ed59131b16f469ea18af2961a50",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5275,12 +5486,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-30T17:28:05.000Z",
-        "reviewDue": "2027-02-28",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-30T17:26:41.781Z",
+      "modifiedAt": "2026-12-18T03:54:15.091Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5291,6 +5502,7 @@
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
+        "EviCon_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "Machine_Unlearning_zh",
@@ -5321,11 +5533,11 @@
         "src-70ed6a3bfb603732",
         "src-9b2be44d3f13005a",
         "src-9d0661fee6814e6f",
+        "src-a0498267efc5501f",
         "src-cea294f51d3559e8",
         "src-cedf284f61bb39ae",
         "src-dac65e05df6e888f",
-        "src-e1d67502167d29ad",
-        "src-f6009f51f54778f6"
+        "src-e1d67502167d29ad"
       ],
       "summary": "香港中文大学信息工程系博士生；研究方向包括数据中心 ML、AI for Networks、Networks for AI、机器遗忘和合成数据可靠性",
       "tags": [
@@ -5337,12 +5549,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-11-30T17:28:05.000Z",
-      "reviewDue": "2027-02-28",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:75e1325369028482c858110ea09fc81ada858c46100e81635beef1e0f44a4113",
+        "contentHash": "sha256:2cdf48565743d7b4c4a1c7763ec67d24f0ce4ed59131b16f469ea18af2961a50",
         "textFields": [
           "title",
           "aliases",
@@ -5365,6 +5577,7 @@
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
+        "EviCon_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "index",
@@ -5681,7 +5894,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:dd17959c2b7620eee4619b882746cac782812f38374ec6e3659ebebb4d1ee945",
+      "contentHash": "sha256:6e28bede4a18a73f45ef39c9ac16103837b13e7cbee59839701ebacf72174545",
       "file": "Research.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5691,12 +5904,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-19T10:48:47.060Z",
-        "reviewDue": "2027-01-17",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-19T10:47:59.840Z",
+      "modifiedAt": "2026-12-18T03:54:15.096Z",
       "outgoing": [
         "AI_and_Networks",
         "Certified_Data_Removal",
@@ -5707,6 +5920,7 @@
         "Distributed_Learning",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
+        "EviCon",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "Influence_Functions",
@@ -5735,12 +5949,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Research",
       "type": "Research overview",
-      "reviewedAt": "2026-10-19T10:48:47.060Z",
-      "reviewDue": "2027-01-17",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dd17959c2b7620eee4619b882746cac782812f38374ec6e3659ebebb4d1ee945",
+        "contentHash": "sha256:6e28bede4a18a73f45ef39c9ac16103837b13e7cbee59839701ebacf72174545",
         "textFields": [
           "title",
           "aliases",
@@ -5767,7 +5981,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:a7d8eea64a34f6b41d28249ecee28e4636f853142782310099ac5bbf6f60472c",
+      "contentHash": "sha256:4867f7d1869d76e2d25fdb873f463adb722511970b281ca40939e936e7bc7338",
       "file": "Research_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5777,12 +5991,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-19T10:48:47.060Z",
-        "reviewDue": "2027-01-17",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-19T10:47:59.839Z",
+      "modifiedAt": "2026-12-18T03:54:15.095Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Certified_Data_Removal_zh",
@@ -5793,6 +6007,7 @@
         "Distributed_Learning_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
+        "EviCon_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "Influence_Functions_zh",
@@ -5821,12 +6036,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "研究",
       "type": "研究概览",
-      "reviewedAt": "2026-10-19T10:48:47.060Z",
-      "reviewDue": "2027-01-17",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a7d8eea64a34f6b41d28249ecee28e4636f853142782310099ac5bbf6f60472c",
+        "contentHash": "sha256:4867f7d1869d76e2d25fdb873f463adb722511970b281ca40939e936e7bc7338",
         "textFields": [
           "title",
           "aliases",
@@ -6167,7 +6382,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:0b5311edd27c2f3a3076adf8111a3d7205e8f1655fccc7441fcadf8107d8e86e",
+      "contentHash": "sha256:a65f6cddb6a7210b9ecfbcd02125fd37983faf936abaec93bd28d45650c0a3bf",
       "file": "Skills.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6177,12 +6392,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05",
+        "reviewedAt": "2026-12-18T03:54:30.340Z",
+        "reviewDue": "2027-06-16",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-10-07T06:42:08.613Z",
+      "modifiedAt": "2026-12-18T03:54:15.099Z",
       "outgoing": [
         "CV",
         "Research",
@@ -6193,7 +6408,7 @@
       ],
       "slug": "Skills",
       "sourceIds": [],
-      "summary": "Technical skills listed in Qiao Xinbao's CV.",
+      "summary": "Technical skills listed in Xinbao Qiao’s CV.",
       "tags": [
         "en",
         "skills",
@@ -6203,12 +6418,12 @@
       "timestamp": "2026-05-05T00:55:59+08:00",
       "title": "Skills",
       "type": "Technical skills",
-      "reviewedAt": "2026-10-07T06:43:53.160Z",
-      "reviewDue": "2027-04-05",
+      "reviewedAt": "2026-12-18T03:54:30.340Z",
+      "reviewDue": "2027-06-16",
       "retrieval": {
         "documentId": "wiki:Skills",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0b5311edd27c2f3a3076adf8111a3d7205e8f1655fccc7441fcadf8107d8e86e",
+        "contentHash": "sha256:a65f6cddb6a7210b9ecfbcd02125fd37983faf936abaec93bd28d45650c0a3bf",
         "textFields": [
           "title",
           "aliases",
@@ -7551,13 +7766,13 @@
         "src-70ed6a3bfb603732",
         "src-9b2be44d3f13005a",
         "src-9d0661fee6814e6f",
+        "src-a0498267efc5501f",
         "src-cea294f51d3559e8",
         "src-cedf284f61bb39ae",
         "src-dac65e05df6e888f",
-        "src-e1d67502167d29ad",
-        "src-f6009f51f54778f6"
+        "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
+      "contentHash": "sha256:86f1782cf245522848535de291bada31a6e10d1178c66c01f11902362f5d78d9",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7574,12 +7789,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-11-30T17:28:05.000Z",
-        "reviewDue": "2027-02-28",
+        "reviewedAt": "2026-12-18T03:57:19.003Z",
+        "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-11-30T17:26:41.792Z",
+      "modifiedAt": "2026-12-18T03:57:18.874Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7591,9 +7806,9 @@
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
         "Education",
+        "EviCon",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
-        "Machine_Unlearning",
         "Meng_Zhang",
         "NUSRI_CQ",
         "Projects",
@@ -7620,13 +7835,13 @@
         "src-70ed6a3bfb603732",
         "src-9b2be44d3f13005a",
         "src-9d0661fee6814e6f",
+        "src-a0498267efc5501f",
         "src-cea294f51d3559e8",
         "src-cedf284f61bb39ae",
         "src-dac65e05df6e888f",
-        "src-e1d67502167d29ad",
-        "src-f6009f51f54778f6"
+        "src-e1d67502167d29ad"
       ],
-      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong; researcher in data-centric ML, AI for Networks, Networks for AI, machine unlearning, and synthetic-data reliability",
+      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong, working on data-centric machine learning, AI and networks, and trustworthy AI.",
       "tags": [
         "en",
         "person",
@@ -7636,12 +7851,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-11-30T17:28:05.000Z",
-      "reviewDue": "2027-02-28",
+      "reviewedAt": "2026-12-18T03:57:19.003Z",
+      "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:abe7dd39e30e68750b50f14d69de4b5308058cd3b6f2040c19416e63a6f1ee84",
+        "contentHash": "sha256:86f1782cf245522848535de291bada31a6e10d1178c66c01f11902362f5d78d9",
         "textFields": [
           "title",
           "aliases",
@@ -7664,6 +7879,7 @@
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
+        "EviCon",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "index",
@@ -7903,6 +8119,13 @@
     },
     {
       "from": "AI_and_Networks_zh",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "AI_and_Networks_zh",
       "label": "分布式学习",
       "relation": "wikilink",
       "source": "body",
@@ -7987,7 +8210,7 @@
     },
     {
       "from": "AI_and_Networks",
-      "label": "data-centric ML",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -8012,6 +8235,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Silos"
+    },
+    {
+      "from": "AI_and_Networks",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
     },
     {
       "from": "AI_and_Networks",
@@ -8393,6 +8623,27 @@
     },
     {
       "from": "CV_zh",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "CV_zh",
+      "label": "EviCon",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
+    },
+    {
+      "from": "CV_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
+    },
+    {
+      "from": "CV_zh",
       "label": "新加坡国立大学重庆研究院（NUSRI-CQ）",
       "relation": "wikilink",
       "source": "body",
@@ -8418,6 +8669,27 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
+    },
+    {
+      "from": "CV",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
+    },
+    {
+      "from": "CV",
+      "label": "EviCon",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
+    },
+    {
+      "from": "CV",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "CV",
@@ -9365,6 +9637,48 @@
       "to": "Zhejiang_University"
     },
     {
+      "from": "EviCon_zh",
+      "label": "大语言模型可靠性",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "LLM_Reliability_zh"
+    },
+    {
+      "from": "EviCon_zh",
+      "label": "论文列表",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Publications_zh"
+    },
+    {
+      "from": "EviCon_zh",
+      "label": "Xinbao Qiao",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Qiao_Xinbao_zh"
+    },
+    {
+      "from": "EviCon",
+      "label": "LLM reliability",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "LLM_Reliability"
+    },
+    {
+      "from": "EviCon",
+      "label": "publication list",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Publications"
+    },
+    {
+      "from": "EviCon",
+      "label": "Xinbao Qiao",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Xinbao_Qiao"
+    },
+    {
       "from": "Experience_zh",
       "label": "AI 与网络",
       "relation": "wikilink",
@@ -9583,7 +9897,7 @@
     },
     {
       "from": "Experience",
-      "label": "data-centric ML",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -9604,7 +9918,7 @@
     },
     {
       "from": "Experience",
-      "label": "Distributed Wasserstein barycenter",
+      "label": "distributed Wasserstein barycenters",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -9996,6 +10310,13 @@
     },
     {
       "from": "index_zh",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "index_zh",
       "label": "分布式学习",
       "relation": "wikilink",
       "source": "body",
@@ -10028,6 +10349,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Education_zh"
+    },
+    {
+      "from": "index_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "index_zh",
@@ -10311,7 +10639,7 @@
     },
     {
       "from": "index",
-      "label": "",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
@@ -10350,6 +10678,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Education"
+    },
+    {
+      "from": "index",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "index",
@@ -10955,6 +11290,13 @@
     },
     {
       "from": "LLM_Reliability_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
+    },
+    {
+      "from": "LLM_Reliability_zh",
       "label": "NeurIPS 2026 论文",
       "relation": "wikilink",
       "source": "body",
@@ -11008,6 +11350,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
+    },
+    {
+      "from": "LLM_Reliability",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "LLM_Reliability",
@@ -11081,6 +11430,13 @@
     },
     {
       "from": "log_zh",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "log_zh",
       "label": "分布式 Wasserstein barycenter",
       "relation": "wikilink",
       "source": "body",
@@ -11092,6 +11448,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "log_zh",
+      "label": "EviCon",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "log_zh",
@@ -11326,6 +11689,13 @@
     },
     {
       "from": "log",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
+    },
+    {
+      "from": "log",
       "label": "",
       "relation": "wikilink",
       "source": "body",
@@ -11344,6 +11714,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs"
+    },
+    {
+      "from": "log",
+      "label": "EviCon",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "log",
@@ -12369,6 +12746,13 @@
     },
     {
       "from": "Projects_zh",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+    },
+    {
+      "from": "Projects_zh",
       "label": "分布式 Wasserstein barycenter",
       "relation": "wikilink",
       "source": "body",
@@ -12380,6 +12764,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs_zh"
+    },
+    {
+      "from": "Projects_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "Projects_zh",
@@ -12432,7 +12823,7 @@
     },
     {
       "from": "Projects",
-      "label": "",
+      "label": "AI and networks",
       "relation": "wikilink",
       "source": "body",
       "to": "AI_and_Networks"
@@ -12446,7 +12837,14 @@
     },
     {
       "from": "Projects",
-      "label": "Distributed Wasserstein barycenter",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
+    },
+    {
+      "from": "Projects",
+      "label": "Distributed Wasserstein barycenters",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -12457,6 +12855,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs"
+    },
+    {
+      "from": "Projects",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "Projects",
@@ -12534,6 +12939,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs_zh"
+    },
+    {
+      "from": "Publications_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "Publications_zh",
@@ -12628,6 +13040,13 @@
     },
     {
       "from": "Publications",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
+    },
+    {
+      "from": "Publications",
       "label": "Hessian-Free Online Certified Unlearning",
       "relation": "wikilink",
       "source": "body",
@@ -12719,6 +13138,13 @@
     },
     {
       "from": "Qiao_Xinbao_zh",
+      "label": "AI 与网络",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "AI_and_Networks_zh"
+    },
+    {
+      "from": "Qiao_Xinbao_zh",
       "label": "张颖珺",
       "relation": "wikilink",
       "source": "body",
@@ -12744,6 +13170,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "CV_zh"
+    },
+    {
+      "from": "Qiao_Xinbao_zh",
+      "label": "以数据为中心的机器学习",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Data_Centric_Machine_Learning_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -12821,6 +13254,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs_zh"
+    },
+    {
+      "from": "Qiao_Xinbao_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -13293,6 +13733,13 @@
     },
     {
       "from": "Research_zh",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
+    },
+    {
+      "from": "Research_zh",
       "label": "无 Hessian 在线认证遗忘",
       "relation": "wikilink",
       "source": "body",
@@ -13384,7 +13831,7 @@
     },
     {
       "from": "Research",
-      "label": "",
+      "label": "AI and networks",
       "relation": "wikilink",
       "source": "body",
       "to": "AI_and_Networks"
@@ -13398,14 +13845,7 @@
     },
     {
       "from": "Research",
-      "label": "data-centric ML",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Data_Centric_Machine_Learning"
-    },
-    {
-      "from": "Research",
-      "label": "data-centric ML",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -13447,7 +13887,7 @@
     },
     {
       "from": "Research",
-      "label": "Wasserstein barycenters",
+      "label": "distributed Wasserstein barycenters",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -13465,6 +13905,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs"
+    },
+    {
+      "from": "Research",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
     },
     {
       "from": "Research",
@@ -13489,7 +13936,7 @@
     },
     {
       "from": "Research",
-      "label": "",
+      "label": "LLM reliability",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability"
@@ -14903,20 +15350,6 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "AI-and-networks",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "AI_and_Networks"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "AI and networks",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "AI_and_Networks"
-    },
-    {
-      "from": "Xinbao_Qiao",
       "label": "Angela Yingjun Zhang",
       "relation": "wikilink",
       "source": "body",
@@ -14945,21 +15378,14 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "data-centric ML",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "data-centric ML",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Data_Centric_Machine_Learning"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "data-centric ML",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -14984,20 +15410,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "distributed Wasserstein barycenter",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Distributed_Wasserstein_Barycenter"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "Wasserstein barycenters",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Distributed_Wasserstein_Barycenter"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15029,6 +15441,13 @@
     },
     {
       "from": "Xinbao_Qiao",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
+    },
+    {
+      "from": "Xinbao_Qiao",
       "label": "Hessian-Free Online Certified Unlearning",
       "relation": "wikilink",
       "source": "body",
@@ -15047,13 +15466,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "machine unlearning",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Machine_Unlearning"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15085,7 +15497,7 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "",
+      "label": "Publications",
       "relation": "wikilink",
       "source": "body",
       "to": "Publications"
@@ -15096,6 +15508,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Publications"
+    },
+    {
+      "from": "Xinbao_Qiao",
+      "label": "Research areas",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Research"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15120,13 +15539,6 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "Shandong University",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Shandong_University"
-    },
-    {
-      "from": "Xinbao_Qiao",
       "label": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "relation": "wikilink",
       "source": "body",
@@ -15138,13 +15550,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "synthetic-data reliability",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Synthetic_Data_and_Model_Collapse"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15194,13 +15599,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "Zhejiang University",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Zhejiang_University"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15409,12 +15807,12 @@
   "stats": {
     "hiddenPages": 4,
     "languages": {
-      "en": 46,
-      "zh": 46
+      "en": 47,
+      "zh": 47
     },
-    "pages": 92,
-    "publicPages": 88,
-    "relations": 1079,
+    "pages": 94,
+    "publicPages": 90,
+    "relations": 1105,
     "types": {
       "Academic advisor": 4,
       "CV summary": 1,
@@ -15425,7 +15823,7 @@
       "PhD student": 1,
       "Project overview": 1,
       "Public research university": 3,
-      "publication": 14,
+      "publication": 16,
       "Publication list": 1,
       "Research concept": 15,
       "Research experience": 1,

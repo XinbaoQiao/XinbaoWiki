@@ -79,7 +79,7 @@ const en: CvDocumentModel = {
       when: 'Aug 2026∼present',
       researchAreas: {
         label: 'Research Areas',
-        text: 'My research primarily studies lifecycle management of data in AI models, focusing on theoretical methods and practical problems that arise as data are acquired, used, and deleted. My recent work aims to improve the reliability, interpretability, and controllability of AI models in heterogeneous, computation-constrained, and communication-constrained environments.'
+        text: 'I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.'
       }
     },
     {
@@ -97,7 +97,7 @@ const en: CvDocumentModel = {
     {
       title: 'Doctoral Research @ The Chinese University of Hong Kong',
       when: 'Hong Kong. Aug 2026 ∼ present',
-      brief: 'Investigates data lifecycle management in distributed AI across acquisition, use, deletion, and federated learning.',
+      brief: 'Studies data acquisition, use, and removal in distributed AI, including federated learning.',
       papers: [
         { label: 'Paper #6', text: 'Proposed optimal-transport federated learning with barycentric multi-prototype classification.' }
       ]
@@ -215,10 +215,21 @@ const en: CvDocumentModel = {
       titleParts: [
         { text: 'Decentralized Free-Support Wasserstein Barycenter', emph: true }
       ],
-      authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang',
-      summary: 'Learns movable barycenter supports through neighbor gossip, separating geometric quality from network agreement.',
-      venue: 'Under review.',
-      links: []
+      authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
+      summary: 'Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' }]
+    },
+    {
+      number: 8,
+      titleParts: [
+        { text: 'EviCon', emph: true },
+        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
+      ],
+      authors: 'Xin Liu, Hao Zheng, Peihua Mai, Xinbao Qiao, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
+      summary: 'Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     }
   ]
 };
@@ -384,10 +395,21 @@ const zh: CvDocumentModel = {
       titleParts: [
         { text: 'Decentralized Free-Support Wasserstein Barycenter', emph: true }
       ],
-      authors: '乔鑫宝、侯博凯、麦佩华、李文倩、闫文静、张颖珺',
-      summary: '通过邻居 gossip 学习可移动的 barycenter supports，将几何质量与网络一致性分离。',
-      venue: '在审。',
-      links: []
+      authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
+      summary: '通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' }]
+    },
+    {
+      number: 8,
+      titleParts: [
+        { text: 'EviCon', emph: true },
+        { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
+      ],
+      authors: 'Xin Liu, Hao Zheng, Peihua Mai, 乔鑫宝, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
+      summary: '研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。',
+      venue: 'ICLR 2027.',
+      links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     }
   ]
 };

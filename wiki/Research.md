@@ -10,31 +10,31 @@ tags:
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-19T10:47:59.840Z'
-content_hash: 'sha256:dd17959c2b7620eee4619b882746cac782812f38374ec6e3659ebebb4d1ee945'
-reviewed_at: '2026-10-19T10:48:47.060Z'
-review_due: '2027-01-17'
+modified: '2026-12-18T03:54:15.096Z'
+content_hash: 'sha256:6e28bede4a18a73f45ef39c9ac16103837b13e7cbee59839701ebacf72174545'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 name: Research
 summary: >-
   Xinbao Qiao's research on data-centric machine learning, AI and networks, and
   trustworthy AI.
 occupation: Research overview
 ---
-Xinbao Qiao's current research focuses on [[Data_Centric_Machine_Learning|data-centric ML]] and [[AI_and_Networks|AI and networks]], including AI for Networks and Networks for AI.
+Xinbao Qiao studies [[Data_Centric_Machine_Learning|data-centric machine learning]] and [[AI_and_Networks|AI and networks]], including how AI can improve networks and how networks can support AI.
 
 ## Research thesis
 
-Qiao's work primarily studies lifecycle management of data in AI models, focusing on theoretical methods and practical problems that arise as data are acquired, used, and deleted. The related work aims to improve the reliability, interpretability, and controllability of AI models in heterogeneous, computation-constrained, and communication-constrained environments.
+His research combines theory and system design to make AI more reliable, interpretable, and controllable across heterogeneous environments with limited computation and communication. It follows data through three stages:
 
-1. In data acquisition, it studies synthetic data generation and its effects on quality, privacy, and generalization.
-2. In data use, it focuses on data modeling, collaborative optimization, and system design in distributed/federated learning, AI for Networks, and Networks for AI.
-3. In data deletion, it studies machine unlearning and data influence evaluation, exploring how to preserve model performance while protecting privacy and satisfying deletion requests.
+1. **Acquire data:** Generate synthetic data and assess its effects on quality, privacy, and generalization.
+2. **Use data:** Model data and design collaborative optimization and distributed or federated learning systems.
+3. **Delete data:** Measure how training data influence models and study how to honor removal requests while preserving performance and privacy.
 
 ## AI and networks
 
-[[AI_and_Networks]] covers the intersection of AI with networking and communication systems: AI for Networks, Networks for AI, decentralized learning, data pruning, and collaborative evaluation. In the current CUHK doctoral stage, this line is paired with [[Data_Centric_Machine_Learning|data-centric ML]] and includes distributed tools such as [[Distributed_Wasserstein_Barycenter|Wasserstein barycenters]], where multiple local distributions can be combined into a shared distributional reference without treating raw-data pooling as the default assumption.
+In [[AI_and_Networks|AI and networks]], his doctoral work connects decentralized learning, data pruning, and collaborative evaluation. For example, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] combine local distributions into a shared reference without pooling raw data.
 
-The under-review manuscript [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] develops this direction through free-support barycenter computation: learning support locations lets the shared reference adapt to distributional geometry, while separating the communication needed for barycenter quality from that needed for network agreement.
+[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ## Machine unlearning
 
@@ -46,7 +46,9 @@ The under-review manuscript [[Decentralized_Free_Support_Wasserstein_Barycenter|
 
 ## LLM reliability
 
-[[LLM_Reliability]] studies whether model responses remain grounded in adequate evidence. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] uses three psychological tasks to compare illusory pattern perception in LLMs and humans.
+Research on [[LLM_Reliability|LLM reliability]] asks whether model responses remain grounded in adequate evidence. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] uses three psychological tasks to compare illusory pattern perception in LLMs and humans.
+
+[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]], accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.
 
 ## Data centric ML and trustworthy AI
 

@@ -10,10 +10,10 @@ tags:
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-12T04:54:44.521Z'
-content_hash: 'sha256:1de0081d62f81710164c0badf94a42fe090541bbdde40a4c8bfc1661ff016557'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-01-10'
+modified: '2026-12-18T03:54:15.089Z'
+content_hash: 'sha256:2a7e09b676469591c0888914930f4113845c07803eb3458a5e57b950c856b2a7'
+reviewed_at: '2026-12-18T03:54:30.340Z'
+review_due: '2027-03-18'
 name: Projects
 summary: >-
   Research projects in AI and networks, machine unlearning, synthetic data, and
@@ -24,11 +24,13 @@ occupation: Project overview
 
 ### AI and networks
 
-[[AI_and_Networks]] is a current research focus. It includes AI for Networks, Networks for AI, data pruning for decentralized learning, communication-aware evaluation, reliability across data silos, and distributed computation of Wasserstein-based reference distributions.
+[[AI_and_Networks|AI and networks]] covers both AI for networked systems and networks for AI. Projects include data pruning for decentralized learning, communication-aware evaluation, reliability across data silos, and distributed computation of Wasserstein reference distributions.
 
 ### Distributed Wasserstein barycenters
 
-[[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenter]] is part of this work on AI and networks. It asks how multiple parties can compute or approximate a shared distributional reference from local empirical measures, with applications to collaborative evaluation, sample scoring, and synthetic-data verification.
+[[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenters]] give multiple parties a way to compute or approximate a shared reference distribution from local empirical measures. That reference can support collaborative evaluation, sample scoring, and synthetic-data verification.
+
+[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], accepted at ICLR 2027, learns movable support points from data held across a network. It distinguishes the communication needed for a good shared barycenter from the communication needed for local copies to agree.
 
 ### Machine unlearning
 
@@ -45,3 +47,5 @@ occupation: Project overview
 ### Trustworthy LLM systems
 
 [[LLM_Reliability]] examines whether language models infer relations without adequate evidence. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares LLM and human illusory pattern perception across three psychological tasks.
+
+[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]], accepted at ICLR 2027, examines when peer evidence helps or misleads language models in multi-agent discussions.

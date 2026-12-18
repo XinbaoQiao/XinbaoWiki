@@ -37,7 +37,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Education timeline
 
-- [Education](concepts/Education.md) - Education timeline for Qiao Xinbao.
+- [Education](concepts/Education.md) - Xinbao Qiao’s degrees, academic record, and selected coursework.
 
 ### Maintenance log
 
@@ -49,7 +49,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### PhD student
 
-- [Xinbao Qiao](concepts/Xinbao_Qiao.md) - PhD student in Information Engineering at The Chinese University of Hong Kong; researcher in data-centric ML, AI for Networks, Networks for AI, machine unlearning, and synthetic-data reliability
+- [Xinbao Qiao](concepts/Xinbao_Qiao.md) - PhD student in Information Engineering at The Chinese University of Hong Kong, working on data-centric machine learning, AI and networks, and trustworthy AI.
 
 ### Project overview
 
@@ -65,10 +65,12 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 - [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning.md) - AAAI 2026 paper on soft-weighted unlearning for fairness and robustness correction.
 - [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning_zh.md) - AAAI 2026 论文，研究用于公平性与鲁棒性修正的软加权机器遗忘。
-- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter.md) - Under-review manuscript on movable barycenter supports and shared geometric references under decentralized communication.
-- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) - 在审稿件，研究可移动支撑点如何在去中心化通信约束下构建共享几何参考。
+- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter.md) - ICLR 2027 paper on learning a shared Wasserstein barycenter through local communication between nodes.
+- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) - ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
 - [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs.md) - ICLR 2025 paper on efficient machine unlearning for random forests.
 - [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs_zh.md) - ICLR 2025 论文，研究随机森林中的高效机器遗忘。
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon.md) - Tests when a language model benefits from a peer’s answer and when faulty evidence leads it to abandon a correct answer.
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon_zh.md) - 比较不同质量的同伴证据，分析语言模型何时能借助同伴纠错、何时反而放弃正确答案。
 - [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning.md) - ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
 - [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning_zh.md) - ICLR 2025 论文，研究无显式 Hessian 求逆的高效认证机器遗忘。
 - [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) - NeurIPS 2026 paper comparing LLM and human illusory pattern perception across three psychological tasks, with sparse autoencoder feature analysis.
@@ -78,7 +80,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Publication list
 
-- [Publications](concepts/Publications.md) - Publication list for Qiao Xinbao.
+- [Publications](concepts/Publications.md) - Xinbao Qiao’s papers, with publication details and links to papers and code.
 
 ### Research concept
 
@@ -112,7 +114,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Research topic
 
-- [AI and Networks](concepts/AI_and_Networks.md) - Primary research topic for Qiao Xinbao, covering AI systems under networked data and communication constraints.
+- [AI and Networks](concepts/AI_and_Networks.md) - Xinbao Qiao’s research on AI for networks and learning under communication and data-access constraints.
 - [Data Centric ML](concepts/Data_Centric_Machine_Learning.md) - Research topic focused on data quality, selection, valuation, correction, and governance.
 - [Machine Unlearning](concepts/Machine_Unlearning.md) - Research topic on removing or correcting data influence from trained models.
 - [Synthetic Data](concepts/Synthetic_Data_and_Model_Collapse.md) - Research topic on synthetic data, recursive training, low-resource verification, selection bias, and model collapse.
@@ -124,7 +126,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Technical skills
 
-- [Skills](concepts/Skills.md) - Technical skills listed in Qiao Xinbao's CV.
+- [Skills](concepts/Skills.md) - Technical skills listed in Xinbao Qiao’s CV.
 
 ### Wiki index
 
