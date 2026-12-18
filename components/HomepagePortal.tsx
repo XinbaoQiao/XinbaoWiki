@@ -38,16 +38,6 @@ type Props = {
   updatesAsOf: string;
 };
 
-const academicIntro = {
-  en: { role: 'Researcher', university: 'Example University', summary: 'Explore current research, publications, and the connected academic wiki.',
-    links: [{ title: 'Research', slug: 'Research' }, { title: 'Publications', slug: 'Publications' }, { title: 'CV', slug: 'CV' }, { title: 'About', slug: 'Your_Name' }],
-    navigation: 'Academic pages', latest: 'Recent research', all: 'All publications', publications: 'Publications', affiliation: 'Example_University', accepted: 'Example Conference 2026' },
-  zh: { role: '研究者', university: '示例大学', summary: '从这里浏览近期研究、论文和学术 Wiki。',
-    links: [{ title: '研究', slug: 'Research_zh' }, { title: '论文', slug: 'Publications_zh' }, { title: '简历', slug: 'CV_zh' }, { title: '个人简介', slug: 'Your_Name_zh' }],
-    navigation: '学术页面', latest: '近期研究', all: '全部论文', publications: 'Publications_zh', affiliation: 'Example_University_zh', accepted: '示例会议 2026' }
-} satisfies Record<SearchLanguage, object>;
-const featuredResearch = [{ slug: 'Example_Paper', title: 'An Example Paper Title for Your Template', topic: { en: 'Example research', zh: '示例研究' } }] as const;
-
 const browseLabels: LocalizedText = {
   en: 'Browse MyWiki',
   zh: '浏览 MyWiki'
@@ -909,9 +899,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
     </>
   );
 
-  const intro = academicIntro[language];
-  const wikiHref = (slug: string) => withBasePath('/wiki/' + slug + '/');
-
   return (
     <article ref={portalRef} className={portalClassName} data-page-slug="Your_Name">
       <section className="wiki-portal-hero" aria-labelledby="portal-title">
@@ -932,18 +919,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             </div>
           </div>
         </div>
-        <div className="wiki-portal-academic-intro" lang={language}>
-          <p className="wiki-portal-academic-role">
-            <span>{intro.role}</span>
-            <WikiLink href={wikiHref(intro.affiliation)}>{intro.university}</WikiLink>
-          </p>
-          <p className="wiki-portal-academic-summary">{intro.summary}</p>
-          <nav aria-label={intro.navigation} className="wiki-portal-academic-nav">
-            {intro.links.map(({ title, slug }) => (
-              <WikiLink key={slug} href={wikiHref(slug)}>{title}</WikiLink>
-            ))}
-          </nav>
-        </div>
         <div className="wiki-portal-search">
           <WikiSearch
             language={language}
@@ -952,31 +927,6 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             variant="portal"
           />
         </div>
-      </section>
-
-      <section aria-labelledby="portal-featured-title" className="wiki-portal-featured" lang={language}>
-        <div className="wiki-portal-featured-heading">
-          <h2 id="portal-featured-title">{intro.latest}</h2>
-          <WikiLink href={wikiHref(intro.publications)}>
-            {intro.all}<span aria-hidden="true"> →</span>
-          </WikiLink>
-        </div>
-        <ul className="wiki-portal-featured-list">
-          {featuredResearch.map(({ slug, title, topic }) => {
-            const languageSlug = language === 'zh' ? slug + '_zh' : slug;
-            return (
-              <li key={slug}>
-                <p className="wiki-portal-featured-meta">
-                  <span>{topic[language]}</span>
-                  <span>{intro.accepted}</span>
-                </p>
-                <WikiLink href={wikiHref(languageSlug)} titleMorphSlug={languageSlug} titleMorphDestTitle={title}>
-                  <span lang="en">{title}</span>
-                </WikiLink>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
       <div className="wiki-portal-disclosures">
