@@ -5,7 +5,7 @@ import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
 import { PaperImageLightbox, type ExpandedPaperImage } from '@/components/PaperImageLightbox';
 import type { PaperHighlightCatalog, PaperHighlightImage } from '@/lib/paper-highlights';
-import type { AcceptedPaper } from '@/lib/site-updates';
+import type { AcceptedPaper, AcceptedPaperLink } from '@/lib/site-updates';
 import type { SiteLanguage } from '@/lib/site-navigation';
 import styles from './PaperAcceptancePreview.module.css';
 import { useAnimatedDisclosure } from '@/components/useAnimatedDisclosure';
@@ -22,8 +22,9 @@ function gallerySrcSet(imagePath: string, width: number): string | undefined {
   return `${withBasePath(preview)} 720w, ${withBasePath(imagePath)} ${width}w`;
 }
 
-export function PaperAcceptancePreview({ papers, language, defaultOpen = false, view = 'compact', highlights, visible = true }: {
+export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true }: {
   papers: readonly AcceptedPaper[];
+  acceptanceLinks?: readonly AcceptedPaperLink[];
   language: SiteLanguage;
   defaultOpen?: boolean;
   view?: 'compact' | 'detailed';
@@ -42,7 +43,7 @@ export function PaperAcceptancePreview({ papers, language, defaultOpen = false, 
   const [activePaper, setActivePaper] = useState(0);
   const [expandedImage, setExpandedImage] = useState<ExpandedPaperImage | null>(null);
   const galleryId = useId();
-  const detailed = view === 'detailed';
+  const detailed = view === 'detailed' && papers.some((paper) => !paper.firstPageOnly);
   const copy = language === 'zh'
     ? { summary: '查看 Camera-Ready 首页', details: '查看论文与概览', gallery: '论文首页，从左到右排列', showcase: '论文首页、配图与概览', page: 'Camera-Ready 首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
     : { summary: 'View Camera-Ready first pages', details: 'View paper and overview', gallery: 'Paper first pages, ordered left to right', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
@@ -85,7 +86,7 @@ export function PaperAcceptancePreview({ papers, language, defaultOpen = false, 
         {papers.map((paper, index) => {
           const slug = language === 'zh' ? `${paper.slug}_zh` : paper.slug;
           const highlight = highlights?.[paper.slug]?.[language];
-          const resources = highlight ? [{ label: publicationResourceLabel(paper.pdf, language, 'PDF'), url: paper.pdf }, ...highlight.resources]
+          const resources = highlight ? [...(paper.pdf ? [{ label: publicationResourceLabel(paper.pdf, language, 'PDF'), url: paper.pdf }] : []), ...highlight.resources]
             .filter((resource, index, links) => links.findIndex(link => link.url === resource.url) === index)
             .map((resource) => ({ ...resource, label: publicationResourceLabel(resource.url, language, resource.label) })) : [];
           const isActive = !detailed || activePaper === index;
@@ -113,18 +114,30 @@ export function PaperAcceptancePreview({ papers, language, defaultOpen = false, 
               </div>}
               {!detailed && <figcaption>
                 <WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink>
-                <span>{copy.page} · <a className="publication-resource-link" href={paper.pdf} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(paper.pdf, language) ?? publicationResourceLabel(paper.pdf, language)}>
+                <span>{copy.page}{paper.pdf && <> · <a className="publication-resource-link" href={paper.pdf} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(paper.pdf, language) ?? publicationResourceLabel(paper.pdf, language)}>
                   {publicationLinkKind(paper.pdf) ? <PublicationLinkIcon href={paper.pdf} /> : null}
                   {publicationResourceLabel(paper.pdf, language)}
                   {isPdfHref(paper.pdf) || publicationLinkKind(paper.pdf) ? '' : ' ↗'}
-                </a></span>
+                </a></>}</span>
               </figcaption>}
               </>}
             </figure>
           );
         })}
       </div>
+      {acceptanceLinks?.length && ((visible && open) || retainContent) ?
+        <div className={styles.acceptanceLinks}>
+          <small>{language === 'zh' ? '本批次其他录用论文' : 'Also accepted'}</small>
+          <AcceptancePaperLinks papers={acceptanceLinks} language={language} />
+        </div> : null}
       <PaperImageLightbox image={expandedImage} closeLabel={copy.close} onClose={() => setExpandedImage(null)} />
     </details>
   );
+}
+
+function AcceptancePaperLinks({ papers, language }: { papers: readonly AcceptedPaperLink[]; language: SiteLanguage }) {
+  return papers.map((paper) => {
+    const slug = language === 'zh' ? `${paper.slug}_zh` : paper.slug;
+    return <WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title} key={paper.slug}>{paper.title}</WikiLink>;
+  });
 }

@@ -64,11 +64,21 @@ for (const width of [1440, 390, 320]) {
     await expect(rows).toHaveCount(9);
     await expect(page.locator('#portal-news time[datetime^="2022-"]')).toHaveCount(0);
     const disclosures = page.locator('#portal-news [data-paper-acceptance]');
-    await expect(disclosures).toHaveCount(4);
+    await expect(disclosures).toHaveCount(5);
+    const currentAcceptance = rows.filter({ has: page.locator('time[datetime="2026-12-17"]') });
+    const currentPreview = currentAcceptance.locator('[data-paper-acceptance]');
+    await expect(currentAcceptance.locator('time')).toHaveText('Dec 17, 2026');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(currentPreview.locator('summary')).toContainText('View Camera-Ready first pages (1)');
+    await expect(currentPreview.locator('img')).toHaveCount(1);
+    await expect(currentPreview.locator('img')).toHaveAttribute('src', /\/papers\/dwb-iclr-2027\/camera-ready-first-page\.webp$/);
+    await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon\/$/);
+    await expect(currentPreview.locator('a[href$=".pdf"]')).toHaveCount(0);
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     // srcset may serve a 720px thumbnail; check that it decodes and that the full source retains its declared resolution.
     const latestAcceptance = rows.filter({ has: page.locator('time[datetime="2026-09"]') });
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
+    await latestAcceptance.locator('summary').click();
     await latestAcceptance.locator('img').scrollIntoViewIfNeeded();
     await expect.poll(() => latestAcceptance.locator('img').evaluate(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 1200)).toBe(true);
     if (width === 1440) {
@@ -119,15 +129,17 @@ for (const width of [1440, 390, 320]) {
       await captureScreenshot(page.locator('#portal-news'), 'homepage-paper-previews.png');
     }
     // Closing the entire feed discards manual paper states, including a closed newest preview.
-    await latestAcceptance.locator('summary').click();
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
+    await currentPreview.locator('summary').click();
+    await expect(currentPreview).not.toHaveAttribute('open', '');
     await newsSummary.click();
     await expect(news).not.toHaveAttribute('open', '');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await expect(iclr.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await newsSummary.click();
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
 
     // The homepage-wide collapse control uses the same reset path.
     await latestAcceptance.locator('summary').click();
@@ -135,9 +147,11 @@ for (const width of [1440, 390, 320]) {
     await page.getByRole('button', { name: 'Collapse homepage sections', exact: true }).click();
     await expect(news).not.toHaveAttribute('open', '');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await expect(iclr.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await newsSummary.click();
+    await latestAcceptance.locator('summary').click();
 
     const compactWidth = (await news.boundingBox()).width;
     const compactImageWidth = (await latestAcceptance.locator('img').boundingBox()).width;
@@ -225,7 +239,8 @@ for (const width of [1440, 390, 320]) {
     await expect(news).toHaveAttribute('data-updates-view', 'compact');
     await expect(viewControls.getByRole('button', { name: 'Compact', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await expect(iclr.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await viewControls.getByRole('button', { name: 'Full', exact: true }).click();
     await toggle.click();
@@ -236,7 +251,7 @@ for (const width of [1440, 390, 320]) {
     await viewControls.getByRole('button', { name: 'Compact', exact: true }).click();
     expect(Math.abs((await news.boundingBox()).width - compactWidth)).toBeLessThanOrEqual(1);
     await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
-    await expect(newsSummary).toContainText('10 条动态');
+    await expect(newsSummary).toContainText('9 条动态');
     await expect(newsSummary).not.toContainText('近四年');
     const chineseViewControls = page.getByRole('group', { name: '动态视图', exact: true });
     await expect(chineseViewControls.getByRole('button', { name: '紧凑', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -245,7 +260,12 @@ for (const width of [1440, 390, 320]) {
     await expect(rows).toHaveCount(9);
     await expect(iclr.locator('summary')).toContainText('查看论文与概览');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
-    await expect(latestAcceptance.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
+    await expect(currentPreview).toHaveAttribute('open', '');
+    await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
+    await expect(currentAcceptance.locator('time')).toHaveText('2026年12月17日');
+    await expect(currentPreview.locator('summary')).toContainText('查看 Camera-Ready 首页');
+    await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
+    await latestAcceptance.locator('summary').click();
     await expect(latestHighlight).toContainText('大语言模型可能');
     await iclr.locator('summary').click();
     await iclr.getByRole('button', { name: '下一篇论文', exact: true }).click();
@@ -301,16 +321,16 @@ for (const slug of ['CV', 'CV_zh']) {
   }
 }
 
-test('Updates archive retains the older bilingual events and all five previews', async ({ page }) => {
+test('Updates archive retains the older bilingual events and all six first-page previews', async ({ page }) => {
   const errors = captureErrors(page);
   await page.goto('/updates/', { waitUntil: 'networkidle' });
   await expect(page.locator('time[datetime="2026-12-17"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-09"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-07"]')).toHaveCount(2);
-  await expect(page.locator('[data-paper-acceptance]')).toHaveCount(8);
+  await expect(page.locator('[data-paper-acceptance]')).toHaveCount(10);
   await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(0);
   for (const disclosure of await page.locator('[data-paper-acceptance]').all()) await disclosure.locator('summary').click();
-  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(10);
+  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(12);
   expect(errors).toEqual([]);
 });
 

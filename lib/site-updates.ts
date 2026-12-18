@@ -7,16 +7,16 @@ export type SiteUpdate = {
   href: string;
   title: string;
   papers?: readonly AcceptedPaper[];
+  acceptanceLinks?: readonly AcceptedPaperLink[];
 };
 
-export type AcceptedPaper = {
-  slug: string;
-  title: string;
+export type AcceptedPaperLink = { slug: string; title: string };
+
+export type AcceptedPaper = AcceptedPaperLink & {
   image: string;
   width: number;
   height: number;
-  pdf: string;
-};
+} & ({ pdf: string; firstPageOnly?: false } | { firstPageOnly: true; pdf?: never });
 
 type LocalizedUpdate = Omit<SiteUpdate, 'dateTime'>;
 
@@ -47,7 +47,7 @@ function joinChineseTitles(titles: readonly string[]) {
 }
 
 function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
-  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || !paper.pdf)) {
+  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || (!paper.firstPageOnly && !paper.pdf))) {
     throw new Error(`Paper acceptance at ${venue} must list every paper's full title.`);
   }
   const titles = papers.map((paper) => paper.title);
@@ -72,22 +72,34 @@ function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptanc
 
 // Canonical ordered event data for both the homepage Updates disclosure and
 // the readable Latest updates page linked under Contribute.
+const dwbFirstPage = {
+  slug: 'Decentralized_Free_Support_Wasserstein_Barycenter',
+  title: 'Decentralized Free-Support Wasserstein Barycenter',
+  image: '/papers/dwb-iclr-2027/camera-ready-first-page.webp',
+  width: 1200,
+  height: 1553,
+  firstPageOnly: true
+} satisfies AcceptedPaper;
+
 const siteUpdateEvents: readonly SiteUpdateEvent[] = [
-  // Same decision batch, one News item. Rich previews require authorized
-  // camera-ready media; keep the two verified records in the publication list.
+  // Same decision batch; the author cleared only the supplied DWB first page.
   {
     dateTime: '2026-12-17',
     en: {
-      date: '17 Dec 2026',
+      date: 'Dec 17, 2026',
       detail: 'Two studies on distributed optimization and evidence quality in LLM collaboration.',
       href: '/wiki/Publications/',
-      title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027'
+      title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
+      papers: [dwbFirstPage],
+      acceptanceLinks: [{ slug: 'EviCon', title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }]
     },
     zh: {
       date: '2026年12月17日',
       detail: '两项研究分别关注分布式优化，以及证据质量如何影响语言模型之间的协作。',
       href: '/wiki/Publications_zh/',
-      title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用'
+      title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
+      papers: [dwbFirstPage],
+      acceptanceLinks: [{ slug: 'EviCon', title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }]
     }
   },
   {

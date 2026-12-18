@@ -6,6 +6,9 @@ import { getManifestWikiPage } from '@/lib/wiki-manifest';
 export function getPaperHighlights(): PaperHighlightCatalog {
   const catalog: PaperHighlightCatalog = {};
   for (const paper of siteUpdates.en.flatMap((item) => item.papers ?? [])) {
+    // Only the first page was cleared for these papers; do not require or show
+    // the additional media reserved for full paper showcases.
+    if (paper.firstPageOnly) continue;
     const localized = {} as PaperHighlightCatalog[string];
     for (const language of ['en', 'zh'] as const) {
       const slug = language === 'zh' ? `${paper.slug}_zh` : paper.slug;

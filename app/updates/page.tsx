@@ -50,7 +50,7 @@ export default function UpdatesPage() {
                     <div>
                       <WikiLink href={pathWithBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.title}</WikiLink>
                       <p>{item.detail}</p>
-                      {item.papers && <PaperAcceptancePreview papers={item.papers} language={language} />}
+                      {item.papers && <PaperAcceptancePreview papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} />}
                     </div>
                   </li>
                 ))}
