@@ -21,7 +21,7 @@ export type AcceptedPaper = AcceptedPaperLink & {
   pageKind?: 'first-page';
 };
 
-type LocalizedUpdate = Omit<SiteUpdate, 'dateTime'>;
+type LocalizedUpdate = Omit<SiteUpdate, 'date' | 'dateTime'>;
 
 type SiteUpdateEvent = {
   dateTime: string;
@@ -30,7 +30,6 @@ type SiteUpdateEvent = {
 };
 
 type PaperAcceptance = {
-  date: Record<SiteLanguage, string>;
   dateTime: string;
   href: Record<SiteLanguage, string>;
   papers: readonly AcceptedPaper[];
@@ -49,7 +48,7 @@ function joinChineseTitles(titles: readonly string[]) {
   return `${quoted.slice(0, -1).join('、')}和${quoted.at(-1)}`;
 }
 
-function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
+function paperAcceptance({ dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
   if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || !paper.pdf)) {
     throw new Error(`Paper acceptance at ${venue} must list every paper's full title.`);
   }
@@ -57,14 +56,12 @@ function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptanc
   return {
     dateTime,
     en: {
-      date: date.en,
       detail: papers.length === 1 ? `Accepted paper at ${venue}.` : `${papers.length} papers accepted at ${venue}.`,
       href: href.en,
       title: `${joinEnglishTitles(titles)} accepted at ${venue}`,
       papers
     },
     zh: {
-      date: date.zh,
       detail: papers.length === 1 ? `${venue} 录用论文。` : `${venue} 录用的 ${papers.length} 篇论文。`,
       href: href.zh,
       title: `${joinChineseTitles(titles)}获 ${venue} 录用`,
@@ -78,7 +75,6 @@ function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptanc
 // TEMPLATE: replace these sample events with your own news. Newest first.
 const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   paperAcceptance({
-    date: { en: 'Sep 2026', zh: '2026年9月' },
     dateTime: '2026-09',
     href: { en: '/wiki/Example_Paper/', zh: '/wiki/Example_Paper_zh/' },
     papers: [{
@@ -94,13 +90,11 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-08-01',
     en: {
-      date: 'Aug 1, 2026',
       detail: 'Sample event: started a new position at Example University.',
       href: '/wiki/Example_University/',
       title: 'Started a new position'
     },
     zh: {
-      date: '2026年8月1日',
       detail: '示例动态：在示例大学开始新的阶段。',
       href: '/wiki/Example_University_zh/',
       title: '开始新的阶段'
@@ -108,13 +102,27 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   },
   {
     dateTime: '2025-06',
-    en: { date: 'Jun 2025', detail: 'Sample event: joined Example Lab as a research intern.', href: '/wiki/Example_Lab/', title: 'Joined Example Lab' },
-    zh: { date: '2025年6月', detail: '示例动态：加入示例实验室开展研究实习。', href: '/wiki/Example_Lab_zh/', title: '加入示例实验室' }
+    en: { detail: 'Sample event: joined Example Lab as a research intern.', href: '/wiki/Example_Lab/', title: 'Joined Example Lab' },
+    zh: { detail: '示例动态：加入示例实验室开展研究实习。', href: '/wiki/Example_Lab_zh/', title: '加入示例实验室' }
   }
 ];
 
+const englishShortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+function updateMonthLabel(dateTime: string, language: SiteLanguage): string {
+  const [year, month] = dateTime.split('-');
+  const monthNumber = Number(month);
+  const englishMonth = englishShortMonths[monthNumber - 1];
+  if (!englishMonth) throw new Error('A site update requires a valid year and month: ' + dateTime);
+  return language === 'zh' ? `${year}年${monthNumber}月` : `${englishMonth} ${year}`;
+}
+
 function updatesFor(language: SiteLanguage): SiteUpdate[] {
-  return siteUpdateEvents.map((event) => ({ dateTime: event.dateTime, ...event[language] }));
+  return siteUpdateEvents.map(({ dateTime, ...event }) => ({
+    date: updateMonthLabel(dateTime, language),
+    dateTime,
+    ...event[language]
+  }));
 }
 
 export const siteUpdates: Record<SiteLanguage, SiteUpdate[]> = {
