@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T06:08:37.413Z'
-content_hash: 'sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc'
-reviewed_at: '2026-12-18T06:08:37.690Z'
+modified: '2026-12-18T11:46:40.623Z'
+content_hash: 'sha256:b72c36479a76b20fb4c519de28bf822b044ce1b60fc62c58fdca29ca28c4492c'
+reviewed_at: '2026-12-18T11:47:07.263Z'
 review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -26,7 +26,7 @@ authors:
   - Wenjing Yan
   - Ying-Jun Angela Zhang
 venue: ICLR 2027
-location: 美国加利福尼亚州
+location: Moscone Center（美国加利福尼亚州旧金山）
 year: 2027
 status: ICLR 2027 已录用
 publication_type: 会议论文

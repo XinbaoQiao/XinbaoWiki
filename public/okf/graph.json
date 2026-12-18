@@ -1427,7 +1427,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
+      "contentHash": "sha256:ccd4302c3b9edf52dde3cc15acdab3db3bc091e8271fb42deaca5e09642165ce",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1437,12 +1437,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T06:08:37.690Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T06:08:37.415Z",
+      "modifiedAt": "2026-12-18T11:46:40.624Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -1469,12 +1469,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
+        "contentHash": "sha256:ccd4302c3b9edf52dde3cc15acdab3db3bc091e8271fb42deaca5e09642165ce",
         "textFields": [
           "title",
           "aliases",
@@ -1508,7 +1508,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
+      "contentHash": "sha256:b72c36479a76b20fb4c519de28bf822b044ce1b60fc62c58fdca29ca28c4492c",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1518,12 +1518,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T06:08:37.690Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T06:08:37.413Z",
+      "modifiedAt": "2026-12-18T11:46:40.623Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -1550,12 +1550,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
+        "contentHash": "sha256:b72c36479a76b20fb4c519de28bf822b044ce1b60fc62c58fdca29ca28c4492c",
         "textFields": [
           "title",
           "aliases",
@@ -2231,7 +2231,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
+      "contentHash": "sha256:ecb1ae0f4a98450c314dde3a7b8ef104910fd52f917b8e6c83032eb8d1252738",
       "file": "EviCon.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2241,12 +2241,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T06:08:37.690Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T06:08:37.424Z",
+      "modifiedAt": "2026-12-18T11:46:40.647Z",
       "outgoing": [
         "LLM_Reliability",
         "Publications",
@@ -2271,12 +2271,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
+        "contentHash": "sha256:ecb1ae0f4a98450c314dde3a7b8ef104910fd52f917b8e6c83032eb8d1252738",
         "textFields": [
           "title",
           "aliases",
@@ -2309,7 +2309,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
+      "contentHash": "sha256:7e66295787825ef75d850bad1252e080a4b62a2aa9f66514b34ec51322070cf0",
       "file": "EviCon_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2319,12 +2319,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T06:08:37.690Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T06:08:37.422Z",
+      "modifiedAt": "2026-12-18T11:46:40.647Z",
       "outgoing": [
         "LLM_Reliability_zh",
         "Publications_zh",
@@ -2349,12 +2349,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
+        "contentHash": "sha256:7e66295787825ef75d850bad1252e080a4b62a2aa9f66514b34ec51322070cf0",
         "textFields": [
           "title",
           "aliases",
@@ -4881,7 +4881,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
+      "contentHash": "sha256:223f9367d8866b9bf48228bd2b245f749a6b26aa220b933cad7ea86788b7b333",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4891,12 +4891,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T03:56:55.415Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T03:56:55.244Z",
+      "modifiedAt": "2026-12-18T11:46:40.706Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -4951,12 +4951,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
+        "contentHash": "sha256:223f9367d8866b9bf48228bd2b245f749a6b26aa220b933cad7ea86788b7b333",
         "textFields": [
           "title",
           "aliases",
@@ -5009,7 +5009,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
+      "contentHash": "sha256:cacac082104dfd27a6cef12e7b7364170febf8ca825f31b5d111f530192e64b1",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5019,12 +5019,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T03:56:55.415Z",
+        "reviewedAt": "2026-12-18T11:47:07.263Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T03:56:55.243Z",
+      "modifiedAt": "2026-12-18T11:46:40.705Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -5079,12 +5079,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
+        "contentHash": "sha256:cacac082104dfd27a6cef12e7b7364170febf8ca825f31b5d111f530192e64b1",
         "textFields": [
           "title",
           "aliases",

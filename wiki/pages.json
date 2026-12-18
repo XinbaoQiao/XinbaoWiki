@@ -463,9 +463,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-18T06:08:37.415Z",
-      "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "modifiedAt": "2026-12-18T11:46:40.624Z",
+      "contentHash": "sha256:ccd4302c3b9edf52dde3cc15acdab3db3bc091e8271fb42deaca5e09642165ce",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
@@ -478,7 +478,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
+        "contentHash": "sha256:ccd4302c3b9edf52dde3cc15acdab3db3bc091e8271fb42deaca5e09642165ce",
         "textFields": [
           "title",
           "aliases",
@@ -690,9 +690,9 @@
         "llm"
       ],
       "timestamp": "2026-12-17T00:00:00+08:00",
-      "modifiedAt": "2026-12-18T06:08:37.424Z",
-      "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "modifiedAt": "2026-12-18T11:46:40.647Z",
+      "contentHash": "sha256:ecb1ae0f4a98450c314dde3a7b8ef104910fd52f917b8e6c83032eb8d1252738",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-9add4ecb1d909f27",
@@ -705,7 +705,7 @@
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
+        "contentHash": "sha256:ecb1ae0f4a98450c314dde3a7b8ef104910fd52f917b8e6c83032eb8d1252738",
         "textFields": [
           "title",
           "aliases",
@@ -1408,9 +1408,9 @@
         "publication-list"
       ],
       "timestamp": "2026-06-01T22:00:31+08:00",
-      "modifiedAt": "2026-12-18T03:56:55.244Z",
-      "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
-      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "modifiedAt": "2026-12-18T11:46:40.706Z",
+      "contentHash": "sha256:223f9367d8866b9bf48228bd2b245f749a6b26aa220b933cad7ea86788b7b333",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -1464,7 +1464,7 @@
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d090984e7be7b7425075423d765dd1f1c41dc43e9fae787f28156d07658c8836",
+        "contentHash": "sha256:223f9367d8866b9bf48228bd2b245f749a6b26aa220b933cad7ea86788b7b333",
         "textFields": [
           "title",
           "aliases",
@@ -2263,9 +2263,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-18T06:08:37.413Z",
-      "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "modifiedAt": "2026-12-18T11:46:40.623Z",
+      "contentHash": "sha256:b72c36479a76b20fb4c519de28bf822b044ce1b60fc62c58fdca29ca28c4492c",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
@@ -2278,7 +2278,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
+        "contentHash": "sha256:b72c36479a76b20fb4c519de28bf822b044ce1b60fc62c58fdca29ca28c4492c",
         "textFields": [
           "title",
           "aliases",
@@ -2357,9 +2357,9 @@
         "llm"
       ],
       "timestamp": "2026-12-17T00:00:00+08:00",
-      "modifiedAt": "2026-12-18T06:08:37.422Z",
-      "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
-      "reviewedAt": "2026-12-18T06:08:37.690Z",
+      "modifiedAt": "2026-12-18T11:46:40.647Z",
+      "contentHash": "sha256:7e66295787825ef75d850bad1252e080a4b62a2aa9f66514b34ec51322070cf0",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-9add4ecb1d909f27",
@@ -2372,7 +2372,7 @@
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
+        "contentHash": "sha256:7e66295787825ef75d850bad1252e080a4b62a2aa9f66514b34ec51322070cf0",
         "textFields": [
           "title",
           "aliases",
@@ -4036,9 +4036,9 @@
         "论文列表"
       ],
       "timestamp": "2026-06-01T22:04:00+08:00",
-      "modifiedAt": "2026-12-18T03:56:55.243Z",
-      "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
-      "reviewedAt": "2026-12-18T03:56:55.415Z",
+      "modifiedAt": "2026-12-18T11:46:40.705Z",
+      "contentHash": "sha256:cacac082104dfd27a6cef12e7b7364170febf8ca825f31b5d111f530192e64b1",
+      "reviewedAt": "2026-12-18T11:47:07.263Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -4092,7 +4092,7 @@
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d9fddb811e2e765422c20194c58ade98df47be016259fd7b8a8a603c9377b33b",
+        "contentHash": "sha256:cacac082104dfd27a6cef12e7b7364170febf8ca825f31b5d111f530192e64b1",
         "textFields": [
           "title",
           "aliases",

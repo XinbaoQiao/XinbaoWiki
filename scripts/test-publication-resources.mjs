@@ -63,10 +63,21 @@ for(const suffix of ['', '_zh']) {
     const data=matter(read(`wiki/${slug}${suffix}.md`)).data;
     const metadata=selected(data.links || []);const expected=metadata.map(link=>link.url).sort();
     const requiredTypes=['EviCon','Decentralized_Free_Support_Wasserstein_Barycenter'].includes(slug) ? 1 : 3;
-    assert.equal(expected.length,requiredTypes,slug + ': all available verified public resource types must be present');
-    if(requiredTypes===1) assert.deepEqual(metadata.map(kind),['OpenReview'],slug + ': only the verified paper forum is advertised');
+    assert.equal(expected.length,requiredTypes,slug + ': all available verified icon types must be present');
+    if(requiredTypes===1) assert.deepEqual(metadata.map(kind),['OpenReview'],slug + ': only the verified paper forum occupies an icon slot');
     assert.equal(new Set(metadata.map(kind)).size,requiredTypes,slug + ': no duplicate resource types');
     assert.deepEqual(urls(row.split(' | ')[0]).sort(),expected,slug + ': publication list follows resource selection and precedence');
+    const pdfHref = '/papers/dwb-iclr-2027/decentralized-free-support-wasserstein-barycenter.pdf';
+    if(slug==='Decentralized_Free_Support_Wasserstein_Barycenter') {
+      assert.ok(row.includes(' · [PDF]('+pdfHref+')'), 'DWB has a separate direct PDF in the existing Publications style');
+      assert.equal(fs.readFileSync('public'+pdfHref).subarray(0,5).toString(),'%PDF-', 'The link opens a real PDF');
+    }
+    if(slug==='EviCon') assert.ok(!row.includes('[PDF]('), 'Do not use the private anonymous draft as a public PDF');
+    if(requiredTypes===1) {
+      const location = suffix ? 'Moscone Center（美国加利福尼亚州旧金山）' : 'Moscone Center, San Francisco, CA, USA';
+      assert.equal(data.location,location,'Detail metadata keeps the conference location synchronized');
+      assert.ok(row.split(' | ').at(-1).includes(location),'The index venue column includes the same location');
+    }
     const englishTitle=matter(read('wiki/'+slug+'.md')).data.title;
     const cvPapers=cv.split('\n- **Paper #').slice(1);
     const cvPaper=cvPapers.find(paper=>paper.split('\n')[0].includes(englishTitle));
@@ -83,4 +94,4 @@ for(const entry of tex.filter(args=>args[4]==='Under review.')) assert.equal(url
 assert.equal(tex.filter(args=>args[4]==='Under review.').length,1);
 assert.ok(read('wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md').includes('https://arxiv.org/pdf/2610.07791'),'Paper detail retains the supplementary PDF');
 assert.ok(!read('wiki/Soft_Weighted_Machine_Unlearning.md').includes('NusIoraPrivacy/illusory'),'Illusory code cannot be assigned to Beyond Binary');
-console.log('Publication resources: five prior papers retain three icon targets, two new acceptances use verified forums, and the remaining manuscript has no verified public target. OpenReview precedence and private/duplicate exclusions passed.');
+console.log('Publication resources: five prior papers retain three icon targets, two new acceptances use verified forums, with a separate public DWB PDF and synchronized venue, and the remaining manuscript has no verified public target. OpenReview precedence and private/duplicate exclusions passed.');
