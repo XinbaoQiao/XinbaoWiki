@@ -1006,16 +1006,20 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             role="region"
           >
             <ol className="wiki-portal-news-list">
-              {recentUpdates.map((item) => (
-                <li key={`${item.dateTime}-${item.title}`}>
-                  <time dateTime={item.dateTime}>{item.date}</time>
-                  <div>
-                    <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.title}</WikiLink>
-                    {!item.papers && <p>{item.detail}</p>}
-                    {(newsOpen || acceptanceWarm) && item.papers && <PaperAcceptancePreview key={acceptanceResetKey} papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} view={updatesView} highlights={paperHighlights} visible={newsOpen} />}
-                  </div>
-                </li>
-              ))}
+              {recentUpdates.map((item) => {
+                const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.title}</WikiLink>;
+                return (
+                  <li key={`${item.dateTime}-${item.title}`}>
+                    <time dateTime={item.dateTime}>{item.date}</time>
+                    <div>
+                      {(newsOpen || acceptanceWarm) && item.papers
+                        ? <PaperAcceptancePreview key={acceptanceResetKey} papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} view={updatesView} highlights={paperHighlights} visible={newsOpen} announcement={announcement} />
+                        : announcement}
+                      {!item.papers && <p>{item.detail}</p>}
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </details>

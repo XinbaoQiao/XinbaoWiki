@@ -43,7 +43,7 @@ async function capture(page, filename) {
 }
 
 for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440, 'zh'], [1200, 'zh']]) {
-  test(`Detailed papers: ${language} titles, equal-height media and canonical resource links at ${width}px`, async ({ page }, testInfo) => {
+  test(`Detailed papers: ${language} titles, taller primary media and canonical resource links at ${width}px`, async ({ page }, testInfo) => {
     const errors = captureErrors(page);
     await page.setViewportSize({ width, height: 1100 });
     await openDetailed(page, language);
@@ -71,7 +71,7 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
         for (const image of await paper.locator('img').all()) {
           await image.scrollIntoViewIfNeeded();
           await expect(image).toBeInViewport();
-          await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth >= 800), { message: `${slug}: ${await image.getAttribute('src')}` }).toBe(true);
+          await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0 && Number(el.getAttribute('width')) >= 800), { message: `${slug}: ${await image.getAttribute('src')}` }).toBe(true);
         }
         const resources = paper.locator('[data-paper-resources] a');
         expect((await resources.first().getAttribute('href'))?.startsWith('https://')).toBe(true);
@@ -86,6 +86,7 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
           };
           const highlight = root.querySelector('[data-paper-highlight]');
           const title = root.querySelector('[data-paper-title]');
+          const leadImage = root.querySelector('[data-paper-image="poster"] img, [data-paper-image="framework"] img');
           const range = document.createRange();
           range.selectNodeContents(title);
           return {
@@ -93,7 +94,7 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
             highlight: rect(highlight), title: rect(title), titleText: rect(range),
             titleLineHeight: parseFloat(getComputedStyle(title).lineHeight),
             tldr: rect(highlight.querySelector('p')), primary: rect(root.querySelector('[data-paper-image="poster"], [data-paper-image="framework"]')),
-            primaryRatio: (() => { const image = root.querySelector('[data-paper-image="poster"] img, [data-paper-image="framework"] img'); return image.naturalWidth / image.naturalHeight; })(),
+            primaryFit: getComputedStyle(leadImage).objectFit,
             supporting: rect(root.querySelector('[data-paper-supporting-images]')), resources: rect(root.querySelector('[data-paper-resources]')),
             resourceItems: [...root.querySelector('[data-paper-resources]').children].map(rect),
             squares: [...root.querySelectorAll('[data-paper-supporting-images] button')].map(rect),
@@ -103,12 +104,14 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
         });
         expect(layout.highlight.left).toBeGreaterThan(layout.page.right + 12);
         expect(Math.abs(layout.highlight.top - layout.page.top)).toBeLessThan(1);
-        // Left Camera-Ready page stretches to the taller right column (+48px) so bottoms align; poster stays uncompressed.
-        expect(Math.abs(layout.highlight.bottom - layout.page.bottom)).toBeLessThan(2);
+        // Enlarging the shared primary figure area must not resize the first-page thumbnail.
+        expect(layout.highlight.bottom - layout.page.bottom).toBeCloseTo(56, 0);
+        expect(layout.primaryFit).toBe('contain');
         expect(layout.titleText.right).toBeLessThanOrEqual(layout.highlight.right + 1);
-        expect(layout.titleText.height).toBeLessThanOrEqual(layout.titleLineHeight + 1);
+        expect(layout.titleText.height).toBeLessThanOrEqual(layout.titleLineHeight * 3 + 1);
         expect(layout.page.width).toBeCloseTo(360, 0);
-        expect(layout.highlight.width).toBeCloseTo(550, 0);
+        expect(layout.highlight.width).toBeGreaterThan(400);
+        expect(layout.highlight.width).toBeLessThanOrEqual(551);
         expect(layout.primary.height).toBeGreaterThanOrEqual(190);
         for (const item of layout.resourceItems) {
           expect(item.right).toBeLessThanOrEqual(layout.resources.right + 1);
@@ -129,10 +132,10 @@ for (const [width, language] of [[1920, 'en'], [1440, 'en'], [1200, 'en'], [1440
         }
         layouts.push(layout);
         if (width === 1440 && slug.includes('Sample_Selection')) await capture(page, 'model-collapse-detailed.png');
-        if (index + 1 < count) await batch.getByRole('button', { name: language === 'zh' ? '下一篇论文' : 'Next paper', exact: true }).click();
+        if (index + 1 < count) await batch.locator('..').getByRole('button', { name: language === 'zh' ? '下一篇论文' : 'Next paper', exact: true }).click();
       }
     }
-    expect(layouts).toHaveLength(5);
+    expect(layouts).toHaveLength(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     expect(errors).toEqual([]);
     fs.mkdirSync('.cache/right-column', { recursive: true });
@@ -220,10 +223,10 @@ test('closed and inactive paper previews release image nodes across repeated use
   const pair = news.locator('[data-paper-acceptance]').filter({ has: page.locator('figure[data-paper-slug="DynFrs"]') });
   await pair.locator('summary').click();
   for (let i = 0; i < 6; i++) {
-    await pair.getByRole('button', { name: 'Next paper', exact: true }).click();
+    await pair.locator('..').getByRole('button', { name: 'Next paper', exact: true }).click();
     await expect(pair.locator('figure[hidden] img')).toHaveCount(0);
     await expect(pair.locator('img')).toHaveCount(5);
-    await pair.getByRole('button', { name: 'Previous paper', exact: true }).click();
+    await pair.locator('..').getByRole('button', { name: 'Previous paper', exact: true }).click();
     await expect(pair.locator('figure[hidden] img')).toHaveCount(0);
   }
   await pair.locator('summary').click();

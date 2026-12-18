@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
 import { PaperImageLightbox, type ExpandedPaperImage } from '@/components/PaperImageLightbox';
@@ -22,7 +22,7 @@ function gallerySrcSet(imagePath: string, width: number): string | undefined {
   return `${withBasePath(preview)} 720w, ${withBasePath(imagePath)} ${width}w`;
 }
 
-export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true }: {
+export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true, announcement }: {
   papers: readonly AcceptedPaper[];
   acceptanceLinks?: readonly AcceptedPaperLink[];
   language: SiteLanguage;
@@ -30,6 +30,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   view?: 'compact' | 'detailed';
   highlights?: PaperHighlightCatalog;
   visible?: boolean;
+  announcement?: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const disclosure = useAnimatedDisclosure(open, setOpen);
@@ -76,18 +77,26 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
     </button>;
   }
 
-  return (
+  const navigation = detailed && papers.length > 1 && visible && open ? (
+    <div className={styles.navigation} data-paper-navigation="" role="group" aria-label={copy.navigation}>
+      <button type="button" aria-label={copy.previous} aria-controls={galleryId} disabled={activePaper === 0} onClick={() => setActivePaper((index) => index - 1)}>
+        <span aria-hidden="true">‹</span>
+      </button>
+      <output aria-live="polite" aria-atomic="true">{activePaper + 1} / {papers.length}</output>
+      <button type="button" aria-label={copy.next} aria-controls={galleryId} disabled={activePaper === papers.length - 1} onClick={() => setActivePaper((index) => index + 1)}>
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+  ) : null;
+
+  return <>
+    {announcement && <div className={navigation ? styles.announcement : undefined} data-paper-announcement="">
+      <div>{announcement}</div>
+      {navigation}
+    </div>}
     <details ref={disclosure.ref} className={styles.disclosure} data-animated-disclosure="" data-paper-acceptance="" data-preview-view={view} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary onMouseDown={(event) => { event.preventDefault(); }} onClick={(event) => { event.preventDefault(); if (event.detail === 0) { (event.currentTarget as HTMLElement).focus({ preventScroll: true }); } disclosure.toggle(); }}>{detailed ? copy.details : compactSummary} <span>{countLabel}</span></summary>
-      {detailed && papers.length > 1 && <div className={styles.navigation} role="group" aria-label={copy.navigation}>
-        <button type="button" aria-label={copy.previous} aria-controls={galleryId} disabled={activePaper === 0} onClick={() => setActivePaper((index) => index - 1)}>
-          <span aria-hidden="true">‹</span>
-        </button>
-        <output aria-live="polite" aria-atomic="true">{activePaper + 1} / {papers.length}</output>
-        <button type="button" aria-label={copy.next} aria-controls={galleryId} disabled={activePaper === papers.length - 1} onClick={() => setActivePaper((index) => index + 1)}>
-          <span aria-hidden="true">›</span>
-        </button>
-      </div>}
+      {!announcement && navigation}
       <div className={[styles.gallery, detailed ? styles.detailedGallery : ''].filter(Boolean).join(' ')} id={galleryId} role="region" aria-label={detailed ? copy.showcase : copy.gallery} tabIndex={0}>
         {papers.map((paper, index) => {
           const slug = language === 'zh' ? `${paper.slug}_zh` : paper.slug;
@@ -141,7 +150,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
         </div> : null}
       <PaperImageLightbox image={expandedImage} closeLabel={copy.close} onClose={() => setExpandedImage(null)} />
     </details>
-  );
+  </>;
 }
 
 function AcceptancePaperLinks({ papers, language }: { papers: readonly AcceptedPaperLink[]; language: SiteLanguage }) {

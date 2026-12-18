@@ -167,17 +167,39 @@ for (const width of [1440, 390, 320]) {
     await expect(news).toHaveAttribute('data-updates-view', 'detailed');
     const detailedWidth = (await news.boundingBox()).width;
     const currentActive = currentPreview.locator('figure:not([hidden])');
+    await expect(currentPreview.locator('[data-paper-navigation]')).toHaveCount(0);
+    await expect(latestAcceptance.locator('[data-paper-navigation]')).toHaveCount(0);
+    const carousel = currentAcceptance.locator('[data-paper-announcement] [data-paper-navigation]');
+    await expect(carousel).toBeVisible();
+    const galleryId = await currentPreview.locator('[role="region"]').getAttribute('id');
+    for (const button of await carousel.getByRole('button').all()) {
+      await expect(button).toHaveAttribute('aria-controls', galleryId);
+    }
+    const title = currentAcceptance.locator('[data-paper-announcement] a');
+    await expect(title).toHaveText(/accepted at ICLR 2027/i);
+    const [titleRect, firstControl, carouselRect] = await Promise.all([
+      title.boundingBox(), carousel.getByRole('button').first().boundingBox(), carousel.boundingBox()
+    ]);
+    if (width === 1440) {
+      expect(carouselRect.x).toBeGreaterThan(titleRect.x + titleRect.width);
+      expect(Math.abs(titleRect.y + titleRect.height / 2 - carouselRect.y - carouselRect.height / 2)).toBeLessThan(1);
+    } else {
+      expect(firstControl.height).toBeGreaterThanOrEqual(43.9);
+      expect(carouselRect.x + carouselRect.width).toBeLessThanOrEqual(width + 1);
+      expect(titleRect.y + titleRect.height <= carouselRect.y + 1 || titleRect.x + titleRect.width <= carouselRect.x).toBe(true);
+    }
+    await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCSS('object-fit', 'contain');
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
     await expect(currentActive.locator('[data-paper-highlight]')).toContainText(/gossip/i);
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
     await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
-    await currentPreview.getByRole('button', { name: 'Next paper', exact: true }).click();
+    await currentAcceptance.getByRole('button', { name: 'Next paper', exact: true }).click();
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'EviCon');
     await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
     await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
     await expect(currentActive.locator('[data-paper-image="first-page"] img')).not.toHaveAttribute('alt', /Camera-Ready/i);
-    await currentPreview.getByRole('button', { name: 'Previous paper', exact: true }).click();
+    await currentAcceptance.getByRole('button', { name: 'Previous paper', exact: true }).click();
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
     const latestFirstPage = latestAcceptance.locator('[data-paper-image="first-page"] img');
     const detailedImageWidth = (await latestFirstPage.boundingBox()).width;
@@ -203,7 +225,7 @@ for (const width of [1440, 390, 320]) {
     if (width > 760) {
       expect(overviewGeometry.highlight.left).toBeGreaterThan(overviewGeometry.page.right + 12);
       expect(Math.abs(overviewGeometry.highlight.top - overviewGeometry.page.top)).toBeLessThan(1);
-      expect(Math.abs(overviewGeometry.highlight.bottom - overviewGeometry.page.bottom)).toBeLessThan(2);
+      expect(overviewGeometry.highlight.bottom - overviewGeometry.page.bottom).toBeGreaterThan(54);
     } else {
       expect(overviewGeometry.highlight.top).toBeGreaterThan(overviewGeometry.page.bottom);
       expect(Math.abs(overviewGeometry.highlight.left - overviewGeometry.page.left)).toBeLessThan(1);
@@ -280,10 +302,10 @@ for (const width of [1440, 390, 320]) {
     await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await expect(currentAcceptance.locator('time')).toHaveText('2026年12月17日');
     await expect(currentPreview.locator('summary')).toContainText('查看论文与概览');
-    await currentPreview.getByRole('button', { name: '下一篇论文', exact: true }).click();
+    await currentAcceptance.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
     await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
-    await currentPreview.getByRole('button', { name: '上一篇论文', exact: true }).click();
+    await currentAcceptance.getByRole('button', { name: '上一篇论文', exact: true }).click();
     await latestAcceptance.locator('summary').click();
     await expect(latestHighlight).toContainText('大语言模型可能');
     await iclr.locator('summary').click();
