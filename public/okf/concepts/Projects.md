@@ -9,16 +9,16 @@ tags:
 timestamp: '2026-01-01T00:00:00+00:00'
 modified: '2026-10-21T06:35:00.175Z'
 content_hash: 'sha256:0f6edefb2aef52cdae044885edefe7a1aceafcad7f827d284b849a79f0b8f0e6'
-reviewed_at: '2026-11-01T00:00:00.000Z'
-review_due: '2027-01-30'
+reviewed_at: '2026-12-01T00:00:00.000Z'
+review_due: '2027-03-01'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-11-01T00:00:00.000Z'
-  reviewDue: '2027-01-30'
+  reviewedAt: '2026-12-01T00:00:00.000Z'
+  reviewDue: '2027-03-01'
   pendingReview: false
   overdue: false
 retrieval:

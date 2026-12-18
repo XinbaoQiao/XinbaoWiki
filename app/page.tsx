@@ -1,7 +1,19 @@
+import type { Metadata } from 'next';
 import { HomepagePortal } from '@/components/HomepagePortal';
 import { pathWithBasePath } from '@/lib/wiki';
+import { siteConfig } from '@/lib/site-config';
 import { getPaperHighlights } from '@/lib/paper-highlights.server';
 import { staticHomepageUpdatesAsOf } from '@/lib/site-updates';
+
+const title = siteConfig.ownerName.en + " | MyWiki";
+const description = siteConfig.description;
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  openGraph: { type: 'website', url: '/', siteName: 'MyWiki', title, description },
+  twitter: { card: 'summary', title, description }
+};
 
 export default function HomePage() {
   const directoryHref = pathWithBasePath('/portal-directory.json');
