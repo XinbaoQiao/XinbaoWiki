@@ -69,10 +69,13 @@ for (const width of [1440, 390, 320]) {
     const currentPreview = currentAcceptance.locator('[data-paper-acceptance]');
     await expect(currentAcceptance.locator('time')).toHaveText('Dec 17, 2026');
     await expect(currentPreview).toHaveAttribute('open', '');
-    await expect(currentPreview.locator('summary')).toContainText('View Camera-Ready first pages (1)');
-    await expect(currentPreview.locator('img')).toHaveCount(1);
-    await expect(currentPreview.locator('img')).toHaveAttribute('src', /\/papers\/dwb-iclr-2027\/camera-ready-first-page\.webp$/);
+    await expect(currentPreview.locator('summary')).toContainText('View first pages (2)');
+    await expect(currentPreview.locator('summary')).not.toContainText('Camera-Ready');
+    await expect(currentPreview.locator('img')).toHaveCount(2);
+    await expect(currentPreview.locator('img').first()).toHaveAttribute('src', /\/papers\/dwb-iclr-2027\/camera-ready-first-page\.webp$/);
+    await expect(currentPreview.locator('img').last()).toHaveAttribute('src', /\/papers\/evicon-iclr-2027\/first-page\.webp$/);
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon\/$/);
+    await expect(currentPreview.locator('[data-paper-slug="EviCon"] figcaption')).not.toContainText('Camera-Ready');
     await expect(currentPreview.locator('a[href$=".pdf"]')).toHaveCount(0);
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     // srcset may serve a 720px thumbnail; check that it decodes and that the full source retains its declared resolution.
@@ -163,6 +166,19 @@ for (const width of [1440, 390, 320]) {
     await expect(news).toHaveAttribute('open', '');
     await expect(news).toHaveAttribute('data-updates-view', 'detailed');
     const detailedWidth = (await news.boundingBox()).width;
+    const currentActive = currentPreview.locator('figure:not([hidden])');
+    await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(/gossip/i);
+    await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
+    await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
+    await currentPreview.getByRole('button', { name: 'Next paper', exact: true }).click();
+    await expect(currentActive).toHaveAttribute('data-paper-slug', 'EviCon');
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
+    await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
+    await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
+    await expect(currentActive.locator('[data-paper-image="first-page"] img')).not.toHaveAttribute('alt', /Camera-Ready/i);
+    await currentPreview.getByRole('button', { name: 'Previous paper', exact: true }).click();
+    await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
     const latestFirstPage = latestAcceptance.locator('[data-paper-image="first-page"] img');
     const detailedImageWidth = (await latestFirstPage.boundingBox()).width;
     if (width === 1440) {
@@ -263,8 +279,11 @@ for (const width of [1440, 390, 320]) {
     await expect(currentPreview).toHaveAttribute('open', '');
     await expect(latestAcceptance.locator('[data-paper-acceptance]')).not.toHaveAttribute('open', '');
     await expect(currentAcceptance.locator('time')).toHaveText('2026年12月17日');
-    await expect(currentPreview.locator('summary')).toContainText('查看 Camera-Ready 首页');
+    await expect(currentPreview.locator('summary')).toContainText('查看论文与概览');
+    await currentPreview.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
+    await currentPreview.getByRole('button', { name: '上一篇论文', exact: true }).click();
     await latestAcceptance.locator('summary').click();
     await expect(latestHighlight).toContainText('大语言模型可能');
     await iclr.locator('summary').click();
@@ -321,7 +340,7 @@ for (const slug of ['CV', 'CV_zh']) {
   }
 }
 
-test('Updates archive retains the older bilingual events and all six first-page previews', async ({ page }) => {
+test('Updates archive retains the older bilingual events and all seven first-page previews', async ({ page }) => {
   const errors = captureErrors(page);
   await page.goto('/updates/', { waitUntil: 'networkidle' });
   await expect(page.locator('time[datetime="2026-12-17"]')).toHaveCount(2);
@@ -330,7 +349,7 @@ test('Updates archive retains the older bilingual events and all six first-page 
   await expect(page.locator('[data-paper-acceptance]')).toHaveCount(10);
   await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(0);
   for (const disclosure of await page.locator('[data-paper-acceptance]').all()) await disclosure.locator('summary').click();
-  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(12);
+  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(14);
   expect(errors).toEqual([]);
 });
 

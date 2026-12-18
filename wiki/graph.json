@@ -1437,7 +1437,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435",
+      "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1447,12 +1447,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T03:55:01.887Z",
+        "reviewedAt": "2026-12-18T06:08:37.690Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T03:55:01.694Z",
+      "modifiedAt": "2026-12-18T06:08:37.415Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -1479,12 +1479,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-18T03:55:01.887Z",
+      "reviewedAt": "2026-12-18T06:08:37.690Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435",
+        "contentHash": "sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746",
         "textFields": [
           "title",
           "aliases",
@@ -1518,7 +1518,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c",
+      "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1528,12 +1528,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T03:55:01.885Z",
+        "reviewedAt": "2026-12-18T06:08:37.690Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T03:55:01.692Z",
+      "modifiedAt": "2026-12-18T06:08:37.413Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -1560,12 +1560,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-18T03:55:01.885Z",
+      "reviewedAt": "2026-12-18T06:08:37.690Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c",
+        "contentHash": "sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc",
         "textFields": [
           "title",
           "aliases",
@@ -2243,7 +2243,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:bd463862961bdef15e3d0c63719a7e75bdcb3cf426d4ae682ac77b78948905a2",
+      "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
       "file": "EviCon.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2253,12 +2253,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T04:58:22.895Z",
+        "reviewedAt": "2026-12-18T06:08:37.690Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T04:58:22.249Z",
+      "modifiedAt": "2026-12-18T06:08:37.424Z",
       "outgoing": [
         "LLM_Reliability",
         "Publications",
@@ -2283,12 +2283,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-18T04:58:22.895Z",
+      "reviewedAt": "2026-12-18T06:08:37.690Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bd463862961bdef15e3d0c63719a7e75bdcb3cf426d4ae682ac77b78948905a2",
+        "contentHash": "sha256:6b4411635716b54f3eef4af77a16348819a4119a0d03467b5186ff72696ec4f3",
         "textFields": [
           "title",
           "aliases",
@@ -2321,7 +2321,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:26a627cc667cbe34136cef939110c800dd0a2adf0a2e96c9988bf3cbd9331087",
+      "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
       "file": "EviCon_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2331,12 +2331,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T04:58:22.896Z",
+        "reviewedAt": "2026-12-18T06:08:37.690Z",
         "reviewDue": "2027-03-18",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T04:58:22.242Z",
+      "modifiedAt": "2026-12-18T06:08:37.422Z",
       "outgoing": [
         "LLM_Reliability_zh",
         "Publications_zh",
@@ -2361,12 +2361,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-18T04:58:22.896Z",
+      "reviewedAt": "2026-12-18T06:08:37.690Z",
       "reviewDue": "2027-03-18",
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:26a627cc667cbe34136cef939110c800dd0a2adf0a2e96c9988bf3cbd9331087",
+        "contentHash": "sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b",
         "textFields": [
           "title",
           "aliases",

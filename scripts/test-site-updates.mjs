@@ -26,29 +26,28 @@ assert.ok(getRecentSiteUpdates('en', new Date(staticAsOf)).some((item) => item.d
 for (const lang of ['en', 'zh']) {
   const acceptances = siteUpdates[lang].filter(item => item.dateTime === '2026-12-17');
   assert.equal(acceptances.length, 1);
-  assert.equal(getRecentSiteUpdates(lang, new Date('2026-12-18T03:00:00Z')).find(item => item.papers?.length), acceptances[0], 'The first camera-ready preview is the latest ICLR acceptance');
+  assert.equal(getRecentSiteUpdates(lang, new Date('2026-12-18T03:00:00Z')).find(item => item.papers?.length), acceptances[0], 'The first paper preview is the latest ICLR acceptance');
   assert.equal(getRecentSiteUpdates(lang, current).find(item => item.papers?.length).dateTime, '2026-09', 'The previous verified preview is still prioritized before the December acceptance exists');
   for (const item of acceptances) {
     assert.ok(item.title.includes('ICLR 2027'));
     assert.ok(item.title.includes('Decentralized Free-Support Wasserstein Barycenter'));
     assert.ok(item.title.includes('EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems'));
     assert.equal(item.date, lang === 'en' ? 'Dec 17, 2026' : '2026年12月17日');
-    assert.deepEqual(item.papers.map(({ slug }) => slug), ['Decentralized_Free_Support_Wasserstein_Barycenter'], 'Only the author-cleared DWB first page is shown');
-    assert.equal(item.papers[0].firstPageOnly, true);
-    assert.equal(item.papers[0].pdf, undefined, 'No full private PDF is exposed');
-    assert.deepEqual(item.acceptanceLinks.map(({ slug }) => slug), ['EviCon']);
-    for (const paper of [...item.papers, ...item.acceptanceLinks]) {
+    assert.deepEqual(item.papers.map(({ slug }) => slug), ['Decentralized_Free_Support_Wasserstein_Barycenter', 'EviCon'], 'Both author-cleared first pages retain the published order');
+    assert.equal(item.papers[0].pageKind, undefined);
+    assert.equal(item.papers[1].pageKind, 'first-page', 'The unchanged EviCon snapshot is not identified as camera-ready');
+    for (const paper of item.papers) {
+      assert.equal(paper.pdf, undefined, 'No full private PDF is exposed');
       const data = matter(fs.readFileSync('wiki/' + paper.slug + (lang === 'zh' ? '_zh' : '') + '.md', 'utf8')).data;
       assert.equal(data.title, paper.title, 'The disclosure uses the verified publication title');
       assert.equal(data.venue, 'ICLR 2027');
     }
-    assert.deepEqual(Object.keys(item.acceptanceLinks[0]).sort(), ['slug', 'title'], 'EviCon has a verified paper link, not review images or PDF');
     assert.ok(fs.existsSync(item.href.slice(1, -1) + '.md'));
   }
 }
 const papers = siteUpdates.en.flatMap(item => item.papers || []);
-assert.equal(papers.length, 6);
-assert.equal(papers.filter(paper => paper.firstPageOnly).length, 1);
+assert.equal(papers.length, 7);
+assert.equal(papers.filter(paper => paper.pageKind === 'first-page').length, 1);
 for (const item of siteUpdates.en) {
   const m = item.dateTime.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
   assert.ok(m);
@@ -59,7 +58,8 @@ for (const item of siteUpdates.en) {
 const iclr = siteUpdates.en.find(item => item.dateTime === '2025-01');
 assert.deepEqual(iclr.papers.map(paper => paper.slug), ['Hessian_Free_Online_Certified_Unlearning', 'DynFrs'], 'Shared acceptances retain the specified left-to-right paper order');
 for (const paper of papers) {
-  if (!paper.firstPageOnly) assert.ok(new URL(paper.pdf).protocol === 'https:');
+  if (paper.pdf) assert.ok(new URL(paper.pdf).protocol === 'https:');
+  else assert.ok(['Decentralized_Free_Support_Wasserstein_Barycenter', 'EviCon'].includes(paper.slug));
   const image = fs.readFileSync(`public${paper.image}`);
   const metadata = await sharp(image).metadata();
   assert.equal(metadata.format, 'webp');
@@ -67,13 +67,12 @@ for (const paper of papers) {
   assert.equal(metadata.height, paper.height);
   assert.ok(metadata.width >= 1200, 'A full-page preview remains readable when enlarged');
   assert.ok(fs.existsSync(`wiki/${paper.slug}.md`) && fs.existsSync(`wiki/${paper.slug}_zh.md`));
-  if (paper.firstPageOnly) {
+  if (!paper.pdf) {
     const thumb = await sharp('public' + paper.image.replace(/\.webp$/, '-720.webp')).metadata();
     assert.equal(thumb.width, 720);
     assert.equal(thumb.format, 'webp');
     assert.equal(metadata.exif, undefined);
     assert.equal(metadata.xmp, undefined);
-    continue;
   }
   let englishImage;
   for (const language of ['en', 'zh']) {
@@ -97,9 +96,17 @@ for (const paper of papers) {
       assert.equal(media.format, 'webp');
       assert.ok(media.width >= 800, 'Supporting figures retain original labels for in-page enlargement');
     }
-    assert.equal(Boolean(highlight.poster), !paper.slug.startsWith('Illusory_') && paper.slug !== 'Soft_Weighted_Machine_Unlearning', 'Use approved posters; NeurIPS and Soft-Weighted use framework fallbacks');
+    assert.equal(Boolean(highlight.poster), ['When_Sample_Selection_Bias_Precipitates_Model_Collapse', 'Hessian_Free_Online_Certified_Unlearning', 'DynFrs'].includes(paper.slug), 'Use approved posters where available, otherwise a source-backed framework');
+    if (!paper.pdf) {
+      assert.equal(new Set([highlight.image, ...highlight.figures.map(({ image }) => image)]).size, 4, 'The new displays use four distinct, genuine figures');
+      for (const { image } of [highlight, ...highlight.figures]) {
+        const thumb = await sharp('public' + image.replace(/\.webp$/, '-720.webp')).metadata();
+        assert.equal(thumb.width, 720, 'The original image has a responsive WebP sibling');
+        assert.equal(thumb.format, 'webp');
+      }
+    }
     if (language === 'en') englishImage = highlight.image;
     else assert.equal(highlight.image, englishImage, 'Both languages use the same authoritative figure');
   }
 }
-console.log('Updates: rolling four-year boundaries, full bilingual archive, one cleared first-page preview, five historic showcases and shared-acceptance order passed.');
+console.log('Updates: rolling four-year boundaries, full bilingual archive, two new full showcases, five historic showcases and shared-acceptance order passed.');

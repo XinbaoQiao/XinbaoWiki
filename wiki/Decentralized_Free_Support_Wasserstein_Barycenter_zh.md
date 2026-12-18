@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T03:55:01.692Z'
-content_hash: 'sha256:fc5130b04c24392b7cba7cdcce6ded2102559bc339a640b5c6678f32f3de331c'
-reviewed_at: '2026-12-18T03:55:01.885Z'
+modified: '2026-12-18T06:08:37.413Z'
+content_hash: 'sha256:2a6caa9a0bbecf866b96cdd81e4d760d7df087b7f84723964b317c4cc0ce68cc'
+reviewed_at: '2026-12-18T06:08:37.690Z'
 review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -35,6 +35,27 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+paper_highlight:
+  tldr: >-
+    各节点用本地最优传输计算支撑点的更新，再通过邻居间的 gossip
+    通信汇总更新。支撑点可随输入数据的几何结构移动，无需集中汇总原始数据。论文区分了构建有效共享重心与让各节点达成一致所需的通信。
+  image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
+  image_alt: 图 1：固定支撑重心在预设网格上优化权重，自由支撑重心则根据数据几何结构学习原子位置。
+  width: 1440
+  height: 815
+  figures:
+    - image: /papers/dwb-iclr-2027/it-gossip-algorithm.webp
+      image_alt: 算法 1：求解本地最优传输，插值更新支撑点，再通过 gossip 与邻居交换更新。
+      width: 1440
+      height: 525
+    - image: /papers/dwb-iclr-2027/mnist-support-comparison.webp
+      image_alt: 图 4：MNIST 数字 2 的迭代快照对比了 784 点和 78 点固定支撑，以及 78 个可移动支撑点。
+      width: 1440
+      height: 636
+    - image: /papers/dwb-iclr-2027/stationarity-gossip-regimes.webp
+      image_alt: 图 8：在高斯、MNIST 和点云数据上，对比精确聚合、固定深度 gossip 和递增深度 gossip 的驻点残差。
+      width: 1440
+      height: 1029
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
 **Decentralized Free-Support Wasserstein Barycenter** 是 **[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合作完成的论文，已获 **ICLR 2027** 录用。论文研究网络中的多个参与方如何构建共享分布参考，并让这一参考适应各方本地数据的几何结构。[^manuscript]

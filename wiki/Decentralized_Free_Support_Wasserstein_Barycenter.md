@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T03:55:01.694Z'
-content_hash: 'sha256:8b8c733e5a3123abe2ba19feb384fa6762c699a38c39f1851744922188b2c435'
-reviewed_at: '2026-12-18T03:55:01.887Z'
+modified: '2026-12-18T06:08:37.415Z'
+content_hash: 'sha256:f4155b4ef796a72b2b5741048a7f20c991aa8fb1d0e876474de00fcb1b827746'
+reviewed_at: '2026-12-18T06:08:37.690Z'
 review_due: '2027-03-18'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
@@ -38,6 +38,40 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+paper_highlight:
+  tldr: >-
+    Each node uses local optimal transport to update movable support points and
+    exchanges those updates with its neighbors through gossip. This lets the
+    barycenter adapt to the geometry of the inputs without pooling raw data. The
+    paper distinguishes the communication needed to form a useful shared
+    barycenter from that needed for nodes to agree.
+  image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
+  image_alt: >-
+    Figure 1: fixed-support barycenters optimize weights on a prescribed grid,
+    whereas free-support barycenters learn atom locations from the data
+    geometry.
+  width: 1440
+  height: 815
+  figures:
+    - image: /papers/dwb-iclr-2027/it-gossip-algorithm.webp
+      image_alt: >-
+        Algorithm 1: solve local optimal transport, interpolate the support
+        updates, and exchange them with neighbors through gossip.
+      width: 1440
+      height: 525
+    - image: /papers/dwb-iclr-2027/mnist-support-comparison.webp
+      image_alt: >-
+        Figure 4: MNIST digit 2 snapshots compare fixed supports of 784 and 78
+        points with a free support of 78 movable points.
+      width: 1440
+      height: 636
+    - image: /papers/dwb-iclr-2027/stationarity-gossip-regimes.webp
+      image_alt: >-
+        Figure 8: stationarity residuals under exact aggregation, fixed-depth
+        gossip, and increasing-depth gossip on Gaussian, MNIST and point-cloud
+        data.
+      width: 1440
+      height: 1029
 ---
 **Decentralized Free-Support Wasserstein Barycenter** is a paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang; it was accepted at **ICLR 2027**. It studies how a network can build a shared distributional reference while allowing that reference to adapt to the geometry of locally held data.[^manuscript]
 

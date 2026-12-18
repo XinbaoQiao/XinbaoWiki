@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-18T04:58:22.242Z'
-content_hash: 'sha256:26a627cc667cbe34136cef939110c800dd0a2adf0a2e96c9988bf3cbd9331087'
-reviewed_at: '2026-12-18T04:58:22.896Z'
+modified: '2026-12-18T06:08:37.422Z'
+content_hash: 'sha256:47deacacc43876c341215306d142f20062f743ef697a8dfac9d04810c667846b'
+reviewed_at: '2026-12-18T06:08:37.690Z'
 review_due: '2027-03-18'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
@@ -40,6 +40,27 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
+paper_highlight:
+  tldr: >-
+    EviCon 区分语言模型听取同伴意见后纠正错误和放弃正确答案的两种变化。实验在五个模型上改变证据质量、压力方向和语境歧义；ARBITER
+    分别评估同伴的答案与支撑证据，以保留有效纠错、减少误导。
+  image: /papers/evicon-iclr-2027/framework.webp
+  image_alt: 图 2：EviCon 框架结合案例语境、受控生成的同伴消息，以及推动或纠正偏差的两种压力方向。
+  width: 1200
+  height: 678
+  figures:
+    - image: /papers/evicon-iclr-2027/conformity-by-direction.webp
+      image_alt: 图 3：五个语言模型在推动或纠正偏差的压力下的从众程度。
+      width: 1100
+      height: 381
+    - image: /papers/evicon-iclr-2027/ambiguity-and-offtrack.webp
+      image_alt: 图 4：不同语境歧义和同伴消息条件下的从众程度与偏离回答。
+      width: 1100
+      height: 460
+    - image: /papers/evicon-iclr-2027/arbiter-comparison.webp
+      image_alt: 图 8：比较 ARBITER 与四种基线在同伴纠错、抵抗误导及综合得分上的表现。
+      width: 1100
+      height: 231
 translation_of: EviCon
 ---
 语言模型看到同伴的回答后，改变原来的判断是好事吗？同伴有时能纠正错误，也可能让模型放弃原本正确的答案。这项研究将两种情形分开考察，而不是把回答趋同本身视为可靠性的标志。

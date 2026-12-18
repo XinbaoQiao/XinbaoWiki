@@ -16,7 +16,10 @@ export type AcceptedPaper = AcceptedPaperLink & {
   image: string;
   width: number;
   height: number;
-} & ({ pdf: string; firstPageOnly?: false } | { firstPageOnly: true; pdf?: never });
+  pdf?: string;
+  // An approved first-page snapshot may be shared without declaring it camera-ready.
+  pageKind?: 'first-page';
+};
 
 type LocalizedUpdate = Omit<SiteUpdate, 'dateTime'>;
 
@@ -47,7 +50,7 @@ function joinChineseTitles(titles: readonly string[]) {
 }
 
 function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
-  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || (!paper.firstPageOnly && !paper.pdf))) {
+  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || !paper.pdf)) {
     throw new Error(`Paper acceptance at ${venue} must list every paper's full title.`);
   }
   const titles = papers.map((paper) => paper.title);
@@ -77,12 +80,20 @@ const dwbFirstPage = {
   title: 'Decentralized Free-Support Wasserstein Barycenter',
   image: '/papers/dwb-iclr-2027/camera-ready-first-page.webp',
   width: 1200,
+  height: 1553
+} satisfies AcceptedPaper;
+
+const eviconFirstPage = {
+  slug: 'EviCon',
+  title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems',
+  image: '/papers/evicon-iclr-2027/first-page.webp',
+  width: 1200,
   height: 1553,
-  firstPageOnly: true
+  pageKind: 'first-page'
 } satisfies AcceptedPaper;
 
 const siteUpdateEvents: readonly SiteUpdateEvent[] = [
-  // Same decision batch; the author cleared only the supplied DWB first page.
+  // Same decision batch; author-approved first-page images and selected figures only.
   {
     dateTime: '2026-12-17',
     en: {
@@ -90,16 +101,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
       detail: 'Two studies on distributed optimization and evidence quality in LLM collaboration.',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
-      papers: [dwbFirstPage],
-      acceptanceLinks: [{ slug: 'EviCon', title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }]
+      papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
       date: '2026年12月17日',
       detail: '两项研究分别关注分布式优化，以及证据质量如何影响语言模型之间的协作。',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
-      papers: [dwbFirstPage],
-      acceptanceLinks: [{ slug: 'EviCon', title: 'EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }]
+      papers: [dwbFirstPage, eviconFirstPage]
     }
   },
   {
