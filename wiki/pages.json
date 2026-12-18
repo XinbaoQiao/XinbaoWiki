@@ -1408,9 +1408,9 @@
         "publication-list"
       ],
       "timestamp": "2026-06-01T22:00:31+08:00",
-      "modifiedAt": "2026-12-18T12:33:32.675Z",
-      "contentHash": "sha256:f094c840b8d1bc4096a77e1069f3668925623f75ef982a293f33d7b717ad1aa7",
-      "reviewedAt": "2026-12-18T12:33:36.711Z",
+      "modifiedAt": "2026-12-18T12:39:19.517Z",
+      "contentHash": "sha256:3fa9583d616b873c2c570aac807c8ad6c128925c60d4a958a23767d08d419057",
+      "reviewedAt": "2026-12-18T12:39:36.837Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -1464,7 +1464,7 @@
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f094c840b8d1bc4096a77e1069f3668925623f75ef982a293f33d7b717ad1aa7",
+        "contentHash": "sha256:3fa9583d616b873c2c570aac807c8ad6c128925c60d4a958a23767d08d419057",
         "textFields": [
           "title",
           "aliases",
@@ -4036,9 +4036,9 @@
         "论文列表"
       ],
       "timestamp": "2026-06-01T22:04:00+08:00",
-      "modifiedAt": "2026-12-18T12:33:32.674Z",
-      "contentHash": "sha256:2d57f509283b0f09e396d62de2d81f1c7413b4400f2a70e01ae20ff87b802e4a",
-      "reviewedAt": "2026-12-18T12:33:36.711Z",
+      "modifiedAt": "2026-12-18T12:39:19.517Z",
+      "contentHash": "sha256:2c4220987e9df4c618a640c6e217f99f2d20bc65a05f9c3c9a0dddd415b02665",
+      "reviewedAt": "2026-12-18T12:39:36.837Z",
       "reviewDue": "2027-03-18",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -4092,7 +4092,7 @@
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2d57f509283b0f09e396d62de2d81f1c7413b4400f2a70e01ae20ff87b802e4a",
+        "contentHash": "sha256:2c4220987e9df4c618a640c6e217f99f2d20bc65a05f9c3c9a0dddd415b02665",
         "textFields": [
           "title",
           "aliases",
