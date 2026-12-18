@@ -38,6 +38,12 @@
   font-weight: 400;
 }
 
+.acceptanceLinks {
+  display: grid;
+  gap: 6px;
+  padding: 2px 3px 4px;
+}
+
 .gallery {
   display: flex;
   align-items: flex-start;

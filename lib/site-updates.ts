@@ -7,16 +7,16 @@ export type SiteUpdate = {
   href: string;
   title: string;
   papers?: readonly AcceptedPaper[];
+  acceptanceLinks?: readonly AcceptedPaperLink[];
 };
 
-export type AcceptedPaper = {
-  slug: string;
-  title: string;
+export type AcceptedPaperLink = { slug: string; title: string };
+
+export type AcceptedPaper = AcceptedPaperLink & {
   image: string;
   width: number;
   height: number;
-  pdf: string;
-};
+} & ({ pdf: string; firstPageOnly?: false } | { firstPageOnly: true; pdf?: never });
 
 type LocalizedUpdate = Omit<SiteUpdate, 'dateTime'>;
 
@@ -47,7 +47,7 @@ function joinChineseTitles(titles: readonly string[]) {
 }
 
 function paperAcceptance({ date, dateTime, href, papers, venue }: PaperAcceptance): SiteUpdateEvent {
-  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || !paper.pdf)) {
+  if (!papers.length || papers.some((paper) => !paper.title.trim() || !paper.image || (!paper.firstPageOnly && !paper.pdf))) {
     throw new Error(`Paper acceptance at ${venue} must list every paper's full title.`);
   }
   const titles = papers.map((paper) => paper.title);

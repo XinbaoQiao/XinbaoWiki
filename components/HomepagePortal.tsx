@@ -998,7 +998,7 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
                   <div>
                     <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.title}</WikiLink>
                     {!item.papers && <p>{item.detail}</p>}
-                    {(newsOpen || acceptanceWarm) && item.papers && <PaperAcceptancePreview key={acceptanceResetKey} papers={item.papers} language={language} defaultOpen={item === latestAcceptance} view={updatesView} highlights={paperHighlights} visible={newsOpen} />}
+                    {(newsOpen || acceptanceWarm) && item.papers && <PaperAcceptancePreview key={acceptanceResetKey} papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} view={updatesView} highlights={paperHighlights} visible={newsOpen} />}
                   </div>
                 </li>
               ))}
