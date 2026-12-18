@@ -13,9 +13,9 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-18T11:46:40.647Z'
-content_hash: 'sha256:ecb1ae0f4a98450c314dde3a7b8ef104910fd52f917b8e6c83032eb8d1252738'
-reviewed_at: '2026-12-18T11:47:07.263Z'
+modified: '2026-12-18T12:33:32.612Z'
+content_hash: 'sha256:2dc455b9cc47ad19faeca8b4fd49a98c30429a1c0cfb96a5975fee3054430193'
+reviewed_at: '2026-12-18T12:33:36.711Z'
 review_due: '2027-03-18'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
@@ -34,7 +34,7 @@ authors:
   - Li Liu
   - Wenqi Ren
 venue: ICLR 2027
-location: 'Moscone Center, San Francisco, CA, USA'
+location: 'San Francisco, CA, USA'
 year: 2027
 status: Accepted at ICLR 2027
 publication_type: Conference paper

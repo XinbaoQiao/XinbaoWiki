@@ -74,7 +74,7 @@ for(const suffix of ['', '_zh']) {
     }
     if(slug==='EviCon') assert.ok(!row.includes('[PDF]('), 'Do not use the private anonymous draft as a public PDF');
     if(requiredTypes===1) {
-      const location = suffix ? 'Moscone Center（美国加利福尼亚州旧金山）' : 'Moscone Center, San Francisco, CA, USA';
+      const location = suffix ? '美国加州旧金山' : 'San Francisco, CA, USA';
       assert.equal(data.location,location,'Detail metadata keeps the conference location synchronized');
       assert.ok(row.split(' | ').at(-1).includes(location),'The index venue column includes the same location');
     }
