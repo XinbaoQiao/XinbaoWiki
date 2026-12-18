@@ -89,20 +89,21 @@
 .detailedGallery .imageLink {
   grid-column: 1;
   grid-row: 1;
-  /* Stretch to the taller right column; poster height stays locked via highlight +48px. */
-  height: 100%;
-  min-height: calc(var(--paper-page-width) * var(--paper-page-scale) + 48px);
+  /* Keep the existing first-page preview footprint when sizing the right column. */
+  align-self: start;
+  height: calc(var(--paper-page-width) * var(--paper-page-scale) + 48px);
 }
 
 .highlight {
   grid-column: 2;
   grid-row: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 8px;
   min-width: 0;
-  /* +48px keeps the top-right poster uncompressed when the supporting row is 128px (was 80px). */
-  height: calc(var(--paper-page-width) * var(--paper-page-scale) + 48px);
+  /* Grow the leading figure without changing the height of the supporting row. */
+  height: calc(var(--paper-page-width) * var(--paper-page-scale) + 104px);
 }
 
 .highlight .paperTitle {
@@ -155,7 +156,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+}
+
+.leadingImage img {
+  object-fit: contain;
 }
 
 .supportingImage img {
@@ -214,7 +218,24 @@
 }
 
 @media (min-width: 1200px) {
-  .paper .resources { flex-wrap: nowrap; }
+  .paper .resources { flex-wrap: nowrap; column-gap: 8px; }
+}
+
+.announcement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.announcement > div:first-child {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.announcement .navigation {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
 }
 
 .navigation {
