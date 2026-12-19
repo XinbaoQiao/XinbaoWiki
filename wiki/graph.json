@@ -5236,7 +5236,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:bad8135c522fc6c0e48245f067f2a3894a002728551f4d41871c4ac7f7e29e5c",
+      "contentHash": "sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5246,12 +5246,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-19T18:22:13.714Z",
+        "reviewDue": "2027-03-19",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:16:29.497Z",
+      "modifiedAt": "2026-12-19T18:21:53.493Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -5307,12 +5307,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-19T18:22:13.714Z",
+      "reviewDue": "2027-03-19",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bad8135c522fc6c0e48245f067f2a3894a002728551f4d41871c4ac7f7e29e5c",
+        "contentHash": "sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614",
         "textFields": [
           "title",
           "aliases",
@@ -5366,7 +5366,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:469aaccd527a0ed4356af12843c34fa0dfd3977bc05992611837258030764445",
+      "contentHash": "sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5376,12 +5376,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-19T18:22:13.714Z",
+        "reviewDue": "2027-03-19",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:16:29.487Z",
+      "modifiedAt": "2026-12-19T18:21:53.481Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -5437,12 +5437,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-19T18:22:13.714Z",
+      "reviewDue": "2027-03-19",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:469aaccd527a0ed4356af12843c34fa0dfd3977bc05992611837258030764445",
+        "contentHash": "sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8",
         "textFields": [
           "title",
           "aliases",
@@ -5490,7 +5490,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:dfdca8e3247423810907d562e6b5acfade55ef7c0712e8db54d31be939a2ef3a",
+      "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5507,12 +5507,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.237Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-19T18:24:58.564Z",
+        "reviewDue": "2027-03-19",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:25:32.028Z",
+      "modifiedAt": "2026-12-19T18:24:58.348Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5558,7 +5558,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "summary": "香港中文大学信息工程系博士生，研究数据分散和通信受限时如何训练、评估和更新模型。",
+      "summary": "香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。",
       "tags": [
         "zh",
         "person",
@@ -5568,12 +5568,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-12-18T13:25:32.237Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-19T18:24:58.564Z",
+      "reviewDue": "2027-03-19",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dfdca8e3247423810907d562e6b5acfade55ef7c0712e8db54d31be939a2ef3a",
+        "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
         "textFields": [
           "title",
           "aliases",
@@ -7787,7 +7787,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:1ab7a293cfea38b020f8628566983e0652c5e7049935832a174805c7cc6782c6",
+      "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7804,12 +7804,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.237Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-19T18:24:58.563Z",
+        "reviewDue": "2027-03-19",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:25:32.049Z",
+      "modifiedAt": "2026-12-19T18:24:58.369Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7855,7 +7855,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong studying how distributed data and communication limits shape machine learning.",
+      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong whose research connects AI and networks with data-centric machine learning.",
       "tags": [
         "en",
         "person",
@@ -7865,12 +7865,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-12-18T13:25:32.237Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-19T18:24:58.563Z",
+      "reviewDue": "2027-03-19",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1ab7a293cfea38b020f8628566983e0652c5e7049935832a174805c7cc6782c6",
+        "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
         "textFields": [
           "title",
           "aliases",
@@ -13145,13 +13145,6 @@
     },
     {
       "from": "Qiao_Xinbao_zh",
-      "label": "DynFrs",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "DynFrs_zh"
-    },
-    {
-      "from": "Qiao_Xinbao_zh",
       "label": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "relation": "wikilink",
       "source": "body",
@@ -13163,13 +13156,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon_zh"
-    },
-    {
-      "from": "Qiao_Xinbao_zh",
-      "label": "在线认证遗忘",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Hessian_Free_Online_Certified_Unlearning_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -13261,13 +13247,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Shandong_University_zh"
-    },
-    {
-      "from": "Qiao_Xinbao_zh",
-      "label": "软加权遗忘",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Soft_Weighted_Machine_Unlearning_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -15224,7 +15203,7 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "data-centric machine learning",
+      "label": "Data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -15252,13 +15231,6 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "DynFrs",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "DynFrs"
-    },
-    {
-      "from": "Xinbao_Qiao",
       "label": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "relation": "wikilink",
       "source": "body",
@@ -15277,13 +15249,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "Hessian-Free Online Certified Unlearning",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Hessian_Free_Online_Certified_Unlearning"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15375,13 +15340,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Shandong_University"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "Beyond Binary Erasure",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Soft_Weighted_Machine_Unlearning"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15630,7 +15588,7 @@
     },
     "pages": 94,
     "publicPages": 90,
-    "relations": 1077,
+    "relations": 1071,
     "types": {
       "Academic advisor": 4,
       "CV summary": 1,

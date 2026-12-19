@@ -1418,10 +1418,10 @@
         "publication-list"
       ],
       "timestamp": "2026-06-01T22:00:31+08:00",
-      "modifiedAt": "2026-12-18T13:16:29.497Z",
-      "contentHash": "sha256:bad8135c522fc6c0e48245f067f2a3894a002728551f4d41871c4ac7f7e29e5c",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-19T18:21:53.493Z",
+      "contentHash": "sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614",
+      "reviewedAt": "2026-12-19T18:22:13.714Z",
+      "reviewDue": "2027-03-19",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -1476,7 +1476,7 @@
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bad8135c522fc6c0e48245f067f2a3894a002728551f4d41871c4ac7f7e29e5c",
+        "contentHash": "sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614",
         "textFields": [
           "title",
           "aliases",
@@ -2043,7 +2043,7 @@
     {
       "slug": "Xinbao_Qiao",
       "title": "Xinbao Qiao",
-      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong studying how distributed data and communication limits shape machine learning.",
+      "summary": "PhD student in Information Engineering at The Chinese University of Hong Kong whose research connects AI and networks with data-centric machine learning.",
       "language": "en",
       "type": "PhD student",
       "tags": [
@@ -2053,10 +2053,10 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:25:32.049Z",
-      "contentHash": "sha256:1ab7a293cfea38b020f8628566983e0652c5e7049935832a174805c7cc6782c6",
-      "reviewedAt": "2026-12-18T13:25:32.237Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-19T18:24:58.369Z",
+      "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
+      "reviewedAt": "2026-12-19T18:24:58.563Z",
+      "reviewDue": "2027-03-19",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2096,7 +2096,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1ab7a293cfea38b020f8628566983e0652c5e7049935832a174805c7cc6782c6",
+        "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
         "textFields": [
           "title",
           "aliases",
@@ -2698,7 +2698,7 @@
     {
       "slug": "Qiao_Xinbao_zh",
       "title": "乔鑫宝",
-      "summary": "香港中文大学信息工程系博士生，研究数据分散和通信受限时如何训练、评估和更新模型。",
+      "summary": "香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。",
       "language": "zh",
       "type": "博士生",
       "tags": [
@@ -2708,10 +2708,10 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:25:32.028Z",
-      "contentHash": "sha256:dfdca8e3247423810907d562e6b5acfade55ef7c0712e8db54d31be939a2ef3a",
-      "reviewedAt": "2026-12-18T13:25:32.237Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-19T18:24:58.348Z",
+      "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
+      "reviewedAt": "2026-12-19T18:24:58.564Z",
+      "reviewDue": "2027-03-19",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2751,7 +2751,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dfdca8e3247423810907d562e6b5acfade55ef7c0712e8db54d31be939a2ef3a",
+        "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
         "textFields": [
           "title",
           "aliases",
@@ -4054,10 +4054,10 @@
         "论文列表"
       ],
       "timestamp": "2026-06-01T22:04:00+08:00",
-      "modifiedAt": "2026-12-18T13:16:29.487Z",
-      "contentHash": "sha256:469aaccd527a0ed4356af12843c34fa0dfd3977bc05992611837258030764445",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-19T18:21:53.481Z",
+      "contentHash": "sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8",
+      "reviewedAt": "2026-12-19T18:22:13.714Z",
+      "reviewDue": "2027-03-19",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -4112,7 +4112,7 @@
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:469aaccd527a0ed4356af12843c34fa0dfd3977bc05992611837258030764445",
+        "contentHash": "sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8",
         "textFields": [
           "title",
           "aliases",

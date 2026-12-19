@@ -33,6 +33,7 @@
   --site-theme-chrome-border: color-mix(in srgb, var(--site-theme-accent) 24%, var(--wiki-border-light));
   --site-theme-chrome-surface: color-mix(in srgb, var(--site-theme-accent) 4%, var(--wiki-bg));
   --site-theme-chrome-surface-strong: color-mix(in srgb, var(--site-theme-accent) 8%, var(--wiki-bg-alt));
+  --font-academic: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   --font-serif: "Linux Libertine", Georgia, "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
@@ -2314,6 +2315,15 @@ body:has(.wiki-portal) .wiki-toc-return {
   color: var(--wiki-text);
 }
 
+.wiki-page:is([data-page-slug="Xinbao_Qiao"], [data-page-slug="Qiao_Xinbao_zh"])
+  .wiki-body > p:has(~ .wiki-article-contents) > a:first-child:is(
+    [href$="/AI_and_Networks/"], [href$="/AI_and_Networks_zh/"],
+    [href$="/Data_Centric_Machine_Learning/"], [href$="/Data_Centric_Machine_Learning_zh/"]
+  ) {
+  font-family: var(--font-academic);
+  font-size: 1.12em;
+}
+
 .wiki-main h2 {
   margin: 31px 0 11px;
   padding-bottom: 6px;
@@ -2505,8 +2515,9 @@ body:has(.wiki-portal) .wiki-toc-return {
 }
 
 .wiki-page:is([data-page-slug="Publications"], [data-page-slug="Publications_zh"]) .wiki-body td:first-child > strong:first-child {
-  font-size: var(--fs-body);
-  line-height: 1.5;
+  font-family: var(--font-academic);
+  font-size: 1.12em;
+  line-height: 1.35;
 }
 
 .wiki-page:is([data-page-slug="Publications"], [data-page-slug="Publications_zh"]) .wiki-body td:nth-child(2) {
@@ -2571,7 +2582,6 @@ body:has(.wiki-portal) .wiki-toc-return {
   }
 
   .wiki-page:is([data-page-slug="Publications"], [data-page-slug="Publications_zh"]) .wiki-body td:first-child > strong:first-child {
-    display: block;
     font-size: 1.08em;
     line-height: 1.35;
   }
@@ -3998,6 +4008,18 @@ details[data-animated-disclosure]::details-content {
   line-height: 1.4;
 }
 
+@media (max-width: 480px) {
+  .wiki-portal-news-preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .wiki-portal-news-preview small {
+    margin-top: 4px;
+    text-wrap: pretty;
+  }
+}
+
 .wiki-portal-news[open] .wiki-portal-news-preview {
   display: none;
 }
@@ -5253,11 +5275,8 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   align-items: center;
   min-height: 20px;
   margin: 0 0 5px;
-  padding: 2px 7px 2px 6px;
-  border: 1px solid #eaecf0;
+  padding: 1px 0 1px 7px;
   border-left: 3px solid var(--portal-section-accent-resolved);
-  border-radius: 2px;
-  background: var(--wiki-bg-alt);
   color: color-mix(in srgb, var(--portal-section-accent-resolved) 62%, var(--wiki-text));
   font-family: var(--font-sans);
   font-size: var(--fs-xs);

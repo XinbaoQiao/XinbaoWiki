@@ -5,7 +5,7 @@
     "pages": 94,
     "publicPages": 90,
     "hiddenPages": 4,
-    "edges": 1077,
+    "edges": 1071,
     "warnings": 0,
     "languages": {
       "en": 47,
@@ -1329,25 +1329,25 @@
         "slug": "Publications",
         "title": "Publications",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:16:29.497Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-19T18:21:53.493Z",
+        "reviewedAt": "2026-12-19T18:22:13.714Z",
+        "reviewDue": "2027-03-19"
       },
       {
         "slug": "Publications_zh",
         "title": "论文",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:16:29.487Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-19T18:21:53.481Z",
+        "reviewedAt": "2026-12-19T18:22:13.714Z",
+        "reviewDue": "2027-03-19"
       },
       {
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:25:32.028Z",
-        "reviewedAt": "2026-12-18T13:25:32.237Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-19T18:24:58.348Z",
+        "reviewedAt": "2026-12-19T18:24:58.564Z",
+        "reviewDue": "2027-03-19"
       },
       {
         "slug": "Random_Forest",
@@ -1545,9 +1545,9 @@
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:25:32.049Z",
-        "reviewedAt": "2026-12-18T13:25:32.237Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-19T18:24:58.369Z",
+        "reviewedAt": "2026-12-19T18:24:58.563Z",
+        "reviewDue": "2027-03-19"
       },
       {
         "slug": "Zhejiang_University",
@@ -1568,7 +1568,7 @@
     ],
     "coverage": 0.0222,
     "structuredEdges": 2,
-    "totalEdges": 1077
+    "totalEdges": 1071
   },
   "retrievalReadiness": {
     "pages": 90,

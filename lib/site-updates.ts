@@ -94,13 +94,13 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-12-17',
     en: {
-      detail: 'Two studies on distributed optimization and evidence quality in LLM collaboration.',
+      detail: 'How can neighboring nodes estimate a common distribution? When does peer advice help or mislead a language model?',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
-      detail: '两项研究分别关注分布式优化，以及证据质量如何影响语言模型之间的协作。',
+      detail: '相邻节点如何共同估计数据分布？同伴的建议何时能帮语言模型纠错，何时反而会让它放弃正确答案？',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
       papers: [dwbFirstPage, eviconFirstPage]
@@ -139,12 +139,12 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-08-01',
     en: {
-      detail: 'PhD in Information Engineering, The Chinese University of Hong Kong.',
+      detail: 'Department of Information Engineering, advised by Angela Yingjun Zhang.',
       href: '/wiki/The_Chinese_University_of_Hong_Kong/',
       title: 'Started PhD studies at CUHK'
     },
     zh: {
-      detail: '香港中文大学信息工程博士阶段。',
+      detail: '就读于信息工程系，导师为张颖珺。',
       href: '/wiki/The_Chinese_University_of_Hong_Kong_zh/',
       title: '开始在香港中文大学攻读博士学位'
     }

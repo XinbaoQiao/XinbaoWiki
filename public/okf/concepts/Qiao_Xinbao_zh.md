@@ -1,17 +1,17 @@
 ---
 type: 博士生
 title: 乔鑫宝
-description: 香港中文大学信息工程系博士生，研究数据分散和通信受限时如何训练、评估和更新模型。
+description: 香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。
 tags:
   - zh
   - person
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:25:32.028Z'
-content_hash: 'sha256:dfdca8e3247423810907d562e6b5acfade55ef7c0712e8db54d31be939a2ef3a'
-reviewed_at: '2026-12-18T13:25:32.237Z'
-review_due: '2027-03-18'
+modified: '2026-12-19T18:24:58.348Z'
+content_hash: 'sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28'
+reviewed_at: '2026-12-19T18:24:58.564Z'
+review_due: '2027-03-19'
 language: zh
 aliases:
   - Mr. Ciao
@@ -23,8 +23,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.237Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-19T18:24:58.564Z'
+  reviewDue: '2027-03-19'
   pendingReview: false
   overdue: false
 retrieval:
@@ -45,9 +45,13 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Qiao_Xinbao_zh.md
 ---
-**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生。他的研究涉及[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)和[AI 与网络](./AI_and_Networks_zh.md)，关注各方能够接触到的数据如何影响学习系统的判断。
+**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生。他的[研究](./Research_zh.md)主要涉及 AI 与网络、以数据为中心的机器学习。
 
-他的[研究](./Research_zh.md)贯穿**数据获取**、**数据使用**和**数据删除**三个阶段，具体考察本地筛选为何会误删罕见但有效的样本，各方如何在保留原始数据的同时共同评估样本质量，以及如何在训练结束后消除特定样本对模型的影响。相关[论文](./Publications_zh.md)获 ICLR、ICML、NeurIPS 和 AAAI 录用。
+[AI 与网络](./AI_and_Networks_zh.md)。乔鑫宝从两个相辅相成的方向研究人工智能与通信网络的交叉问题。**AI for Networks（用 AI 优化网络）** 利用机器学习和优化方法提升网络运行效率，改善资源分配，增强网络适应变化的能力。**Networks for AI（用网络支撑 AI）** 通过设计通信开销较低的学习与推理系统，使分布式智能在带宽、算力和数据访问受限的条件下仍能运行。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并使这些系统能够可靠运行、扩展到更大规模。
+
+[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。他的研究围绕数据生命周期的三个阶段展开。在**数据生成**方面，研究合成数据对数据质量、隐私和泛化能力的影响；在**数据使用**方面，设计数据模型、协同优化方法和学习系统；在**数据删除**方面，衡量并消除训练数据对模型的影响。
+
+相关[论文](./Publications_zh.md)获 ICLR、ICML、NeurIPS 和 AAAI 录用。
 
 ## 教育经历
 
@@ -59,11 +63,9 @@ source_path: wiki/Qiao_Xinbao_zh.md
 
 ## 研究经历
 
-### 浙江大学的数据中心机器学习研究（2023-2025）
+### 香港中文大学博士阶段（2026 至今）
 
-2023年3月至2025年12月，乔鑫宝在[浙江大学](./Zhejiang_University_zh.md)师从[张萌](./Meng_Zhang_zh.md)，开展数据中心机器学习系统研究。他研究如何追溯训练样本对模型的影响，以及修改这种影响时如何兼顾公平性、鲁棒性、隐私和模型效用。
-
-其中，[在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)处理连续到来的删除请求，[DynFrs](./DynFrs_zh.md)更新随机森林中受影响的部分，[软加权遗忘](./Soft_Weighted_Machine_Unlearning_zh.md)则可以调节单个样本对模型的影响程度。
+在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)，乔鑫宝研究数据和计算分散在不同节点时，如何训练、评估和维护模型。其中一个问题是各节点能否通过交换少量信息，构建一个能代表各方数据的[共享分布](./Distributed_Wasserstein_Barycenter_zh.md)。
 
 ### 新加坡国立大学重庆研究院的可信大模型系统研究（2025）
 
@@ -71,23 +73,28 @@ source_path: wiki/Qiao_Xinbao_zh.md
 
 这一时期的工作还包括获 NeurIPS 2026 录用的[Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)，比较大语言模型与人类在证据不足以支持所推断关系时的反应。
 
-### 香港中文大学博士阶段（2026年8月1日至今）
+### 浙江大学的数据中心机器学习研究（2023–2025）
 
-在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)，乔鑫宝研究数据和计算分散在不同节点时，如何训练、评估和维护模型。其中一个问题是各节点能否通过交换少量信息，构建一个能代表各方数据的[共享分布](./Distributed_Wasserstein_Barycenter_zh.md)。
+2023年3月至2025年12月，乔鑫宝在[浙江大学](./Zhejiang_University_zh.md)师从[张萌](./Meng_Zhang_zh.md)，开展数据中心机器学习系统研究。他研究如何追溯训练样本对模型的影响，以及修改这种影响时如何兼顾公平性、鲁棒性、隐私和模型效用。
+
 
 ## 学术项目
 
-### AI 与网络（2024至今）
+### AI 与网络（2024 至今）
 
-[AI 与网络](./AI_and_Networks_zh.md)涵盖利用人工智能优化网络（AI for Networks）和利用网络支持人工智能（Networks for AI）。乔鑫宝在后一方向研究各方如何通过通信弥补本地数据的局限。某家机构很少见到的样本，在其他机构可能很常见。[协作评估](./Collaborative_Evaluation_zh.md)利用多个[数据孤岛](./Data_Silos_zh.md)中的信息，帮助区分这类样本和真正的错误。
+一家机构很少见到的样本，在另一家可能很常见。乔鑫宝在[AI 与网络](./AI_and_Networks_zh.md)方向研究各方如何通过通信弥补本地数据的局限。[协作评估](./Collaborative_Evaluation_zh.md)利用多个[数据孤岛](./Data_Silos_zh.md)中的信息，帮助区分这类样本和真正的错误。
 
 在获 ICLR 2027 录用的 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) 中，乔鑫宝等人研究相邻节点如何共同刻画各方的数据分布。每个节点在本地保留观测数据，与邻居交换一组代表点的位置。
 
-### 机器遗忘（2023-2026）
+### 机器遗忘（2023–2026）
 
-乔鑫宝的机器遗忘研究关注模型在数据删除或纠正请求之后如何被高效更新。这一主线包括无需显式 Hessian 求逆的[在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)、面向随机森林的高效遗忘框架[DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs_zh.md)，以及使用连续删除权重进行公平性和鲁棒性修正的[Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)。
+乔鑫宝研究如何在收到数据删除或纠正请求后更新已训练的模型。
 
-### 合成数据与模型坍缩（2025-2026）
+- [在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)处理连续到来的删除请求，无需显式计算 Hessian 矩阵的逆。
+- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs_zh.md)只更新随机森林中受影响的部分。
+- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)通过调节样本保留的影响程度，改善模型的公平性或鲁棒性。
+
+### 合成数据与模型坍缩（2025–2026）
 
 在 ICML 2026 论文[《When Sample Selection Bias Precipitates Model Collapse》](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中，乔鑫宝等人研究模型反复使用经过筛选的生成数据进行训练时，[样本选择偏差](./Sample_Selection_Bias_zh.md)如何积累。真实数据有限的验证器可能误删罕见但有效的样本。经过多轮筛选，后续模型接触这类样本的机会越来越少，也就越来越难生成它们。
 
