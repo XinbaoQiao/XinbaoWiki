@@ -5,7 +5,7 @@
     "pages": 94,
     "publicPages": 90,
     "hiddenPages": 4,
-    "edges": 1071,
+    "edges": 1069,
     "warnings": 0,
     "languages": {
       "en": 47,
@@ -1345,9 +1345,9 @@
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-12-19T18:24:58.348Z",
-        "reviewedAt": "2026-12-19T18:24:58.564Z",
-        "reviewDue": "2027-03-19"
+        "modifiedAt": "2026-12-20T09:34:51.221Z",
+        "reviewedAt": "2026-12-20T09:34:51.463Z",
+        "reviewDue": "2027-03-20"
       },
       {
         "slug": "Random_Forest",
@@ -1545,9 +1545,9 @@
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-12-19T18:24:58.369Z",
-        "reviewedAt": "2026-12-19T18:24:58.563Z",
-        "reviewDue": "2027-03-19"
+        "modifiedAt": "2026-12-20T09:34:51.240Z",
+        "reviewedAt": "2026-12-20T09:34:51.463Z",
+        "reviewDue": "2027-03-20"
       },
       {
         "slug": "Zhejiang_University",
@@ -1568,7 +1568,7 @@
     ],
     "coverage": 0.0222,
     "structuredEdges": 2,
-    "totalEdges": 1071
+    "totalEdges": 1069
   },
   "retrievalReadiness": {
     "pages": 90,

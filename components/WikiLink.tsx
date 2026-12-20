@@ -20,16 +20,30 @@ import {
   wikiTitleViewTransitionName
 } from '@/lib/wiki-view-transition';
 
+// All internal links follow one media query. Reuse it across renders and
+// remove the native listener when the last link leaves the page.
+let motionQuery: MediaQueryList | undefined;
+const motionSubscribers = new Set<() => void>();
+
+function getMotionQuery() {
+  return motionQuery ??= window.matchMedia('(prefers-reduced-motion: reduce)');
+}
+
+function notifyMotionChange() {
+  motionSubscribers.forEach(notify => notify());
+}
+
+function subscribeToMotion(notify: () => void) {
+  motionSubscribers.add(notify);
+  if (motionSubscribers.size === 1) getMotionQuery().addEventListener('change', notifyMotionChange);
+  return () => {
+    motionSubscribers.delete(notify);
+    if (!motionSubscribers.size) getMotionQuery().removeEventListener('change', notifyMotionChange);
+  };
+}
+
 function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    (onStoreChange) => {
-      const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-      media.addEventListener('change', onStoreChange);
-      return () => media.removeEventListener('change', onStoreChange);
-    },
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    () => false
-  );
+  return useSyncExternalStore(subscribeToMotion, () => getMotionQuery().matches, () => false);
 }
 
 function textFromNode(node: ReactNode): string {

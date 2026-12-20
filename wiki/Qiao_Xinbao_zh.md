@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-19T18:24:58.348Z'
-content_hash: 'sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28'
-reviewed_at: '2026-12-19T18:24:58.564Z'
-review_due: '2027-03-19'
+modified: '2026-12-20T09:34:51.221Z'
+content_hash: 'sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601'
+reviewed_at: '2026-12-20T09:34:51.463Z'
+review_due: '2027-03-20'
 name: 乔鑫宝
 summary: 香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。
 aliases:
@@ -60,13 +60,11 @@ links:
     url: 'https://github.com/XinbaoQiao'
 nationality: 中国
 ---
-**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[[The_Chinese_University_of_Hong_Kong|香港中文大学]]信息工程系博士生。他的[[Research|研究]]主要涉及 AI 与网络、以数据为中心的机器学习。
+**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[[The_Chinese_University_of_Hong_Kong|香港中文大学]]信息工程系博士生。他的[[Research|研究]]关注一个问题：当数据获取和网络通信受到限制时，AI 系统能学到什么，又能在哪些环境中发挥作用？
 
 [[AI_and_Networks|AI 与网络]]。乔鑫宝从两个相辅相成的方向研究人工智能与通信网络的交叉问题。**AI for Networks（用 AI 优化网络）** 利用机器学习和优化方法提升网络运行效率，改善资源分配，增强网络适应变化的能力。**Networks for AI（用网络支撑 AI）** 通过设计通信开销较低的学习与推理系统，使分布式智能在带宽、算力和数据访问受限的条件下仍能运行。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并使这些系统能够可靠运行、扩展到更大规模。
 
 [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。他的研究围绕数据生命周期的三个阶段展开。在**数据生成**方面，研究合成数据对数据质量、隐私和泛化能力的影响；在**数据使用**方面，设计数据模型、协同优化方法和学习系统；在**数据删除**方面，衡量并消除训练数据对模型的影响。
-
-相关[[Publications|论文]]获 ICLR、ICML、NeurIPS 和 AAAI 录用。
 
 ## 教育经历
 
@@ -86,7 +84,7 @@ nationality: 中国
 
 2025年6月至12月，乔鑫宝在[[NUSRI_CQ|新加坡国立大学重庆研究院]]担任全职研究实习生。他研究大语言模型的可靠性和合成数据评估，尤其关注真实数据有限或分散时，筛选偏差如何在多轮训练中积累。
 
-这一时期的工作还包括获 NeurIPS 2026 录用的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]，比较大语言模型与人类在证据不足以支持所推断关系时的反应。
+在 NeurIPS 2026 论文[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]中，乔鑫宝与合作者比较了人和语言模型如何从无关事件中看出并不存在的规律。
 
 ### 浙江大学的数据中心机器学习研究（2023–2025）
 

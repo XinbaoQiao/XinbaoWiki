@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 
-export const DISCLOSURE_HEIGHT_MS = 420;
+export const DISCLOSURE_HEIGHT_MS = 340;
 export const DISCLOSURE_HEIGHT_EASE = 'cubic-bezier(.22, 1, .36, 1)';
 
 export type DisclosureHeightAnimateInfo = {

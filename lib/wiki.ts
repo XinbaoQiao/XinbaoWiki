@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
 import type { PaperHighlight } from '@/lib/paper-highlights';
 import { isChineseSlug, toChineseSlug, toEnglishSlug, wikiConceptType, wikiPageSummary, wikiPageTitle } from '@/lib/wiki-metadata';
 import { getManifestSearchIndex, getManifestWikiPage, getPublicManifestSlugs } from '@/lib/wiki-manifest';
@@ -175,6 +176,29 @@ export function getWikiPageBySlug(slug: string, options: WikiPageOptions = {}): 
   const title = wikiPageTitle(data, resolved);
   const summary = wikiPageSummary(data);
   return { slug: resolved, title, summary, data, content: parsed.content.trim(), fileName };
+}
+
+// Use the public manifest on the server, including for localized infobox links.
+export function wikiSubjectClass(href: string) {
+  if (!href.startsWith('/') || href.startsWith('//')) return;
+  const slug = wikiSlugFromHref(href);
+  if (!slug) return;
+  switch (getManifestWikiPage(slug)?.data.type) {
+    case 'Research topic': case '研究专题':
+    case 'Research overview': case '研究概览':
+    case 'Research concept': case '研究概念':
+    case 'Model family': case '模型族':
+      return 'wiki-subject-research';
+    case 'publication': case 'Publication list': case '论文列表':
+    case 'Project overview': case '项目概览':
+      return 'wiki-subject-paper';
+    case 'Academic advisor': case 'Public research university': case '公立研究型大学':
+    case 'Research institute': case '研究院':
+    case 'Education timeline': case '教育时间线':
+    case 'Research experience': case '研究经历':
+    case 'CV summary': case 'CV 摘要':
+      return 'wiki-subject-academic';
+  }
 }
 
 export function getSearchIndex(): SearchIndexItem[] {

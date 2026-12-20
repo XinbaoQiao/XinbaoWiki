@@ -10,10 +10,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-19T18:24:58.369Z'
-content_hash: 'sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad'
-reviewed_at: '2026-12-19T18:24:58.563Z'
-review_due: '2027-03-19'
+modified: '2026-12-20T09:34:51.240Z'
+content_hash: 'sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973'
+reviewed_at: '2026-12-20T09:34:51.463Z'
+review_due: '2027-03-20'
 name: Xinbao Qiao
 summary: >-
   PhD student in Information Engineering at The Chinese University of Hong Kong
@@ -62,13 +62,11 @@ links:
     url: 'https://github.com/XinbaoQiao'
 nationality: Chinese
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. His [[Research|research]] connects artificial intelligence, communication networks, and data-centric machine learning.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. A central question in his [[Research|research]] is how limits on data and communication shape what AI systems can learn and where they can be used.
 
 [[AI_and_Networks|AI and networks]]. His research explores the intersection of artificial intelligence and communication networks from two complementary perspectives: **AI for Networks**, leveraging learning and optimization to improve network efficiency, resource allocation, and adaptability; and **Networks for AI**, designing communication-efficient learning and inference systems that enable distributed intelligence under limited bandwidth, computation, and data access. His broader goal is to make advanced AI capabilities more accessible, scalable, and reliable across resource-constrained environments.
 
 [[Data_Centric_Machine_Learning|Data-centric machine learning]]. He organizes his research around three stages of the data lifecycle: **data generation**, assessing how synthetic data affect quality, privacy, and generalization; **data use**, designing data models, collaborative optimization methods, and learning systems; and **data deletion**, measuring and removing the influence of training data.
-
-His [[Publications|papers]] include work at ICLR, ICML, NeurIPS, and AAAI.
 
 ## Education
 
@@ -82,13 +80,13 @@ Xinbao Qiao received a Bachelor of Engineering in Communication Engineering from
 
 ### The Chinese University of Hong Kong (2026–present)
 
-At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Xinbao Qiao studies how to train, evaluate, and maintain learning systems when data and computation are distributed. In particular, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] let nodes build a shared distributional reference from locally held data.
+At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Xinbao Qiao studies how to train, evaluate, and maintain learning systems when data and computation are distributed. One challenge is to estimate a [[Distributed_Wasserstein_Barycenter|shared distribution]] across a network while keeping each participant’s data local.
 
 ### Trustworthy LLM systems at NUSRI-CQ (2025)
 
 From June to December 2025, Xinbao Qiao worked as a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]]. He studied language model reliability and how selection bias accumulates across training rounds when little real data is available.
 
-This period also includes [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]], accepted at NeurIPS 2026, which compares LLM and human responses when evidence does not support inferred relations.
+In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] (NeurIPS 2026), he and his colleagues compared how people and language models perceive patterns in unrelated events.
 
 ### Data-centric machine learning at Zhejiang University (2023–2025)
 

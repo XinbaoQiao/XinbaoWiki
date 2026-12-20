@@ -99,3 +99,23 @@ test('switching to reduced motion during a reversal clears the height pin', asyn
   await expect.poll(() => news.evaluate(element => element.style.height)).toBe('');
   expect(await news.evaluate(element => getComputedStyle(element).transitionDuration)).toBe('0s');
 });
+
+test('article contents follow the final scroll position across mobile and desktop layouts', async ({ page }) => {
+  await page.goto(basePath + '/wiki/Xinbao_Qiao/', { waitUntil: 'networkidle' });
+  const nav = page.locator('#wiki-on-this-page');
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    await expect(nav.locator('.wiki-contents-mobile')).toHaveCount(width === 390 ? 1 : 0);
+    const target = await page.locator('.wiki-body > h2').nth(2).evaluate(async heading => {
+      const y = heading.getBoundingClientRect().top + scrollY - innerHeight * .28;
+      scrollTo(0, y - 10);
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      scrollTo(0, y + 10);
+      return '#' + heading.id;
+    });
+    await expect(nav.locator('a[aria-current]')).toHaveAttribute('href', target);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(nav.locator('a[aria-current]')).toHaveText('Education');
+  }
+});

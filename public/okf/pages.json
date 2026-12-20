@@ -2053,10 +2053,10 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-19T18:24:58.369Z",
-      "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
-      "reviewedAt": "2026-12-19T18:24:58.563Z",
-      "reviewDue": "2027-03-19",
+      "modifiedAt": "2026-12-20T09:34:51.240Z",
+      "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
+      "reviewedAt": "2026-12-20T09:34:51.463Z",
+      "reviewDue": "2027-03-20",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2096,7 +2096,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
+        "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
         "textFields": [
           "title",
           "aliases",
@@ -2708,10 +2708,10 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-19T18:24:58.348Z",
-      "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
-      "reviewedAt": "2026-12-19T18:24:58.564Z",
-      "reviewDue": "2027-03-19",
+      "modifiedAt": "2026-12-20T09:34:51.221Z",
+      "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
+      "reviewedAt": "2026-12-20T09:34:51.463Z",
+      "reviewDue": "2027-03-20",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2751,7 +2751,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
+        "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
         "textFields": [
           "title",
           "aliases",

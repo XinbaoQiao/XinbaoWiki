@@ -2069,6 +2069,14 @@ const contrastRatio = (foreground, background) => {
   const levels = [relativeLuminance(foreground), relativeLuminance(background)].sort((a, b) => a - b);
   return (levels[1] + .05) / (levels[0] + .05);
 };
+for (const subject of ['research', 'paper', 'academic', 'resource']) {
+  const values = [...styles.matchAll(new RegExp('--link-' + subject + ': (#[0-9a-f]{6});', 'g'))];
+  assert.equal(values.length, 2, subject + ' has light and dark inks');
+  for (const [index, bg] of ['#f8f9fa', '#34383d'].entries()) {
+    assert.ok(contrastRatio(colorChannels(values[index][1]), colorChannels(bg)) >= 4.5,
+      subject + ' link remains legible against ' + bg);
+  }
+}
 assert.equal(actionInkColors.length, 8, 'root and all seven resolved themes define a semantic action-ink token');
 for (const color of actionInkColors) {
   assert.ok(contrastRatio(colorChannels(color), [255, 255, 255]) >= 4.5, `${color} action ink meets WCAG AA contrast against white`);
@@ -2094,15 +2102,15 @@ for (const palette of resolvedPalettes) {
   );
 }
 assertCssRule(styles, ':root', [
-  /--wiki-link: #0645ad;/,
-  /--wiki-link-visited: #0b0080;/,
+  /--wiki-link: #305e86;/,
+  /--wiki-link-visited: #525c78;/,
   /--wiki-link-red: #ba0000;/,
   /--site-theme-chrome-border: color-mix\(in srgb, var\(--site-theme-accent\) 24%, var\(--wiki-border-light\)\);/,
   /--site-theme-chrome-surface: color-mix\(in srgb, var\(--site-theme-accent\) 4%, var\(--wiki-bg\)\);/,
   /--site-theme-chrome-surface-strong: color-mix\(in srgb, var\(--site-theme-accent\) 8%, var\(--wiki-bg-alt\)\);/
 ], 'root CSS keeps semantic links and restrained article chrome tokens');
-assertCssRule(styles, 'a', [/color: var\(--wiki-link\);/], 'global article links retain Wikipedia blue');
-assertCssRule(styles, 'a:visited', [/color: var\(--wiki-link-visited\);/], 'visited article links retain Wikipedia purple');
+assertCssRule(styles, 'a', [/color: var\(--wiki-link\);/], 'global article links use the default navigation color');
+assertCssRule(styles, 'a:visited', [/color: var\(--wiki-link-visited\);/], 'visited article links use the muted visited color');
 assertCssRule(styles, 'a.redlink', [/color: var\(--wiki-link-red\);/], 'missing-page links retain semantic red');
 assert.doesNotMatch(styles, /research-atlas|wiki-portal-atlas/, 'retired Research Atlas styles are removed');
 assert.doesNotMatch(styles, /\.wiki-logo-mark/, 'topbar CSS does not keep custom logo-image styling');
@@ -2380,7 +2388,7 @@ assert.match(styles, /\.wiki-portal-collapsed \{[\s\S]*transform: none;[\s\S]*\}
 assert.doesNotMatch(styles, /@keyframes wiki-portal-recenter/, 'homepage collapsed recenter uses FLIP, not a CSS keyframe jump');
 assert.match(styles, /wiki-portal-name-only[\s\S]*wiki-portal-search[\s\S]*wiki-portal-disclosures[\s\S]*content-visibility: hidden/, 'homepage name-only mode hides search and disclosures');
 assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.wiki-portal-collapsed[\s\S]*animation: none;[\s\S]*\.wiki-portal-collapsed \{[\s\S]*transform: none;[\s\S]*\}[\s\S]*\}/, 'homepage collapsed-state animation honors reduced-motion settings');
-assert.match(styles, /\.wiki-portal-block \{[\s\S]*--portal-section-accent: #36c;[\s\S]*--portal-section-accent-resolved: color-mix\(in srgb, var\(--portal-section-accent\) 72%, var\(--site-theme-accent\)\);[\s\S]*min-width: 0;[\s\S]*\}/, 'homepage browse taxonomy colors blend with the resolved site theme');
+assert.match(styles, /\.wiki-portal-block \{[\s\S]*--portal-section-accent: var\(--link-research\);[\s\S]*--portal-section-accent-resolved: color-mix\(in srgb, var\(--portal-section-accent\) 72%, var\(--site-theme-accent\)\);[\s\S]*min-width: 0;[\s\S]*\}/, 'homepage browse taxonomy colors blend with the resolved site theme');
 assert.doesNotMatch(styles, /counter-reset: portal-section|counter\(portal-section|decimal-leading-zero|\.wiki-portal-block h3::before/, 'homepage browse top-level headings do not show numbered taxonomy badges');
 assert.match(styles, /\.wiki-portal-block h3 \{[\s\S]*padding: 7px 10px;[\s\S]*border-left: 4px solid var\(--portal-section-accent-resolved\);[\s\S]*background: color-mix\(in srgb, var\(--portal-section-accent-resolved\) 7%, var\(--wiki-bg-alt\)\);[\s\S]*font-family: var\(--font-serif\);[\s\S]*font-size: var\(--fs-section\);[\s\S]*font-weight: 700;[\s\S]*letter-spacing: \.01em;[\s\S]*\}/, 'homepage browse top-level headings blend taxonomy identity with the selected theme');
 assert.doesNotMatch(styles, /\.wiki-portal-block h3 \{[\s\S]*font-variant-caps|transform: skewX\(-3deg\)/, 'homepage browse top-level headings avoid forced small caps and skewed text');

@@ -5490,7 +5490,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
+      "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5507,12 +5507,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-19T18:24:58.564Z",
-        "reviewDue": "2027-03-19",
+        "reviewedAt": "2026-12-20T09:34:51.463Z",
+        "reviewDue": "2027-03-20",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-19T18:24:58.348Z",
+      "modifiedAt": "2026-12-20T09:34:51.221Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5568,12 +5568,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-12-19T18:24:58.564Z",
-      "reviewDue": "2027-03-19",
+      "reviewedAt": "2026-12-20T09:34:51.463Z",
+      "reviewDue": "2027-03-20",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a15047ec4d939333b713d82649b436f3fb5fe9e1f284426d02b8149559d1cf28",
+        "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
         "textFields": [
           "title",
           "aliases",
@@ -7787,7 +7787,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
+      "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7804,12 +7804,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-19T18:24:58.563Z",
-        "reviewDue": "2027-03-19",
+        "reviewedAt": "2026-12-20T09:34:51.463Z",
+        "reviewDue": "2027-03-20",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-19T18:24:58.369Z",
+      "modifiedAt": "2026-12-20T09:34:51.240Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7865,12 +7865,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-12-19T18:24:58.563Z",
-      "reviewDue": "2027-03-19",
+      "reviewedAt": "2026-12-20T09:34:51.463Z",
+      "reviewDue": "2027-03-20",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b3644edfa8ba8f58d56e89bdf1e04d6de8e8995f038c3e78e28240bb0b643bad",
+        "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
         "textFields": [
           "title",
           "aliases",
@@ -13166,7 +13166,7 @@
     },
     {
       "from": "Qiao_Xinbao_zh",
-      "label": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
+      "label": "《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》",
       "relation": "wikilink",
       "source": "body",
       "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh"
@@ -13205,13 +13205,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Projects_zh"
-    },
-    {
-      "from": "Qiao_Xinbao_zh",
-      "label": "论文",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Publications_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -15224,7 +15217,7 @@
     },
     {
       "from": "Xinbao_Qiao",
-      "label": "distributed Wasserstein barycenters",
+      "label": "shared distribution",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -15298,13 +15291,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Projects"
-    },
-    {
-      "from": "Xinbao_Qiao",
-      "label": "papers",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Publications"
     },
     {
       "from": "Xinbao_Qiao",
@@ -15588,7 +15574,7 @@
     },
     "pages": 94,
     "publicPages": 90,
-    "relations": 1071,
+    "relations": 1069,
     "types": {
       "Academic advisor": 4,
       "CV summary": 1,
