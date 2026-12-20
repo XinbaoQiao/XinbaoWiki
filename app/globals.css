@@ -9,12 +9,17 @@
 @layer mywiki.base;
 
 :root {
+  --wiki-morph-duration: 480ms;
   --wiki-text: #202122;
   --wiki-text-soft: #54595d;
-  --wiki-link: #0645ad;
-  --wiki-link-page: #0645ad;
-  --wiki-link-local: #0b6e99;
-  --wiki-link-visited: #0b0080;
+  --wiki-link: #305e86;
+  --wiki-link-page: var(--wiki-link);
+  --wiki-link-local: #496479;
+  --wiki-link-visited: #525c78;
+  --link-research: #006b60;
+  --link-paper: #1a4480;
+  --link-academic: #694e86;
+  --link-resource: #924423;
   --wiki-link-red: #ba0000;
   --wiki-bg: #ffffff;
   --wiki-bg-alt: #f8f9fa;
@@ -193,6 +198,35 @@ a.wiki-link-page:visited {
   color: var(--wiki-link-visited);
 }
 
+/* Keep subject identity after navigation and on custom backgrounds. */
+.wiki-subject-research { --subject-ink: var(--link-research); }
+.wiki-subject-paper { --subject-ink: var(--link-paper); }
+.wiki-subject-academic { --subject-ink: var(--link-academic); }
+a:is(.publication-resource-link, .wiki-link-pdf) { --subject-ink: var(--link-resource); }
+.wiki-portal-grid-list .wiki-portal-block a { --subject-ink: var(--portal-section-accent); }
+
+a:is(.wiki-subject-research, .wiki-subject-paper, .wiki-subject-academic,
+     .publication-resource-link, .wiki-link-pdf),
+.wiki-portal-grid-list .wiki-portal-block a {
+  --wiki-link: var(--subject-ink);
+  --wiki-link-page: var(--subject-ink);
+  --wiki-link-visited: var(--subject-ink);
+}
+
+.wiki-body > :is(p, ul, ol) a.wiki-link-page,
+.wiki-body > :is(p, ul, ol) a.wiki-link-page > .wiki-vt-title {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+
+.wiki-body > :is(p, ul, ol) a.wiki-link-page:is(:hover, :focus-visible),
+.wiki-body > :is(p, ul, ol) a.wiki-link-page:is(:hover, :focus-visible) > .wiki-vt-title {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
 a.wiki-link-local {
   color: var(--wiki-link-local);
   text-decoration: underline;
@@ -266,7 +300,8 @@ a.external::after {
   width: 10px;
   height: 10px;
   margin-left: 2px;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path fill='%230645ad' d='M6 1h5v5h-1V2.7L5.7 7 5 6.3 9.3 2H6V1zM2 3h3v1H3v5h5V7h1v3H2V3z'/></svg>") no-repeat center / contain;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M6 1h5v5h-1V2.7L5.7 7 5 6.3 9.3 2H6V1zM2 3h3v1H3v5h5V7h1v3H2V3z'/></svg>") no-repeat center / contain;
   vertical-align: baseline;
 }
 
@@ -287,15 +322,9 @@ a.wiki-link-pdf::after {
   height: 12px;
   margin-left: 3px;
   flex: 0 0 auto;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'><path fill='%230645ad' d='M2 .5h5.2L10.5 4v9.5H2V.5zm5 0v3.2h3.2L7 .5zM3.2 7.2h5.6v1H3.2v-1zm0 2.2h5.6v1H3.2v-1z'/></svg>") no-repeat center / contain;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'><path d='M2 .5h5.2L10.5 4v9.5H2V.5zm5 0v3.2h3.2L7 .5zM3.2 7.2h5.6v1H3.2v-1zm0 2.2h5.6v1H3.2v-1z'/></svg>") no-repeat center / contain;
   vertical-align: -1px;
-}
-
-/* Prefer the PDF glyph over the generic external-link arrow when both apply. */
-a.external.wiki-link-pdf::after {
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'><path fill='%230645ad' d='M2 .5h5.2L10.5 4v9.5H2V.5zm5 0v3.2h3.2L7 .5zM3.2 7.2h5.6v1H3.2v-1zm0 2.2h5.6v1H3.2v-1z'/></svg>") no-repeat center / contain;
-  width: 11px;
-  height: 12px;
 }
 
 /* Keep OpenReview / arXiv / GitHub / Publisher label + external glyph as one wrap unit.
@@ -315,7 +344,7 @@ a.external.wiki-link-pdf::after {
   width: .9em;
   height: .9em;
   margin-right: .35em;
-  color: var(--site-theme-action-ink);
+  color: inherit;
   fill: currentColor;
 }
 
@@ -2625,6 +2654,16 @@ body:has(.wiki-portal) .wiki-toc-return {
   background: transparent;
   font-size: inherit;
 }
+
+/* Separate adjacent references without changing generated footnote IDs. */
+.wiki-body sup a[data-footnote-ref] {
+  text-decoration: none;
+  font-size: .9em;
+  font-variant-numeric: tabular-nums;
+}
+.wiki-body sup a[data-footnote-ref]::before { content: "["; }
+.wiki-body sup a[data-footnote-ref]::after { content: "]"; }
+.wiki-body sup a[data-footnote-ref]:hover { text-decoration: underline; }
 
 .wiki-main section[data-footnotes] {
   margin-top: 18px;
@@ -5177,17 +5216,17 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
 }
 
 .wiki-portal-block {
-  --portal-section-accent: #36c;
+  --portal-section-accent: var(--link-research);
   --portal-section-accent-resolved: color-mix(in srgb, var(--portal-section-accent) 72%, var(--site-theme-accent));
   min-width: 0;
 }
 
 .wiki-portal-block:nth-of-type(2) {
-  --portal-section-accent: #2a7f62;
+  --portal-section-accent: var(--link-paper);
 }
 
 .wiki-portal-block:nth-of-type(3) {
-  --portal-section-accent: #7b5ea7;
+  --portal-section-accent: var(--link-academic);
 }
 
 .wiki-portal-block h3 {
@@ -6568,6 +6607,10 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   view-transition-name: site-palette;
 }
 
+@media (max-width: 720px) {
+  :root { --wiki-morph-duration: 380ms; }
+}
+
 /* Title chips: inline-block + fit-content so geometry morphs cleanly. */
 .wiki-vt-title,
 .wiki-title-morph {
@@ -6670,12 +6713,12 @@ html[data-wiki-morph-to] ::view-transition-new(wiki-sidebar) {
  */
 ::view-transition-group(.wiki-title-morph) {
   z-index: 200;
-  animation-duration: 800ms;
+  animation-duration: var(--wiki-morph-duration);
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::view-transition-image-pair(.wiki-title-morph) {
-  animation-duration: 800ms;
+  animation-duration: var(--wiki-morph-duration);
   isolation: isolate;
   will-change: opacity, transform;
 }
@@ -6691,7 +6734,7 @@ html[data-wiki-morph-to] ::view-transition-new(wiki-sidebar) {
 
 ::view-transition-new(.wiki-title-morph) {
   mix-blend-mode: normal;
-  animation: wiki-title-morph-new 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wiki-title-morph-new var(--wiki-morph-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
   opacity: 1 !important;
 }
 
@@ -6748,7 +6791,7 @@ a.wiki-link-page[data-wiki-vt-muted="1"] .wiki-vt-title,
 
 /* Off-viewport morph: keep title end-geometry correct (JS instant-scrolled for the
    snapshot) but ease wiki-main from the pre-scroll offset so the page feels like it
-   lifts into the titled view with the ~800ms title flight -- not a hard jump. */
+   lifts into the titled view with the title flight -- not a hard jump. */
 html[data-wiki-morph-scroll] {
   --wiki-morph-scroll-from: 0px;
 }
@@ -6756,11 +6799,11 @@ html[data-wiki-morph-scroll] {
 /* Soft lift: wiki-main eases from pre-nav offset with the title flight.
    Amplitude is capped in JS; keep opacity crossfade gentle to avoid jank. */
 html[data-wiki-morph-scroll] ::view-transition-old(wiki-main) {
-  animation: wiki-vt-morph-scroll-old 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wiki-vt-morph-scroll-old var(--wiki-morph-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-wiki-morph-scroll] ::view-transition-new(wiki-main) {
-  animation: wiki-vt-morph-scroll-new 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wiki-vt-morph-scroll-new var(--wiki-morph-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes wiki-vt-morph-scroll-old {
@@ -6802,11 +6845,11 @@ html[data-wiki-morph-to]:not([data-wiki-morph-scroll]) ::view-transition-new(wik
 }
 
 html[data-wiki-morph-to][data-wiki-morph-scroll] ::view-transition-old(wiki-main) {
-  animation: wiki-vt-morph-scroll-old 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wiki-vt-morph-scroll-old var(--wiki-morph-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 html[data-wiki-morph-to][data-wiki-morph-scroll] ::view-transition-new(wiki-main) {
-  animation: wiki-vt-morph-scroll-new 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: wiki-vt-morph-scroll-new var(--wiki-morph-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Soft page fade is enough when no title morph is armed (language toggle, etc.). */
@@ -7548,7 +7591,11 @@ html[data-site-custom-bg="on"][data-site-custom-bg-ink="light"] {
   --wiki-link: #9ec1ff;
   --wiki-link-page: #9ec1ff;
   --wiki-link-local: #7fd0ef;
-  --wiki-link-visited: #d2b4ff;
+  --wiki-link-visited: #c0c7eb;
+  --link-research: #84deca;
+  --link-paper: #a5caff;
+  --link-academic: #d9bbff;
+  --link-resource: #ffc099;
   --wiki-link-red: #ff8e8e;
   --wiki-bg: rgb(17 19 21 / .78);
   --wiki-bg-alt: rgb(27 30 33 / .84);
@@ -7582,7 +7629,7 @@ html[data-site-custom-bg="on"][data-site-custom-bg-ink="light"] :is(
   .wiki-sidebar,
   .wiki-footer,
   .wiki-portal
-) :is(h1, h2, h3, h4, h5, h6, .wiki-title, .wiki-vt-title, .wiki-contents-label) {
+) :is(h1, h2, h3, h4, h5, h6, .wiki-title, .wiki-vt-title:where(:not(a *)), .wiki-contents-label) {
   color: var(--site-theme-heading);
 }
 

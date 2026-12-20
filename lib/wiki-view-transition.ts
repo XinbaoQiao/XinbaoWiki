@@ -505,7 +505,7 @@ export function clearWikiTitleMorphPeers() {
  * on-screen end position (morph lands on a visible title).
  *
  * The correction must be instant before the snapshot — View Transitions freeze
- * geometry there. Continuity with the ~800ms title flight comes from
+ * geometry there. Continuity with the title flight comes from
  * `armWikiMorphScrollTheater` / CSS easing wiki-main from the pre-nav offset
  * (including when Next already reset scroll before this runs). No floating overlay.
  */

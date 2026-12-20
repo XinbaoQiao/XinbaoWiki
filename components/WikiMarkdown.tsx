@@ -7,7 +7,7 @@ import remarkMath from 'remark-math';
 import { ArticleContents } from '@/components/ArticleContents';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, PublicationLinkLegend, publicationLinkLegendTexts, publicationLinkKind, publicationLinkTitle } from '@/components/PublicationLinkLegend';
-import { pathWithBasePath } from '@/lib/wiki';
+import { pathWithBasePath, wikiSubjectClass } from '@/lib/wiki';
 import { rehypeWikiOutline } from '@/lib/wiki-outline';
 
 type Props = { editLabel: string; markdown: string; sourceHref?: string };
@@ -72,7 +72,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref }: Props) {
             const kind = !raw.startsWith('#') ? publicationLinkKind(raw) : undefined;
             const iconTitle = !raw.startsWith('#') ? publicationLinkTitle(raw, pageLanguage) : undefined;
             const showLegendIcon = Boolean(kind && kind !== 'pdf');
-            const className = [missing ? 'redlink' : '', showLegendIcon ? 'publication-resource-link' : ''].filter(Boolean).join(' ') || undefined;
+            const className = [missing ? 'redlink' : wikiSubjectClass(raw), showLegendIcon ? 'publication-resource-link' : ''].filter(Boolean).join(' ') || undefined;
             const linkTitle = missing ? 'Page does not exist yet' : title ?? iconTitle;
             // WikiHrefLink: # → local smooth-scroll color; /wiki → page morph; http → external.
             // Legend icons for OpenReview/arXiv/GitHub/publisher; real .pdf files keep wiki-link-pdf instead.

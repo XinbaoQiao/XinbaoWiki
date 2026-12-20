@@ -3,7 +3,7 @@ import { PortraitGallery } from '@/components/PortraitGallery';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationResourceLabel } from '@/components/PublicationLinkLegend';
 import type { LinkItem, WikiFrontmatter, WikiImageItem } from '@/lib/wiki';
-import { pathWithBasePath, toChineseSlug, toEnglishSlug } from '@/lib/wiki';
+import { pathWithBasePath, toChineseSlug, toEnglishSlug, wikiSubjectClass } from '@/lib/wiki';
 
 type InfoboxLanguage = 'en' | 'zh';
 type Props = { data: WikiFrontmatter; language?: InfoboxLanguage };
@@ -135,7 +135,7 @@ function scalar(value: string | number | boolean, language: InfoboxLanguage) {
   if (/^https?:\/\//.test(text) || text.startsWith('mailto:') || text.startsWith('/') || text.startsWith('#')) {
     const href = text.startsWith('/') ? localizeUrl(text, language) : text;
     return (
-      <WikiHrefLink applyBasePath={false} href={href}>
+      <WikiHrefLink applyBasePath={false} href={href} className={wikiSubjectClass(href)}>
         {linkLabel(text.replace(/^mailto:/, ''), text)}
       </WikiHrefLink>
     );
@@ -167,14 +167,15 @@ function render(value: unknown, language: InfoboxLanguage): ReactNode {
     return lineGroup(value.map((item, index) => <Fragment key={index}>{render(item, language)}</Fragment>));
   }
   if (isLink(value)) {
+    const href = localizeUrl(value.url, language);
     const kind = publicationLinkKind(value.url);
     const resourceLabel = kind ? publicationResourceLabel(value.url, language, value.label) : value.label;
     return (
       <>
         <WikiHrefLink
           applyBasePath={false}
-          className={kind && kind !== 'pdf' ? 'publication-resource-link' : undefined}
-          href={localizeUrl(value.url, language)}
+          className={kind && kind !== 'pdf' ? 'publication-resource-link' : wikiSubjectClass(href)}
+          href={href}
         >
           {kind && kind !== 'pdf' ? <PublicationLinkIcon href={value.url} /> : null}
           {linkLabel(resourceLabel, value.url)}
