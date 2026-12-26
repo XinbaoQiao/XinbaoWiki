@@ -92,6 +92,7 @@ type BoundedTarget = {
   slug: string;
   sectionPattern?: RegExp;
   newestMatchingSection?: boolean;
+  allSections?: boolean;
 };
 
 export const WIKI_RETRIEVAL_INDEX_VERSION = 'wiki-heading-lexical-v2';
@@ -180,7 +181,7 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Projects', sectionPattern: /^Research projects$/iu }
     ],
     'recent-work': [
-      { slug: 'Your_Name', sectionPattern: /Current research|Academic projects/iu },
+      { slug: 'Your_Name', sectionPattern: /Current research/iu },
       { slug: 'Projects', sectionPattern: /Research projects/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu },
       { slug: 'log', sectionPattern: /^2026-/u, newestMatchingSection: true }
@@ -220,7 +221,7 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Projects_zh', sectionPattern: /^研究项目$/u }
     ],
     'recent-work': [
-      { slug: 'Your_Name_zh', sectionPattern: /当前研究|学术项目/u },
+      { slug: 'Your_Name_zh', sectionPattern: /当前研究/u },
       { slug: 'Projects_zh', sectionPattern: /研究项目/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u },
       { slug: 'log_zh', sectionPattern: /^2026-/u, newestMatchingSection: true }
@@ -681,18 +682,23 @@ function selectBoundedTargets(
   const selected: ScoredChunk[] = [];
   const seen = new Set<string>();
   for (const target of targets) {
-    const candidate = prepared
-      .filter((item) => item.chunk.language === language && item.chunk.slug === target.slug)
-      .sort((left, right) =>
-        boundedChunkPriority(left, target.sectionPattern) - boundedChunkPriority(right, target.sectionPattern)
-        || (target.newestMatchingSection
-          ? right.chunk.section.localeCompare(left.chunk.section)
-          : left.chunk.chunkId.localeCompare(right.chunk.chunkId))
-      )[0];
-    if (!candidate || seen.has(candidate.chunk.chunkId)) continue;
-    seen.add(candidate.chunk.chunkId);
-    selected.push({ prepared: candidate, score: 32 - selected.length, matchedTerms: [intentLabel] });
-    if (selected.length >= limit) break;
+    const matches = prepared.filter(item => item.chunk.language === language && item.chunk.slug === target.slug);
+    // Project sections follow the public article order. The first chunk from
+    // each section gives every project a place before any long continuation.
+    const candidates = target.allSections
+      ? matches.filter(item => !/--part-\d+$/.test(item.chunk.chunkId))
+      : matches.sort((left, right) =>
+          boundedChunkPriority(left, target.sectionPattern) - boundedChunkPriority(right, target.sectionPattern)
+          || (target.newestMatchingSection
+            ? right.chunk.section.localeCompare(left.chunk.section)
+            : left.chunk.chunkId.localeCompare(right.chunk.chunkId))
+        ).slice(0, 1);
+    for (const candidate of candidates) {
+      if (seen.has(candidate.chunk.chunkId)) continue;
+      seen.add(candidate.chunk.chunkId);
+      selected.push({ prepared: candidate, score: 32 - selected.length, matchedTerms: [intentLabel] });
+      if (selected.length >= limit) return selected;
+    }
   }
   return selected;
 }

@@ -240,7 +240,7 @@ export const characterOceanLabels = {
     density: 'Density',
     opacity: 'Opacity',
     style: 'Style',
-    kinds: 'Which fish',
+    kinds: 'Fish species',
     kindsHint: 'Choose which fish appear. Leave at least one on.',
     kindsAll: 'All',
     kindsDefault: 'Default six',

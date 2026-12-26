@@ -152,7 +152,7 @@ export function LanguageToggle() {
 
   const targetSlug = isChinesePage ? englishSlug(slug) : chineseSlug(slug);
 
-  const selection = guide && englishSlug(slug) === 'Research' ? `?guide=${encodeURIComponent(guide)}` : '';
+  const selection = guide && (englishSlug(slug) === 'Research' || guide.split('.')[0] === englishSlug(slug)) ? `?guide=${encodeURIComponent(guide)}` : '';
   const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}`;
 
   const accessibleLabel = isChinesePage ? 'Switch to English' : '切换至中文';

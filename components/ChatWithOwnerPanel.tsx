@@ -29,7 +29,7 @@ type ChatSource = {
 };
 type Message = { role: MessageRole; content: string; sources?: ChatSource[] };
 type RetryRequest = { message: string; language: Language };
-type QuickPrompt = { id: string; message: string };
+type QuickPrompt = { id: string; label: string; message: string };
 
 type Props = {
   language: Language;
@@ -48,7 +48,7 @@ const copy = {
     restore: 'Restore Ask MyWiki',
     newChat: 'New chat',
     title: 'Ask MyWiki',
-    intro: 'What would you like to know?',
+    intro: 'Suggested topics',
     privacy: 'Keep personal details private.',
     greeting: siteConfig.chat.en.greeting,
     quickPrompts: [...siteConfig.chat.en.quickPrompts] as QuickPrompt[],
@@ -79,7 +79,7 @@ const copy = {
     restore: '恢复站内问答',
     newChat: '新对话',
     title: '站内问答',
-    intro: '想了解什么？',
+    intro: '常用主题',
     privacy: '请勿输入敏感个人信息。',
     greeting: siteConfig.chat.zh.greeting,
     quickPrompts: [...siteConfig.chat.zh.quickPrompts] as QuickPrompt[],
@@ -847,10 +847,11 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
                         className="chat-owner-quick-reply"
                         disabled={composerDisabled}
                         key={prompt.id}
+                        title={prompt.message}
                         onClick={() => sendQuickPrompt(prompt.message)}
                         type="button"
                       >
-                        {prompt.message}<span aria-hidden="true">↗</span>
+                        {prompt.label}<span aria-hidden="true">↗</span>
                       </button>
                     ))}
                   </div>

@@ -64,7 +64,7 @@ export function publicationLinkKind(href: string): PublicationLinkKind | undefin
 export function publicationResourceLabel(href: string, language: 'en' | 'zh', fallback?: string): string {
   const kind = publicationLinkKind(href);
   if (kind === 'openreview') return 'OpenReview';
-  if (kind === 'arxiv') return 'arXiv';
+  if (kind === 'arxiv') return new URL(href).pathname.startsWith('/pdf/') ? 'PDF' : 'arXiv';
   if (kind === 'code') return language === 'zh' ? '代码（GitHub）' : 'GitHub';
   if (kind === 'publisher') return language === 'zh' ? '出版论文页' : 'Publisher';
   if (kind === 'pdf') return 'PDF';

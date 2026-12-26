@@ -24,6 +24,7 @@ export default function UpdatesPage() {
       {(['en', 'zh'] as const).map((language) => {
         const copy = sectionCopy[language];
         const id = `updates-${language}`;
+        const latestAcceptance = siteUpdates[language].find((item) => item.papers?.length);
         const years = [...new Set(siteUpdates[language].map((item) => item.dateTime.slice(0, 4)))];
         return (
           <section aria-labelledby={`${id}-title`} className={styles.edition} id={id} key={language} lang={language === 'zh' ? 'zh-CN' : 'en'}>
@@ -47,8 +48,8 @@ export default function UpdatesPage() {
                       <time dateTime={item.dateTime}>{item.date}</time>
                       <div>
                         <WikiLink className={styles.headline} href={pathWithBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.headline ?? item.title}</WikiLink>
-                        {(!item.papers || item.headline) && <p>{item.detail}</p>}
-                        {item.papers && <PaperAcceptancePreview papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={Boolean(item.headline)} />}
+                        {(!item.papers || item === latestAcceptance) && <p>{item.detail}</p>}
+                        {item.papers && <PaperAcceptancePreview papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} />}
                       </div>
                     </li>
                   ))}

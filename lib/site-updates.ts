@@ -58,12 +58,14 @@ function paperAcceptance({ dateTime, href, papers, venue }: PaperAcceptance): Si
     dateTime,
     en: {
       detail: papers.length === 1 ? `Accepted paper at ${venue}.` : `${papers.length} papers accepted at ${venue}.`,
+      headline: papers.length > 1 ? `${papers.length} papers accepted at ${venue}` : undefined,
       href: href.en,
       title: `${joinEnglishTitles(titles)} accepted at ${venue}`,
       papers
     },
     zh: {
       detail: papers.length === 1 ? `${venue} 录用论文。` : `${venue} 录用的 ${papers.length} 篇论文。`,
+      headline: papers.length > 1 ? `${papers.length} 篇论文获 ${venue} 录用` : undefined,
       href: href.zh,
       title: `${joinChineseTitles(titles)}获 ${venue} 录用`,
       papers

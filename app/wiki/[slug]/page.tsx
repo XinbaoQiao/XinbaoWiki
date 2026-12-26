@@ -5,8 +5,9 @@ import { hasInfoboxDetails, Infobox, PaperResources } from '@/components/Infobox
 import { ArticleFacts } from '@/components/ArticleFacts';
 import { HOME_SCROLL_INTRO_BY_LANG } from '@/lib/site-home-intro';
 import { CvDocument } from '@/components/CvDocument';
+import { ArticleTools } from '@/components/ArticleTools';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
-import { researchProjects, resolveResearchGuide } from '@/lib/research-guide';
+import { researchProjects, resolveDiagram, resolveResearchGuide, subareaFor } from '@/lib/research-guide';
 import { WikiTitleText } from '@/components/WikiTitleText';
 import {
   getPublicWikiSlugs,
@@ -98,9 +99,7 @@ export default async function WikiPage({ params }: Props) {
   const { slug } = await params;
   const page = getWikiPageBySlug(slug);
   if (!page) notFound();
-  const sourceHref = `https://github.com/your-username/your-wiki/edit/main/wiki/${encodeURIComponent(page.fileName)}`;
   const language = isChineseSlug(page.slug) ? 'zh' : 'en';
-  const editLabel = language === 'zh' ? '编辑' : 'edit';
   const updatedAt = pageModifiedDate(page.data);
   const updatedLabel = language === 'zh' ? '最后更新' : 'Last updated';
   const pageType = wikiConceptType(page.data, page.slug);
@@ -111,32 +110,54 @@ export default async function WikiPage({ params }: Props) {
   const topic = section === 'entry' && (page.data.tags?.includes('topic') || page.data.image?.startsWith('/topics/'));
   const overview = language === 'zh' ? 'Research_zh' : 'Research';
   const directory = page.data.research_projects || topic || paper ? researchProjects(language) : [];
-  const catalog = topic || paper ? getWikiPageBySlug(overview)?.data.research_guide : undefined;
-  const state = catalog?.areas.find(area => area.slug === englishSlugForPage)?.initial ??
-    (topic ? englishSlugForPage : paper && page.data.research_parent ? toEnglishSlug(page.data.research_parent) : undefined);
-  const diagrams = catalog && state ? catalog.topics[state] : undefined;
-  const mapHref = pathWithBasePath('/wiki/' + overview + '/');
-  const relatedProjects = directory.filter(group => group.papers.some(key => diagrams?.papers.includes(key)));
+  const catalog = page.data.research_parent ? getWikiPageBySlug(overview)?.data.research_guide : undefined;
+  const problem = catalog?.problems[englishSlugForPage];
+  const relatedProjects = directory.filter(group => group.papers.some(key => problem?.papers.includes(key)));
   const project = paper ? directory.find(group => group.papers.includes(englishSlugForPage)) : undefined;
   const trail: { href: string; label: string }[] = [];
   const seen = new Set([page.slug]);
+  let child = englishSlugForPage;
   let parent = page.data.research_parent;
   while (parent && !seen.has(parent)) {
     const target = getWikiPageBySlug(parent);
     if (!target) break;
     seen.add(parent);
-    const href = parent === overview && state && diagrams
-      ? mapHref + '?guide=' + encodeURIComponent(state)
-      : pathWithBasePath('/wiki/' + encodeURIComponent(parent) + '/');
-    trail.unshift({ href, label: target.data.short_title || target.title });
+    const key = toEnglishSlug(parent);
+    const href = pathWithBasePath('/wiki/' + encodeURIComponent(parent) + '/');
+    const label = target.data.short_title || catalog?.problems[key]?.heading || target.title;
+    trail.unshift({ href, label });
+    // Subareas are stable sections of Research. The problem article retains
+    // its original URL even when a different subarea provides the context.
+    const subarea = catalog ? subareaFor(catalog, child, language) : undefined;
+    if (subarea) trail.splice(1, 0, { href: subarea.href, label: subarea.title });
+    child = key;
     parent = target.data.research_parent;
   }
   if (project) trail.push({ href: pathWithBasePath(project.href), label: project.label });
   const illustration = topic && page.data.image ? page.data.image : undefined;
-  const facts = illustration ? { ...page.data, image: undefined } : page.data;
+  // A localized author line may carry links and equal-contribution marks.
+  // Keep it intact, once, directly below the title.
+  const localized = preprocessWikiLinks(page.content, { language });
+  const byline = paper && localized.match(/^\*(?:Authors|作者)\*[^\S\r\n]+(.+(?:\n\n\\\* (?:Co-first authors\.|共同第一作者。))?)$/m);
+  const articleText = byline ? localized.replace(byline[0], '') : localized;
+  const facts = { ...page.data };
+  if (illustration) delete facts.image;
+  if (paper) delete facts.occupation;
+  if (byline) delete facts.authors;
   const hasFacts = hasInfoboxDetails(facts);
   const entryType = paper ? page.data.venue || page.data.publication_type || (language === 'zh' ? '论文' : 'Paper') : pageType;
   const isCvPage = page.slug === 'CV' || page.slug === 'CV_zh';
+  const showContext = section === 'entry' && !page.data.research_projects && englishSlugForPage !== 'index';
+  const title = (
+    <h1 className={isCvPage ? 'wiki-title wiki-title-cv-sr' : 'wiki-title'}>
+      {isProfile && typeof page.data.image === 'string' && (
+        <img className="wiki-profile-portrait" width="64" height="64" alt="" src={pathWithBasePath(page.data.image)} />
+      )}
+      <WikiTitleText slug={page.slug}>
+        {page.title}
+      </WikiTitleText>
+    </h1>
+  );
   return (
     <article
       className={isCvPage ? 'wiki-page wiki-page-cv' : 'wiki-page'}
@@ -148,38 +169,35 @@ export default async function WikiPage({ params }: Props) {
       data-page-type={pageType}
       lang={language === 'zh' ? 'zh-CN' : 'en'}
     >
-      {section === 'entry' && (
-        <div className="entry-context">
-          {trail.length > 0 && (
-            <nav className="entry-trail" aria-label={language === 'zh' ? '所属研究方向' : 'Research hierarchy'}>
-              {trail.map(({ href, label }) => (
-                <a key={href} href={href}>{label}</a>
-              ))}
-            </nav>
-          )}
-          {(!trail.length || paper) && <span>{entryType}</span>}
-          {updatedAt && <span>{updatedLabel} <time dateTime={updatedAt}>{readableDate(updatedAt)}</time></span>}
-          <span className="edit-link"><a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a></span>
+      <div className="wiki-heading-row">
+        {showContext ? (
+          <div className="entry-context">
+            {trail.length > 0 && (
+              <nav className="entry-trail" aria-label={language === 'zh' ? '所属研究方向' : 'Research hierarchy'}>
+                {trail.map(({ href, label }) => (
+                  <a key={href} href={href}>{label}</a>
+                ))}
+              </nav>
+            )}
+            {(!trail.length || paper) && <span>{entryType}</span>}
+          </div>
+        ) : title}
+        <ArticleTools language={language} slug={page.slug} fileName={page.fileName} />
+      </div>
+      {showContext && title}
+      {isProfile && <div className="profile-contact">
+        {page.data.links?.map(link => link.url.startsWith('mailto:') ? (
+          <a href={link.url} key={link.url} title={link.label}>
+            <span className="contact-address">{link.label}</span>
+            <span className="contact-short">{language === 'zh' ? '邮箱' : 'Email'}</span>
+          </a>
+        ) : <a href={link.url} key={link.url}>{link.title || link.label}</a>)}
+      </div>}
+      {byline ? (
+        <div className="paper-byline" id={language === 'zh' ? 'section-发表信息' : 'section-publication'}>
+          <WikiMarkdown language={language} markdown={byline[1]} section="byline" />
         </div>
-      )}
-      <h1 className={isCvPage ? 'wiki-title wiki-title-cv-sr' : 'wiki-title'}>
-        {isProfile && typeof page.data.image === 'string' && (
-          <img className="wiki-profile-portrait" width="64" height="64" alt="" src={pathWithBasePath(page.data.image)} />
-        )}
-        <WikiTitleText slug={page.slug}>
-          {page.title}
-        </WikiTitleText>
-        {!isCvPage && section !== 'entry' && (
-          <span className="edit-link">
-            <a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a>
-          </span>
-        )}
-      </h1>
-      {!isCvPage && section !== 'entry' && updatedAt && (
-        <p className="wiki-page-meta">
-          {updatedLabel} <time dateTime={updatedAt}>{readableDate(updatedAt)}</time>
-        </p>
-      )}
+      ) : paper && page.data.authors?.length ? <p className="paper-byline-fallback">{page.data.authors.join(language === 'zh' ? '、' : ', ')}</p> : null}
       {paper && <PaperResources data={page.data} language={language} />}
       {!paper && page.data.show_summary !== false && page.summary && <p className="wiki-title-sub">{page.summary}</p>}
       <div className={hasFacts || illustration ? 'wiki-article-layout' : 'wiki-article-layout wiki-article-layout-text'}>
@@ -188,23 +206,23 @@ export default async function WikiPage({ params }: Props) {
             images={[{ image: pathWithBasePath(illustration), width: 1000, height: 1000, image_alt: page.data.image_alt || page.title }]} />
         )}
         {hasFacts && (
-          <ArticleFacts label={isProfile ? (language === 'zh' ? '个人资料与照片' : 'Profile details and photos') : paper ? (language === 'zh' ? '作者与发表信息' : 'Authors and publication details') : (language === 'zh' ? '条目信息' : 'Page details')}>
+          <ArticleFacts label={isProfile ? (language === 'zh' ? '个人资料与照片' : 'Profile details and photos') : paper ? (language === 'zh' ? '发表信息' : 'Publication details') : (language === 'zh' ? '条目信息' : 'Page details')}>
             <Infobox data={facts} language={language} />
           </ArticleFacts>
         )}
         {isCvPage ? (
-          <CvDocument editLabel={editLabel} language={language === 'zh' ? 'zh' : 'en'} sourceHref={sourceHref} />
+          <CvDocument language={language} />
         ) : (
-          <WikiMarkdown editLabel={editLabel} section={section} highlight={paper ? page.data.paper_highlight : undefined}
+          <WikiMarkdown language={language} section={section} highlight={paper ? page.data.paper_highlight : undefined}
             projects={page.data.research_projects ? directory : undefined}
-            topicContext={topic && state && diagrams ? {
-              mapHref, state, projects: relatedProjects,
-              area: !!catalog?.areas.some(area => area.slug === englishSlugForPage)
-            } : undefined}
+            topicContext={problem ? { projects: relatedProjects, slug: englishSlugForPage, diagram: resolveDiagram(problem, language) } : undefined}
             guide={section === 'research' ? resolveResearchGuide(page.data.research_guide, language) : undefined}
-            sourceHref={sourceHref} markdown={preprocessWikiLinks(page.content, { language })} />
+            markdown={articleText} />
         )}
       </div>
+      <footer className="wiki-page-meta">
+        {updatedAt && <span>{updatedLabel} <time dateTime={updatedAt}>{readableDate(updatedAt)}</time></span>}
+      </footer>
     </article>
   );
 }

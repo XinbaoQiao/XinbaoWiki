@@ -7,8 +7,8 @@ import remarkMath from 'remark-math';
 import { EntryFigures, type ReadingImage } from '@/components/EntryFigures';
 import type { PaperHighlight } from '@/lib/paper-highlights';
 import { ArticleContents } from '@/components/ArticleContents';
-import { ResearchGuide } from '@/components/ResearchGuide';
-import type { Guide, ResearchProject } from '@/lib/research-guide';
+import { ProblemIllustration, ResearchGuide } from '@/components/ResearchGuide';
+import type { Diagram, Guide, ResearchProject } from '@/lib/research-guide';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, PublicationLinkLegend, publicationLinkLegendTexts, publicationLinkKind, publicationLinkTitle } from '@/components/PublicationLinkLegend';
 import { getWikiPageBySlug, pathWithBasePath, wikiSubjectClass } from '@/lib/wiki';
@@ -17,22 +17,13 @@ import { PublicationTable } from '@/components/PublicationTable';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
 import { rehypeWikiOutline, textContent } from '@/lib/wiki-outline';
 
-type TopicContext = { mapHref: string; state: string; projects: ResearchProject[]; area: boolean };
-type Props = { projects?: ResearchProject[]; topicContext?: TopicContext; guide?: Guide; highlight?: PaperHighlight; section?: string; editLabel: string; markdown: string; sourceHref?: string };
+type TopicContext = { projects: ResearchProject[]; diagram: Diagram; slug: string };
+type Props = { projects?: ResearchProject[]; topicContext?: TopicContext; guide?: Guide; highlight?: PaperHighlight; section?: string; language: "zh" | "en"; markdown: string };
 
 
 function wikiUrlTransform(value: string) {
   if (/^tel:/i.test(value)) return value;
   return defaultUrlTransform(value);
-}
-
-function editLink(sourceHref: string | undefined, label: string) {
-  if (!sourceHref) return null;
-  return (
-    <span className="edit-link">
-      <a href={sourceHref} target="_blank" rel="noreferrer">{label}</a>
-    </span>
-  );
 }
 
 function renderTableLineBreaks(children: ReactNode): ReactNode {
@@ -50,6 +41,37 @@ function renderTableLineBreaks(children: ReactNode): ReactNode {
     ));
   }
   return children;
+}
+
+// A name, its contribution mark and its punctuation wrap as one unit.
+function authorNames(children: ReactNode) {
+  const names: ReactNode[] = [];
+  let current: ReactNode[] = [];
+  function finish(space = '') {
+    if (current.length) {
+      names.push(<Fragment key={names.length}>
+        <span className="publication-author">{Children.toArray(current)}</span>{space}
+      </Fragment>);
+      current = [];
+    }
+  }
+  Children.forEach(children, child => {
+    if (typeof child !== 'string') {
+      current.push(child);
+      return;
+    }
+    for (const part of child.split(/([、,]\s*)/)) {
+      if (!part) continue;
+      if (part.startsWith('、') || part.startsWith(',')) {
+        current.push(part[0]);
+        finish(part.slice(1));
+      } else {
+        current.push(part);
+      }
+    }
+  });
+  finish();
+  return names;
 }
 
 function publicationFields(children: ReactNode) {
@@ -74,24 +96,24 @@ function publicationFields(children: ReactNode) {
         isValidElement<{ href?: string }>(child) && child.props.href && publicationLinkKind(child.props.href)
     );
     return <span className="publication-field" data-resources={resources || undefined} key={index}>
-      {Children.toArray(resources ? field.filter(isValidElement) : field)}
+      {index === 1 && fields.length >= 4 ? authorNames(field) : Children.toArray(resources ? field.filter(isValidElement) : field)}
     </span>;
   });
 }
 
-function publicationYears(table: Element) {
+function publicationMetadata(table: Element) {
   const body = table.children.find(child => child.type === 'element' && child.tagName === 'tbody');
   if (body?.type !== 'element') return [];
   return body.children.flatMap(row => {
     if (row.type !== 'element' || row.tagName !== 'tr') return [];
     const cells = row.children.filter(cell => cell.type === 'element' && cell.tagName === 'td');
     const venue = cells[1];
-    return [venue ? textContent(venue).match(/\b(?:19|20)\d{2}\b/)?.[0] ?? '' : ''];
+    const year = venue ? textContent(venue).match(/\b(?:19|20)\d{2}\b/)?.[0] ?? '' : '';
+    return [{ year, cofirst: Boolean(cells[0] && textContent(cells[0]).includes('*')) }];
   });
 }
 
-export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlight, guide, projects, topicContext }: Props) {
-  const language = editLabel === '编辑' ? 'zh' : 'en';
+export function WikiMarkdown({ language, markdown, section, highlight, guide, projects, topicContext }: Props) {
   // Keep the full poster available while using its smaller preview in the strip.
   const poster = highlight?.poster;
   const posterPath = poster?.image.replace(/poster-preview\.webp$/, 'poster.webp');
@@ -108,11 +130,11 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
   }
   const legendLanguage = markdown.includes(publicationLinkLegendTexts.zh) ? 'zh' : markdown.includes(publicationLinkLegendTexts.en) ? 'en' : undefined;
   return (
-    <div className="wiki-body">
+    <div className={section === 'byline' ? 'paper-author-text' : 'wiki-body'}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        remarkRehypeOptions={{ footnoteLabel: editLabel === '编辑' ? '脚注' : 'Footnotes' }}
-        rehypePlugins={[[rehypeWikiOutline, { gallery: figures.length > 0, label: editLabel === '编辑' ? '目录' : 'Contents' }], rehypeKatex]}
+        remarkRehypeOptions={{ footnoteLabel: language === 'zh' ? '脚注' : 'Footnotes' }}
+        rehypePlugins={[[rehypeWikiOutline, { gallery: figures.length > 0, label: language === 'zh' ? '目录' : 'Contents' }], rehypeKatex]}
         urlTransform={wikiUrlTransform}
         components={{
           figure({ className, children }) {
@@ -122,7 +144,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
           nav({ children, className }) {
             if (className === 'wiki-article-contents') {
               if (guide) return null;
-              return <ArticleContents label={editLabel === '编辑' ? '目录' : 'Contents'}>{children}</ArticleContents>;
+              return <ArticleContents label={language === 'zh' ? '目录' : 'Contents'}>{children}</ArticleContents>;
             }
             return <nav className={className}>{children}</nav>;
           },
@@ -138,7 +160,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
                   wikiSlugFromHref(String(link.properties.href)) === wikiSlugFromHref(href);
               })) {
                 return <>
-                  <ResearchGuide guide={guide} language={language} />
+                  <ResearchGuide guide={guide} />
                   <noscript><ol {...props}>{children}</ol></noscript>
                 </>;
               }
@@ -153,7 +175,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
               return <a {...attributes} href={raw} title={title} className={[attributes.className, 'wiki-link-local'].filter(Boolean).join(' ')}>{children}</a>;
             }
             const missing = raw.includes('missing=1');
-            const pageLanguage = legendLanguage ?? (editLabel === '编辑' ? 'zh' : 'en');
+            const pageLanguage = legendLanguage ?? language;
             const kind = !raw.startsWith('#') ? publicationLinkKind(raw) : undefined;
             const iconTitle = !raw.startsWith('#') ? publicationLinkTitle(raw, pageLanguage) : undefined;
             const showLegendIcon = Boolean(kind && kind !== 'pdf');
@@ -179,28 +201,35 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
           },
           h2({ node, id, tabIndex, children }) {
             const title = node && textContent(node);
-            const heading = <h2 id={id} tabIndex={tabIndex}><span className="wiki-heading-text">{children}</span>{editLink(sourceHref, editLabel)}</h2>;
+            const heading = <h2 id={id} tabIndex={tabIndex}><span className="wiki-heading-text">{children}</span></h2>;
+            if (highlight && (title === 'Related research' || title === '相关研究')) {
+              return <>
+                {language === 'zh'
+                  ? <><span className="paper-anchor" id="section-定位" /><span className="paper-anchor" id="section-研究定位" /></>
+                  : <span className="paper-anchor" id="section-placement" />}
+                {heading}
+              </>;
+            }
             const project = projects?.find(item => item.heading === title);
             if (project) return (
               <header className="project-heading" id={'project-' + project.id}>
                 {project.image && <img src={project.image} width="92" height="92" alt="" decoding="async" />}
                 <div>
                   <div className="project-path">
-                    <a className="wiki-subject-research" href={project.area.href}>{project.area.title}</a>
+                    <span>{project.area.title}</span>
                     <span aria-hidden="true">›</span>
+                    {project.subarea && <><a className="wiki-subject-research" href={project.subarea.href}>{project.subarea.title}</a><span aria-hidden="true">›</span></>}
                     <a className="wiki-subject-research" href={project.topicLink.href}>{project.topicLink.title}</a>
                   </div>
                   {heading}
                 </div>
               </header>
             );
-            if (topicContext && !topicContext.area && title === (language === 'zh' ? '代表性研究' : 'Representative research')) {
+            if (topicContext && title === (language === 'zh' ? '代表性研究' : 'Representative research')) {
               return <>
+                <ProblemIllustration diagram={topicContext.diagram} slug={topicContext.slug} language={language} />
                 {heading}
                 <div className="topic-path">
-                  <a href={topicContext.mapHref + '?guide=' + encodeURIComponent(topicContext.state) + '#guide-reading'}>
-                    {language === 'zh' ? '查看图解' : 'Illustrated example'}
-                  </a>
                   {topicContext.projects.map(item =>
                     <a className="wiki-subject-paper" key={item.id} href={pathWithBasePath(item.href)}>
                       {language === 'zh' ? '项目 · ' : 'Project · '}{item.label}
@@ -211,7 +240,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
             return heading;
           },
           h3({ id, tabIndex, children }) {
-            return <h3 id={id} tabIndex={tabIndex}><span className="wiki-heading-text">{children}</span>{editLink(sourceHref, editLabel)}</h3>;
+            return <h3 id={id} tabIndex={tabIndex}><span className="wiki-heading-text">{children}</span></h3>;
           },
           p({ node, children }) {
             const image = node?.children.length === 1 && node.children[0];
@@ -229,6 +258,7 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
             const authorshipNote = children === '* Co-first authors.' || children === '* 共同第一作者。'
               || children === 'Asterisks (*) denote co-first authorship; daggers (†) denote corresponding authors.'
               || children === '星号（*）表示共同第一作者；剑号（†）表示通讯作者。';
+            if (section === 'byline' && !authorshipNote) return <p>{authorNames(children)}</p>;
             return <p className={authorshipNote ? 'publication-authorship-note' : undefined}>{children}</p>;
           },
           li({ node, children, ...attributes }) {
@@ -243,25 +273,20 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
             return (
               <li className={section === 'research' ? 'wiki-research-area' : 'wiki-research-stage'}>
                 <img width="108" height="108" src={pathWithBasePath(image)} alt="" decoding="async" />
-                <div>{children}
-                  {topicContext?.area && slug && (
-                    <a className="topic-example" href={topicContext.mapHref + '?guide=' + encodeURIComponent(slug.replace(/_zh$/, '')) + '#guide-reading'}>
-                      {language === 'zh' ? '查看图解' : 'Illustrated example'}
-                    </a>
-                  )}
-                </div>
+                <div>{children}</div>
               </li>
             );
           },
           table({ node, children, ...attributes }) {
             if (section === 'publications' && node) {
-              const years = publicationYears(node);
+              const metadata = publicationMetadata(node);
+              const years = metadata.map(item => item.year);
               const parts = Children.toArray(children).filter(isValidElement<{ children: ReactNode }>);
               const body = parts.find(part => part.type === 'tbody');
               const header = parts.find(part => part.type === 'thead');
               const rows = Children.toArray(body?.props.children).filter(isValidElement);
               if (header && years.length === rows.length && years.every(Boolean) && new Set(years).size > 1) {
-                return <PublicationTable chinese={editLabel === '编辑'} header={header} rows={rows} years={years} />;
+                return <PublicationTable chinese={language === 'zh'} header={header} rows={rows} years={years} cofirst={metadata.map(item => item.cofirst)} />;
               }
             }
             return <table {...attributes}>{children}</table>;

@@ -28,6 +28,7 @@ export type CvService = {
 };
 
 export type CvPublication = {
+  slug?: string;
   number: number;
   titleParts: Array<{ text: string; emph?: boolean }>;
   authors: string;
@@ -76,7 +77,7 @@ const en: CvDocumentModel = {
       when: '2026-present',
       researchAreas: {
         label: 'Research Areas',
-        text: 'Sample research summary covering Research Area 1, Research Area 2, and Research Area 3.'
+        text: 'Research Area 1 focuses on learning from data. Research Area 2 focuses on evaluating models. Research Area 3 focuses on reliability.'
       }
     }
   ],
@@ -133,7 +134,7 @@ const zh: CvDocumentModel = {
       when: '2026-至今',
       researchAreas: {
         label: '研究方向',
-        text: '模板示例：研究方向一、研究方向二与研究方向三。'
+        text: '研究方向一侧重从数据中学习。研究方向二侧重模型评估。研究方向三侧重可靠性。'
       }
     }
   ],

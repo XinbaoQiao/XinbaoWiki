@@ -25,7 +25,7 @@ function sidebarItem(slug: string) {
   };
 }
 
-function sidebarManifest(): SidebarNavSection[] {
+export function sidebarManifest(): SidebarNavSection[] {
   return sidebarSections.map((section) => ({
     key: section.key,
     label: section.label,

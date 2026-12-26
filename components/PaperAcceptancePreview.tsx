@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
 import { PaperImageLightbox, type ExpandedPaperImage } from '@/components/PaperImageLightbox';
@@ -70,12 +70,17 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
     </button>;
   }
 
-  const navigation = detailed && papers.length > 1 && visible && open ? (
+  const gesture = useRef<{ x: number; y: number } | null>(null);
+  const navigation = papers.length > 1 && visible && open ? (
     <div className={styles.navigation} data-paper-navigation="" role="group" aria-label={copy.navigation}>
       <button type="button" aria-label={copy.previous} aria-controls={galleryId} disabled={activePaper === 0} onClick={() => setActivePaper((index) => index - 1)}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 5l-5 5 5 5" /></svg>
       </button>
-      <output aria-live="polite" aria-atomic="true">{activePaper + 1} / {papers.length}</output>
+      {papers.length > 2 ? (
+        <select value={activePaper} aria-label={language === 'zh' ? '选择论文' : 'Select paper'} aria-controls={galleryId} onChange={(event) => setActivePaper(Number(event.target.value))}>
+          {papers.map((paper, index) => <option key={paper.slug} value={index}>{index + 1} / {papers.length}</option>)}
+        </select>
+      ) : <output aria-live="polite" aria-atomic="true">{activePaper + 1} / {papers.length}</output>}
       <button type="button" aria-label={copy.next} aria-controls={galleryId} disabled={activePaper === papers.length - 1} onClick={() => setActivePaper((index) => index + 1)}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M8 5l5 5-5 5" /></svg>
       </button>
@@ -90,7 +95,28 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
     <details ref={disclosure.ref} className={styles.disclosure} data-animated-disclosure="" data-paper-acceptance="" data-preview-view={view} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary onMouseDown={(event) => { event.preventDefault(); }} onClick={(event) => { event.preventDefault(); if (event.detail === 0) { (event.currentTarget as HTMLElement).focus({ preventScroll: true }); } disclosure.toggle(); }}>{detailed ? copy.details : compactSummary} <span>{countLabel}</span></summary>
       {!announcement && navigation}
-      <div className={[styles.gallery, detailed ? styles.detailedGallery : ''].filter(Boolean).join(' ')} id={galleryId} role="region" aria-label={detailed ? copy.showcase : copy.gallery} tabIndex={0}>
+      <div className={[styles.gallery, detailed ? styles.detailedGallery : ''].filter(Boolean).join(' ')} id={galleryId} role="region" aria-label={detailed ? copy.showcase : copy.gallery} tabIndex={0}
+        onKeyDown={(event) => {
+          if (!navigation || event.altKey || event.metaKey || event.ctrlKey || event.target !== event.currentTarget) return;
+          const positions: Record<string, number> = { ArrowLeft: activePaper - 1, ArrowRight: activePaper + 1, Home: 0, End: papers.length - 1 };
+          if (!Object.hasOwn(positions, event.key)) return;
+          event.preventDefault();
+          setActivePaper(Math.max(0, Math.min(positions[event.key], papers.length - 1)));
+        }}
+        onTouchStart={({ touches }) => {
+          gesture.current = navigation && touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+        }}
+        onTouchCancel={() => { gesture.current = null; }}
+        onTouchEnd={({ changedTouches }) => {
+          const start = gesture.current;
+          gesture.current = null;
+          if (!start || !changedTouches.length) return;
+          const dx = changedTouches[0].clientX - start.x;
+          const dy = changedTouches[0].clientY - start.y;
+          if (Math.abs(dx) < Math.max(45, 2 * Math.abs(dy))) return;
+          setActivePaper((index) => Math.max(0, Math.min(index + (dx < 0 ? 1 : -1), papers.length - 1)));
+        }}
+      >
         {papers.map((paper, index) => {
           const slug = language === 'zh' ? `${paper.slug}_zh` : paper.slug;
           const highlight = highlights?.[paper.slug]?.[language];
@@ -100,12 +126,11 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
           const pageLabel = paper.pageKind === 'first-page'
             ? (language === 'zh' ? '论文首页' : 'First page')
             : copy.page;
-          const isActive = !detailed || activePaper === index;
-          const prioritize = Boolean(((visible && open) || retainContent) && isActive && index === (detailed ? activePaper : 0));
+          const isActive = activePaper === index;
           return (
-            <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={detailed && activePaper !== index}>
+            <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={!isActive}>
               {((visible && open) || retainContent) && isActive && <>
-              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: prioritize, sizes: detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px' })}
+              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: true, sizes: detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px' })}
               {detailed && highlight && <div className={styles.highlight} data-paper-highlight="">
                 <h3 className={styles.paperTitle} data-paper-title=""><WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink></h3>
                 <p className={styles.tldr}><strong>TL;DR</strong><span>{highlight.tldr}</span></p>

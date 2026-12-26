@@ -101,9 +101,11 @@ test.describe('Shared selection motion', () => {
     expectMotion(updatesMotion);
     await expectAligned(updates);
     await page.locator('#portal-news > summary').click();
+    await expect(page.locator('#portal-news')).not.toHaveAttribute('open', '');
     await page.locator('#portal-news > summary').click();
+    await expect(page.locator('#portal-news')).toHaveAttribute('open', '');
     await expectAligned(updates);
-    await expect(updates.getByRole('button', { name: 'Full', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(updates.getByRole('button', { name: 'Compact', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
     await page.locator('#portal-directory > summary').click();
     const browse = page.locator('#portal-directory .wiki-portal-view-switcher .wiki-sliding-selection');

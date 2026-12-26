@@ -10,10 +10,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-01-01T00:00:00+00:00'
-modified: '2026-10-21T06:35:30.477Z'
-content_hash: 'sha256:4a9aa4abcaebfac6b451283859131f8ddb270351a87f4ee7886cb8368598e985'
-reviewed_at: '2026-12-01T00:00:00.000Z'
-review_due: '2027-03-01'
+modified: '2026-12-26T18:32:40.441Z'
+content_hash: 'sha256:6af7a70c8da940a5e2a4fe156f24710bdb728c974d737e30d92ebf88ffc4a5e6'
+reviewed_at: '2026-12-26T18:32:42.000Z'
+review_due: '2027-03-26'
 language: en
 aliases:
   - Your Nickname
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-01T00:00:00.000Z'
-  reviewDue: '2027-03-01'
+  reviewedAt: '2026-12-26T18:32:42.000Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -50,12 +50,6 @@ Describe what you are working on now. Link to topic pages such as [Research Area
 ### Example Lab (2025)
 
 In 2025, Your Name was a research intern at [Example Lab](./Example_Lab.md). This period produced [An Example Paper Title for Your Template](./Example_Paper.md).
-
-## Academic projects
-
-### Personal wiki homepage
-
-This homepage itself is an example project: a bilingual personal wiki whose pages double as a knowledge base for page-grounded AI answers. See [Projects](./Projects.md).
 
 ## Academic service
 

@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-01-01T00:00:00+00:00'
-modified: '2026-10-21T06:35:30.476Z'
-content_hash: 'sha256:aecd21e161f49cc90e4c5d6507fa453c861b36429b959437454b69274f6decbf'
-reviewed_at: '2026-12-01T00:00:00.000Z'
-review_due: '2027-03-01'
+modified: '2026-12-26T18:32:40.440Z'
+content_hash: 'sha256:67d7e1a38e32faa9ae98448856e6f7b27cf7cc7a20787af1ac0983c033d90f43'
+reviewed_at: '2026-12-26T18:32:42.000Z'
+review_due: '2027-03-26'
 language: zh
 aliases:
   - 你的昵称
@@ -20,8 +20,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-01T00:00:00.000Z'
-  reviewDue: '2027-03-01'
+  reviewedAt: '2026-12-26T18:32:42.000Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -48,12 +48,6 @@ source_path: wiki/Your_Name_zh.md
 ### 示例实验室（2025）
 
 2025 年，你的名字在 [示例实验室](./Example_Lab_zh.md) 担任研究实习生，期间完成了 [一篇示例论文标题](./Example_Paper_zh.md)。
-
-## 学术项目
-
-### 个人 Wiki 主页
-
-这个主页本身就是一个示例项目：双语个人 Wiki，页面同时作为基于页面的 AI 问答知识库。见 [项目](./Projects_zh.md)。
 
 ## 学术服务
 

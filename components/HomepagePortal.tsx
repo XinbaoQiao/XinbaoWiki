@@ -1,11 +1,12 @@
 'use client';
 
+import type { SidebarNavItem } from '@/components/SidebarClient';
 import { VisitorAtlasDisclosure } from '@/components/VisitorAtlasDisclosure';
 import { PaperAcceptancePreview } from '@/components/PaperAcceptancePreview';
 import { WikiLink } from '@/components/WikiLink';
 import { siteConfig } from '@/lib/site-config';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
-import type { CSSProperties, ReactNode, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { WikiSearch, type SearchLanguage } from '@/components/WikiSearch';
 import { getRecentSiteUpdates } from '@/lib/site-updates';
@@ -16,7 +17,6 @@ import {
   DISCLOSURE_HEIGHT_EASE,
   type DisclosureHeightAnimateInfo
 } from '@/components/useAnimatedDisclosure';
-import { ProfileNavigation } from '@/components/ProfileNavigation';
 import { HomeScrollIntro } from '@/components/HomeScrollIntro';
 import type { PaperHighlightCatalog } from '@/lib/paper-highlights';
 
@@ -34,9 +34,8 @@ type PortalSection = {
   title: LocalizedText;
   groups: PortalGroup[];
 };
-type PortalProfile = { summary: ReactNode; portrait: string | null; portraitAlt: string };
 type Props = {
-  profiles: Record<SearchLanguage, PortalProfile>;
+  navigation: SidebarNavItem[];
   paperHighlights: PaperHighlightCatalog;
   updatesAsOf: string;
 };
@@ -127,7 +126,7 @@ async function fetchPortalDirectory() {
   return (await response.json()) as PortalSection[];
 }
 
-export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props) {
+export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Props) {
   const [language, setLanguage] = useState<SearchLanguage>('en');
   const [directorySections, setDirectorySections] = useState<PortalSection[]>([]);
   const [directoryStatus, setDirectoryStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -172,13 +171,15 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
   };
 
   const computeCollapsedCenterY = (portal: HTMLElement, heightOverride?: number) => {
-    // The phone header shares its first row with the page-level appearance controls.
-    if (window.matchMedia('(max-width: 720px)').matches) return 0;
     const height = heightOverride ?? portal.getBoundingClientRect().height;
     if (height <= 0) return 0;
     const currentY = readTranslateY(portal);
     const layoutTop = portal.getBoundingClientRect().top - currentY;
-    const desiredTop = Math.max(0, (window.innerHeight - height) / 2);
+    // Leave the space reserved by the shell for the fixed introduction link.
+    const shell = portal.closest('.wiki-shell');
+    const reserved = shell ? parseFloat(getComputedStyle(shell).paddingBottom) : 0;
+    const free = window.innerHeight - height;
+    const desiredTop = Math.min(free / 2, free - reserved);
     return Math.max(0, desiredTop - layoutTop);
   };
 
@@ -656,7 +657,6 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
     [language, updatesAsOfDate]
   );
   const latestUpdate = recentUpdates[0];
-  const profile = profiles[language];
   const latestAcceptance = useMemo(
     () => recentUpdates.find((item) => item.papers?.length),
     [recentUpdates]
@@ -908,28 +908,6 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
   return (
     <article ref={portalRef} className={portalClassName} data-page-slug="Your_Name">
       <section className="wiki-portal-hero" aria-labelledby="portal-title">
-        <div className="wiki-portal-header">
-          <span className="wiki-portal-site-name">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-              <path d="M12 6Q7 3 2 4.5V19q5-1.5 10 1 5-2.5 10-1V4.5Q17 3 12 6V20" />
-            </svg>
-            MyWiki
-          </span>
-          <SlidingSelection aria-label={language === 'zh' ? '页面语言' : 'Page language'} className="wiki-search-language-seg" role="group">
-            {([['en', 'EN'], ['zh', '中文']] as const).map(([code, label]) => (
-              <button
-                aria-pressed={language === code}
-                className={`wiki-search-language-seg-button${language === code ? ' is-active' : ''}`}
-                key={code}
-                lang={code}
-                onClick={() => setLanguage(code)}
-                type="button"
-              >
-                {label}
-              </button>
-            ))}
-          </SlidingSelection>
-        </div>
         <div className="wiki-portal-masthead">
           <div className="wiki-portal-brand">
             <div className="wiki-portal-name-wrap">
@@ -946,17 +924,21 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
               />
             </div>
           </div>
-          {profile.portrait && (
-            <div className="wiki-portal-portrait">
-              <img src={profile.portrait} alt={profile.portraitAlt} width={200} height={200} fetchPriority="high" />
-            </div>
-          )}
-          <p className="wiki-portal-bio">{profile.summary}</p>
-          <ProfileNavigation language={language} />
         </div>
         <div className="wiki-portal-search">
-          <WikiSearch language={language} variant="portal" />
+          <WikiSearch
+            language={language}
+            onLanguageChange={setLanguage}
+            variant="portal"
+          />
         </div>
+        {navigation.length > 0 && (
+          <nav className="wiki-portal-primary" aria-label={language === 'zh' ? '主导航' : 'Main navigation'}>
+            {navigation.map(item => (
+              <WikiLink key={item.slug} href={withBasePath(item.href[language])}>{item.label[language]}</WikiLink>
+            ))}
+          </nav>
+        )}
       </section>
 
       <div className="wiki-portal-disclosures">
@@ -998,9 +980,7 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
               <time dateTime={latestUpdate.dateTime}>{latestUpdate.date}</time>
               <span>
                 <b>{latestUpdate.headline ?? latestUpdate.title}</b>
-                <small>{latestUpdate.detail.split(/(?<=[?？])\s*/).map((sentence, i) => (
-                  <span key={i}>{sentence}</span>
-                ))}</small>
+                <small>{latestUpdate.detail}</small>
               </span>
             </span>}
           </summary>

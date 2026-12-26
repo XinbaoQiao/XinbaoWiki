@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-01-01T00:00:00+00:00'
-modified: '2026-10-21T06:35:30.476Z'
-content_hash: 'sha256:aecd21e161f49cc90e4c5d6507fa453c861b36429b959437454b69274f6decbf'
-reviewed_at: '2026-12-01T00:00:00.000Z'
-review_due: '2027-03-01'
+modified: '2026-12-26T18:32:40.440Z'
+content_hash: 'sha256:67d7e1a38e32faa9ae98448856e6f7b27cf7cc7a20787af1ac0983c033d90f43'
+reviewed_at: '2026-12-26T18:32:42.000Z'
+review_due: '2027-03-26'
 name: 你的名字
 summary: 示例大学博士生，研究方向一与研究方向二。请替换为你自己的一句话简介。
 aliases:
@@ -65,12 +65,6 @@ translation_of: Your_Name
 ### 示例实验室（2025）
 
 2025 年，你的名字在 [[Example_Lab_zh|示例实验室]] 担任研究实习生，期间完成了 [[Example_Paper_zh|一篇示例论文标题]]。
-
-## 学术项目
-
-### 个人 Wiki 主页
-
-这个主页本身就是一个示例项目：双语个人 Wiki，页面同时作为基于页面的 AI 问答知识库。见 [[Projects_zh|项目]]。
 
 ## 学术服务
 

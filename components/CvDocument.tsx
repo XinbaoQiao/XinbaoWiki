@@ -1,13 +1,11 @@
 import { PublicationLinkIcon, PublicationLinkLegend } from '@/components/PublicationLinkLegend';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
-import { getCvDocument, type CvLanguage } from '@/lib/cv-document-data';
+import { getCvDocument, type CvLanguage, type CvPublication } from '@/lib/cv-document-data';
 import { pathWithBasePath } from '@/lib/wiki';
 import styles from './CvDocument.module.css';
 
 type Props = {
   language: CvLanguage;
-  editLabel: string;
-  sourceHref?: string;
 };
 
 function ContactIcon({ kind }: { kind: 'phone' | 'mail' | 'home' | 'github' | 'linkedin' | 'scholar' }) {
@@ -72,7 +70,16 @@ function hrefWithBase(href: string) {
   return pathWithBasePath(href);
 }
 
-export function CvDocument({ language, editLabel, sourceHref }: Props) {
+function PublicationTitle({ pub, language }: { pub: CvPublication; language: CvLanguage }) {
+  const title = pub.titleParts.map((part, index) => (
+    <span key={index} className={part.emph ? styles.emph : undefined}>{part.text}</span>
+  ));
+  return pub.slug
+    ? <WikiHrefLink href={'/wiki/' + pub.slug + (language === 'zh' ? '_zh' : '') + '/'}>{title}</WikiHrefLink>
+    : <>{title}</>;
+}
+
+export function CvDocument({ language }: Props) {
   const cv = getCvDocument(language);
 
   return (
@@ -81,11 +88,6 @@ export function CvDocument({ language, editLabel, sourceHref }: Props) {
         <div className={styles.identity}>
           <h2 className={styles.name}>
             {cv.name}
-            {sourceHref ? (
-              <span className="edit-link">
-                <a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a>
-              </span>
-            ) : null}
           </h2>
           <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download aria-label={language === 'zh' ? '下载简历 PDF' : 'Download PDF'}>
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
@@ -191,9 +193,7 @@ export function CvDocument({ language, editLabel, sourceHref }: Props) {
               <div className={styles.pubMain}>
                 <div className={styles.pubTop}>
                   <div className={styles.pubTitle}>
-                    {pub.titleParts.map((part, index) => (
-                      <span key={`${pub.number}-${index}`} className={part.emph ? styles.emph : undefined}>{part.text}</span>
-                    ))}
+                    <PublicationTitle pub={pub} language={language} />
                   </div>
                   <div className={styles.pubMeta}>
                     {pub.links.length > 0 ? (

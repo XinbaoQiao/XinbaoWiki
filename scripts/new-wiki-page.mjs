@@ -110,11 +110,7 @@ const body = [
   '',
   language === 'zh' ? '## 研究背景' : '## Research context',
   '',
-  language === 'zh' ? 'TODO: 介绍主题、研究问题及其与相关工作的联系。' : 'TODO: Describe the subject, research question, and connections to related work.',
-  '',
-  '## See also',
-  '',
-  '- TODO'
+  language === 'zh' ? 'TODO: 介绍主题、研究问题及其与相关工作的联系。' : 'TODO: Describe the subject, research question, and connections to related work.'
 ].join('\n');
 
 fs.writeFileSync(filePath, `${frontmatter}\n${body}\n`);

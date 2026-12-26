@@ -5,7 +5,7 @@
     "pages": 34,
     "publicPages": 34,
     "hiddenPages": 1,
-    "edges": 181,
+    "edges": 179,
     "warnings": 0,
     "languages": {
       "en": 17,
@@ -706,22 +706,22 @@
         "slug": "Your_Name",
         "title": "Your Name",
         "language": "en",
-        "modifiedAt": "2026-10-21T06:35:30.477Z",
-        "reviewedAt": "2026-12-01T00:00:00.000Z",
-        "reviewDue": "2027-03-01"
+        "modifiedAt": "2026-12-26T18:32:40.441Z",
+        "reviewedAt": "2026-12-26T18:32:42.000Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Your_Name_zh",
         "title": "你的名字",
         "language": "zh",
-        "modifiedAt": "2026-10-21T06:35:30.476Z",
-        "reviewedAt": "2026-12-01T00:00:00.000Z",
-        "reviewDue": "2027-03-01"
+        "modifiedAt": "2026-12-26T18:32:40.440Z",
+        "reviewedAt": "2026-12-26T18:32:42.000Z",
+        "reviewDue": "2027-03-26"
       }
     ],
     "coverage": 0.1176,
     "structuredEdges": 4,
-    "totalEdges": 181
+    "totalEdges": 179
   },
   "retrievalReadiness": {
     "pages": 34,

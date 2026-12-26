@@ -306,6 +306,19 @@
   line-height: 1.3;
 }
 
+.cvDocument .pubTitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, var(--cv-blue) 40%, transparent);
+  text-decoration-thickness: 1px;
+}
+
+.cvDocument .pubTitle a:is(:hover, :focus-visible) {
+  color: var(--cv-blue);
+  text-decoration-color: currentColor;
+}
+
 .emph {
   color: var(--cv-red);
   font-weight: 700;
