@@ -5547,14 +5547,13 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .wiki-mobile-nav-toggle {
-    position: sticky;
-    top: 8px;
-    z-index: 55;
+    /* The article contents already occupy the sticky reading position. */
+    position: static;
     display: inline-flex;
     align-items: center;
     justify-self: start;
     gap: 7px;
-    min-height: 38px;
+    min-height: 44px;
     padding: 7px 12px;
     border: 1px solid var(--site-theme-accent-border);
     border-radius: 2px;
