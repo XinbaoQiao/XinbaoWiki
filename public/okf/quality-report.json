@@ -5,7 +5,7 @@
     "pages": 90,
     "publicPages": 90,
     "hiddenPages": 4,
-    "edges": 1061,
+    "edges": 1057,
     "warnings": 0,
     "languages": {
       "en": 45,
@@ -191,17 +191,17 @@
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.063Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.391Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.058Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.390Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
@@ -399,17 +399,17 @@
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.689Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.456Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.680Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.455Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       }
     ],
     "coverage": 0.5333,
@@ -520,17 +520,17 @@
         "slug": "DynFrs",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "en",
-        "modifiedAt": "2026-10-24T12:24:21.641Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-01-22"
+        "modifiedAt": "2026-12-26T09:17:46.387Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "DynFrs_zh",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "zh",
-        "modifiedAt": "2026-10-24T12:24:21.639Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-01-22"
+        "modifiedAt": "2026-12-26T09:17:46.386Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Education",
@@ -552,17 +552,17 @@
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.063Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.391Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.058Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.390Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
@@ -584,17 +584,17 @@
         "slug": "Hessian_Free_Online_Certified_Unlearning",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "en",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-12-26T09:17:46.394Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "zh",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-12-26T09:17:46.393Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "index",
@@ -760,17 +760,17 @@
         "slug": "Soft_Weighted_Machine_Unlearning",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-10-22T18:17:12.393Z",
-        "reviewedAt": "2026-10-22T18:17:42.233Z",
-        "reviewDue": "2027-10-22"
+        "modifiedAt": "2026-12-26T09:17:46.451Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning_zh",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "zh",
-        "modifiedAt": "2026-10-22T18:17:12.392Z",
-        "reviewedAt": "2026-10-22T18:17:42.236Z",
-        "reviewDue": "2027-10-22"
+        "modifiedAt": "2026-12-26T09:17:46.450Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Synthetic_Data",
@@ -792,33 +792,33 @@
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.689Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.456Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.680Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.455Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.168Z",
-        "reviewedAt": "2026-12-18T13:25:32.242Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T09:17:46.459Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.159Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T09:17:46.457Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       }
     ],
     "coverage": 0.4444,
@@ -830,7 +830,7 @@
     "currentPages": 90,
     "overduePages": [],
     "pendingReviewPages": [],
-    "nextReviewDue": "2027-01-21"
+    "nextReviewDue": "2027-03-18"
   },
   "typedRelationCoverage": {
     "pages": 90,
@@ -968,17 +968,17 @@
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:16:29.461Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.376Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:16:29.434Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.374Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Distributed_Learning",
@@ -1016,17 +1016,17 @@
         "slug": "DynFrs",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "en",
-        "modifiedAt": "2026-10-24T12:24:21.641Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-01-22"
+        "modifiedAt": "2026-12-26T09:17:46.387Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "DynFrs_zh",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "zh",
-        "modifiedAt": "2026-10-24T12:24:21.639Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-01-22"
+        "modifiedAt": "2026-12-26T09:17:46.386Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Education",
@@ -1064,17 +1064,17 @@
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.063Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.391Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.058Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T09:17:46.390Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
@@ -1096,33 +1096,33 @@
         "slug": "Hessian_Free_Online_Certified_Unlearning",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "en",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-12-26T09:17:46.394Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "zh",
-        "modifiedAt": "2026-10-23T16:06:41.634Z",
-        "reviewedAt": "2026-10-23T16:06:41.634Z",
-        "reviewDue": "2027-01-21"
+        "modifiedAt": "2026-12-26T09:17:46.393Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "en",
-        "modifiedAt": "2026-10-23T18:05:19.101Z",
-        "reviewedAt": "2026-10-23T18:05:33.029Z",
-        "reviewDue": "2027-10-23"
+        "modifiedAt": "2026-12-26T09:17:46.396Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "zh",
-        "modifiedAt": "2026-10-23T18:05:19.100Z",
-        "reviewedAt": "2026-10-23T18:05:33.029Z",
-        "reviewDue": "2027-10-23"
+        "modifiedAt": "2026-12-26T09:17:46.395Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "index",
@@ -1424,17 +1424,17 @@
         "slug": "Soft_Weighted_Machine_Unlearning",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-10-22T18:17:12.393Z",
-        "reviewedAt": "2026-10-22T18:17:42.233Z",
-        "reviewDue": "2027-10-22"
+        "modifiedAt": "2026-12-26T09:17:46.451Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning_zh",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "zh",
-        "modifiedAt": "2026-10-22T18:17:12.392Z",
-        "reviewedAt": "2026-10-22T18:17:42.236Z",
-        "reviewDue": "2027-10-22"
+        "modifiedAt": "2026-12-26T09:17:46.450Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Synthetic_Data",
@@ -1472,17 +1472,17 @@
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.689Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.456Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.680Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T09:17:46.455Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Wasserstein_Geometry",
@@ -1504,17 +1504,17 @@
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.168Z",
-        "reviewedAt": "2026-12-18T13:25:32.242Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T09:17:46.459Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.159Z",
-        "reviewedAt": "2026-12-18T13:25:32.243Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T09:17:46.457Z",
+        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Xinbao_Qiao",
@@ -1543,7 +1543,7 @@
     ],
     "coverage": 0.0222,
     "structuredEdges": 2,
-    "totalEdges": 1061
+    "totalEdges": 1057
   },
   "retrievalReadiness": {
     "pages": 90,

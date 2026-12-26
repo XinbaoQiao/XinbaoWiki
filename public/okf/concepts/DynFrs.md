@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-10-24T12:24:21.641Z'
-content_hash: 'sha256:abbe594649911eaf8873a676ba6edcf12d5ff47e92a79a8ee03ac428830abd87'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-01-22'
+modified: '2026-12-26T09:17:46.387Z'
+content_hash: 'sha256:f83deec15ec391fae71ce29ecf3a406a5c7239bcf04237aedb45b5f22aeaff5a'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-24T12:24:35.447Z'
-  reviewDue: '2027-01-22'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,9 @@ source_ids:
   - src-da17eb3884244bd3
 source_path: wiki/DynFrs.md
 ---
-**DynFrs: An Efficient Framework for Machine Unlearning in Random Forest** is an ICLR 2025 conference paper by Shurong Wang, Zhuoyang Shen, **[Xinbao Qiao](./Xinbao_Qiao.md)**, Tongning Zhang, and Meng Zhang. The work treats random-forest unlearning as a dynamic data-structure problem: it seeks exact distributional equivalence to retraining while keeping online deletion, insertion, and query latency low.
+**DynFrs** treats a random forest as a data structure that changes as samples arrive or leave. It aims to keep updates and predictions fast while producing the same distribution of forests after deletion as retraining would.
+
+The paper by Shurong Wang, Zhuoyang Shen, **[Xinbao Qiao](./Xinbao_Qiao.md)**, Tongning Zhang, and Meng Zhang was accepted at ICLR 2025.
 
 ![ICLR 2025 poster for DynFrs](/papers/dynfrs/poster.webp)
 

@@ -7,7 +7,7 @@ export function textContent(node: RootContent): string {
 }
 
 /** Build links from the same rendered heading tree, including Markdown formatting and footnotes. */
-export function rehypeWikiOutline({ label }: { label: string }) {
+export function rehypeWikiOutline({ label, gallery }: { label: string; gallery?: boolean }) {
   return (tree: Root) => {
     const headings: Element[] = [];
     const used = new Set<string>();
@@ -32,10 +32,15 @@ export function rehypeWikiOutline({ label }: { label: string }) {
       heading.properties.tabIndex = -1;
     }
     const sections = headings.filter((heading) => heading.tagName === 'h2');
-    if (sections.length < 2) return;
     // Keep the introduction first; section links belong at the transition into the article.
-    const firstSection = tree.children.findIndex((node) => node === sections[0]);
-    tree.children.splice(Math.max(0, firstSection), 0, {
+    const firstSection = sections.length ? tree.children.indexOf(sections[0]) : tree.children.length;
+    if (gallery) {
+      tree.children.splice(firstSection, 0, {
+        type: 'element', tagName: 'figure', properties: { className: ['entry-gallery'] }, children: []
+      });
+    }
+    if (sections.length < 2) return;
+    tree.children.splice(tree.children.indexOf(sections[0]), 0, {
       type: 'element', tagName: 'nav', properties: { className: ['wiki-article-contents'], ariaLabel: label },
       children: [
         { type: 'element', tagName: 'span', properties: { className: ['wiki-contents-label'] }, children: [{ type: 'text', value: label }] },

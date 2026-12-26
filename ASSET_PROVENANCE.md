@@ -99,17 +99,17 @@ The former Soft-Weighted poster and its preview were withdrawn at the author’s
 
 ## Generated research-topic illustrations
 
-The 2026-12-26 set consists of four original editorial illustrations for the
-bilingual research-topic sidebars. The site owner supplied a reference
+The 2026-12-26 set consists of five original editorial illustrations for the
+bilingual research topics. The site owner supplied a reference
 collection for art direction. The built-in image generation tool produced
 each illustration from text alone. The exact model version was unavailable.
 See the [prompts and interpretation notes](docs/research-topic-image-prompts.md).
-All four depict concepts. The publication figures and experimental evidence
+All five depict concepts. The publication figures and experimental evidence
 remain separate. No downstream reuse permission is granted by this record.
 
 The earlier 2026-10-20 series used landscape diagrams. Two local revisions on
 2026-11-12 explored square particle plots for AI and Networks and Data Centric
-ML. The current set uses a square format for all four topics. Each full
+ML. The current set uses a square format for all five topics. Each full
 1254 × 1254 PNG was downsampled to 1000 × 1000 and encoded as WebP with
 Sharp, quality 87, effort 5 and smart chroma subsampling.
 
@@ -119,6 +119,7 @@ Sharp, quality 87, effort 5 and smart chroma subsampling.
 | `data-centric-ml.webp` | `461e4debc86fffdee7e216693b22cbdf82c47ea4302ad01ff97319eae99b9f4f` | `5763eb4c7aaac64fa98f73d1fa5cf0c74f1722d5ed78bd555acbef68a63328b4` |
 | `machine-unlearning.webp` | `b7fc422abd9d112d2d342aea95f109fe5b6a71b99903aa68ae8daec0078fc78f` | `ab6869c13b2b6bd19caaafab38bfa7ed69cae194925c4e1b34b0409bb6f9b52e` |
 | `synthetic-data.webp` | `ee841935f7e894fb0bff57a6b2363a7440334398af254df3436985c23461e3f3` | `22b15c45b3c847d99433a9b20d06058f9f5231d23647a05bc12686093fc55394` |
+| `trustworthy-ai.webp` | `51774c989ba30168f4d746e91e9029b65d05c03bfa14770e5146d9a9632cb603` | `b961b5591406616e2f4fc223880f29886d54ac738e180dffe8d857ec5ef50494` |
 
 ## Xinbaopedia brand assets
 

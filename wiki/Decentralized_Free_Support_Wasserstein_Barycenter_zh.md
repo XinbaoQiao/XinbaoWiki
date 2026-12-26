@@ -9,10 +9,10 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T13:16:29.434Z'
-content_hash: 'sha256:4887bc07a24493d2b93b2049f2f4aad2a8b6e527be2cc7524ac54092b7b4c3f7'
-reviewed_at: '2026-12-18T13:16:29.690Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T09:17:46.374Z'
+content_hash: 'sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
 summary: ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
@@ -61,7 +61,9 @@ paper_highlight:
       height: 1029
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
-**Decentralized Free-Support Wasserstein Barycenter** 是 **[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合作完成的论文，已获 **ICLR 2027** 录用。论文研究网络中的多个参与方如何构建共享分布参考，并让这一参考适应各方本地数据的几何结构。[^manuscript]
+各方只能看到本地数据时，如何共同确定一个参考分布？论文研究如何移动代表这一分布的支撑点，让它们反映各方数据的几何结构。[^manuscript]
+
+该论文由**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合著，获 ICLR 2027 录用。
 
 ## 概览
 

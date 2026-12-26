@@ -12,18 +12,18 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-18T13:23:24.168Z'
-content_hash: 'sha256:42680c9deedf54a194eaecd43f86ad2c692036de08fdd1daf7dede2b7d7e94c0'
-reviewed_at: '2026-12-18T13:25:32.242Z'
-review_due: '2027-12-18'
+modified: '2026-12-26T09:17:46.459Z'
+content_hash: 'sha256:219260e42cce805ff61437251fdaa213f1b49331f0e2e05d3bf4ecbb8a8579fa'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-18T13:25:32.242Z'
-  reviewDue: '2027-12-18'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -36,7 +36,9 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md
 ---
-**When Sample Selection Bias Precipitates Model Collapse** is an ICML 2026 conference paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, and Yan Pang. It studies a failure mode in recursive synthetic-data training: a verifier with only local, low-resource evidence can mistake rare but valid samples for low-quality generations, causing sample selection to amplify model collapse rather than prevent it. The paper frames collaborative Wasserstein-geometry proxies as a way to evaluate synthetic samples against a broader distributional reference without pooling raw data.
+A verifier with little local data may reject rare but valid synthetic samples. Over successive rounds of training, this filtering can accelerate model collapse. The paper explores how participants can use Wasserstein geometry to broaden the basis for evaluation while keeping raw data local.
+
+The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, and Yan Pang was accepted at ICML 2026.
 
 ![ICML 2026 poster for When Sample Selection Bias Precipitates Model Collapse](/papers/model-collapse/poster.webp)
 

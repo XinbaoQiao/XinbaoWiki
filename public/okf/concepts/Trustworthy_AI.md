@@ -1,27 +1,25 @@
 ---
 type: Research topic
 title: Trustworthy AI
-description: >-
-  Research topic covering reliability, deletion, fairness, robustness,
-  interpretability, and evaluation.
+description: How can people check a model’s decisions and correct its mistakes?
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-10-12T04:54:44.689Z'
-content_hash: 'sha256:2f17b01e2ef311dfec26c1e6b1504d4a20edf46ce8ef699baf8cf5bdcb553938'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-26T09:17:46.456Z'
+content_hash: 'sha256:b1bad8a91decfec71bcbc7f36f8f0700b3599a7272db5169eb89a91267e6dc7e'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-12T04:55:39.589Z'
-  reviewDue: '2027-04-10'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

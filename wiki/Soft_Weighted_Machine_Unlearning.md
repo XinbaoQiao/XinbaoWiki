@@ -12,10 +12,10 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-10-22T18:17:12.393Z'
-content_hash: 'sha256:33668dd6ccbf435f53306ab7b9095feae324c745977188ea93d85c524f4d3e44'
-reviewed_at: '2026-10-22T18:17:42.233Z'
-review_due: '2027-10-22'
+modified: '2026-12-26T09:17:46.451Z'
+content_hash: 'sha256:e6cfefadfb712d5e7fcf3f6244f8d75567f770c546aa5c796947ad2b5f93c4d3'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 summary: >-
   AAAI 2026 paper on soft-weighted unlearning for fairness and robustness
@@ -66,7 +66,9 @@ paper_highlight:
       width: 1778
       height: 1400
 ---
-**Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness** is an AAAI 2026 conference paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Ningning Ding, Yushi Cheng, and Meng Zhang. It reframes unlearning as a continuous data-influence correction problem rather than only a binary erase-or-keep operation. The paper asks how much influence each sample should retain when the goal is to improve fairness or robustness while limiting utility loss.
+How much influence should a training sample retain? The paper studies how adjusting that influence continuously can improve fairness or robustness while limiting the loss in model utility.
+
+The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Ningning Ding, Yushi Cheng, and Meng Zhang was accepted at AAAI 2026.
 
 ## Overview
 

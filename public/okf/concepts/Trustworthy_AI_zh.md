@@ -1,25 +1,25 @@
 ---
 type: 研究专题
 title: 可信 AI
-description: 覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。
+description: 人们如何核查模型的判断，并在发现错误时加以纠正？
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-12T04:54:44.680Z'
-content_hash: 'sha256:fbc4d28b2646b0ac9635e40a074e357c7b9541fb46a42e920f87156c018da8b1'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-26T09:17:46.455Z'
+content_hash: 'sha256:bb29275f0459017db321e09853685cb2df7f2ce98709072f107a5eeae693e844'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-12T04:55:39.589Z'
-  reviewDue: '2027-04-10'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

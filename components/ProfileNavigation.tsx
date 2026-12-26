@@ -17,10 +17,6 @@ function destinationFor(slug: string, language: HomeScrollIntroLanguage) {
   return slug ? slug + (language === 'zh' ? '_zh' : '') : HOME_SCROLL_INTRO_BY_LANG[language].slug;
 }
 
-export function isProfileSection(slug: string, language: HomeScrollIntroLanguage) {
-  return profileLinks.some(link => destinationFor(link.slug, language) === slug);
-}
-
 export function ProfileNavigation({ language, current }: { language: HomeScrollIntroLanguage; current?: string }) {
   return (
     <nav className={current ? 'wiki-section-links' : 'wiki-portal-profile-links'} aria-label={language === 'zh' ? '学术资料' : 'Academic profile'}>

@@ -51,23 +51,72 @@ for(const width of [1440,390]) test(`measured disclosure opening, closing and re
 for (const width of [1440, 390]) {
   test(`research topic images load in both languages at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const slug of ['AI_and_Networks', 'Machine_Unlearning', 'Synthetic_Data_and_Model_Collapse', 'Data_Centric_Machine_Learning']) {
+    for (const slug of ['AI_and_Networks', 'Machine_Unlearning', 'Synthetic_Data_and_Model_Collapse', 'Data_Centric_Machine_Learning', 'Trustworthy_AI']) {
       for (const suffix of ['', '_zh']) {
         await page.goto(`${basePath}/wiki/${slug}${suffix}/`);
-        const facts = page.locator('.wiki-article-facts');
-        if (width <= 1100) await facts.locator('summary').click();
-        const img = facts.locator(`img[src^="${basePath}/topics/"]`);
+        const figure = page.locator('.entry-figure-topic');
+        const img = figure.locator(`img[src^="${basePath}/topics/"]`);
         await expect(img).toBeVisible();
         await expect.poll(() => img.evaluate(el => [el.naturalWidth, el.naturalHeight])).toEqual([1000, 1000]);
         await expect(img).toHaveCSS('object-fit', 'contain');
         await expect(img).toHaveCSS('padding', '0px');
         const box = await img.boundingBox();
         expect(Math.abs(box.width - box.height)).toBeLessThan(1);
-        const caption = facts.locator('.wiki-infobox-caption');
+        const caption = figure.locator('figcaption');
         await expect(caption).toBeVisible();
         await expect(caption).toHaveCSS('text-wrap', 'balance');
+        await figure.locator('button').click();
+        const dialog = page.locator('dialog[data-paper-image-dialog]');
+        await expect(dialog).toBeVisible();
+        await dialog.locator('header button:not([aria-pressed])').click();
+        await expect(dialog).toHaveCount(0);
+        await expect(figure.locator('button')).toBeFocused();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       }
     }
   });
 }
+
+for (const width of [320, 390, 1440]) {
+  test(`paper figures and source posters remain readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const slug of ['DynFrs', 'Decentralized_Free_Support_Wasserstein_Barycenter_zh']) {
+      await page.goto(`${basePath}/wiki/${slug}/`);
+      const gallery = page.locator('.entry-figure-paper');
+      const thumbs = gallery.locator('.entry-thumbnails button');
+      const visual = gallery.locator('.entry-visual');
+      await expect(thumbs).toHaveCount(4);
+      await expect(thumbs.first()).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.wiki-section-links a')).toHaveCount(4);
+      await expect(page.locator('.entry-resources a[href*="openreview.net"]')).toBeVisible();
+      await expect(visual.locator('img')).toHaveAttribute('srcset', /-720\.webp 720w/);
+      await expect(visual.locator('img')).toHaveCSS('object-fit', 'contain');
+      await thumbs.last().click();
+      await expect(thumbs.last()).toHaveAttribute('aria-pressed', 'true');
+      await expect(gallery.locator('figcaption')).toContainText('4 / 4');
+      await visual.click();
+      const dialog = page.locator('dialog[data-paper-image-dialog]');
+      await expect(dialog).toBeVisible();
+      if (slug === 'DynFrs') await expect(dialog.locator('img')).toHaveAttribute('src', /\/poster\.webp$/);
+      await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      await dialog.locator('header button[aria-pressed]').click();
+      await expect(dialog.locator('header button[aria-pressed]')).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(() => dialog.locator('img').evaluate(img => img.clientWidth === img.naturalWidth)).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(dialog).toHaveCount(0);
+      await expect(visual).toBeFocused();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    }
+  });
+}
+
+test('long linked paper titles inside footnotes wrap on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const suffix of ['', '_zh']) {
+    await page.goto(`${basePath}/wiki/Wasserstein_Geometry${suffix}/`);
+    const note = page.locator('section[data-footnotes] li').first();
+    await expect(note.locator('.publication-resource-link')).toBeVisible();
+    expect(await note.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  }
+});

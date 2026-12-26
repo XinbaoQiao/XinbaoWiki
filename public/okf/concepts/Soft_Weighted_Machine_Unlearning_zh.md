@@ -10,18 +10,18 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-22T18:17:12.392Z'
-content_hash: 'sha256:e4c0f87303b1329af8754a69c06efa5be4dfc4bde48a94c3e36c33cb27a18095'
-reviewed_at: '2026-10-22T18:17:42.236Z'
-review_due: '2027-10-22'
+modified: '2026-12-26T09:17:46.450Z'
+content_hash: 'sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 language: zh
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-10-22T18:17:42.236Z'
-  reviewDue: '2027-10-22'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,9 @@ source_ids:
   - src-a78d76c8d4e4ee84
 source_path: wiki/Soft_Weighted_Machine_Unlearning_zh.md
 ---
-**Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness** 是 **[乔鑫宝](./Qiao_Xinbao_zh.md)**、丁宁宁、程雨诗 和张萌的 AAAI 2026 会议论文。它把机器遗忘重新表述为连续的数据影响修正问题，而不是只能执行“删除或保留”的二元操作。论文关注的是在改善公平性或鲁棒性时，每个样本应保留多少影响，才能避免不必要的效用损失。
+一个训练样本应该保留多少影响力？这项研究通过连续调整样本权重，探讨如何在改善公平性或鲁棒性的同时，尽量保留模型原有的效用。
+
+该论文由**[乔鑫宝](./Qiao_Xinbao_zh.md)**、丁宁宁、程雨诗、张萌合著，获 AAAI 2026 录用。
 
 ## 概述
 

@@ -123,10 +123,10 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-10-22T18:17:12.393Z",
-      "contentHash": "sha256:33668dd6ccbf435f53306ab7b9095feae324c745977188ea93d85c524f4d3e44",
-      "reviewedAt": "2026-10-22T18:17:42.233Z",
-      "reviewDue": "2027-10-22",
+      "modifiedAt": "2026-12-26T09:17:46.451Z",
+      "contentHash": "sha256:e6cfefadfb712d5e7fcf3f6244f8d75567f770c546aa5c796947ad2b5f93c4d3",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-0642a11373a83c47",
         "src-53e1199f272a4df4",
@@ -138,7 +138,7 @@
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:33668dd6ccbf435f53306ab7b9095feae324c745977188ea93d85c524f4d3e44",
+        "contentHash": "sha256:e6cfefadfb712d5e7fcf3f6244f8d75567f770c546aa5c796947ad2b5f93c4d3",
         "textFields": [
           "title",
           "aliases",
@@ -467,10 +467,10 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-18T13:16:29.461Z",
-      "contentHash": "sha256:b27a6369c74e7b16c0156ec9fffd442f77533ebdb2d010a7154cf019e0df8f27",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T09:17:46.376Z",
+      "contentHash": "sha256:190b3f466efca312a44f035f3585090a8fa6b56ed729cabab5af9a682319e351",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
         "src-9c87e838427e2bfd",
@@ -484,7 +484,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b27a6369c74e7b16c0156ec9fffd442f77533ebdb2d010a7154cf019e0df8f27",
+        "contentHash": "sha256:190b3f466efca312a44f035f3585090a8fa6b56ed729cabab5af9a682319e351",
         "textFields": [
           "title",
           "aliases",
@@ -608,10 +608,10 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-10-24T12:24:21.641Z",
-      "contentHash": "sha256:abbe594649911eaf8873a676ba6edcf12d5ff47e92a79a8ee03ac428830abd87",
-      "reviewedAt": "2026-10-24T12:24:35.447Z",
-      "reviewDue": "2027-01-22",
+      "modifiedAt": "2026-12-26T09:17:46.387Z",
+      "contentHash": "sha256:f83deec15ec391fae71ce29ecf3a406a5c7239bcf04237aedb45b5f22aeaff5a",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-19cdc04d387acf77",
         "src-3234eea5652932e1",
@@ -623,7 +623,7 @@
       "retrieval": {
         "documentId": "wiki:DynFrs",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:abbe594649911eaf8873a676ba6edcf12d5ff47e92a79a8ee03ac428830abd87",
+        "contentHash": "sha256:f83deec15ec391fae71ce29ecf3a406a5c7239bcf04237aedb45b5f22aeaff5a",
         "textFields": [
           "title",
           "aliases",
@@ -742,17 +742,17 @@
         "research-experience"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:23:24.063Z",
-      "contentHash": "sha256:074cde15ed924eec66ab1557e4f0e61425492707127fe30bde36f7b6bbb02690",
-      "reviewedAt": "2026-12-18T13:25:32.243Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T09:17:46.391Z",
+      "contentHash": "sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Experience",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:074cde15ed924eec66ab1557e4f0e61425492707127fe30bde36f7b6bbb02690",
+        "contentHash": "sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2",
         "textFields": [
           "title",
           "aliases",
@@ -825,10 +825,10 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
-      "contentHash": "sha256:cad7ba023baa9a217654210c7c629d33b32da4694fb4572bf04f8ec5b1a65894",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "modifiedAt": "2026-12-26T09:17:46.394Z",
+      "contentHash": "sha256:d787801da854b1b4dbe0a0e1c2e3cd382d5fa9d1958f371f4f72882863cdca6f",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-65d81b8aca549860",
@@ -840,7 +840,7 @@
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:cad7ba023baa9a217654210c7c629d33b32da4694fb4572bf04f8ec5b1a65894",
+        "contentHash": "sha256:d787801da854b1b4dbe0a0e1c2e3cd382d5fa9d1958f371f4f72882863cdca6f",
         "textFields": [
           "title",
           "aliases",
@@ -914,10 +914,10 @@
         "llm-reliability"
       ],
       "timestamp": "2026-09-25T13:49:35+09:00",
-      "modifiedAt": "2026-10-23T18:05:19.101Z",
-      "contentHash": "sha256:02743affe3205f227d48cd9c4cd5f08102c8ccc5753a199775dacc9faadb7cd4",
-      "reviewedAt": "2026-10-23T18:05:33.029Z",
-      "reviewDue": "2027-10-23",
+      "modifiedAt": "2026-12-26T09:17:46.396Z",
+      "contentHash": "sha256:96fdfb0cda12c7fcbfa4462d6221cc7b6423bf40924ac4e400811341e9fe2101",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-19ed8d8ac2a744f7",
         "src-2d7834852d5a70ca",
@@ -934,7 +934,7 @@
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:02743affe3205f227d48cd9c4cd5f08102c8ccc5753a199775dacc9faadb7cd4",
+        "contentHash": "sha256:96fdfb0cda12c7fcbfa4462d6221cc7b6423bf40924ac4e400811341e9fe2101",
         "textFields": [
           "title",
           "aliases",
@@ -1906,7 +1906,7 @@
     {
       "slug": "Trustworthy_AI",
       "title": "Trustworthy AI",
-      "summary": "Research topic covering reliability, deletion, fairness, robustness, interpretability, and evaluation.",
+      "summary": "How can people check a model’s decisions and correct its mistakes?",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -1916,17 +1916,17 @@
         "research-topic"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-10-12T04:54:44.689Z",
-      "contentHash": "sha256:2f17b01e2ef311dfec26c1e6b1504d4a20edf46ce8ef699baf8cf5bdcb553938",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-04-10",
+      "modifiedAt": "2026-12-26T09:17:46.456Z",
+      "contentHash": "sha256:b1bad8a91decfec71bcbc7f36f8f0700b3599a7272db5169eb89a91267e6dc7e",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-06-24",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2f17b01e2ef311dfec26c1e6b1504d4a20edf46ce8ef699baf8cf5bdcb553938",
+        "contentHash": "sha256:b1bad8a91decfec71bcbc7f36f8f0700b3599a7272db5169eb89a91267e6dc7e",
         "textFields": [
           "title",
           "aliases",
@@ -2007,10 +2007,10 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-18T13:23:24.168Z",
-      "contentHash": "sha256:42680c9deedf54a194eaecd43f86ad2c692036de08fdd1daf7dede2b7d7e94c0",
-      "reviewedAt": "2026-12-18T13:25:32.242Z",
-      "reviewDue": "2027-12-18",
+      "modifiedAt": "2026-12-26T09:17:46.459Z",
+      "contentHash": "sha256:219260e42cce805ff61437251fdaa213f1b49331f0e2e05d3bf4ecbb8a8579fa",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-4144e3776ac496d0",
@@ -2022,7 +2022,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:42680c9deedf54a194eaecd43f86ad2c692036de08fdd1daf7dede2b7d7e94c0",
+        "contentHash": "sha256:219260e42cce805ff61437251fdaa213f1b49331f0e2e05d3bf4ecbb8a8579fa",
         "textFields": [
           "title",
           "aliases",
@@ -2230,10 +2230,10 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-10-22T18:17:12.392Z",
-      "contentHash": "sha256:e4c0f87303b1329af8754a69c06efa5be4dfc4bde48a94c3e36c33cb27a18095",
-      "reviewedAt": "2026-10-22T18:17:42.236Z",
-      "reviewDue": "2027-10-22",
+      "modifiedAt": "2026-12-26T09:17:46.450Z",
+      "contentHash": "sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-0642a11373a83c47",
         "src-53e1199f272a4df4",
@@ -2245,7 +2245,7 @@
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e4c0f87303b1329af8754a69c06efa5be4dfc4bde48a94c3e36c33cb27a18095",
+        "contentHash": "sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67",
         "textFields": [
           "title",
           "aliases",
@@ -2277,10 +2277,10 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-18T13:16:29.434Z",
-      "contentHash": "sha256:4887bc07a24493d2b93b2049f2f4aad2a8b6e527be2cc7524ac54092b7b4c3f7",
-      "reviewedAt": "2026-12-18T13:16:29.690Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T09:17:46.374Z",
+      "contentHash": "sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
         "src-9c87e838427e2bfd",
@@ -2294,7 +2294,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4887bc07a24493d2b93b2049f2f4aad2a8b6e527be2cc7524ac54092b7b4c3f7",
+        "contentHash": "sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c",
         "textFields": [
           "title",
           "aliases",
@@ -2326,10 +2326,10 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-10-24T12:24:21.639Z",
-      "contentHash": "sha256:d82cefd5ecd7343399e511e58aa4799727f451097135941056dbe6a297a95f29",
-      "reviewedAt": "2026-10-24T12:24:35.447Z",
-      "reviewDue": "2027-01-22",
+      "modifiedAt": "2026-12-26T09:17:46.386Z",
+      "contentHash": "sha256:ff289fabb2493e7babd07b6f51b4c3b0994536f28c40aace611f7fa353ac5561",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-19cdc04d387acf77",
         "src-3234eea5652932e1",
@@ -2341,7 +2341,7 @@
       "retrieval": {
         "documentId": "wiki:DynFrs_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:d82cefd5ecd7343399e511e58aa4799727f451097135941056dbe6a297a95f29",
+        "contentHash": "sha256:ff289fabb2493e7babd07b6f51b4c3b0994536f28c40aace611f7fa353ac5561",
         "textFields": [
           "title",
           "aliases",
@@ -2420,10 +2420,10 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-10-23T16:06:41.634Z",
-      "contentHash": "sha256:550413b174689c5de03ca39a2543c9a7aede8e504c67afd542b1619ab7fb827b",
-      "reviewedAt": "2026-10-23T16:06:41.634Z",
-      "reviewDue": "2027-01-21",
+      "modifiedAt": "2026-12-26T09:17:46.393Z",
+      "contentHash": "sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-65d81b8aca549860",
@@ -2435,7 +2435,7 @@
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:550413b174689c5de03ca39a2543c9a7aede8e504c67afd542b1619ab7fb827b",
+        "contentHash": "sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900",
         "textFields": [
           "title",
           "aliases",
@@ -2468,10 +2468,10 @@
         "llm-reliability"
       ],
       "timestamp": "2026-09-25T13:49:35+09:00",
-      "modifiedAt": "2026-10-23T18:05:19.100Z",
-      "contentHash": "sha256:f607770eef1fbb746210d3260201b18fbb2e44d889bd24a2835cbcdd4fa21bc2",
-      "reviewedAt": "2026-10-23T18:05:33.029Z",
-      "reviewDue": "2027-10-23",
+      "modifiedAt": "2026-12-26T09:17:46.395Z",
+      "contentHash": "sha256:62fa49c0bf1c6675785fd771b2ff7c7bdfa5e27652dc2925988c2a663d52f4d0",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-19ed8d8ac2a744f7",
         "src-2d7834852d5a70ca",
@@ -2488,7 +2488,7 @@
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f607770eef1fbb746210d3260201b18fbb2e44d889bd24a2835cbcdd4fa21bc2",
+        "contentHash": "sha256:62fa49c0bf1c6675785fd771b2ff7c7bdfa5e27652dc2925988c2a663d52f4d0",
         "textFields": [
           "title",
           "aliases",
@@ -2621,10 +2621,10 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-18T13:23:24.159Z",
-      "contentHash": "sha256:b34bc8759a45e5caf247931fe010c1f9f9b63588cfed1031674c149b703c3567",
-      "reviewedAt": "2026-12-18T13:25:32.243Z",
-      "reviewDue": "2027-12-18",
+      "modifiedAt": "2026-12-26T09:17:46.457Z",
+      "contentHash": "sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-4144e3776ac496d0",
@@ -2636,7 +2636,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b34bc8759a45e5caf247931fe010c1f9f9b63588cfed1031674c149b703c3567",
+        "contentHash": "sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9",
         "textFields": [
           "title",
           "aliases",
@@ -2946,7 +2946,7 @@
     {
       "slug": "Trustworthy_AI_zh",
       "title": "可信 AI",
-      "summary": "覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。",
+      "summary": "人们如何核查模型的判断，并在发现错误时加以纠正？",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -2956,17 +2956,17 @@
         "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-10-12T04:54:44.680Z",
-      "contentHash": "sha256:fbc4d28b2646b0ac9635e40a074e357c7b9541fb46a42e920f87156c018da8b1",
-      "reviewedAt": "2026-10-12T04:55:39.589Z",
-      "reviewDue": "2027-04-10",
+      "modifiedAt": "2026-12-26T09:17:46.455Z",
+      "contentHash": "sha256:bb29275f0459017db321e09853685cb2df7f2ce98709072f107a5eeae693e844",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-06-24",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fbc4d28b2646b0ac9635e40a074e357c7b9541fb46a42e920f87156c018da8b1",
+        "contentHash": "sha256:bb29275f0459017db321e09853685cb2df7f2ce98709072f107a5eeae693e844",
         "textFields": [
           "title",
           "aliases",
@@ -3839,17 +3839,17 @@
         "研究经历"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:23:24.058Z",
-      "contentHash": "sha256:b897ac9137f07745066a6952efe88f3d37092a8aedc2f7aa8ae930c4f03917fd",
-      "reviewedAt": "2026-12-18T13:25:32.243Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T09:17:46.390Z",
+      "contentHash": "sha256:91f108a45a79b1495a2092cb2b6618eb14312b31f740466a073498ab653c7ff4",
+      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Experience_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b897ac9137f07745066a6952efe88f3d37092a8aedc2f7aa8ae930c4f03917fd",
+        "contentHash": "sha256:91f108a45a79b1495a2092cb2b6618eb14312b31f740466a073498ab653c7ff4",
         "textFields": [
           "title",
           "aliases",

@@ -10,18 +10,18 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-10-23T18:05:19.100Z'
-content_hash: 'sha256:f607770eef1fbb746210d3260201b18fbb2e44d889bd24a2835cbcdd4fa21bc2'
-reviewed_at: '2026-10-23T18:05:33.029Z'
-review_due: '2027-10-23'
+modified: '2026-12-26T09:17:46.395Z'
+content_hash: 'sha256:62fa49c0bf1c6675785fd771b2ff7c7bdfa5e27652dc2925988c2a663d52f4d0'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 language: zh
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-10-23T18:05:33.029Z'
-  reviewDue: '2027-10-23'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,7 +37,9 @@ source_ids:
 source_path: >-
   wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md
 ---
-**Illusory Pattern Perception Drives Spurious Inference in Large Language Models** 是 麦佩华\*、邵卓妍\*、**[乔鑫宝](./Qiao_Xinbao_zh.md)**\*、张萌、周欣悅 和 庞严 的论文，已获 NeurIPS 2026 录用。论文研究大语言模型如何从随机、无关或不足以支持关系的证据中推断出关联。[^paper]
+大语言模型何时会从随机或互不相关的观察中看出规律？这项研究考察模型如何在证据不足时仍然推断出关联。[^paper]
+
+该论文由麦佩华\*、邵卓妍\*、**[乔鑫宝](./Qiao_Xinbao_zh.md)**\*、张萌、周欣悅、庞严合著，获 NeurIPS 2026 录用。
 
 \* 共同第一作者。
 

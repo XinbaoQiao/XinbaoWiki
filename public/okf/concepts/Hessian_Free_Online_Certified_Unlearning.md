@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:cad7ba023baa9a217654210c7c629d33b32da4694fb4572bf04f8ec5b1a65894'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-01-21'
+modified: '2026-12-26T09:17:46.394Z'
+content_hash: 'sha256:d787801da854b1b4dbe0a0e1c2e3cd382d5fa9d1958f371f4f72882863cdca6f'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-01-21'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,9 @@ source_ids:
   - src-faaafad831fbefc5
 source_path: wiki/Hessian_Free_Online_Certified_Unlearning.md
 ---
-**Hessian-Free Online Certified Unlearning** is an ICLR 2025 conference paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Meng Zhang, Ming Tang, and Ermin Wei. The paper develops a certified unlearning procedure for stochastic training pipelines where explicit Hessian storage, inversion, or repeated retraining would be too costly. Its main contribution is to turn deletion into an online vector update after a trajectory-based precomputation stage.
+Removing a sample from a model trained with stochastic updates can be costly. This certified unlearning method uses the training trajectory to prepare for later deletions. Each request then calls for a vector update, avoiding explicit Hessian storage, inversion and repeated retraining.
+
+The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Meng Zhang, Ming Tang, and Ermin Wei was accepted at ICLR 2025.
 
 ![ICLR 2025 poster for Hessian-Free Online Certified Unlearning](/papers/hessian-free/poster.webp)
 

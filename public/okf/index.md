@@ -118,7 +118,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 - [Data Centric ML](concepts/Data_Centric_Machine_Learning.md) - How selecting, weighting, and correcting training examples changes model behavior.
 - [Machine Unlearning](concepts/Machine_Unlearning.md) - How to remove the influence of training data while limiting the cost of updating a model.
 - [Synthetic Data](concepts/Synthetic_Data_and_Model_Collapse.md) - Why filtering generated data can gradually erase rare examples over successive rounds of training.
-- [Trustworthy AI](concepts/Trustworthy_AI.md) - Research topic covering reliability, deletion, fairness, robustness, interpretability, and evaluation.
+- [Trustworthy AI](concepts/Trustworthy_AI.md) - How can people check a model’s decisions and correct its mistakes?
 
 ### Resource inventory
 
@@ -161,7 +161,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 ### 研究专题
 
 - [AI 与网络](concepts/AI_and_Networks_zh.md) - 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
-- [可信 AI](concepts/Trustworthy_AI_zh.md) - 覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。
+- [可信 AI](concepts/Trustworthy_AI_zh.md) - 人们如何核查模型的判断，并在发现错误时加以纠正？
 - [合成数据](concepts/Synthetic_Data_and_Model_Collapse_zh.md) - 反复用生成数据训练模型时，筛选过程为何会让罕见但有效的样本逐渐消失。
 - [数据中心 ML](concepts/Data_Centric_Machine_Learning_zh.md) - 选择训练样本、调整样本权重和修正数据如何改变模型行为。
 - [机器遗忘](concepts/Machine_Unlearning_zh.md) - 如何消除指定训练数据对模型的影响，并降低模型更新成本。

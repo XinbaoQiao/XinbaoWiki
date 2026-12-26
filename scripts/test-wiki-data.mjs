@@ -1519,7 +1519,7 @@ assert.match(wikiPageTsx, /images: \[siteImage\][\s\S]*twitter: \{[\s\S]*images:
 assert.match(wikiPageTsx, /'content-language': language/, 'wiki metadata exposes a content-language hint for crawlers');
 assert.match(wikiPageTsx, /lang=\{language === 'zh' \? 'zh-CN' : 'en'\}/, 'wiki article carries route-level language because root html lang is fixed');
 assert.match(wikiPageTsx, /className="wiki-page-meta"[\s\S]*<time dateTime=\{updatedAt\}>\{readableDate\(updatedAt\)\}<\/time>/, 'wiki page renders restrained last-updated provenance under the title');
-assert.match(wikiPageTsx, /<Infobox data=\{page\.data\} language=\{language\} \/>/, 'wiki page passes route language into the infobox chrome');
+assert.match(wikiPageTsx, /<Infobox data=\{facts\} language=\{language\} \/>/, 'wiki page passes route language into the infobox chrome');
 assert.match(wikiSearch, /'use client';/, 'wiki search is a client component');
 assert.match(wikiSearch, /import \{ ChatWithXinbao \} from '@\/components\/ChatWithXinbao';/, 'wiki search imports Chat with Xinbao');
 assert.match(wikiSearch, /\/search-index\.json/, 'wiki search fetches the static search index only from the same-site endpoint');
@@ -1557,9 +1557,8 @@ assert.match(chatWithXinbaoPanel, /const \[mounted, setMounted\] = useState\(fal
 assert.match(chatWithXinbaoPanel, /if \(open\) setMinimized\(false\);[\s\S]*\}, \[open, restoreRequest\]\);/, 'chat panel restores from minimized state when either chat entry point requests it');
 assert.match(chatWithXinbaoPanel, /return createPortal\([\s\S]*chat-xinbao-minimized[\s\S]*chat-xinbao-shell[\s\S]*document\.body/, 'Chat with Xinbao keeps the minimized and expanded panels in one shared portal layer');
 assert.match(articleTabs, /usePathname/, 'article tools derive the active page from the current route');
-assert.match(articleTabs, /href="#"/, 'active Article tab uses the Colarpedia inert article link');
-assert.match(articleTabs, /<a aria-current="page" href="#" className="active">/, 'active Article tab exposes the current-page state to assistive technology');
-assert.match(articleTabs, /article: 'Article'[\s\S]*article: '条目'/, 'article tools localize the active article label');
+assert.doesNotMatch(articleTabs, /href="#"/, 'every article has working academic navigation');
+assert.match(articleTabs, /className="wiki-tabs" data-profile="" aria-label=\{copy.aria\}/, 'all wiki routes retain localized tools and compact article navigation');
 assert.match(articleTabs, /source: 'View source'[\s\S]*source: '查看源代码'/, 'article tools localize the source label');
 assert.match(articleTabs, /history: 'History'[\s\S]*history: '历史'/, 'article tools localize the history label');
 assert.match(articleTabs, /issues\/new\?title=/, 'Talk links directly to GitHub new issue creation');
@@ -2708,11 +2707,15 @@ function assertSectionOrder(page, sections) {
   }
 }
 
-const researchTopicImages = new Map([
+const topicsWithPublications = new Map([
   ['AI_and_Networks.md', '/topics/ai-and-networks.webp'],
   ['Machine_Unlearning.md', '/topics/machine-unlearning.webp'],
   ['Synthetic_Data_and_Model_Collapse.md', '/topics/synthetic-data.webp'],
   ['Data_Centric_Machine_Learning.md', '/topics/data-centric-ml.webp']
+]);
+const researchTopicImages = new Map([
+  ...topicsWithPublications,
+  ['Trustworthy_AI.md', '/topics/trustworthy-ai.webp']
 ]);
 
 for (const [page, image] of researchTopicImages) {
@@ -2729,6 +2732,10 @@ for (const [page, image] of researchTopicImages) {
       assert.doesNotMatch(data[key], /topic diagram|主题图|institutions|university|emblem|logo/i, `${file} describes the research illustration`);
     }
     assert.notEqual(data.image_alt, data.image_caption, `${file} distinguishes visual description from explanation`);
+  }
+  if (!topicsWithPublications.has(page)) {
+    assertSectionOrder(page, ['## Research context', "## Connection to Qiao's work", '## See also']);
+    continue;
   }
   assertSectionOrder(page, ['## Introduction', '## Research context', '## Publications', "## Connection to Qiao's work", '## See also']);
   assert.match(body, /\| Paper \| Venue\/status \|/, `${page} uses the shared publications table heading`);
@@ -2763,7 +2770,7 @@ function sectionBetween(body, start, end) {
 }
 
 const verboseStatusPattern = /owner-provided|author-notification|OpenReview published|accepted main track|presentation listed|ongoing journal manuscript|according to|listed in the CV|arXiv v1/i;
-for (const page of researchTopicImages.keys()) {
+for (const page of topicsWithPublications.keys()) {
   const publicationsBlock = sectionBetween(read(page), '## Publications', "## Connection to Qiao's work");
   assert.doesNotMatch(publicationsBlock, verboseStatusPattern, `${page} keeps Venue/status cells concise`);
 }
@@ -3002,6 +3009,7 @@ for (const file of [
   'public/topics/machine-unlearning.webp',
   'public/topics/synthetic-data.webp',
   'public/topics/data-centric-ml.webp',
+  'public/topics/trustworthy-ai.webp',
   'public/site-logos/wordmark/xinbao-qiao-blue.png',
   'public/site-logos/wordmark/xinbao-qiao-gold.png',
   'public/site-logos/wordmark/xinbao-qiao-green.png',

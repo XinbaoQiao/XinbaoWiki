@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-23T16:06:41.634Z'
-content_hash: 'sha256:550413b174689c5de03ca39a2543c9a7aede8e504c67afd542b1619ab7fb827b'
-reviewed_at: '2026-10-23T16:06:41.634Z'
-review_due: '2027-01-21'
+modified: '2026-12-26T09:17:46.393Z'
+content_hash: 'sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-23T16:06:41.634Z'
-  reviewDue: '2027-01-21'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,9 @@ source_ids:
   - src-faaafad831fbefc5
 source_path: wiki/Hessian_Free_Online_Certified_Unlearning_zh.md
 ---
-**Hessian-Free Online Certified Unlearning** 是 **[乔鑫宝](./Qiao_Xinbao_zh.md)**、张萌、唐茗 和 魏尔敏 的 ICLR 2025 会议论文。论文提出一种面向随机训练流程的认证机器遗忘方法，目标是在显式存储 Hessian、求逆 Hessian 或反复重新训练代价过高时，仍能把删除请求转化为在线向量更新。
+从经过随机更新训练的模型中删除样本，代价可能很高。论文提出的认证遗忘方法先利用训练轨迹进行预计算，再将删除请求转化为在线向量更新，省去显式存储 Hessian 矩阵、求逆和反复训练的开销。
+
+该论文由**[乔鑫宝](./Qiao_Xinbao_zh.md)**、张萌、唐茗、魏尔敏合著，获 ICLR 2025 录用。
 
 ![Hessian-Free Online Certified Unlearning ICLR 2025 poster](/papers/hessian-free/poster.webp)
 

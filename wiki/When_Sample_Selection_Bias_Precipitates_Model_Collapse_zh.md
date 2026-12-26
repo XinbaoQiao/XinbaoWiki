@@ -10,10 +10,10 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-18T13:23:24.159Z'
-content_hash: 'sha256:b34bc8759a45e5caf247931fe010c1f9f9b63588cfed1031674c149b703c3567'
-reviewed_at: '2026-12-18T13:25:32.243Z'
-review_due: '2027-12-18'
+modified: '2026-12-26T09:17:46.457Z'
+content_hash: 'sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
 summary: ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
@@ -70,7 +70,9 @@ paper_highlight:
       height: 658
 translation_of: When_Sample_Selection_Bias_Precipitates_Model_Collapse
 ---
-**When Sample Selection Bias Precipitates Model Collapse** 是 **[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌和 庞严 的 ICML 2026 会议论文。论文研究递归合成数据训练中的一种失效模式：当验证器只有少量本地参考数据时，它可能把稀有但有效的样本误判为低质量生成，使样本选择放大而不是抑制模型坍缩。论文通过协作 Wasserstein 几何代理，在无需汇集原始数据的情况下扩展评估所依据的分布参考。
+本地数据有限时，验证器可能把少见却有效的合成样本当成错误。经过多轮训练，这种筛选可能加速模型坍缩。论文探讨各方如何借助 Wasserstein 几何共同构建更广泛的评估依据，同时把原始数据留在本地。
+
+该论文由**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严合著，获 ICML 2026 录用。
 
 ![When Sample Selection Bias Precipitates Model Collapse ICML 2026 poster](/papers/model-collapse/poster.webp)
 

@@ -11,18 +11,18 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-18T13:16:29.461Z'
-content_hash: 'sha256:b27a6369c74e7b16c0156ec9fffd442f77533ebdb2d010a7154cf019e0df8f27'
-reviewed_at: '2026-12-18T13:16:29.690Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T09:17:46.376Z'
+content_hash: 'sha256:190b3f466efca312a44f035f3585090a8fa6b56ed729cabab5af9a682319e351'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:16:29.690Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,9 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter.md
 ---
-**Decentralized Free-Support Wasserstein Barycenter** is a paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang; it was accepted at **ICLR 2027**. It studies how a network can build a shared distributional reference while allowing that reference to adapt to the geometry of locally held data.[^manuscript]
+How can participants agree on a reference distribution when each sees only local data? The paper studies how to move the points that represent this distribution so that they reflect the geometry of the participants’ data.[^manuscript]
+
+The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang was accepted at ICLR 2027.
 
 ## Overview
 

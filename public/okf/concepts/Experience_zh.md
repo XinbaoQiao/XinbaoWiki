@@ -8,18 +8,18 @@ tags:
   - profile
   - 研究经历
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.058Z'
-content_hash: 'sha256:b897ac9137f07745066a6952efe88f3d37092a8aedc2f7aa8ae930c4f03917fd'
-reviewed_at: '2026-12-18T13:25:32.243Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T09:17:46.390Z'
+content_hash: 'sha256:91f108a45a79b1495a2092cb2b6618eb14312b31f740466a073498ab653c7ff4'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.243Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -30,13 +30,11 @@ source_path: wiki/Experience_zh.md
 ---
 ## 当前机构
 
-- 自 2026 年 8 月 1 日起，在 [香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md) 信息工程系攻读博士，导师为 [张颖珺](./Angela_Yingjun_Zhang_zh.md)。
+自 2026 年 8 月 1 日起，乔鑫宝在 [香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md) 信息工程系攻读博士，导师为 [张颖珺](./Angela_Yingjun_Zhang_zh.md)。
 
 ## AI 与网络博士研究
 
-**博士生**，2026 年 8 月 1 日至今。导师：[张颖珺](./Angela_Yingjun_Zhang_zh.md)，[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)。
-
-乔鑫宝当前博士研究以[数据中心 ML](./Data_Centric_Machine_Learning_zh.md)和[AI 与网络](./AI_and_Networks_zh.md)为核心，包括 AI for Networks 与 Networks for AI。研究关注数据、计算和评估信号分散在客户端、机构或网络基础设施中时，学习系统应如何运行。[分布式 Wasserstein barycenter](./Distributed_Wasserstein_Barycenter_zh.md)计算仍是其中一个相关方法，用于在不假设原始数据可以集中汇总的情况下构造共享分布参考。
+乔鑫宝的博士研究聚焦[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)和[AI 与网络](./AI_and_Networks_zh.md)，探讨如何利用 AI 优化网络，以及如何借助网络支持机器学习。数据、算力和评估信号往往分散在不同设备和机构中。例如，各方可以通过计算[分布式 Wasserstein 重心](./Distributed_Wasserstein_Barycenter_zh.md)建立共同的参考分布，同时将原始数据保留在本地。
 
 相关研究：[AI 与网络](./AI_and_Networks_zh.md)、[分布式学习](./Distributed_Learning_zh.md)、[Wasserstein 几何](./Wasserstein_Geometry_zh.md)、[分布式 Wasserstein barycenter](./Distributed_Wasserstein_Barycenter_zh.md) 和 [协作评估](./Collaborative_Evaluation_zh.md)。
 

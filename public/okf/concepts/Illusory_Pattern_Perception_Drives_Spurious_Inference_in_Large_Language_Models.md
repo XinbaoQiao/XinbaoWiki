@@ -12,18 +12,18 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-10-23T18:05:19.101Z'
-content_hash: 'sha256:02743affe3205f227d48cd9c4cd5f08102c8ccc5753a199775dacc9faadb7cd4'
-reviewed_at: '2026-10-23T18:05:33.029Z'
-review_due: '2027-10-23'
+modified: '2026-12-26T09:17:46.396Z'
+content_hash: 'sha256:96fdfb0cda12c7fcbfa4462d6221cc7b6423bf40924ac4e400811341e9fe2101'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-12-26'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-10-23T18:05:33.029Z'
-  reviewDue: '2027-10-23'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -39,7 +39,9 @@ source_ids:
 source_path: >-
   wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md
 ---
-**Illusory Pattern Perception Drives Spurious Inference in Large Language Models** is a paper by Peihua Mai\*, Zhuoyan Shao\*, **[Xinbao Qiao](./Xinbao_Qiao.md)**\*, Meng Zhang, Xinyue Zhou, and Yan Pang, accepted at NeurIPS 2026. It studies unsupported relational inference from random, unrelated, or insufficient evidence.[^paper]
+When do language models see a pattern in random or unrelated observations? The study examines how models infer relationships that the available evidence cannot support.[^paper]
+
+The paper by Peihua Mai\*, Zhuoyan Shao\*, **[Xinbao Qiao](./Xinbao_Qiao.md)**\*, Meng Zhang, Xinyue Zhou, and Yan Pang was accepted at NeurIPS 2026.
 
 \* Co-first authors.
 

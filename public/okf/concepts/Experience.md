@@ -10,18 +10,18 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.063Z'
-content_hash: 'sha256:074cde15ed924eec66ab1557e4f0e61425492707127fe30bde36f7b6bbb02690'
-reviewed_at: '2026-12-18T13:25:32.243Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T09:17:46.391Z'
+content_hash: 'sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.243Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -32,11 +32,9 @@ source_path: wiki/Experience.md
 ---
 ## Current affiliation
 
-- PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) since 2026-08-01, advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).
+Qiao has been a PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) since 2026-08-01, advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).
 
 ## Doctoral research in AI and networks
-
-**PhD student**, 2026-08-01-present. Advisor: [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md), [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md).
 
 Qiao's doctoral work focuses on [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md). He studies how to design learning systems when data, computation, and evaluation signals are spread across devices or institutions. For example, [distributed Wasserstein barycenters](./Distributed_Wasserstein_Barycenter.md) provide a shared distributional reference without pooling raw data.
 

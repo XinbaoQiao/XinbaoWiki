@@ -4,7 +4,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
 import { PaperImageLightbox, type ExpandedPaperImage } from '@/components/PaperImageLightbox';
-import type { PaperHighlightCatalog, PaperHighlightImage } from '@/lib/paper-highlights';
+import { gallerySrcSet, type PaperHighlightCatalog, type PaperHighlightImage } from '@/lib/paper-highlights';
 import type { AcceptedPaper, AcceptedPaperLink } from '@/lib/site-updates';
 import type { SiteLanguage } from '@/lib/site-navigation';
 import styles from './PaperAcceptancePreview.module.css';
@@ -13,13 +13,6 @@ import { useAnimatedDisclosure } from '@/components/useAnimatedDisclosure';
 function withBasePath(pathname: string) {
   const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
   return `${basePath}${pathname}`;
-}
-
-/** Prefer a 720w gallery sibling for wide WebP assets (same stem + `-720.webp`). */
-function gallerySrcSet(imagePath: string, width: number): string | undefined {
-  if (!/\.webp$/i.test(imagePath) || width <= 720) return undefined;
-  const preview = imagePath.replace(/\.webp$/i, '-720.webp');
-  return `${withBasePath(preview)} 720w, ${withBasePath(imagePath)} ${width}w`;
 }
 
 export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true, announcement }: {
@@ -61,7 +54,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
 
   function imageButton(image: PaperHighlightImage, paper: AcceptedPaper, className: string, kind: string, options?: { priority?: boolean; sizes?: string }) {
     const sizes = options?.sizes ?? (detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px');
-    const srcSet = gallerySrcSet(image.image, image.width);
+    const srcSet = gallerySrcSet(withBasePath(image.image), image.width);
     return <button className={className} type="button" aria-label={`${copy.figure}: ${image.image_alt}`} data-paper-image={kind} onClick={() => showImage(image, paper.title)}>
       <img
         src={withBasePath(image.image)}
@@ -150,7 +143,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
           <small>{language === 'zh' ? '本批次其他录用论文' : 'Also accepted'}</small>
           <AcceptancePaperLinks papers={acceptanceLinks} language={language} />
         </div> : null}
-      <PaperImageLightbox image={expandedImage} closeLabel={copy.close} onClose={() => setExpandedImage(null)} />
+      <PaperImageLightbox language={language} image={expandedImage} closeLabel={copy.close} onClose={() => setExpandedImage(null)} />
     </details>
   </>;
 }

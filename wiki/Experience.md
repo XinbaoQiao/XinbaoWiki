@@ -10,10 +10,10 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.063Z'
-content_hash: 'sha256:074cde15ed924eec66ab1557e4f0e61425492707127fe30bde36f7b6bbb02690'
-reviewed_at: '2026-12-18T13:25:32.243Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T09:17:46.391Z'
+content_hash: 'sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-03-26'
 name: Experience
 summary: >-
   Doctoral research at CUHK, machine unlearning at Zhejiang University, and a
@@ -22,11 +22,9 @@ occupation: Research experience
 ---
 ## Current affiliation
 
-- PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]] since 2026-08-01, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]].
+Qiao has been a PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]] since 2026-08-01, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]].
 
 ## Doctoral research in AI and networks
-
-**PhD student**, 2026-08-01-present. Advisor: [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]], [[The_Chinese_University_of_Hong_Kong]].
 
 Qiao's doctoral work focuses on [[Data_Centric_Machine_Learning|data-centric machine learning]] and [[AI_and_Networks|AI and networks]]. He studies how to design learning systems when data, computation, and evaluation signals are spread across devices or institutions. For example, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] provide a shared distributional reference without pooling raw data.
 

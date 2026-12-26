@@ -1,0 +1,58 @@
+'use client';
+
+import { useState } from 'react';
+import { PaperImageLightbox } from '@/components/PaperImageLightbox';
+import { gallerySrcSet, type PaperHighlightImage } from '@/lib/paper-highlights';
+import type { SiteLanguage } from '@/lib/site-navigation';
+
+export type ReadingImage = PaperHighlightImage & { original?: string };
+
+export function EntryFigures({ images, language, caption, kind }: {
+  images: ReadingImage[];
+  language: SiteLanguage;
+  caption?: string;
+  kind: 'topic' | 'paper' | 'inline';
+}) {
+  const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const zh = language === 'zh';
+  const active = images[index] ?? images[0];
+  const multiple = images.length > 1;
+  const label = zh ? '放大查看' : 'Enlarge';
+  const title = caption || active.image_alt;
+  return (
+    <figure className={`entry-figure entry-figure-${kind}`}>
+      <button className="entry-visual" type="button" onClick={() => setOpen(true)}
+        aria-label={`${label} · ${active.image_alt}`} aria-haspopup="dialog">
+        <img key={active.image} src={active.image} alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
+          decoding="async" loading={kind === 'inline' ? 'lazy' : 'eager'}
+          srcSet={kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
+          sizes="(max-width: 720px) 92vw, 780px" />
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6m-3-3v6" />
+          </svg>
+          {kind === 'topic' && label}
+        </span>
+      </button>
+      {multiple && (
+        <div className="entry-thumbnails" role="group" aria-label={zh ? '论文配图' : 'Paper figures'}>
+          {images.map((item, i) => (
+            <button key={item.image} type="button" aria-pressed={index === i}
+              aria-label={`${i + 1} / ${images.length} · ${item.image_alt}`}
+              onClick={() => setIndex(i)}>
+              <img src={item.image} srcSet={gallerySrcSet(item.image, item.width)} sizes="112px"
+                alt="" loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
+      <figcaption aria-live={multiple ? 'polite' : undefined} aria-atomic="true">
+        {multiple && <b>{index + 1} / {images.length}</b>}
+        {title}
+      </figcaption>
+      <PaperImageLightbox image={open ? { ...active, image: active.original || active.image, title } : null}
+        onClose={() => setOpen(false)} closeLabel={zh ? '关闭' : 'Close'} language={language} />
+    </figure>
+  );
+}

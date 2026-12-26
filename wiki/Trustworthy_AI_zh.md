@@ -1,21 +1,24 @@
 ---
 type: 研究专题
 title: 可信 AI
-description: 覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。
+description: 人们如何核查模型的判断，并在发现错误时加以纠正？
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-12T04:54:44.680Z'
-content_hash: 'sha256:fbc4d28b2646b0ac9635e40a074e357c7b9541fb46a42e920f87156c018da8b1'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-26T09:17:46.455Z'
+content_hash: 'sha256:bb29275f0459017db321e09853685cb2df7f2ce98709072f107a5eeae693e844'
+reviewed_at: '2026-12-26T09:18:39.002Z'
+review_due: '2027-06-24'
 name: 可信 AI
 language: zh
-summary: 覆盖可靠性、删除、公平性、鲁棒性、可解释性和评估的研究专题。
+summary: 人们如何核查模型的判断，并在发现错误时加以纠正？
 occupation: 研究专题
+image: /topics/trustworthy-ai.webp?v=b961b5591406
+image_alt: 放大镜下，金色菱形通过深蓝色连线与周围的青色圆点相连。
+image_caption: 审查模型的判断时，需要追溯支撑它的证据。
 translation_of: Trustworthy_AI
 ---
 **可信 AI** 关注在现实约束下可以被审计、修正、更新或评估的模型行为。
