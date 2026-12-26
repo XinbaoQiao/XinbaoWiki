@@ -3178,7 +3178,6 @@ body:has(.wiki-portal:not(.wiki-portal-name-only)) .site-character-ocean {
   transition: opacity 0.55s ease;
 }
 
-html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .wiki-topbar,
 html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .wiki-shell,
 html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .wiki-footer,
 html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .wiki-main {

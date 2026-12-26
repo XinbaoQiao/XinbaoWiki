@@ -13,6 +13,35 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
+for (const [width, language] of [[1440, 'en'], [1440, 'zh'], [768, 'en'], [390, 'en'], [320, 'zh']]) {
+  const touch = width < 720;
+  test.describe('article search ' + language + ' at ' + width + 'px', () => {
+    test.use({ hasTouch: touch, isMobile: touch, viewport: { width, height: 844 } });
+
+    test('the first result receives the pointer above the article', async ({ page }) => {
+      const suffix = language === 'zh' ? '_zh' : '';
+      if (!touch) {
+        await page.addInitScript(() => localStorage.setItem('xinbaopedia-character-ocean', JSON.stringify({ style: 'ascii' })));
+      }
+      await page.goto(base + '/wiki/index' + suffix + '/', { waitUntil: 'networkidle' });
+      if (!touch) await expect(page.locator('html')).toHaveAttribute('data-site-character-ocean', 'ascii');
+      const input = page.locator('.wiki-search-topbar input[role="combobox"]');
+      await input.fill(language === 'zh' ? '机器遗忘' : 'Machine Unlearning');
+      const result = page.locator('.wiki-search-result').first();
+      const target = base + '/wiki/Machine_Unlearning' + suffix + '/';
+      await expect(result).toHaveAttribute('href', target);
+      await expect.poll(() => result.evaluate(link => {
+        const rect = link.getBoundingClientRect();
+        return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      })).toBe(true);
+      if (touch) await result.tap();
+      else await result.click();
+      await expect(page).toHaveURL(url => url.pathname === target);
+      await expect(page.locator('.wiki-page')).toHaveAttribute('data-page-slug', 'Machine_Unlearning' + suffix);
+    });
+  });
+}
+
 test.describe('touch appearance controls', () => {
   test.use({ hasTouch: true, isMobile: true });
 
