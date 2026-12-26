@@ -988,7 +988,10 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
             newsDisclosure.toggle();
           }}>
             <span className="wiki-portal-timeline-heading">
-              <strong>{updateLabels[language].title}</strong>
+              <strong>
+                <span className="wiki-portal-long-title">{updateLabels[language].title}</span>
+                {language === 'en' && <span className="wiki-portal-short-title">Updates</span>}
+              </strong>
               <em>{recentUpdates.length} {language === 'zh' ? '条动态' : 'updates'}</em>
             </span>
             {latestUpdate && <span className="wiki-portal-news-preview">
@@ -1002,8 +1005,8 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
             </span>}
           </summary>
           <div className="wiki-portal-view-switcher wiki-portal-updates-view-switcher" role="group" aria-label={updatesViewLabels[language].group}>
-            <WikiLink className="wiki-portal-archive" href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')}>
-              {language === 'zh' ? '全部动态' : 'All updates'} <span aria-hidden="true">→</span>
+            <WikiLink className="wiki-portal-archive" aria-label={language === 'zh' ? '全部动态' : 'Updates archive'} href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')}>
+              {language === 'zh' ? '全部' : 'Archive'} <span aria-hidden="true">→</span>
             </WikiLink>
             <SlidingSelection>
               {(['compact', 'detailed'] as const).map((view) => (
@@ -1069,10 +1072,12 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
             }
             browseDisclosure.toggle();
           }}>
-            <span>{browseLabels[language]}</span>
+            <span>
+              <b className="wiki-portal-long-title">{browseLabels[language]}</b>
+              <b className="wiki-portal-short-title">{language === 'zh' ? '目录' : 'Browse'}</b>
+            </span>
           </summary>
           <div className="wiki-portal-view-switcher" role="group" aria-label={browseViewLabels[language].group}>
-            <span>{browseViewLabels[language].group}</span>
             <SlidingSelection>
               {(['list', 'cube'] as const).map((view) => (
                 <button

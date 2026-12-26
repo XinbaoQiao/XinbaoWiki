@@ -63,7 +63,17 @@ function publicationFields(children: ReactNode) {
       fields[fields.length - 1].push(index ? part.trimStart() : part);
     });
   });
-  return fields.map((field, index) => <span className="publication-field" key={index}>{Children.toArray(field)}</span>);
+  return fields.map((field, index) => {
+    // Only drop dot separators in a resources-only line. A wrapped line then
+    // starts with its link, and prose, author names and venue text stay intact.
+    const resources = field.some(isValidElement) && field.every(child =>
+      typeof child === 'string' ? /^[\s·]*$/.test(child) :
+        isValidElement<{ href?: string }>(child) && child.props.href && publicationLinkKind(child.props.href)
+    );
+    return <span className="publication-field" data-resources={resources || undefined} key={index}>
+      {Children.toArray(resources ? field.filter(isValidElement) : field)}
+    </span>;
+  });
 }
 
 function publicationYears(table: Element) {

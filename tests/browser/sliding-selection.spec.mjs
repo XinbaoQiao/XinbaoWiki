@@ -108,6 +108,11 @@ test.describe('Shared selection motion', () => {
     await page.locator('#portal-directory > summary').click();
     const browse = page.locator('#portal-directory .wiki-portal-view-switcher .wiki-sliding-selection');
     await expectAligned(browse);
+    const [heading, controls] = await Promise.all([
+      page.locator('#portal-directory > summary').boundingBox(), browse.boundingBox()
+    ]);
+    expect(heading.x + heading.width).toBeLessThanOrEqual(controls.x + 1);
+    expect(Math.abs(heading.y + heading.height / 2 - controls.y - controls.height / 2)).toBeLessThan(1);
     const browseMotion = await sampleSwitch(browse, 1);
     expectMotion(browseMotion);
     await expectAligned(browse);

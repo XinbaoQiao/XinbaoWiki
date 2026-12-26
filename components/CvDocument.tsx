@@ -87,11 +87,11 @@ export function CvDocument({ language, editLabel, sourceHref }: Props) {
               </span>
             ) : null}
           </h2>
-          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download>
+          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download aria-label={language === 'zh' ? '下载简历 PDF' : 'Download PDF'}>
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
             </svg>
-            {language === 'zh' ? '下载简历 PDF' : 'Download PDF'}
+            <span><span className={styles.downloadText}>{language === 'zh' ? '下载简历 ' : 'Download '}</span>PDF</span>
           </a>
         </div>
         <ul className={styles.contact}>

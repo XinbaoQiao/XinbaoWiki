@@ -327,25 +327,33 @@ a.wiki-link-pdf::after {
   vertical-align: -1px;
 }
 
-/* Keep OpenReview / arXiv / GitHub / Publisher label + external glyph as one wrap unit.
-   Parent overflow-wrap:break-word otherwise splits mid-label (e.g. ar / Xiv). */
-.wiki-body a.publication-resource-link {
+/* Keep each service mark and its label on the same optical line, including
+   links outside the article body. The gap disappears for icon-only CV links. */
+a.publication-resource-link {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  gap: .34em;
   max-width: 100%;
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
+  vertical-align: middle;
 }
 
-.wiki-body .publication-resource-icon {
-  flex: 0 0 auto;
-  align-self: center;
-  width: .9em;
-  height: .9em;
-  margin-right: .35em;
+.publication-resource-icon {
+  display: block;
+  flex: none;
+  width: .94em;
+  height: .94em;
   color: inherit;
+}
+
+.publication-resource-icon:not([fill="none"]) {
   fill: currentColor;
+}
+
+a.external.publication-resource-link::after {
+  content: none;
 }
 
 /* CV / Publications: never mid-break OpenReview, arXiv, GitHub, publisher (or venue) labels. */
@@ -354,9 +362,9 @@ a.wiki-link-pdf::after {
   [data-page-slug="CV_zh"],
   [data-page-slug="Publications"],
   [data-page-slug="Publications_zh"]
-) .wiki-body a.external {
+) .wiki-body a.external:not(.publication-resource-link) {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
@@ -2493,6 +2501,28 @@ body:has(.wiki-portal) .wiki-toc-return {
   gap: 0.35rem 1rem;
 }
 
+@media (max-width: 520px) {
+  .wiki-body .publication-link-legend {
+    gap: .4rem .75rem;
+  }
+
+  .wiki-body .publication-link-legend > span:first-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 420px) {
+  .wiki-body .publication-link-legend {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 1.5rem;
+  }
+}
+
 .wiki-body .publication-authorship-note + .publication-link-legend {
   margin-top: 0;
 }
@@ -2557,7 +2587,7 @@ body:has(.wiki-portal) .wiki-toc-return {
 }
 
 .wiki-page[data-section="publications"] :is(th, td) {
-  padding: 1.35rem 0;
+  padding: 1.15rem 0 .8rem;
   border: 0;
   border-bottom: 1px solid var(--wiki-border-subtle);
   background: transparent;
@@ -2613,13 +2643,23 @@ td:first-child > .publication-field:nth-child(2) {
   font-style: normal;
 }
 
-.wiki-body .publication-field .publication-resource-link {
-  display: inline-flex;
+.publication-field[data-resources] {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 40px;
+  column-gap: clamp(.7rem, 3.5vw, 1.4rem);
+}
+
+.wiki-body .publication-field .publication-resource-link {
+  min-height: 34px;
   font-size: 15px;
   font-weight: 600;
-  padding-right: .25em;
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  .wiki-body .publication-field .publication-resource-link {
+    min-height: 44px;
+  }
 }
 
 td:nth-child(2) > .publication-field:first-child a {
@@ -2669,8 +2709,8 @@ td:nth-child(2) > .publication-field:first-child a {
   .wiki-page[data-section="publications"] tbody tr {
     display: flex;
     flex-direction: column;
-    gap: .65rem;
-    padding: 1.25rem 0 .9rem;
+    gap: .5rem;
+    padding: 1rem 0 .55rem;
     border-top: 1px solid var(--wiki-border-subtle);
   }
 
@@ -2691,10 +2731,6 @@ td:nth-child(2) > .publication-field:first-child a {
     display: inline-block;
     max-width: 100%;
     margin-right: .4em;
-  }
-
-  .wiki-body .publication-field .publication-resource-link {
-    min-height: 44px;
   }
 }
 
@@ -4251,7 +4287,7 @@ details[data-animated-disclosure]::details-content {
   outline-offset: -2px;
 }
 
-.wiki-portal-news-list {
+.wiki-portal-updates-window .wiki-portal-news-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin: 0;
@@ -4261,6 +4297,7 @@ details[data-animated-disclosure]::details-content {
 }
 
 .wiki-portal-news-list li {
+  margin: 0;
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr);
   align-items: start;
@@ -4280,7 +4317,7 @@ details[data-animated-disclosure]::details-content {
   font-variant-numeric: tabular-nums;
 }
 
-.wiki-portal-news-list a {
+.wiki-portal-news-list a:where(:not(.publication-resource-link)) {
   display: block;
   font-size: 14px;
   font-weight: 700;
@@ -4761,87 +4798,153 @@ details[data-animated-disclosure]::details-content {
 .wiki-portal-view-switcher {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 12px auto 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  column-gap: clamp(10px, 2vw, 22px);
   color: var(--wiki-text-soft);
-  font-family: var(--font-sans);
-  font-size: var(--fs-xs);
-}
-
-.wiki-portal-view-switcher > span {
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font: 500 var(--fs-ui)/1.35 var(--font-sans);
 }
 
 .wiki-portal-view-switcher > div {
   display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--site-theme-chrome-border);
-  border-radius: 999px;
-  background: var(--wiki-bg-alt);
 }
 
 .wiki-portal-view-switcher button {
-  min-height: 30px;
-  padding: 4px 11px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 clamp(7px, 1.3vw, 14px);
   border: 0;
-  border-radius: 999px;
   background: transparent;
-  color: var(--wiki-text-soft);
+  color: inherit;
   cursor: pointer;
   font: inherit;
-  font-weight: 700;
 }
 
-.wiki-portal-view-switcher button:hover,
-.wiki-portal-view-switcher button.is-active {
-  background: color-mix(in srgb, var(--site-theme-accent) 10%, var(--wiki-bg));
+.wiki-portal-view-switcher button:is(:hover, .is-active) {
   color: var(--site-theme-action-ink);
 }
 
 .wiki-portal-view-switcher button:focus-visible {
   outline: 2px solid var(--site-theme-action-ink);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
-.wiki-portal-updates-view-switcher {
-  justify-content: flex-end;
-  margin: 0;
-  padding: 0 12px 6px;
-}
-
-@media (max-width: 760px), (pointer: coarse) {
-  .wiki-portal-updates-view-switcher button {
-    min-height: 44px;
-  }
+.wiki-portal-view-switcher .wiki-sliding-selection::before {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -2px var(--site-theme-action-ink);
 }
 
 .wiki-portal-archive {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: .3em;
+  min-width: 44px;
   min-height: 44px;
-  margin-right: auto;
-  font-size: var(--fs-ui);
 }
 
-.wiki-portal-updates-view-switcher > div {
-  border: none;
-  background: transparent;
+.wiki-portal-short-title {
+  display: none;
 }
 
-.wiki-portal-updates-view-switcher button {
-  border-radius: 0;
-  font-size: var(--fs-ui);
-  font-weight: 500;
+.wiki-portal-directory > summary b {
+  font: inherit;
 }
 
-.wiki-portal-updates-view-switcher .wiki-sliding-selection::before {
-  background: transparent;
-  border-radius: 0;
-  box-shadow: inset 0 -2px var(--site-theme-action-ink);
+/* The summary and view buttons remain separate, independently operable
+   controls. Browsers without ::details-content keep the stacked layout. */
+@supports selector(details::details-content) {
+  .wiki-portal-disclosures > :is(.wiki-portal-news, .wiki-portal-directory)[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .wiki-portal-disclosures > :is(.wiki-portal-news, .wiki-portal-directory)[open]::details-content {
+    display: contents;
+  }
+
+  .wiki-portal-disclosures > details[open] > :is(.wiki-portal-updates-window, .wiki-portal-directory-status-row, .wiki-portal-cube-stage) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .wiki-portal-disclosures > :is(.wiki-portal-news, .wiki-portal-directory)[open] > summary {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 8px 6px 8px 0;
+  }
+
+  .wiki-portal-news[open] .wiki-portal-timeline-heading {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wiki-portal-news[open] .wiki-portal-timeline-heading::after {
+    position: static;
+    line-height: 1;
+    transform: rotate(90deg);
+  }
+
+  .wiki-portal-news[open] > summary em {
+    margin-left: .35em;
+  }
+
+  /* Only the header follows the text column. The cube needs the full stage. */
+  .wiki-portal-disclosures > .wiki-portal-directory[open] {
+    grid-template-columns: var(--portal-updates-track-offset) minmax(0, 1fr) auto var(--portal-updates-track-offset);
+  }
+
+  .wiki-portal-directory[open] > summary {
+    grid-column: 2;
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .wiki-portal-directory[open] > summary span {
+    justify-content: flex-start;
+  }
+
+  .wiki-portal-directory[open] > .wiki-portal-view-switcher {
+    align-self: stretch;
+    grid-column: 3;
+    border-top: 1px solid var(--portal-line);
+  }
+}
+
+@media (max-width: 560px) {
+  .wiki-portal-news[open] > summary em,
+  .wiki-portal-archive span {
+    display: none;
+  }
+
+  .wiki-portal-archive::after {
+    content: "";
+    height: 1em;
+    border-right: 1px solid var(--site-theme-chrome-border);
+    margin-inline-start: 5px;
+  }
+
+  .wiki-portal-view-switcher {
+    column-gap: 3px;
+    font-size: 14px;
+  }
+
+  .wiki-portal-view-switcher button {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 379px) {
+  .wiki-portal-disclosures details[open] .wiki-portal-long-title:has(+ .wiki-portal-short-title) {
+    display: none;
+  }
+
+  .wiki-portal-disclosures details[open] .wiki-portal-short-title {
+    display: inline;
+  }
 }
 
 .wiki-portal-news-list li > div > a,
@@ -4862,13 +4965,11 @@ details[data-animated-disclosure]::details-content {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
   }
-
-  .wiki-portal-updates-view-switcher {
-    padding-inline: 0;
-  }
 }
 
 .wiki-portal-cube-stage {
+  /* Space the stage from its controls, keeping pin and cube on one origin. */
+  margin-top: 16px;
   /* The measured view switch owns auto/list <-> fixed/cube height. */
   interpolate-size: numeric-only;
 }
@@ -5483,7 +5584,6 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 28px;
-  margin-top: 16px;
   text-align: left;
 }
 
@@ -5598,6 +5698,18 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 }
 
+@media (min-width: 721px) and (max-width: 960px) {
+  .wiki-page:not(.wiki-page-cv) .wiki-title,
+  .wiki-page .entry-context {
+    padding-inline-end: 56px;
+    min-height: 44px;
+  }
+
+  .wiki-page[data-section="entry"] .wiki-title {
+    padding-inline-end: 0;
+  }
+}
+
 @media (max-width: 960px) {
   .wiki-shell {
     grid-template-columns: 1fr;
@@ -5635,6 +5747,35 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     font-size: var(--fs-ui);
     font-weight: 700;
     cursor: pointer;
+  }
+
+  .wiki-shell:has(.wiki-page) {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    row-gap: 0;
+  }
+
+  .wiki-shell:has(.wiki-page) > .wiki-main {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .wiki-shell:has(.wiki-page) > .wiki-mobile-nav-toggle {
+    /* Shared grid row. The article creates its own stacking context. */
+    position: static;
+    z-index: 2;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    min-height: 44px;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    font-size: 19px;
+  }
+
+  .wiki-shell:has(.wiki-page) .wiki-mobile-nav-label {
+    display: none;
   }
 
   .wiki-mobile-nav-toggle:focus-visible {
@@ -5909,33 +6050,6 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   .wiki-tabs-tools-menu a {
     margin: 0;
     border: 0;
-  }
-
-  .wiki-shell:has(.wiki-page) {
-    grid-template-columns: minmax(0, 1fr) 44px;
-    row-gap: 0;
-  }
-
-  .wiki-shell:has(.wiki-page) > .wiki-main {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .wiki-shell:has(.wiki-page) > .wiki-mobile-nav-toggle {
-    position: static;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    justify-self: end;
-    min-height: 44px;
-    width: 44px;
-    padding: 0;
-    justify-content: center;
-    font-size: 19px;
-  }
-
-  .wiki-shell:has(.wiki-page) .wiki-mobile-nav-label {
-    display: none;
   }
 
   .wiki-mobile-nav-header button {
@@ -6482,11 +6596,15 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     flex-basis: 84px;
   }
 
-  .wiki-portal-profile-links a {
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 6px;
-    min-width: 44px;
+  .wiki-portal-profile-links a,
+  .wiki-portal-profile-links a:visited {
+    font-size: 13px;
+    gap: 3px;
+  }
+
+  .wiki-portal-profile-links svg {
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -8577,7 +8695,6 @@ body:has(.wiki-page) .site-character-ocean {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: .4rem;
   text-underline-offset: 4px;
 }
 
@@ -8593,6 +8710,12 @@ body:has(.wiki-page) .site-character-ocean {
   display: inline;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+section[data-footnotes] .publication-resource-icon {
+  display: inline-block;
+  margin-inline-end: .34em;
+  vertical-align: -.1em;
 }
 
 .wiki-page[data-section="entry"] .wiki-article-facts > summary {
@@ -8896,7 +9019,7 @@ body:has(.wiki-page) .site-character-ocean {
   }
 
   .entry-resources {
-    column-gap: clamp(.5rem, 3vw, 1rem);
+    column-gap: clamp(.7rem, 3.5vw, 1.2rem);
   }
 
   .entry-figure-paper .entry-visual img {
