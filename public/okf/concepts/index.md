@@ -1,16 +1,18 @@
 ---
 type: Wiki index
 title: Site index
-description: Navigation index for public Xinbaopedia pages.
+description: >-
+  Research areas, topics and related concepts, with links to projects, papers
+  and academic records.
 tags:
   - en
   - index
   - navigation
   - wiki-index
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-12-26T12:02:04.257Z'
-content_hash: 'sha256:a7a29fe487e2c64f15724adc3cf5cc7c3555360fbf89d626bc3f50929a5128c0'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.244Z'
+content_hash: 'sha256:387deec72873c38369f104364c85e8335d9fb5267c42c5e11ba074b7ec5cf70a'
+reviewed_at: '2026-12-26T13:35:40.371Z'
 review_due: '2027-12-26'
 language: en
 lifecycle:
@@ -18,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.371Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -42,35 +44,29 @@ source_path: wiki/index.md
 - [Research projects](./Projects.md)
 - [Publications](./Publications.md)
 
-## AI and networks
+### [AI and networks](./AI_and_Networks.md)
 
-- [AI and Networks](./AI_and_Networks.md)
-- [Distributed Learning](./Distributed_Learning.md)
-- [Data Silos](./Data_Silos.md)
-- [Collaborative Evaluation](./Collaborative_Evaluation.md)
+- [Distributed learning](./Distributed_Learning.md)
+  - [Data silos](./Data_Silos.md)
+- [Collaborative evaluation](./Collaborative_Evaluation.md)
 - [Distributed Wasserstein barycenters](./Distributed_Wasserstein_Barycenter.md)
-- [Wasserstein Geometry](./Wasserstein_Geometry.md)
+  - [Wasserstein geometry](./Wasserstein_Geometry.md)
 
-## Data-centric machine learning
+### [Data-centric machine learning](./Data_Centric_Machine_Learning.md)
 
-- [Data-centric machine learning](./Data_Centric_Machine_Learning.md)
 - [Synthetic data and model collapse](./Synthetic_Data_and_Model_Collapse.md)
-- [What is synthetic data?](./Synthetic_Data.md)
-- [Recursive Synthetic Data Training](./Recursive_Synthetic_Data_Training.md)
-- [Model Collapse](./Model_Collapse.md)
-- [Data Selection](./Data_Selection.md)
-- [Sample Selection Bias](./Sample_Selection_Bias.md)
-- [Influence Functions](./Influence_Functions.md)
-- [Machine Unlearning](./Machine_Unlearning.md)
-- [Certified Data Removal](./Certified_Data_Removal.md)
-- [Random Forest](./Random_Forest.md)
+  - [What is synthetic data?](./Synthetic_Data.md) · [Recursive training on synthetic data](./Recursive_Synthetic_Data_Training.md) · [Model collapse](./Model_Collapse.md)
+- [Sample selection and weighting](./Data_Selection.md)
+  - [Sample selection bias](./Sample_Selection_Bias.md) · [Influence functions](./Influence_Functions.md)
+- [Machine unlearning](./Machine_Unlearning.md)
+  - [Certified data removal](./Certified_Data_Removal.md) · [Random forests](./Random_Forest.md)
 
-## Reliability, fairness and interpretability
+### [Trustworthy AI](./Trustworthy_AI.md)
 
-- [Trustworthy AI](./Trustworthy_AI.md)
 - [Language model reliability](./LLM_Reliability.md)
-- [Fairness and Robustness](./Fairness_and_Robustness.md)
-- [Interpretability](./Interpretability.md)
+- [Fairness and robustness](./Fairness_and_Robustness.md)
+
+Related concept · [Interpretability](./Interpretability.md)
 
 ## Papers
 

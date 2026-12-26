@@ -1,46 +1,50 @@
 ---
-type: Research topic
+type: Research area
 title: Trustworthy AI
 description: >-
-  How to test the effects of data removal, uneven errors across groups and
-  advice from other models.
+  Evidence behind model decisions, differences in group errors and stability
+  under changing conditions.
 tags:
   - en
   - research
-  - topic
-  - research-topic
+  - area
+  - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T12:02:04.300Z'
-content_hash: 'sha256:f4d95e4866947d32cc3a0b863312d9c4b2282df5bf14912986241254ac75b4fa'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.638Z'
+content_hash: 'sha256:2c8eb764a9d2c1e5861b1cbf3226ebc3cbfd440fab6ffe7b954aeb62cf4e55ae'
+reviewed_at: '2026-12-26T13:35:40.380Z'
 review_due: '2027-06-24'
 name: Trustworthy AI
 summary: >-
-  How to test the effects of data removal, uneven errors across groups and
-  advice from other models.
-occupation: Research topic
+  Evidence behind model decisions, differences in group errors and stability
+  under changing conditions.
+occupation: Research area
 image: /topics/trustworthy-ai.webp?v=b961b5591406
 image_alt: >-
   A magnifying glass reveals a gold diamond connected to turquoise dots by navy
   lines.
 image_caption: Auditing a model’s decision means tracing the evidence behind it.
+research_parent: Research
 short_title: Trustworthy AI
 show_summary: false
 ---
-A model may keep the same overall accuracy after an update even if it makes more mistakes for one group. Two language models may agree because both are right, or because one copied the other’s error. **Trustworthy AI** asks which observations can distinguish these outcomes.
+**Trustworthy AI** studies when a model’s decisions hold up under scrutiny. A system can perform well on average and still fail the people who depend on it most. A model can also give a correct answer for reasons that will not carry over to a new case.
 
-## Training data and model updates
+## Research questions
 
-A change in average performance can hide a shift in who benefits. Qiao’s work on [[Soft_Weighted_Machine_Unlearning|sample reweighting]] examines how a change in individual training weights affects [[Fairness_and_Robustness|fairness and robustness]]. For [[Machine_Unlearning|machine unlearning]], the reference is a model trained without the records in question. [[Certified_Data_Removal|A certificate]] makes the assumptions and tolerance of that comparison explicit.
+1. **[[LLM_Reliability|Language model reliability]]** When should new evidence change a model’s answer? What separates an inference grounded in observations from a pattern perceived by chance?
+2. **[[Fairness_and_Robustness|Fairness and robustness]]** Who is most affected by an error, and how does performance change when data, labels or operating conditions shift?
 
-## Evidence behind an answer
+## Testing an explanation
 
-1. **[[LLM_Reliability|Language model reliability]]** Would the model still infer a pattern if the observations were random? Would it keep a correct answer if a peer offered a convincing but faulty explanation?
+[[Interpretability]] can suggest which evidence a model used. One way to test that account is to vary the proposed evidence while keeping other features as similar as possible. For a claim about data deletion, the reference is a model trained without the record. [[Certified_Data_Removal|A removal certificate]] specifies the conditions and tolerance of that comparison.
 
-[[Interpretability]] asks which features or examples help explain a prediction. The explanation provides a hypothesis that can be checked by changing the inputs or the training data.
+## Representative research
 
-## Related research
+Qiao and his coauthors compared judgments made from [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|random observations]] with human judgments. In a separate study, [[EviCon]] measured how often peer advice corrected a wrong answer or displaced a correct one. Work on [[Soft_Weighted_Machine_Unlearning|sample reweighting]] examined how an intervention in training affects group disparities and robustness.
 
-- [[Research|Research overview]]
-- [[Synthetic_Data_and_Model_Collapse|Synthetic data and model collapse]]
-- [[Collaborative_Evaluation|Collaborative evaluation]]
+## See also
+
+- [[Machine_Unlearning|Machine unlearning]]
+- [[Data_Selection|Data selection]]
+- [[Projects|Research projects]]

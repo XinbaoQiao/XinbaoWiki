@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-26T12:02:04.244Z'
-content_hash: 'sha256:24bf8636c28b99baf1a5673394a54e9c80b81dabba07e96efe1666c52ce04080'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.234Z'
+content_hash: 'sha256:bf38789e1496beb8e4aa5707672e5aa1b457a87e062fdfca38f92d71e049dde3'
+reviewed_at: '2026-12-26T13:35:40.368Z'
 review_due: '2027-03-26'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
@@ -64,7 +64,7 @@ paper_highlight:
 research_parent: LLM_Reliability_zh
 translation_of: EviCon
 ---
-**EviCon** 研究同伴给出的证据如何影响语言模型改答。模型纠正自己的错误时，与同伴的一致率会上升。模型放弃正确答案、跟随同伴犯错时，一致率也会上升。研究分别衡量这两种变化。
+语言模型听取同伴意见后，可能把错题改对，也可能把对题改错。两种变化都会让它和同伴的答案更加一致。**EviCon** 分别追踪这两种变化，考察同伴给出的证据如何影响结果。
 
 ## 研究概述
 
@@ -76,12 +76,14 @@ translation_of: EviCon
 
 ## 关键启示
 
-- **达成一致不等于作出正确判断。** 模型可能因同伴纠正原有错误，也可能因此放弃原本正确的答案。
-- **有解释不等于有可靠证据。** 研究将有依据的证据与错误证据分开比较，不把两者都归为“提供解释”。
-- **评估应追踪答案如何改变。** 分别统计有益纠错和有害改答，才能看出从众对可靠性的不同影响。
+- **保留模型的初始答案。** 即使最终一致率相同，模型纠正的错误数和放弃的正确答案数也可能相差很大。
+- **核查改答的依据。** 在这些实验中，错误解释可能强化同伴的偏见，有依据的解释通常有助于模型纠正错误。
+- **从两个方向检验防护措施。** 好的判断机制既能帮助模型抵抗误导，又能让它在证据充分时接受纠正。
 
 ## 发表信息
 
 Xin Liu、Hao Zheng、麦佩华、**[[Xinbao_Qiao|乔鑫宝]]**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。论文获国际学习表征会议（ICLR 2027）录用。
 
-相关方向：[[LLM_Reliability|大语言模型可靠性]]。更多论文见[[Publications|论文列表]]。
+在[[LLM_Reliability|大语言模型可靠性]]研究中，EviCon 考察同伴介入后模型如何改变判断。[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|关于错觉模式感知的研究]]则考察证据有限时模型怎样形成自己的判断。
+
+[[Publications|全部论文]]

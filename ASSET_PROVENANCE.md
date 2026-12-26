@@ -99,21 +99,21 @@ The former Soft-Weighted poster and its preview were withdrawn at the author’s
 
 ## Generated research-topic illustrations
 
-The 2026-12-26 set consists of ten original editorial illustrations for the
+The 2026-12-26 set consists of eleven original editorial illustrations for the
 bilingual research topics. The site owner supplied a reference
 collection for art direction. The built-in image generation tool produced
 each illustration from text alone. The exact model version was unavailable.
 See the [prompts and interpretation notes](docs/research-topic-image-prompts.md).
-All ten depict concepts. The publication figures and experimental evidence
+All eleven depict concepts. The publication figures and experimental evidence
 remain separate. No downstream reuse permission is granted by this record.
 
 The earlier 2026-10-20 series used landscape diagrams. Two local revisions on
 2026-11-12 explored square particle plots for AI and Networks and Data Centric
-ML. The current set uses a square format for all ten topics. The first five
+ML. The current set uses a square format for all eleven entries. The first five
 1254 × 1254 PNGs were downsampled to 1000 × 1000 and encoded as WebP with
-Sharp, quality 87, effort 5 and smart chroma subsampling. The last five
+Sharp, quality 87, effort 5 and smart chroma subsampling. The next five
 used Sharp at quality 88 and effort 5 with the complete square composition
-retained at 1000 × 1000.
+retained at 1000 × 1000. The fairness and robustness illustration uses the complete square composition, resized to 1000 × 1000 with Sharp at WebP quality 90.
 
 | Asset under `public/topics/` | Source PNG SHA-256 | Delivered WebP SHA-256 |
 | --- | --- | --- |
@@ -125,6 +125,7 @@ retained at 1000 × 1000.
 | `transport-reference.webp` | `e0858c86abf2216bf9333a0feb5dfe1af40ae178898ff02044cc547dde02932f` | `66691e76f23720f0daeca1037bfad65d3f04536e716544be2f82c82cc8819e21` |
 | `data-selection.webp` | `bc4618888418a0eecee4991689c9ec3d0f3d42e15d988bc76da37772325c95c9` | `303cb53fb8774c5e013743a2272b2584c0cf5d596a4edefbcd5bedf0b087cf90` |
 | `llm-reliability.webp` | `41fb48f5d65e9461b8840b923698085760794b8837b44fa16ec8cc2449ff5e75` | `f33461eb7a0a7e28c95a607443eda78b50560ad7176905f737d23c82de738977` |
+| `fairness-robustness.webp` | `b405b85cd2512df219586d9be063cb0e74531967b9407529a8b8fc53f2a62304` | `7b42d91fd5aa085297d034bc16fc195717c184e15a12e2cdc98f494362d93aaf` |
 | `distributed-learning.webp` | `261a5a12cd752d2b0213d19077bab2032887c12fd9ae59d8396e31ebcc521367` | `7c257b8025a1c057cc04fde01dbb419106afd2eacbde956030a33ea87f38bcb0` |
 | `collaborative-evaluation.webp` | `3c03b82b48f8dbba0986048467ee575c1477c33912a1fbc6b42b5900dd5c973f` | `63fa3f52f42a101a247da982340f8b817c8f8fabb9d2d5a67df37a983150bf85` |
 

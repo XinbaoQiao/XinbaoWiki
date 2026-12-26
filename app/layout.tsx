@@ -4,6 +4,8 @@ import { ArticleTabs } from '@/components/ArticleTabs';
 import { LanguageToggle, SitePalette } from '@/components/LanguageToggle';
 import { SiteCharacterOceanHost } from '@/components/SiteCharacterOceanHost';
 import { Sidebar } from '@/components/Sidebar';
+import { SiteIndexLink, FooterNote } from '@/components/SiteIndexLink';
+import footer from '@/components/SiteIndexLink.module.css';
 import { WikiSearch } from '@/components/WikiSearch';
 import { SiteActivityRecorder } from '@/components/SiteActivityRecorder';
 import { WikiLink } from '@/components/WikiLink';
@@ -101,8 +103,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <main className="wiki-main" id="main-content">{children}</main>
           </div>
           <footer className="wiki-footer">
-            <p>This page is maintained as a personal academic wiki. Xinbaopedia is a stylistic tribute to Wikipedia and is not affiliated with the Wikimedia Foundation.</p>
-            <p>
+            <FooterNote />
+            <p className={footer.links}>
+              <SiteIndexLink />
+              {' · '}
               <a className="external" href="mailto:xinbaoqiao@link.cuhk.edu.hk">Email</a>
               {' · '}
               <a className="external" href="https://github.com/XinbaoQiao" target="_blank" rel="noreferrer">GitHub</a>

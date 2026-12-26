@@ -10,9 +10,9 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:06:57.945Z'
-content_hash: 'sha256:b66d0b569d2985e555c2db64a4b8cfb98e626f68faf807106bb527adf817ae9c'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:34:25.278Z'
+content_hash: 'sha256:c8f184e4529422136c96c1cc227a1d3acf3069ff73a3003f0b9c705e81ba95b9'
+reviewed_at: '2026-12-26T13:35:40.381Z'
 review_due: '2027-03-26'
 name: Xinbao Qiao
 summary: >-
@@ -68,6 +68,8 @@ show_summary: false
 [[AI_and_Networks|AI and networks]]. **AI for Networks** uses learning and optimization to allocate resources as network conditions change. **Networks for AI** asks how devices can train models and run inference together with limited bandwidth, computing power and access to data.
 
 Qiao’s work on [[Data_Centric_Machine_Learning|data-centric machine learning]] follows individual examples through the data lifecycle, from data generation and selection to data deletion. His work examines which rare cases disappear when generated data are repeatedly filtered and how [[Machine_Unlearning|machine unlearning]] can remove a record’s influence after training.
+
+In [[Trustworthy_AI|trustworthy AI]], Qiao studies what makes a prediction reliable. He examines when language models follow misleading advice and how changes to training data affect errors across groups.
 
 ## Education
 

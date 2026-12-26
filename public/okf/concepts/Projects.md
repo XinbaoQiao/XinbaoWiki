@@ -2,17 +2,17 @@
 type: Project overview
 title: Research projects
 description: >-
-  From computing a shared distribution across a network to testing how language
-  models respond to peer advice.
+  Research on distributed estimation, verification of generated data, model
+  updates and evidence in language models.
 tags:
   - en
   - project
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:02:04.277Z'
-content_hash: 'sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:47:48.084Z'
+content_hash: 'sha256:3798c4873e0b0991c186977da4e87a85e8a8a113fada6cbe6a9210670f35a551'
+reviewed_at: '2026-12-26T13:47:49.947Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:47:49.947Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -31,28 +31,33 @@ source_ids:
   - src-9c87e838427e2bfd
 source_path: wiki/Projects.md
 ---
-Xinbao Qiao’s projects examine how a change in the available evidence alters a model’s predictions. The evidence can be a message from a neighbor, a training record, or an explanation from another model.
+Xinbao Qiao and his collaborators study what changes when a device receives new information, a training record is withdrawn or a model hears a second opinion.
 
-## Distributed Wasserstein barycenters
+## Estimating a Wasserstein barycenter across a network
 
-Each site has its own observations. Where should it place a small set of points that also represents the other sites? In [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), neighboring nodes exchange updated point locations. The experiments measure the quality of the network average separately from agreement among the nodes.
+How can sites agree on a [reference distribution](./Distributed_Wasserstein_Barycenter.md) without pooling their observations? Each site maintains representative points and exchanges their locations with its neighbors. The project tracks two outcomes separately, the quality of the network average and the disagreement between individual estimates.
 
-[How the reference is computed](./Distributed_Wasserstein_Barycenter.md) · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
+- [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-## Synthetic data verification
+## Verifying synthetic data over successive generations
 
-A filter can discard unfamiliar examples even when they are valid. [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) follows the effect over successive generations. The study compares verification based on a single site’s data with [evaluation across sites](./Collaborative_Evaluation.md).
+When [generated examples](./Synthetic_Data_and_Model_Collapse.md) return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [verification across sites](./Collaborative_Evaluation.md) and traces which rare cases survive.
 
-## Machine unlearning
+- [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md)
 
-Different training procedures leave different traces of an example. Three projects examine what can be changed after training.
+## Updating a trained model after a deletion request
 
-- [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) uses information from the training trajectory to process deletion requests as they arrive.
-- [DynFrs](./DynFrs.md) updates a random forest and postpones some recomputation until a prediction needs it.
-- [Beyond Binary Erasure](./Soft_Weighted_Machine_Unlearning.md) changes sample weights continuously to study trade-offs between utility, fairness and robustness.
+A model may receive many [deletion requests](./Machine_Unlearning.md) over its lifetime. The first two studies ask which parts of the training process a model needs to revisit and how to compare the update with retraining. The third examines partial changes in influence and their consequences for [fairness and robustness](./Fairness_and_Robustness.md).
 
-## Evidence in language model decisions
+- [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md)
+- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md)
+- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md)
 
-In [Illusory Pattern Perception](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), the question is whether a model infers a relationship from chance observations. In [EviCon](./EviCon.md), another model offers advice. The authors track when that advice corrects an error and when it overturns a correct answer. Both studies concern [the quality of evidence behind an answer](./LLM_Reliability.md).
+## Testing language models with noise and peer advice
+
+Two studies of [language model reliability](./LLM_Reliability.md) isolate different sources of error. One tests whether a model sees structure in random observations. The other varies the quality of a peer’s advice and counts corrections and losses of correct answers separately.
+
+- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md)
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md)
 
 [Research areas](./Research.md) · [Papers and resources](./Publications.md)

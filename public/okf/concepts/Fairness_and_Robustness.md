@@ -1,24 +1,26 @@
 ---
-type: Research concept
+type: Research topic
 title: Fairness and Robustness
-description: Fairness and robustness as goals of data-driven model correction.
+description: >-
+  How to identify unequal error rates across groups and test whether a model
+  remains useful when conditions change.
 tags:
   - en
   - research
-  - concept
-  - research-concept
+  - topic
+  - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T12:02:04.249Z'
-content_hash: 'sha256:1ce529a4dc2ad9b77083be309c4feb9e359bbce9444f4e73fbe507b987a5160d'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.605Z'
+content_hash: 'sha256:a645666e176c2d5a0934fc9dc43bf676596d30142ad77e3295a406eff536d808'
+reviewed_at: '2026-12-26T13:35:40.369Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
-  confidence: 0.8
-  review: periodic or when linked evidence changes
-  retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  confidence: 0.9
+  review: periodic
+  retention: semantic memory
+  reviewedAt: '2026-12-26T13:35:40.369Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -28,15 +30,19 @@ retrieval:
 source_ids: []
 source_path: wiki/Fairness_and_Robustness.md
 ---
-**Fairness and Robustness** are reliability objectives that can sometimes be improved by changing the training data or their weights. Fairness concerns systematic performance or treatment differences across groups, while robustness concerns stability under perturbations, corruptions, adversarial inputs, or distribution shift.
+A model can achieve high accuracy while making most of its mistakes in one group. It can also perform well on clean inputs and fail when conditions change. **Fairness** concerns the distribution and consequences of decisions across groups. **Robustness** concerns how sensitive those decisions are to specified changes.
 
-## Group errors and unreliable labels
+## Who bears the cost of an error?
 
-Qiao's unlearning work also studies how deletion affects fairness and robustness. In [Beyond Binary Erasure](./Soft_Weighted_Machine_Unlearning.md), the operation is generalized from binary erasure to continuous weighting, allowing a data subset to be partially removed, corrected, or emphasized. This makes fairness and robustness part of the data-operation layer rather than a separate post-processing step.
+A missed case and a false alarm can have different consequences. Comparing each kind of error across groups makes disparities visible. The choice of groups, the reliability of their labels and the number of observations in each group all affect how well those differences can be estimated.
 
-## Adjusting the weight of a record
+## Which changes can the model withstand?
 
-Qiao's AAAI 2026 paper frames soft-weighted unlearning as a way to solve non-binary correction problems. The method adjusts how much influence each sample retains to improve fairness or robustness while limiting utility loss. It uses data weights as an intervention in [data-centric machine learning](./Data_Centric_Machine_Learning.md) and supports the [Trustworthy AI](./Trustworthy_AI.md) goal of reliable model behavior under social or adversarial constraints.
+A test might vary the quality of the input, introduce errors in training labels or change the mix of cases seen at deployment. Comparing each group’s performance before and after the change helps reveal whether a decline is widespread or concentrated in one group.
+
+## Representative research
+
+In [Beyond Binary Erasure](./Soft_Weighted_Machine_Unlearning.md), Qiao and coauthors studied how [changing training weights](./Data_Selection.md) affects group disparities, robustness and overall utility. This [data-centric approach](./Data_Centric_Machine_Learning.md) extends [machine unlearning](./Machine_Unlearning.md) to settings where an example’s influence should change by degrees.
 
 ## See also
 

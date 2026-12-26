@@ -2,47 +2,81 @@
 type: Project overview
 title: Research projects
 description: >-
-  From computing a shared distribution across a network to testing how language
-  models respond to peer advice.
+  Research on distributed estimation, verification of generated data, model
+  updates and evidence in language models.
 tags:
   - en
   - project
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:02:04.277Z'
-content_hash: 'sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:47:48.084Z'
+content_hash: 'sha256:3798c4873e0b0991c186977da4e87a85e8a8a113fada6cbe6a9210670f35a551'
+reviewed_at: '2026-12-26T13:47:49.947Z'
 review_due: '2027-03-26'
 name: Research projects
 summary: >-
-  From computing a shared distribution across a network to testing how language
-  models respond to peer advice.
+  Research on distributed estimation, verification of generated data, model
+  updates and evidence in language models.
 occupation: Project overview
+research_projects:
+  - id: shared-distribution
+    topic: Distributed_Wasserstein_Barycenter
+    papers:
+      - Decentralized_Free_Support_Wasserstein_Barycenter
+    label: Estimating a common distribution
+    heading: Estimating a Wasserstein barycenter across a network
+  - id: synthetic-verification
+    topic: Synthetic_Data_and_Model_Collapse
+    papers:
+      - When_Sample_Selection_Bias_Precipitates_Model_Collapse
+    label: Verifying generated examples
+    heading: Verifying synthetic data over successive generations
+  - id: training-records
+    topic: Machine_Unlearning
+    papers:
+      - Hessian_Free_Online_Certified_Unlearning
+      - DynFrs
+      - Soft_Weighted_Machine_Unlearning
+    label: Updating models after training
+    heading: Updating a trained model after a deletion request
+  - id: model-evidence
+    topic: LLM_Reliability
+    papers:
+      - >-
+        Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models
+      - EviCon
+    label: Evidence and answer revisions
+    heading: Testing language models with noise and peer advice
 show_summary: false
 ---
-Xinbao Qiao’s projects examine how a change in the available evidence alters a model’s predictions. The evidence can be a message from a neighbor, a training record, or an explanation from another model.
+Xinbao Qiao and his collaborators study what changes when a device receives new information, a training record is withdrawn or a model hears a second opinion.
 
-## Distributed Wasserstein barycenters
+## Estimating a Wasserstein barycenter across a network
 
-Each site has its own observations. Where should it place a small set of points that also represents the other sites? In [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], neighboring nodes exchange updated point locations. The experiments measure the quality of the network average separately from agreement among the nodes.
+How can sites agree on a [[Distributed_Wasserstein_Barycenter|reference distribution]] without pooling their observations? Each site maintains representative points and exchanges their locations with its neighbors. The project tracks two outcomes separately, the quality of the network average and the disagreement between individual estimates.
 
-[[Distributed_Wasserstein_Barycenter|How the reference is computed]] · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
+- [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-## Synthetic data verification
+## Verifying synthetic data over successive generations
 
-A filter can discard unfamiliar examples even when they are valid. [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] follows the effect over successive generations. The study compares verification based on a single site’s data with [[Collaborative_Evaluation|evaluation across sites]].
+When [[Synthetic_Data_and_Model_Collapse|generated examples]] return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [[Collaborative_Evaluation|verification across sites]] and traces which rare cases survive.
 
-## Machine unlearning
+- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]
 
-Different training procedures leave different traces of an example. Three projects examine what can be changed after training.
+## Updating a trained model after a deletion request
 
-- [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] uses information from the training trajectory to process deletion requests as they arrive.
-- [[DynFrs|DynFrs]] updates a random forest and postpones some recomputation until a prediction needs it.
-- [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure]] changes sample weights continuously to study trade-offs between utility, fairness and robustness.
+A model may receive many [[Machine_Unlearning|deletion requests]] over its lifetime. The first two studies ask which parts of the training process a model needs to revisit and how to compare the update with retraining. The third examines partial changes in influence and their consequences for [[Fairness_and_Robustness|fairness and robustness]].
 
-## Evidence in language model decisions
+- [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]
+- [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]
+- [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]
 
-In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception]], the question is whether a model infers a relationship from chance observations. In [[EviCon|EviCon]], another model offers advice. The authors track when that advice corrects an error and when it overturns a correct answer. Both studies concern [[LLM_Reliability|the quality of evidence behind an answer]].
+## Testing language models with noise and peer advice
+
+Two studies of [[LLM_Reliability|language model reliability]] isolate different sources of error. One tests whether a model sees structure in random observations. The other varies the quality of a peer’s advice and counts corrections and losses of correct answers separately.
+
+- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]
+- [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]
 
 [[Research|Research areas]] · [[Publications|Papers and resources]]

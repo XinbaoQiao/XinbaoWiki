@@ -1,20 +1,24 @@
 ---
 type: Research topic
 title: Synthetic data and model collapse
-description: Why repeated filtering can make rare but valid examples disappear.
+description: >-
+  How the source, selection and repeated use of generated examples change what
+  later models can reproduce.
 tags:
   - en
   - research
+  - synthetic-data
   - topic
   - research-topic
-  - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.294Z'
-content_hash: 'sha256:40cafb45f6034705cc3ecaadf6cd089a012c68e029652fad637bda22305700cb'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.635Z'
+content_hash: 'sha256:4c60d467fe2c8b9740b03f4f1eb02b67890c09f14ba4f040cc393c999bed6494'
+reviewed_at: '2026-12-26T13:35:40.380Z'
 review_due: '2027-06-24'
 name: Synthetic data and model collapse
-summary: Why repeated filtering can make rare but valid examples disappear.
+summary: >-
+  How the source, selection and repeated use of generated examples change what
+  later models can reproduce.
 aliases:
   - Synthetic Data and Model Collapse
 occupation: Research topic
@@ -31,17 +35,19 @@ research_parent: Data_Centric_Machine_Learning
 short_title: Synthetic data
 show_summary: false
 ---
-A generator can produce a valid example that looks unfamiliar to the person or model checking it. Rejecting it once may have little effect. If the accepted examples train the next generator, repeated rejection can make a whole category harder to generate.
+[[Synthetic_Data|Synthetic data]] can supplement observations that are expensive or difficult to collect. When a model learns from earlier models’ outputs, its training set also reflects what those models missed. **Model collapse** describes a loss of fidelity to the original distribution that can develop over successive generations.
 
-## How a filter changes the next generation
+## What enters the next training set?
 
-The effect depends on which [[Synthetic_Data|generated examples]] enter the training set and how much original data remains. In studies of [[Recursive_Synthetic_Data_Training|recursive training]], retaining original observations can reduce degradation.[^collapse] The risk of [[Model_Collapse|model collapse]] varies with the training procedure.
+In [[Recursive_Synthetic_Data_Training|recursive training]], generated examples may replace earlier observations or join a growing dataset. The proportion of original data, the diversity of the generator and the way examples are selected all matter. Retaining some original observations has reduced degradation in studies of [[Model_Collapse|model collapse]].[^collapse]
 
-## When verification data are scarce
+## Which changes are easy to miss?
 
-In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|their ICML 2026 study]], Qiao and coauthors examined [[Sample_Selection_Bias|selection bias]] when a verifier has limited access to real observations. If a rare group is missing from its reference data, the verifier may systematically remove that group from future training rounds.
+Individual outputs may look convincing even as rare cases disappear from a batch. Comparing successive generations against a fixed set of real observations helps distinguish changes in quality from changes in coverage. A reference set too small to include a rare group will also struggle to reveal its loss.
 
-[[Collaborative_Evaluation|Collaborative evaluation]] gives the verifier a second source of evidence. It can help when another site has observations that fill the gap. If all sites miss the same group, pooling their knowledge alone cannot supply it.
+## Representative research
+
+Qiao and coauthors examined [[Sample_Selection_Bias|selection bias]] in [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|synthetic data verification]]. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [[Collaborative_Evaluation|evidence from other sites]] can fill gaps in the verifier’s observations.
 
 ## Publications
 

@@ -1,20 +1,20 @@
 ---
 type: Wiki 索引
 title: 全站索引
-description: Xinbaopedia 公开页面导航索引。
+description: 按研究方向浏览专题与相关概念，查找项目、论文和学术经历。
 tags:
   - zh
   - index
   - navigation
   - wiki-索引
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-12-26T12:02:04.256Z'
-content_hash: 'sha256:7c24ae2b0c139a8b68ab48fea791fd4c4af43ef5a81e85ba6ac83ba65584e180'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.244Z'
+content_hash: 'sha256:eb40714a0fcdbd46c2586e6c22f331c024120e2b9695a3400e218801ebbe8c17'
+reviewed_at: '2026-12-26T13:35:40.370Z'
 review_due: '2027-12-26'
 name: 全站索引
 language: zh
-summary: Xinbaopedia 公开页面导航索引。
+summary: 按研究方向浏览专题与相关概念，查找项目、论文和学术经历。
 occupation: Wiki 索引
 show_summary: false
 translation_of: index
@@ -33,35 +33,29 @@ translation_of: index
 - [[Projects|研究项目]]
 - [[Publications|论文]]
 
-## AI 与网络
+### [[AI_and_Networks|AI 与网络]]
 
-- [[AI_and_Networks|AI 与网络]]
 - [[Distributed_Learning|分布式学习]]
-- [[Data_Silos|数据孤岛]]
+  - [[Data_Silos|数据孤岛]]
 - [[Collaborative_Evaluation|协作评估]]
 - [[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]
-- [[Wasserstein_Geometry|Wasserstein 几何]]
+  - [[Wasserstein_Geometry|Wasserstein 几何]]
 
-## 以数据为中心的机器学习
+### [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 
-- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 - [[Synthetic_Data_and_Model_Collapse|合成数据与模型坍缩]]
-- [[Synthetic_Data|合成数据的定义与用途]]
-- [[Recursive_Synthetic_Data_Training|递归合成数据训练]]
-- [[Model_Collapse|模型坍缩]]
-- [[Data_Selection|数据选择]]
-- [[Sample_Selection_Bias|样本选择偏差]]
-- [[Influence_Functions|影响函数]]
+  - [[Synthetic_Data|合成数据的定义与用途]] · [[Recursive_Synthetic_Data_Training|递归合成数据训练]] · [[Model_Collapse|模型坍缩]]
+- [[Data_Selection|样本选择与加权]]
+  - [[Sample_Selection_Bias|样本选择偏差]] · [[Influence_Functions|影响函数]]
 - [[Machine_Unlearning|机器遗忘]]
-- [[Certified_Data_Removal|认证数据删除]]
-- [[Random_Forest|随机森林]]
+  - [[Certified_Data_Removal|认证数据删除]] · [[Random_Forest|随机森林]]
 
-## 可靠性、公平性与可解释性
+### [[Trustworthy_AI|可信 AI]]
 
-- [[Trustworthy_AI|可信 AI]]
 - [[LLM_Reliability|大语言模型可靠性]]
 - [[Fairness_and_Robustness|公平性与鲁棒性]]
-- [[Interpretability|可解释性]]
+
+相关概念 · [[Interpretability|可解释性]]
 
 ## 论文条目
 

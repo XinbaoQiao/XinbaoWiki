@@ -8,9 +8,9 @@ tags:
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-12-26T12:02:04.279Z'
-content_hash: 'sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.258Z'
+content_hash: 'sha256:e67efd1f21cb929c13a74809914ea80ecc2ee28028ee41b6805528bf4745fea1'
+reviewed_at: '2026-12-26T13:35:40.373Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.373Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -67,7 +67,6 @@ source_path: wiki/Publications.md
 
 ## By research question
 
-- **Distributed computation**　[How can sites estimate a shared distribution?](./Distributed_Wasserstein_Barycenter.md)
-- **Synthetic data**　[Which examples disappear after repeated filtering?](./Synthetic_Data_and_Model_Collapse.md)
-- **Machine unlearning**　[How should a model change after a deletion?](./Machine_Unlearning.md)
-- **Language models**　[What evidence makes a model change its answer?](./LLM_Reliability.md)
+- **[AI and networks](./AI_and_Networks.md)**　[How can sites estimate a common distribution?](./Distributed_Wasserstein_Barycenter.md) · [Whose observations should count?](./Collaborative_Evaluation.md)
+- **[Data-centric ML](./Data_Centric_Machine_Learning.md)**　[Which examples disappear?](./Synthetic_Data_and_Model_Collapse.md) · [What remains after deletion?](./Machine_Unlearning.md)
+- **[Trustworthy AI](./Trustworthy_AI.md)**　[When should an answer change?](./LLM_Reliability.md) · [Who bears the cost of errors?](./Fairness_and_Robustness.md)

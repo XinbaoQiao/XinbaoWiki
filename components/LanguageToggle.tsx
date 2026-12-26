@@ -1,5 +1,6 @@
 'use client';
 
+import { useGuideLocation } from '@/lib/guide-location';
 import { useChineseArchive } from '@/components/useChineseArchive';
 
 
@@ -79,16 +80,6 @@ import { isSitePaletteMode, sitePaletteForLocalTime, sitePaletteStorageKey, type
 
 
 
-function withBasePath(pathname: string) {
-
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
-
-  return basePath ? `${basePath}${pathname}` : pathname;
-
-}
-
-
-
 function activeSlug(pathname: string) {
 
   const decoded = decodeURIComponent(pathname);
@@ -134,6 +125,7 @@ function englishSlug(slug: string) {
 
 
 export function LanguageToggle() {
+  const guide = useGuideLocation();
 
   const pathname = usePathname() || '';
 
@@ -160,7 +152,8 @@ export function LanguageToggle() {
 
   const targetSlug = isChinesePage ? englishSlug(slug) : chineseSlug(slug);
 
-  const href = `/wiki/${encodeURIComponent(targetSlug)}/`;
+  const selection = guide && englishSlug(slug) === 'Research' ? `?guide=${encodeURIComponent(guide)}` : '';
+  const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}`;
 
   const accessibleLabel = isChinesePage ? 'Switch to English' : '切换至中文';
 
@@ -174,7 +167,7 @@ export function LanguageToggle() {
 
       className="lang-toggle"
 
-      href={withBasePath(href)}
+      href={href}
 
       title={accessibleLabel}
 

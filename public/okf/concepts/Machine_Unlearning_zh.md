@@ -1,17 +1,17 @@
 ---
 type: 研究专题
 title: 机器遗忘
-description: 一条记录撤回后，训练好的模型需要重新计算哪些部分？
+description: 怎样消除训练记录的影响、验证遗忘效果，并核算推迟到预测时才发生的计算开销。
 tags:
   - zh
   - research
+  - machine-unlearning
   - topic
   - 研究专题
-  - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.268Z'
-content_hash: 'sha256:af176328f21f825d4af7acaa748a2a301e5ff6fd38e5792b1296b9a156d86f79'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.617Z'
+content_hash: 'sha256:ed219e30507dab7937ddce26f3f085b4c4f0cc1d2e4e5205e312bc5079d5700b'
+reviewed_at: '2026-12-26T13:35:40.372Z'
 review_due: '2027-06-24'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.372Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -29,17 +29,21 @@ retrieval:
 source_ids: []
 source_path: wiki/Machine_Unlearning_zh.md
 ---
-**机器遗忘**研究怎样从已训练的模型中消除指定样本的影响。衡量遗忘效果时，可以用剩余数据从头训练的模型作参照。如果训练过程带有随机性，比较的对象还可能是两种训练方式产生的模型分布。[^unlearning]
+**机器遗忘**研究如何从已经训练好的模型中消除指定样本的影响。从存储中删除一条记录，模型仍会保留训练时学到的信息。难点是找出训练过程中哪些计算需要重做。[^unlearning]
 
-## 删除一条记录要改动多少地方？
+## 怎样判断遗忘是否充分？
 
-在可微模型中，一条记录可能影响许多参数。在[随机森林](./Random_Forest_zh.md)里，它可能改变一个分裂点，进而影响下方所有分支的预测。能复用哪些计算，取决于模型当初是怎样训练的。
+一个自然的参照是用剩余数据从头训练的模型。如果训练带有随机性，即使从头训练两次，结果也可能不同。因此，遗忘保证有时比较的是两种训练方式产生的模型分布。[认证数据删除](./Certified_Data_Removal_zh.md)会明确这种比较所需的假设和允许的偏差。
 
-## 三种更新方式
+## 计算开销发生在什么时候？
 
-- [无 Hessian 在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)在给定假设下为近似更新提供误差界，避免每次收到请求都显式求逆 Hessian 矩阵。
-- [DynFrs](./DynFrs_zh.md) 调整随机森林的训练和更新过程。推迟部分计算能缩短删除时的等待时间，也需要核算后续预测要承担的开销。
-- [软加权遗忘](./Soft_Weighted_Machine_Unlearning_zh.md)允许样本保留一部分影响，用来研究不同权重怎样改变[公平性与鲁棒性](./Fairness_and_Robustness_zh.md)。部分降低权重不能满足完整删除的要求。
+在可微模型中，一条记录可能影响许多参数。在[随机森林](./Random_Forest_zh.md)中，它可能改变一个分裂点，进而影响整棵子树。保存训练时的中间结果可以减少日后的重算，推迟更新也可能把删除请求的开销转移到下一次预测。连续收到请求时，这两部分成本都要考虑。
+
+## 代表性研究
+
+- [在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)在给定假设下为近似更新提供误差界，避免每次收到请求都显式求逆 Hessian 矩阵。
+- [DynFrs](./DynFrs_zh.md) 调整随机森林的训练流程，把部分更新推迟到预测需要相应结果时再执行。
+- [软加权遗忘](./Soft_Weighted_Machine_Unlearning_zh.md)研究部分改变样本影响对[公平性与鲁棒性](./Fairness_and_Robustness_zh.md)的作用。仅削弱部分影响无法满足完整删除的要求。
 
 ## 论文
 

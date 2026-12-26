@@ -1,17 +1,17 @@
 ---
-type: 研究概念
+type: 研究专题
 title: 分布式 Wasserstein 重心
-description: 根据各方本地数据计算共享的 Wasserstein 参考分布。
+description: 各方保留本地观测时，如何估计共同分布，并衡量为达成一致所需的通信代价。
 tags:
   - zh
   - research
-  - concept
-  - 研究概念
   - wasserstein
+  - topic
+  - 研究专题
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:03:16.653Z'
-content_hash: 'sha256:05c10111f71b039c150c60ce3ba0a4eac66baab080f2f346c960d37550820da5'
-reviewed_at: '2026-12-26T12:03:23.582Z'
+modified: '2026-12-26T13:35:38.596Z'
+content_hash: 'sha256:0681580dd79968c3bc1ee4417b87779a36d9008e1506ccb3f3fff5d865a731bf'
+reviewed_at: '2026-12-26T13:35:40.367Z'
 review_due: '2027-06-24'
 language: zh
 aliases:
@@ -20,10 +20,10 @@ aliases:
   - 分布式最优传输 barycenter
 lifecycle:
   status: active
-  confidence: 0.8
-  review: periodic or when linked evidence changes
-  retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T12:03:23.582Z'
+  confidence: 0.9
+  review: periodic
+  retention: semantic memory
+  reviewedAt: '2026-12-26T13:35:40.367Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -35,26 +35,32 @@ source_ids:
   - src-3157a848b3737221
 source_path: wiki/Distributed_Wasserstein_Barycenter_zh.md
 ---
-**分布式 Wasserstein 重心**是多个节点在无法直接汇集数据时共同计算的参考分布。它概括各地数据的位置和形状，计算时还要考虑节点之间能交换多少信息。[^barycenter]
+**分布式 Wasserstein 重心**是多个参与方共同估计的参考分布。各方分别掌握自己的观测，希望找到一个在[最优传输](./Wasserstein_Geometry_zh.md)意义下与各地分布都较接近的分布。[^barycenter]
 
-## 定义
+## 共同参照保留了哪些信息？
 
-给定局部概率测度 $\mu_1,\ldots,\mu_K$，权重 $\lambda_k \geq 0$ 且 $\sum_k \lambda_k = 1$，一个 $p$-Wasserstein barycenter 可写作
+把各地样本汇在一起，得到的是这些样本的混合分布。计算重心时，还要考虑概率质量需要移动多远。例如，两地各自在直线上观测到一个点，双方权重相等。采用平方距离时，重心集中在两点的中点。直接合并样本则会保留两端的点。
+
+## 需要交换多少信息？
+
+原始观测留在本地时，各方可以交换分布的摘要。难点是如何在有限的通信量内保留重要的几何特征。每个节点各自保存一份估计时，还要分开衡量两个问题。各自的估计在多大程度上代表了所有参与方？不同节点的估计彼此相差多少？
+
+## 数学定义
+
+给定局部分布 $\mu_1,\ldots,\mu_K$ 和总和为一的非负权重 $\lambda_k$，使加权传输代价最小的分布称为 $p$-Wasserstein 重心。
 
 $$
 \nu^\star \in \arg\min_{\nu \in \mathcal{P}(\mathcal{X})}
 \sum_{k=1}^{K} \lambda_k W_p^p(\nu, \mu_k).
 $$
 
-在中心化数学表述中，所有 $\mu_k$ 都可以被求解器直接访问。在分布式设置中，每个 $\mu_k$ 可能对应一个本地数据集、客户端、机构或设备。因此，研究问题还包括哪些信息需要跨网络传输、哪些信息可以被压缩，以及所得 barycenter 是否能作为有效的全局分布代理。
+每个权重决定相应节点的分布在目标函数中占多大比重。
 
-## 为什么要计算共同的参照？
+## 代表性研究
 
-在[合成数据筛选](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中，一张图片在本地数据中很少见，在其他地方却可能很常见。用多个地点的分布建立参照，有助于[协作评估](./Collaborative_Evaluation_zh.md)。重心概括了各方的分布形状，通常与直接混合所有样本得到的分布不同。
+乔鑫宝等人在[去中心化重心计算](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
 
-## 有限通信下的节点分歧
-
-[Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)（ICLR 2027）固定每个支撑点的质量，允许其位置随数据分布移动。这样，有限的支撑点就能适应数据的几何结构。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间差异的上界，尚不能据此保证达到驻点。
+在另一项[合成数据验证](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)研究中，研究者用共同参照开展[协作评估](./Collaborative_Evaluation_zh.md)，帮助判断在一地较少见的样本。
 
 ## 参见
 

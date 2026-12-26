@@ -1,17 +1,17 @@
 ---
-type: 研究概念
+type: 研究专题
 title: 大语言模型可靠性
-description: 语言模型何时会从噪声中推断出关联，又为何会在误导性证据面前放弃正确答案。
+description: 如何评估语言模型回答的证据、改判的依据和评测分数的适用范围。
 tags:
   - zh
   - research
-  - concept
-  - 研究概念
   - llm
+  - topic
+  - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:06:57.921Z'
-content_hash: 'sha256:5042233000e07d7769440bfce30b3393bb6cafbd7e79362113c862f67d9fa74b'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:35:38.615Z'
+content_hash: 'sha256:8ed52e9527821b63719c4bfe35520bbac467ad59d665593e1a5226cd1c9a2966'
+reviewed_at: '2026-12-26T13:35:40.371Z'
 review_due: '2027-06-24'
 language: zh
 aliases:
@@ -19,10 +19,10 @@ aliases:
   - 大语言模型可靠性评估
 lifecycle:
   status: active
-  confidence: 0.8
-  review: periodic or when linked evidence changes
-  retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T12:07:08.287Z'
+  confidence: 0.9
+  review: periodic
+  retention: semantic memory
+  reviewedAt: '2026-12-26T13:35:40.371Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -35,21 +35,22 @@ source_ids:
   - src-8e21f24eb6b80d2c
 source_path: wiki/LLM_Reliability_zh.md
 ---
-证据不足时，大语言模型能否保留判断？有了更好的证据，它又能否及时改正答案？乔鑫宝等人的研究考察了两种错误，一种来自模型自己在噪声中发现的虚假关联，另一种来自对其他模型解释的过度信任。
+**大语言模型可靠性**关注模型的回答在什么条件下值得信任。正确答案可能来自猜测，听起来有说服力的解释也可能缺少依据。遇到陌生问题或相互冲突的建议时，尤其需要分清答案背后的证据。
 
-在[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)实习期间，乔鑫宝也研究了[合成数据评估](./Synthetic_Data_and_Model_Collapse_zh.md)。这两类研究都需要判断，现有证据是否足以支持一个答案或接受一条样本。
+## 模型在什么情况下应该改判？
 
-## 从噪声中看出规律
+同一组观测可能支持几种不同的解释，这时模型可以表达不确定性或暂缓作答。新证据出现后，评估者可以对照模型前后的答案。听取建议可能让模型改正错误，也可能让它放弃正确答案。只看最终的一致率，很难分辨这两种变化。
 
-乔鑫宝等人通过[三项心理学任务](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)，比较人类和语言模型如何解读随机、互不相关或数量不足的观察结果。模型有时能给出听起来很合理的解释，现有证据却不足以支持它推断出的关系。
-
-## 另一个模型提出异议时
-
-[EviCon](./EviCon_zh.md) 记录模型听取同伴建议前后的答案。两组模型最终的一致率可能相同，但一组纠正了原先的错误，另一组却放弃了正确答案。区分这两种变化，才能判断建议究竟起了什么作用。
-
-## 评测分数能说明什么
+## 评测分数能说明什么？
 
 TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出，只按准确率评价会在证据不足时奖励猜测。[^truthfulness] 如果预训练数据包含测试题，得分还可能偏高。衡量这种数据集泄漏，有助于判断模型是见过题目，还是能够处理新问题。[^leakage]
+
+## 代表性研究
+
+在[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)实习期间，乔鑫宝研究了语言模型可靠性和[合成数据评估](./Synthetic_Data_and_Model_Collapse_zh.md)。其中两项研究分别考察了不同的错误来源。
+
+- 在[三项心理学任务](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)中，乔鑫宝与合作者比较了人类和语言模型如何从随机、互不相关或数量不足的观测中推断关联。
+- [EviCon](./EviCon_zh.md) 考察同伴模型提供的证据质量如何影响改判的方向。
 
 ## 参见
 

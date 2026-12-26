@@ -1,19 +1,23 @@
 ---
 type: Wiki index
 title: Site index
-description: Navigation index for public Xinbaopedia pages.
+description: >-
+  Research areas, topics and related concepts, with links to projects, papers
+  and academic records.
 tags:
   - en
   - index
   - navigation
   - wiki-index
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-12-26T12:02:04.257Z'
-content_hash: 'sha256:a7a29fe487e2c64f15724adc3cf5cc7c3555360fbf89d626bc3f50929a5128c0'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.244Z'
+content_hash: 'sha256:387deec72873c38369f104364c85e8335d9fb5267c42c5e11ba074b7ec5cf70a'
+reviewed_at: '2026-12-26T13:35:40.371Z'
 review_due: '2027-12-26'
 name: Site index
-summary: Navigation index for public Xinbaopedia pages.
+summary: >-
+  Research areas, topics and related concepts, with links to projects, papers
+  and academic records.
 occupation: Wiki index
 show_summary: false
 ---
@@ -31,35 +35,29 @@ show_summary: false
 - [[Projects|Research projects]]
 - [[Publications|Publications]]
 
-## AI and networks
+### [[AI_and_Networks|AI and networks]]
 
-- [[AI_and_Networks|AI and Networks]]
-- [[Distributed_Learning|Distributed Learning]]
-- [[Data_Silos|Data Silos]]
-- [[Collaborative_Evaluation|Collaborative Evaluation]]
+- [[Distributed_Learning|Distributed learning]]
+  - [[Data_Silos|Data silos]]
+- [[Collaborative_Evaluation|Collaborative evaluation]]
 - [[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenters]]
-- [[Wasserstein_Geometry|Wasserstein Geometry]]
+  - [[Wasserstein_Geometry|Wasserstein geometry]]
 
-## Data-centric machine learning
+### [[Data_Centric_Machine_Learning|Data-centric machine learning]]
 
-- [[Data_Centric_Machine_Learning|Data-centric machine learning]]
 - [[Synthetic_Data_and_Model_Collapse|Synthetic data and model collapse]]
-- [[Synthetic_Data|What is synthetic data?]]
-- [[Recursive_Synthetic_Data_Training|Recursive Synthetic Data Training]]
-- [[Model_Collapse|Model Collapse]]
-- [[Data_Selection|Data Selection]]
-- [[Sample_Selection_Bias|Sample Selection Bias]]
-- [[Influence_Functions|Influence Functions]]
-- [[Machine_Unlearning|Machine Unlearning]]
-- [[Certified_Data_Removal|Certified Data Removal]]
-- [[Random_Forest|Random Forest]]
+  - [[Synthetic_Data|What is synthetic data?]] · [[Recursive_Synthetic_Data_Training|Recursive training on synthetic data]] · [[Model_Collapse|Model collapse]]
+- [[Data_Selection|Sample selection and weighting]]
+  - [[Sample_Selection_Bias|Sample selection bias]] · [[Influence_Functions|Influence functions]]
+- [[Machine_Unlearning|Machine unlearning]]
+  - [[Certified_Data_Removal|Certified data removal]] · [[Random_Forest|Random forests]]
 
-## Reliability, fairness and interpretability
+### [[Trustworthy_AI|Trustworthy AI]]
 
-- [[Trustworthy_AI|Trustworthy AI]]
 - [[LLM_Reliability|Language model reliability]]
-- [[Fairness_and_Robustness|Fairness and Robustness]]
-- [[Interpretability|Interpretability]]
+- [[Fairness_and_Robustness|Fairness and robustness]]
+
+Related concept · [[Interpretability|Interpretability]]
 
 ## Papers
 

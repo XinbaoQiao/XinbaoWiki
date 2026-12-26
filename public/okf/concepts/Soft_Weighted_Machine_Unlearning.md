@@ -12,9 +12,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T12:02:04.292Z'
-content_hash: 'sha256:cf6f213ec6b43e580a98be3b4772a50ddebeeaa75951a666c08cba2caee57afb'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.270Z'
+content_hash: 'sha256:74fa6b10f7db7d50e5d69aaa2d2b6d214933587b73a5dc7b3838126515e3cf59'
+reviewed_at: '2026-12-26T13:35:40.379Z'
 review_due: '2027-12-26'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.379Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -36,34 +36,33 @@ source_ids:
   - src-a78d76c8d4e4ee84
 source_path: wiki/Soft_Weighted_Machine_Unlearning.md
 ---
-How much influence should a training sample retain? The paper studies how adjusting that influence continuously can improve fairness or robustness while limiting the loss in model utility.
+A training example can widen an error gap between groups and still help a model predict accurately. How much of its influence should remain? The authors test whether adjusting the weight of each example can improve fairness or robustness while limiting the loss of predictive utility.
 
 The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Ningning Ding, Yushi Cheng, and Meng Zhang was accepted at AAAI 2026.
 
 ## Overview
 
-The paper studies a mismatch between privacy-driven unlearning and correction-driven unlearning. In a right-to-be-forgotten setting, binary deletion is natural: a sample is either retained or removed. In fairness and robustness correction, however, the goal is often to reduce harmful influence without discarding useful signal.
+A deletion request specifies which records to remove. A request to reduce disparities in error rates or to withstand noisy data leaves a choice of which examples to change and by how much.
 
-The paper names the resulting failure mode **over-unlearning**: hard deletion can improve a target fairness or robustness metric while degrading utility, flipping bias in the opposite direction, or treating borderline samples as if they were highly detrimental.
+The authors call excessive correction **over-unlearning**. Removing every example that hurts one metric can lower overall accuracy, reverse the direction of a disparity, or discard examples whose effects were small to begin with.
 
 ## Method
 
-The method replaces binary deletion weights with continuous sample weights. It first estimates each sample's influence on both the target metric and utility, then solves a convex quadratic program for a tailored weight vector. Influence-function-based unlearning or related correction methods then use these weights to adjust each sample's influence according to its estimated effects.
+The method assigns each example a continuous weight. A convex quadratic program uses estimated sample effects to choose the weights, which then guide a model update.
 
-The three-stage workflow is:
+The correction proceeds in three steps.
 
-1. estimate each sample's influence on fairness or robustness and on utility;
-2. solve for continuous weights that improve the target metric while constraining utility loss;
-3. apply a weighted model correction instead of deleting a fixed top-k set.
+1. Estimate its influence on the chosen fairness or robustness metric and on utility.
+2. Optimize the weights jointly subject to a limit on utility loss.
+3. Apply the resulting weights through an influence function or another model correction method.
 
 ![Soft-weighted unlearning framework](/papers/soft-weighted/framework.webp)
 
 ## Key takeaways
 
-- **The goal of correction determines how data influence should change.** Fairness and robustness interventions may benefit from reducing a sample's harmful influence while retaining useful information.
-- **Hard deletion can remove too much.** Samples that harm one metric can still contribute to predictive utility.
-- **Continuous weights allow finer control.** Soft-weighted correction adjusts each sample's remaining influence while constraining utility loss.
-- **Unlearning can support model improvement.** Influence-based updates provide a way to intervene in fairness and robustness as well as to remove data.
+- **A sample can help one objective and hurt another.** Estimating both effects helps identify what a deletion would cost.
+- **Continuous weights allow partial correction.** A bound on utility loss limits how far the optimization can go to improve the target metric.
+- **A smaller weight leaves a record in play.** A fairness or robustness improvement alone cannot establish that a record’s influence has been removed.
 
 ## Results
 
@@ -73,4 +72,4 @@ The diagnostic experiments also support the premise of the method: leave-one-out
 
 ## Placement
 
-This work belongs to [Machine Unlearning](./Machine_Unlearning.md), [Fairness and Robustness](./Fairness_and_Robustness.md), [Influence Functions](./Influence_Functions.md), and [Trustworthy AI](./Trustworthy_AI.md). It complements [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) by shifting the problem from certified privacy deletion to fine-grained model correction.
+This use of [machine unlearning](./Machine_Unlearning.md) draws on [influence functions](./Influence_Functions.md) to change how much individual records matter. The goals come from [trustworthy AI](./Trustworthy_AI.md), where researchers assess [fairness and robustness](./Fairness_and_Robustness.md) alongside utility. [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) addresses a different obligation, giving a formal guarantee for removal requests.

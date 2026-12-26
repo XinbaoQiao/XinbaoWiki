@@ -1,21 +1,21 @@
 ---
 type: 研究专题
 title: 合成数据与模型坍缩
-description: 多轮筛选为什么会让少见但有效的样本逐渐消失。
+description: 生成样本的来源、筛选和反复使用如何改变后续模型能再现的数据特征。
 tags:
   - zh
   - research
+  - synthetic-data
   - topic
   - 研究专题
-  - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.293Z'
-content_hash: 'sha256:6a222ced80419c7ae132d155c5233bb246361f9d631396cb7366aecaf3e22bc2'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.635Z'
+content_hash: 'sha256:7e14aeff476fe1e51f3140689988adacad38385ec71af84de748baed1fa5247f'
+reviewed_at: '2026-12-26T13:35:40.379Z'
 review_due: '2027-06-24'
 name: 合成数据与模型坍缩
 language: zh
-summary: 多轮筛选为什么会让少见但有效的样本逐渐消失。
+summary: 生成样本的来源、筛选和反复使用如何改变后续模型能再现的数据特征。
 aliases:
   - Synthetic Data and Model Collapse
 occupation: 研究专题
@@ -31,17 +31,19 @@ short_title: 合成数据
 show_summary: false
 translation_of: Synthetic_Data_and_Model_Collapse
 ---
-生成器可能给出一个合理的样本，负责筛选的人或模型却从未见过它。偶尔丢掉一条记录影响有限。如果留下的样本又用来训练下一代生成器，反复筛掉同一类记录就可能让模型越来越难生成它们。
+[[Synthetic_Data|合成数据]]可以补充成本高昂或难以获取的真实观测。当模型用上一代模型的输出进行训练时，上一代遗漏的特征也可能在新训练集中缺席。经过多轮训练，生成分布可能逐渐偏离原始分布，出现**模型坍缩**。
 
-## 一轮筛选怎样影响下一代模型
+## 哪些数据进入下一轮训练？
 
-风险取决于哪些[[Synthetic_Data|合成样本]]进入训练集，也取决于原始数据保留了多少。在一些[[Recursive_Synthetic_Data_Training|递归训练]]研究中，保留原始观测能缓解性能退化。[^collapse] 使用合成数据是否会引发[[Model_Collapse|模型坍缩]]，与具体训练方式有关。
+在[[Recursive_Synthetic_Data_Training|递归训练]]中，生成样本可以替代先前的观测，也可以追加到逐步扩大的数据集中。原始数据的占比、生成结果的多样性和筛选方式都会影响后果。一些[[Model_Collapse|模型坍缩]]研究发现，保留部分原始观测能缓解退化。[^collapse]
 
-## 验证者见过的真实数据有限时
+## 哪些变化容易被忽略？
 
-乔鑫宝与合作者在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 论文]]中考察了真实观测有限时的[[Sample_Selection_Bias|样本选择偏差]]。如果验证者的参考数据缺少某一类罕见样本，它就可能在每轮训练前都把这类样本排除在外。
+单看每个生成结果，样本可能都很逼真，整批数据却逐渐失去了少见的类别。用同一组真实观测对照各代输出，有助于分别衡量样本质量和类别覆盖范围。如果参照集小到没有收录某个少数群体，就很难发现该群体已经从生成结果中消失。
 
-[[Collaborative_Evaluation|协作评估]]让验证者可以参考另一处的观测。另一处恰好有这类数据时，双方的经验能够互补。如果所有参与方都没见过同一类样本，仅靠汇集现有经验也补不上这块空白。
+## 代表性研究
+
+乔鑫宝与合作者在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成数据验证]]中考察了[[Sample_Selection_Bias|样本选择偏差]]。他们研究本地筛选器如何反复排除陌生样本，以及[[Collaborative_Evaluation|其他地点的观测]]能否弥补验证者的经验空白。
 
 ## 论文
 

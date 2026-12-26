@@ -1,0 +1,16 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .75em;
+  align-items: center;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .links a { min-height: 44px; }
+}

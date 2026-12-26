@@ -1,26 +1,26 @@
 ---
-type: Research concept
+type: Research topic
 title: Distributed Learning
 description: >-
-  Learning with data, computation, or evaluation distributed across
-  participants.
+  How the placement of data, computation and communication affects what each
+  participant can learn.
 tags:
   - en
   - research
-  - concept
-  - research-concept
+  - topic
+  - research-topic
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-26T12:02:04.237Z'
-content_hash: 'sha256:80878bd0925de8d2fa937de706504ea0ad55db5cc6162b7a6d664816aba79170'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:35:38.595Z'
+content_hash: 'sha256:70b585181e66b15f5da7abb727b1ec57ce218dfc279c9e10850de5232172b5b7'
+reviewed_at: '2026-12-26T13:35:40.367Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
-  confidence: 0.8
-  review: periodic or when linked evidence changes
-  retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  confidence: 0.9
+  review: periodic
+  retention: semantic memory
+  reviewedAt: '2026-12-26T13:35:40.367Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -30,15 +30,19 @@ retrieval:
 source_ids: []
 source_path: wiki/Distributed_Learning.md
 ---
-In **distributed learning**, several devices or institutions share the work of fitting a model. A hospital, for example, may be able to send an update to a model without sending the patient records used to compute it.
+**Distributed learning** divides the work of training a model among devices or institutions. A hospital might contribute an update computed from its own records. A cluster might divide a large training run among processors. In both cases, each participant needs information that other participants hold.
 
 ## Who coordinates the updates?
 
-In a common federated setup a server collects updates and sends an aggregate back to participants.[^fed] In a decentralized network each participant talks to its neighbors. News from a distant site can take several rounds to arrive. The cost of an update therefore depends on which devices can talk and how often they do so.
+In a common federated setup, a server collects local updates and sends an aggregate back to participants.[^fed] In a decentralized network, each device exchanges messages with its neighbors. A change at a distant site may take several rounds to reach it.
 
-## What devices need to agree on
+## What has to agree?
 
-In Qiao’s [work on decentralized barycenters](./Decentralized_Free_Support_Wasserstein_Barycenter.md), each device estimates a set of points representing data across the network. A good average can conceal disagreement. A device that uses its own estimate for [evaluation](./Collaborative_Evaluation.md) needs to know how far that estimate lies from the others.
+If everyone will use one shared model, the quality of that model matters. If each device acts on its own estimate, an accurate network average can conceal large local errors. The distinction affects how often devices need to communicate and how much information each message should carry.
+
+## Representative research
+
+In [a study of decentralized barycenters](./Decentralized_Free_Support_Wasserstein_Barycenter.md), Qiao and coauthors examined how neighboring devices estimate a [shared distribution](./Distributed_Wasserstein_Barycenter.md). They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [collaborative evaluation](./Collaborative_Evaluation.md).
 
 ## See also
 

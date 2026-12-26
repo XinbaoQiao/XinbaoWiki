@@ -8,9 +8,9 @@ tags:
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-12-26T12:02:04.279Z'
-content_hash: 'sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.258Z'
+content_hash: 'sha256:e67efd1f21cb929c13a74809914ea80ecc2ee28028ee41b6805528bf4745fea1'
+reviewed_at: '2026-12-26T13:35:40.373Z'
 review_due: '2027-03-26'
 name: Publications
 summary: 'Xinbao Qiao’s papers, with publication details and links to papers and code.'
@@ -33,7 +33,6 @@ show_summary: false
 
 ## By research question
 
-- **Distributed computation**　[[Distributed_Wasserstein_Barycenter|How can sites estimate a shared distribution?]]
-- **Synthetic data**　[[Synthetic_Data_and_Model_Collapse|Which examples disappear after repeated filtering?]]
-- **Machine unlearning**　[[Machine_Unlearning|How should a model change after a deletion?]]
-- **Language models**　[[LLM_Reliability|What evidence makes a model change its answer?]]
+- **[[AI_and_Networks|AI and networks]]**　[[Distributed_Wasserstein_Barycenter|How can sites estimate a common distribution?]] · [[Collaborative_Evaluation|Whose observations should count?]]
+- **[[Data_Centric_Machine_Learning|Data-centric ML]]**　[[Synthetic_Data_and_Model_Collapse|Which examples disappear?]] · [[Machine_Unlearning|What remains after deletion?]]
+- **[[Trustworthy_AI|Trustworthy AI]]**　[[LLM_Reliability|When should an answer change?]] · [[Fairness_and_Robustness|Who bears the cost of errors?]]

@@ -13,9 +13,9 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-26T12:02:04.246Z'
-content_hash: 'sha256:357e52eab7ca5f3776e34e5ffcdfa34c7ea3dd2b857e98be4f0bee10104ee16f'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.236Z'
+content_hash: 'sha256:4b4e5c08f6d9b57a8308dd29784cbbd83aee3eaa91efad258f28b806abb12840'
+reviewed_at: '2026-12-26T13:35:40.368Z'
 review_due: '2027-03-26'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
@@ -77,7 +77,7 @@ paper_highlight:
       height: 231
 research_parent: LLM_Reliability
 ---
-**EviCon** examines how the evidence behind a peer’s answer influences a language model’s decision to revise its own. Agreement can increase both when a model corrects a mistake and when it abandons a correct answer. The authors measure these changes separately.
+A language model can come to agree with a peer in two ways. It can correct an error, or it can give up a correct answer. **EviCon** tracks both changes separately and tests how the evidence behind a peer’s advice affects the outcome.
 
 ## Overview
 
@@ -89,12 +89,14 @@ Across the tested models, grounded evidence generally helped models correct mist
 
 ## Key takeaways
 
-- **Agreement and correctness are different outcomes.** A model can agree with a peer by correcting an error or by abandoning a correct answer.
-- **Evidence quality matters more than the presence of an explanation alone.** The study distinguishes answers with grounded evidence from those accompanied by erroneous evidence.
-- **Evaluate revisions, not just final consensus.** Separating helpful corrections from harmful reversals makes the reliability cost of conformity visible.
+- **Record the first answer.** The same final agreement rate can conceal different numbers of errors corrected and correct answers lost.
+- **Check the grounds for a revision.** In these experiments, a faulty explanation could reinforce a peer’s bias. Grounded evidence generally helped the model correct mistakes.
+- **Evaluate a safeguard in both directions.** A useful check should help a model resist misleading advice while leaving it open to a sound correction.
 
 ## Publication
 
 Xin Liu, Hao Zheng, Peihua Mai, **[[Xinbao_Qiao|Xinbao Qiao]]**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren. Accepted at the International Conference on Learning Representations (ICLR), 2027.
 
-Related topic: [[LLM_Reliability|LLM reliability]]. See the [[Publications|publication list]] for other papers.
+In [[LLM_Reliability|language model reliability]], EviCon studies how a judgment changes after a peer intervenes. [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Related work on pattern perception]] asks how a model forms its own judgment from incomplete evidence.
+
+[[Publications|All publications]]

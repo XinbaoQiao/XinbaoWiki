@@ -1,16 +1,16 @@
 ---
-type: 研究专题
+type: 研究方向
 title: 以数据为中心的机器学习
 description: 研究样本的生成、选择与删除怎样改变模型学到的内容。
 tags:
   - zh
   - research
-  - topic
-  - 研究专题
+  - area
+  - 研究方向
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:06:57.896Z'
-content_hash: 'sha256:4b00fced84ff848e2aed5d578d836ed22573bba13cb0b562d50cdf31a3abb59e'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:35:38.585Z'
+content_hash: 'sha256:6e5ee4dba5d2adad574331d708f55d24da87e204908b3ed2e7a6ddce2c591927'
+reviewed_at: '2026-12-26T13:35:40.365Z'
 review_due: '2027-06-24'
 name: 以数据为中心的机器学习
 language: zh
@@ -19,7 +19,7 @@ aliases:
   - Data-Centric Machine Learning
   - 数据全生命周期
   - 数据选择与加权
-occupation: 研究专题
+occupation: 研究方向
 image: /topics/data-centric-ml.webp?v=5763eb4c7aaa
 image_alt: 放大镜下，青色圆点和橙色三角形之间有一条弯曲的分类边界，金色圆环标出边界上的一个样本。
 image_caption: 镜内符号越大，样本权重越高。空心符号代表权重为零的样本。
@@ -32,9 +32,9 @@ translation_of: Data_Centric_Machine_Learning
 
 ## 数据生命周期
 
-1. **[[Synthetic_Data_and_Model_Collapse|数据生成]]** 新模型反复使用上一代模型生成的样本，经过多轮筛选，哪些特征还能保留下来？
+1. **[[Synthetic_Data_and_Model_Collapse|合成数据]]** 新模型反复使用上一代模型生成的样本，经过多轮筛选，哪些特征还能保留下来？
 2. **[[Data_Selection|样本选择与加权]]** 计算资源或通信预算有限时，怎样把训练机会留给能提供新信息的样本？
-3. **[[Machine_Unlearning|数据删除与机器遗忘]]** 收到删除请求后，模型的哪些部分需要更新？怎样检验更新后的模型与重新训练的结果有多接近？
+3. **[[Machine_Unlearning|机器遗忘]]** 收到删除请求后，模型的哪些部分需要更新？怎样检验更新后的模型与重新训练的结果有多接近？
 
 ## 少见的样本为什么容易被误删
 

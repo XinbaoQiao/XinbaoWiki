@@ -1801,8 +1801,8 @@ assert.match(sidebarClient, /document\.body\.style\.overflow = 'hidden'[\s\S]*do
 assert.match(languageToggle, /if \(!isWikiPage && !pathname\.includes\('\/updates'\)\) return;[\s\S]*document\.documentElement\.lang = isChinesePage \? 'zh-CN' : 'en'/, 'article routes synchronize the document language with the localized page');
 assert.doesNotMatch(sidebarClient, /function NavSection|className="nav-section"|<section className="nav-section">/, 'sidebar uses flat Colarpedia h4 plus ul blocks');
 assert.match(sidebar, /localizedSlug: \{ en: enSlug, zh: zhSlug \}/, 'server sidebar builds localized article links');
-assert.match(siteUpdates, /navigationLabels[\s\S]*Xinbao_Qiao: \{ en: 'Main page', zh: '主页' \}/, 'sidebar keeps the homepage label compact and localized');
-assert.match(siteUpdates, /sidebarSections[\s\S]*navigation[\s\S]*links: \['Xinbao_Qiao', 'Research', 'Projects', 'Publications', 'CV', 'index'\]/, 'primary navigation connects the profile, areas, projects, papers, CV and site index');
+assert.match(siteUpdates, /navigationLabels[\s\S]*Xinbao_Qiao: \{ en: 'Profile', zh: '简介' \}/, 'sidebar keeps the homepage label compact and localized');
+assert.match(siteUpdates, /sidebarSections[\s\S]*navigation[\s\S]*links: \['Xinbao_Qiao', 'Research', 'Publications', 'CV'\]/, 'primary navigation keeps just the four academic sections');
 assert.match(siteUpdates, /CV: \{ en: 'CV', zh: '简历' \}/, 'sidebar gives the CV entry a compact bilingual label');
 assert.match(sidebarClient, /feed: { en: 'Latest updates', zh: '最新动态' }/, 'SidebarClient links ordinary visitors to readable localized updates');
 assert.doesNotMatch(siteUpdates + sidebarClient, /Research Atlas|研究图谱|\/atlas/, 'sidebar removes the retired Research Atlas entry');
@@ -2585,9 +2585,9 @@ assert.match(visitorAtlas, /summaryFallback: 'All history'[\s\S]*summaryFallback
 assert.doesNotMatch(visitorAtlas, /Cells appear|Approximate IP|No map cell|wiki-visitor-atlas-note|至少 5|近 30 个完整日/, 'visitor atlas removes visible threshold, IP approximation, empty-state, and rolling-window explanations');
 assert.match(visitorAtlas, /<figcaption>[\s\S]*wiki-visitor-atlas-legend[\s\S]*<\/figcaption>[\s\S]*<dialog[\s\S]*visitor-atlas-owner-dialog/, 'visitor atlas keeps the one-row legend and hidden owner dialog in the same disclosure');
 assert.match(homepagePortal, /newsDisclosure\.toggle\(\)/, 'measured Updates disclosure handles summary activation through its reversible animation');
-assert.match(siteUpdates, /Research areas[\s\S]*Networked learning[\s\S]*Training data[\s\S]*Reliability/, 'homepage research topics are organized into a readable taxonomy');
-assert.match(siteUpdates, /研究方向[\s\S]*网络协作[\s\S]*训练数据[\s\S]*可靠性/, 'homepage research taxonomy has Chinese labels');
-assert.match(siteUpdates, /Indexes[\s\S]*'Publications', 'Projects'[\s\S]*Selected publications/, 'homepage publication and project links are organized into a readable taxonomy');
+assert.match(siteUpdates, /Research areas[\s\S]*AI and networks[\s\S]*Data-centric ML[\s\S]*Trustworthy AI/, 'homepage research topics are organized into a readable taxonomy');
+assert.match(siteUpdates, /研究方向[\s\S]*AI 与网络[\s\S]*以数据为中心的机器学习[\s\S]*可信 AI/, 'homepage research taxonomy has Chinese labels');
+assert.match(siteUpdates, /Indexes[\s\S]*'Publications', 'Projects', 'index'[\s\S]*Selected publications/, 'homepage publication and project links are organized into a readable taxonomy');
 assert.doesNotMatch(sectionBetween(siteUpdates, "title: { en: 'Publications and projects'", "title: { en: 'Affiliations'"), /Project pages|AI_and_Networks|Collaborative_Evaluation/, 'research areas and concepts do not duplicate project records');
 assert.match(styles, /\.wiki-portal-grid-cube \.wiki-portal-group-label \{[\s\S]*border-left: 2px solid[\s\S]*font-size: var\(--fs-xs\)[\s\S]*font-weight: 820[\s\S]*letter-spacing: \.075em/, 'cube group headings are visibly stronger than link rows and clearly own the entries below them');
 assert.match(styles, /data-active-face="top"[\s\S]*data-cube-face="right"[\s\S]*\.wiki-portal-group-label \{[\s\S]*background:[\s\S]*box-shadow:[\s\S]*transform: none;/, 'every active cube face gives its group headings unmistakable theme-aware emphasis without reintroducing 3D hit geometry');
@@ -2695,7 +2695,7 @@ assert.match(read('LLM_Reliability.md'), /accuracy-only evaluation can reward gu
 assert.match(read('LLM_Reliability_zh.md'), /只按准确率评价会在证据不足时奖励猜测[\s\S]*s41586-026-10549-w[\s\S]*choi25b/, 'Chinese LLM reliability page mirrors the sourced reliability update');
 assert.match(read('Model_Collapse.md'), /s41586-024-07566-y/, 'English model-collapse concept cites the primary Nature study');
 assert.match(read('Model_Collapse_zh.md'), /s41586-024-07566-y/, 'Chinese model-collapse concept cites the primary Nature study');
-assert.match(read('index_zh.md'), /## 可靠性、公平性与可解释性[\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|可解释性\]\]/, 'Chinese index mirrors the English LLM and interpretability navigation cluster');
+assert.match(read('index_zh.md'), /### \[\[Trustworthy_AI\|可信 AI\]\][\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|可解释性\]\]/, 'Chinese index links topics and related concepts under trustworthy AI');
 
 function assertSectionOrder(page, sections) {
   const body = read(page);
@@ -2708,16 +2708,58 @@ function assertSectionOrder(page, sections) {
 }
 
 const illustratedLists = {
-  Research: ['AI_and_Networks', 'Data_Centric_Machine_Learning'],
+  Research: ['AI_and_Networks', 'Data_Centric_Machine_Learning', 'Trustworthy_AI'],
   AI_and_Networks: ['Distributed_Learning', 'Collaborative_Evaluation', 'Distributed_Wasserstein_Barycenter'],
   Data_Centric_Machine_Learning: ['Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
-  Trustworthy_AI: ['LLM_Reliability']
+  Trustworthy_AI: ['LLM_Reliability', 'Fairness_and_Robustness']
 };
 const publicEnglish = fs.readdirSync(wikiDir).filter(file => file.endsWith('.md') && !file.endsWith('_zh.md') && !frontmatterData(file).hidden)
   .map(file => file.slice(0, -3));
 for (const suffix of ['', '_zh']) {
   const indexLinks = [...read('index' + suffix + '.md').matchAll(/\[\[([^|\]]+)/g)].map(match => match[1]);
   assert.deepEqual(indexLinks.sort(), publicEnglish.filter(slug => slug !== 'index').sort(), 'Each index links every other public page exactly once');
+  const guide = frontmatterData('Research' + suffix + '.md').research_guide;
+  assert.deepEqual(guide.areas.map(area => area.slug), illustratedLists.Research);
+  for (const area of guide.areas) assert.deepEqual(area.topics, illustratedLists[area.slug]);
+  for (const area of guide.areas) {
+    assert.ok(area.topics.includes(area.initial) && area.overview && area.question);
+    assert.equal(frontmatterData(area.slug + suffix + '.md').research_parent, 'Research' + suffix);
+    for (const slug of area.topics) {
+      const data = frontmatterData(slug + suffix + '.md');
+      assert.equal(data.research_parent, area.slug + suffix);
+      assert.equal(data.type, suffix ? '研究专题' : 'Research topic');
+      const article = read(slug + suffix + '.md');
+      const example = article.indexOf(suffix ? '## 代表性研究' : '## Representative research');
+      assert.ok(example > 0 && article.slice(0, example).match(/^## /gm)?.length >= 2);
+    }
+  }
+  const projects = frontmatterData('Projects' + suffix + '.md').research_projects;
+  assert.deepEqual(projects.map(p => p.id), frontmatterData('Projects.md').research_projects.map(p => p.id));
+  const assigned = projects.flatMap(project => project.papers);
+  assert.deepEqual(assigned.sort(), Object.keys(guide.papers).sort(), 'Guide papers belong to exactly one project');
+  for (const project of projects) {
+    assert.ok(read('Projects' + suffix + '.md').includes('## ' + project.heading));
+    for (const paper of project.papers) {
+      assert.equal(frontmatterData(paper + suffix + '.md').research_parent, project.topic + suffix);
+    }
+  }
+  const allTopics = guide.areas.flatMap(area => area.topics);
+  assert.deepEqual(Object.keys(guide.topics).sort(), allTopics.sort());
+  assert.ok(allTopics.includes(guide.initial));
+  const original = frontmatterData('Research.md').research_guide;
+  for (const [slug, topic] of Object.entries(guide.topics)) {
+    const en = original.topics[slug];
+    assert.deepEqual(topic.papers, en.papers);
+    assert.equal(topic.related, en.related);
+    assert.equal(topic.parallel, en.parallel);
+    const images = t => [...t.steps, ...(t.comparison?.steps ?? [])].map(step => step.image);
+    assert.deepEqual(images(topic), images(en));
+    for (const id of images(topic)) assert.ok(frontmatterData(id + suffix + '.md').image);
+    for (const id of topic.papers) {
+      assert.ok(guide.papers[id].text && guide.papers[id].label);
+      assert.ok(frontmatterData(id + suffix + '.md').venue);
+    }
+  }
   for (const [section, expected] of Object.entries(illustratedLists)) {
     const rows = [...read(section + suffix + '.md').matchAll(/^\d+\. \*\*\[\[([^|\]]+)/gm)].map(match => match[1]);
     assert.deepEqual(rows, expected, section + suffix + ' preserves the illustrated hierarchy');
@@ -2740,7 +2782,7 @@ for (const suffix of ['', '_zh']) {
       assert.ok(!data.hidden);
       item = data.research_parent;
     }
-    if (primary) assert.ok(['Research', 'Trustworthy_AI'].some(key => visited.has(key + suffix)), slug + ' has a reachable overview');
+    if (primary) assert.ok(visited.has('Research' + suffix), slug + ' has a reachable overview');
   }
 }
 
@@ -2757,6 +2799,7 @@ const researchTopicImages = new Map([
   ['Collaborative_Evaluation.md', '/topics/collaborative-evaluation.webp'],
   ['Data_Selection.md', '/topics/data-selection.webp'],
   ['LLM_Reliability.md', '/topics/llm-reliability.webp'],
+  ['Fairness_and_Robustness.md', '/topics/fairness-robustness.webp'],
   ['Trustworthy_AI.md', '/topics/trustworthy-ai.webp']
 ]);
 
@@ -2776,7 +2819,7 @@ for (const [page, image] of researchTopicImages) {
     assert.notEqual(data.image_alt, data.image_caption, `${file} distinguishes visual description from explanation`);
   }
   if (!topicsWithPublications.has(page)) {
-    if (page === 'Trustworthy_AI.md') assertSectionOrder(page, ['## Training data and model updates', '## Evidence behind an answer', '## Related research']);
+    if (page === 'Trustworthy_AI.md') assertSectionOrder(page, ['## Research questions', '## Testing an explanation', '## Representative research', '## See also']);
     else assert.ok(body.indexOf('## See also') > body.indexOf('## '), page + ' closes with related reading');
     continue;
   }
@@ -2922,7 +2965,9 @@ for (const zh of [false, true]) {
   }
   const page = barycenterSlug + suffix + '.md';
   assert.ok(read(page).includes(zh ? '## 关键启示' : '## Key takeaways'), page + ' gives portable takeaways');
-  for (const hub of ['Research', 'AI_and_Networks', 'Distributed_Wasserstein_Barycenter']) {
+  const map = frontmatterData('Research' + suffix + '.md').research_guide;
+  assert.ok(map.topics.Distributed_Wasserstein_Barycenter.papers.includes(barycenterSlug));
+  for (const hub of ['Projects', 'AI_and_Networks', 'Distributed_Wasserstein_Barycenter']) {
     assert.ok(read(`${hub}${suffix}.md`).includes(`[[${barycenterSlug}|`), `${hub}${suffix} connects the manuscript to its research context`);
   }
 }

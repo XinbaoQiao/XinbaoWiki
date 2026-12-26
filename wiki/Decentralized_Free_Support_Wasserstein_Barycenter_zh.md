@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T12:02:04.233Z'
-content_hash: 'sha256:2be0badfb992cb8f15fa1a287a20a27c05afcd1b0187c009ac56ff607ae4501e'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.223Z'
+content_hash: 'sha256:ddbcc260a3b43230f2f4e3764679a2ab4d6bb9097d71136b51a550286ffca4cd'
+reviewed_at: '2026-12-26T13:35:40.366Z'
 review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -62,22 +62,22 @@ paper_highlight:
 research_parent: Distributed_Wasserstein_Barycenter_zh
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
-各方只能看到本地数据时，如何共同确定一个参考分布？论文研究如何移动代表这一分布的支撑点，让它们反映各方数据的几何结构。[^manuscript]
+几家机构都需要一份共同的参考分布，却只能访问自己的数据。研究让相邻节点交换少量代表点的位置。实验中，网络平均估计已经相当准确时，单个节点的估计仍可能相差很远。[^manuscript]
 
 **[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合著的论文获 ICLR 2027 录用。
 
 ## 概览
 
-许多去中心化 Wasserstein 重心算法预先规定一套共同网格，只优化各位置上的质量。共同网格便于节点达成一致，却可能限制几何表达，或需要较大的表示规模。该稿件固定各原子的等量质量，仅连续优化位置，使支撑点能够随分布几何调整。
+Wasserstein 重心用一个分布概括多个分布，使它与各输入分布之间的总传输代价尽可能小。许多去中心化算法先划定网格，再为各个位置分配质量。网格太粗会丢失形状细节，太细又会增加每次通信要传递的数值。
 
-每个节点根据本地最优传输计划构造重心支撑点的更新目标，再通过邻居 gossip 通信，在 majorization–minimization 框架内聚合与支撑规模相应的更新变量。本地测度和传输计划保留在各自节点；这种数据访问边界本身并不构成形式化隐私保证。
+在这项研究中，各支撑点的质量相等，位置可以自由移动。每个节点先根据本地最优传输计划计算目标位置，再与邻居交换估计值。这样的邻居通信（gossip）承担了上界最小化（majorization–minimization）算法中的聚合步骤。原始观测和传输计划留在本地，方法本身没有提供形式化的隐私保证。
 
 ## 关键启示
 
-- **表示方式也是通信设计的一部分。** 紧凑且可移动的支撑点有望保留分布几何，同时减少对稠密共同网格的依赖。
-- **重心质量与节点一致性具有不同的时间尺度。** 稿件报告，较浅的 gossip 可以形成质量较好的网络平均重心，后续通信主要改善各节点局部副本的一致性。
-- **通信预算会改变理论保证。** 固定通信深度控制节点分歧和平均更新；更强的驻点结论需要额外条件和递增通信。
-- **共享几何参考可以服务于平均之外的决策。** 论文将重心用于协作式分布鲁棒优化的名义分布构建。
+- **分布的表示方式决定了消息的大小。** 传递少量可移动的点，就有可能刻画固定网格需要大量格点才能表达的形状。
+- **平均值准确，个别节点仍可能偏离目标。** 实验中，平均估计趋于稳定后，增加通信轮数主要让各节点的估计更加接近。
+- **何时停止通信会影响理论保证。** 在论文的假设下，每步固定通信轮数可以控制节点分歧。要证明收敛到驻点，还需要更强的通信条件。
+- **共同分布可以用于决策。** 作者将重心作为名义分布，考察各方如何据此协作求解分布鲁棒优化问题。
 
 ## 证据与适用边界
 
@@ -87,7 +87,7 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 ## 研究定位
 
-该工作连接 [[AI_and_Networks|AI 与网络]]、[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]、[[Wasserstein_Geometry|Wasserstein 几何]]与[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
+在 [[AI_and_Networks|AI 与网络]]方向，[[Distributed_Wasserstein_Barycenter|分布式重心计算]]研究各节点需要交换哪些信息才能估计共同分布。[[Wasserstein_Geometry|Wasserstein 几何]]决定怎样选取代表点来刻画各地数据。在[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]中，这一参照可以帮助各方[[Collaborative_Evaluation|共同评估陌生样本]]。
 
 ## 发表信息
 

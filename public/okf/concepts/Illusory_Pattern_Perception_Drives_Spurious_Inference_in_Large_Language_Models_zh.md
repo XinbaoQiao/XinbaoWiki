@@ -10,9 +10,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T12:02:04.253Z'
-content_hash: 'sha256:032107109e47bbfd4ef93f8984b60f4803871dc1a6deed65a4fcb6c6a94e121b'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.241Z'
+content_hash: 'sha256:fbb2b4c4143e775c6a746f896a70b85ec9dd62e77bcba69ac29779ffb4fc94bb'
+reviewed_at: '2026-12-26T13:35:40.370Z'
 review_due: '2027-12-26'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.370Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -37,7 +37,7 @@ source_ids:
 source_path: >-
   wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md
 ---
-大语言模型何时会从随机或互不相关的观察中看出规律？这项研究考察模型如何在证据不足时仍然推断出关联。[^paper]
+两家公司的正面报道占比相同，其中一家却更常见诸报端。语言模型会因此更看好这家公司吗？在三项改编自心理学实验的任务中，受测模型往往比人类参与者更容易看出缺乏依据的关联，具体表现因模型和任务而异。[^paper]
 
 该论文由麦佩华\*、邵卓妍\*、**[乔鑫宝](./Qiao_Xinbao_zh.md)**\*、张萌、周欣悅、庞严合著，获 NeurIPS 2026 录用。
 
@@ -47,18 +47,18 @@ source_path: >-
 
 研究改编经典心理实验，设置社群关联（community correlation）、投资关联（investment correlation）和阴谋信念（conspiracy belief）三个任务，并直接比较大语言模型与人类参与者的行为。
 
-在两个关联任务中，正负信息的比例相同，但不同群体或公司的信息数量不同；阴谋信念任务考察对模糊事件之间因果联系的判断。受测模型经常表现出更强的错觉模式感知，但结果随模型与任务而变化。
+两项关联任务改变各个社群或公司出现的次数，同时保持正负信息比例一致。阴谋信念任务则要求参与者判断几件含义模糊的事件之间是否存在因果联系。
 
-论文使用稀疏自编码器（SAE）分析成对提示下的内部特征变化，发现整体频率感知与分析性认知取向相关特征与错觉推理有关。[^paper]
+作者还使用稀疏自编码器（SAE），比较模型对成对提示的内部响应。结果显示，一些与频率感知和分析性推理有关的特征与这类错觉推断相关。[^paper]
 
 ## 关键启示
 
-- **信息数量不等于关联证据。** 更常出现的群体或公司可能获得缺乏证据支持的正面关联。
-- **推理可靠性也取决于关系判断。** 准确的单条信息仍可能被组合成缺乏支持的因果解释。
-- **特征分析提供机制线索。** SAE 结果揭示与错觉推理相关的内部信号，结论应限于受测模型与任务。
+- **出现次数可以改变判断。** 固定正负信息的比例，再改变报道数量，就能检验模型是否更偏爱熟悉的群体。
+- **事件之间的联系需要单独举证。** 即使模型对两件事的描述都准确，它仍可能误判其中一件事是另一件事的起因。
+- **内部特征提供了可检验的线索。** SAE 分析找到了与受测模型判断相关的特征。要确定这些特征是否导致了误判，还需要进一步证据。
 
 [^paper]: [arXiv:2610.07791](https://arxiv.org/abs/2610.07791).
 
 ## 定位
 
-这篇论文属于 [大语言模型可靠性](./LLM_Reliability_zh.md) 与 [可信 AI](./Trustworthy_AI_zh.md) 方向，也延续了乔鑫宝对有限或误导性证据如何影响 AI 系统的研究关注。
+在[可信 AI](./Trustworthy_AI_zh.md) 方向，这项[大语言模型可靠性](./LLM_Reliability_zh.md)研究考察模型作出初始判断时如何权衡证据。另一项研究 [EviCon](./EviCon_zh.md) 考察模型在什么情况下会因同伴的建议修改答案。

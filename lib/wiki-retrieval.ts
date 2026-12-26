@@ -164,7 +164,7 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Research', sectionPattern: /^Research areas$/iu },
       { slug: 'Research', sectionPattern: /^Overview$/iu },
       { slug: 'CV', sectionPattern: /^Research interests$/iu },
-      { slug: 'Research', sectionPattern: /^Reliability across tasks$/iu },
+      { slug: 'Trustworthy_AI', sectionPattern: /^Research questions$/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu }
     ],
     publications: [
@@ -174,10 +174,10 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
     ],
     projects: [
       { slug: 'Projects', sectionPattern: /^Overview$/iu },
-      { slug: 'Projects', sectionPattern: /^Machine unlearning$/iu },
-      { slug: 'Projects', sectionPattern: /^Synthetic data verification$/iu },
+      { slug: 'Projects', sectionPattern: /^Updating a trained model after a deletion request$/iu },
+      { slug: 'Projects', sectionPattern: /^Verifying synthetic data over successive generations$/iu },
       { slug: 'Projects', sectionPattern: /Wasserstein/iu },
-      { slug: 'Projects', sectionPattern: /^Evidence in language model decisions$/iu }
+      { slug: 'Projects', sectionPattern: /^Testing language models with noise and peer advice$/iu }
     ],
     'recent-work': [
       { slug: 'Xinbao_Qiao', sectionPattern: /Chinese University of Hong Kong \(2026-present\)|Academic projects/iu },
@@ -204,7 +204,7 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Research_zh', sectionPattern: /^研究方向$/u },
       { slug: 'Research_zh', sectionPattern: /^概述$/u },
       { slug: 'CV_zh', sectionPattern: /^研究兴趣$/u },
-      { slug: 'Research_zh', sectionPattern: /^如何判断结果是否可信$/u },
+      { slug: 'Trustworthy_AI_zh', sectionPattern: /^研究问题$/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u }
     ],
     publications: [
@@ -214,10 +214,10 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
     ],
     projects: [
       { slug: 'Projects_zh', sectionPattern: /^概述$/u },
-      { slug: 'Projects_zh', sectionPattern: /^机器遗忘$/u },
-      { slug: 'Projects_zh', sectionPattern: /^合成数据验证$/u },
+      { slug: 'Projects_zh', sectionPattern: /^在删除请求到达后更新模型$/u },
+      { slug: 'Projects_zh', sectionPattern: /^逐代验证合成数据$/u },
       { slug: 'Projects_zh', sectionPattern: /Wasserstein/u },
-      { slug: 'Projects_zh', sectionPattern: /^语言模型判断的依据$/u }
+      { slug: 'Projects_zh', sectionPattern: /^用噪声和同伴建议检验语言模型$/u }
     ],
     'recent-work': [
       { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学博士阶段|学术项目/u },

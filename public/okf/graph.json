@@ -9,7 +9,7 @@
         "src-766234e11681dad2",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:73571b51b2cd2eee5d393c5562213719ade541b5f9bfaf84ad1315c3cd0a3c3f",
+      "contentHash": "sha256:8f95595eb907fef6c0c2a1cbfc9cc3403a404c4e9c66586760646695f22fb6cf",
       "file": "AI_and_Networks.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -22,12 +22,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:11:35.372Z",
+        "reviewedAt": "2026-12-26T13:35:40.364Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:11:21.746Z",
+      "modifiedAt": "2026-12-26T13:35:38.574Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Data_Centric_Machine_Learning",
@@ -54,19 +54,19 @@
       "tags": [
         "en",
         "research",
-        "topic",
-        "research-topic",
-        "ai-and-networks"
+        "ai-and-networks",
+        "area",
+        "research-area"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI and networks",
-      "type": "Research topic",
-      "reviewedAt": "2026-12-26T12:11:35.372Z",
+      "type": "Research area",
+      "reviewedAt": "2026-12-26T13:35:40.364Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:73571b51b2cd2eee5d393c5562213719ade541b5f9bfaf84ad1315c3cd0a3c3f",
+        "contentHash": "sha256:8f95595eb907fef6c0c2a1cbfc9cc3403a404c4e9c66586760646695f22fb6cf",
         "textFields": [
           "title",
           "aliases",
@@ -94,6 +94,7 @@
         "index",
         "log",
         "Meng_Zhang",
+        "Publications",
         "Random_Forest",
         "Recursive_Synthetic_Data_Training",
         "Research",
@@ -110,7 +111,7 @@
         "src-766234e11681dad2",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:96d6693a12326fd548ca09a9c3f9ec00d4ad5d8d437fa8a5112a6b539602f06a",
+      "contentHash": "sha256:cbc7bfbf2bd425d6f928eed2f8de523c0225cd036c8bdffc83206bdaa82d291a",
       "file": "AI_and_Networks_zh.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -123,12 +124,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.362Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.885Z",
+      "modifiedAt": "2026-12-26T13:35:38.571Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -155,19 +156,19 @@
       "tags": [
         "zh",
         "research",
-        "topic",
-        "研究专题",
-        "ai-and-networks"
+        "ai-and-networks",
+        "area",
+        "研究方向"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI 与网络",
-      "type": "研究专题",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "type": "研究方向",
+      "reviewedAt": "2026-12-26T13:35:40.362Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:96d6693a12326fd548ca09a9c3f9ec00d4ad5d8d437fa8a5112a6b539602f06a",
+        "contentHash": "sha256:cbc7bfbf2bd425d6f928eed2f8de523c0225cd036c8bdffc83206bdaa82d291a",
         "textFields": [
           "title",
           "aliases",
@@ -195,6 +196,7 @@
         "index_zh",
         "log_zh",
         "Meng_Zhang_zh",
+        "Publications_zh",
         "Qiao_Xinbao_zh",
         "Random_Forest_zh",
         "Recursive_Synthetic_Data_Training_zh",
@@ -515,22 +517,22 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:f97424dccb9a1fef48d5985db9ed2df45a9dced3d92d54d9fee2748a81df4f77",
+      "contentHash": "sha256:52e247ba984ad130896de5c302cc0c83d2ce101ca3db2ec6d33b5157733bef6b",
       "file": "Collaborative_Evaluation.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.364Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.221Z",
+      "modifiedAt": "2026-12-26T13:35:38.581Z",
       "outgoing": [
         "Data_Silos",
         "Distributed_Wasserstein_Barycenter",
@@ -543,22 +545,22 @@
       ],
       "slug": "Collaborative_Evaluation",
       "sourceIds": [],
-      "summary": "How several parties can assess generated samples when each sees only part of the underlying distribution.",
+      "summary": "How evaluators with different observations and standards can assess a model, a prediction or a sample together.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept"
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Collaborative Evaluation",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.364Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Collaborative_Evaluation",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f97424dccb9a1fef48d5985db9ed2df45a9dced3d92d54d9fee2748a81df4f77",
+        "contentHash": "sha256:52e247ba984ad130896de5c302cc0c83d2ce101ca3db2ec6d33b5157733bef6b",
         "textFields": [
           "title",
           "aliases",
@@ -579,6 +581,7 @@
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
         "Data_Silos",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Learning",
         "Distributed_Wasserstein_Barycenter",
         "index",
@@ -586,10 +589,10 @@
         "Model_Collapse",
         "NUSRI_CQ",
         "Projects",
+        "Publications",
         "Research",
         "Synthetic_Data",
         "Synthetic_Data_and_Model_Collapse",
-        "Trustworthy_AI",
         "Wasserstein_Geometry",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "Xinbao_Qiao"
@@ -598,22 +601,22 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:e3f7b58aa1d2df7b0a114159e3b09e1c7e793b30d0479d0b142beda5f8f1b1ec",
+      "contentHash": "sha256:20fd2a78abe0ea86e91f954def1e565569067f55dcc9cc553d7b96857617a73f",
       "file": "Collaborative_Evaluation_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.364Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.220Z",
+      "modifiedAt": "2026-12-26T13:35:38.580Z",
       "outgoing": [
         "Data_Silos_zh",
         "Distributed_Wasserstein_Barycenter_zh",
@@ -626,22 +629,22 @@
       ],
       "slug": "Collaborative_Evaluation_zh",
       "sourceIds": [],
-      "summary": "各方仅掌握部分数据时，如何共同判断生成样本是否可信。",
+      "summary": "各方掌握的观测和判断标准不同时，如何共同评估模型、预测结果或样本质量。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念"
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "协作评估",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.364Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Collaborative_Evaluation_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e3f7b58aa1d2df7b0a114159e3b09e1c7e793b30d0479d0b142beda5f8f1b1ec",
+        "contentHash": "sha256:20fd2a78abe0ea86e91f954def1e565569067f55dcc9cc553d7b96857617a73f",
         "textFields": [
           "title",
           "aliases",
@@ -662,6 +665,7 @@
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
         "Data_Silos_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Learning_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "index_zh",
@@ -669,11 +673,11 @@
         "Model_Collapse_zh",
         "NUSRI_CQ_zh",
         "Projects_zh",
+        "Publications_zh",
         "Qiao_Xinbao_zh",
         "Research_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
         "Synthetic_Data_zh",
-        "Trustworthy_AI_zh",
         "Wasserstein_Geometry_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ]
@@ -925,7 +929,7 @@
         "Data selection and weighting"
       ],
       "citationSourceIds": [],
-      "contentHash": "sha256:8865de70e86fd86d583e3818de8e6394919d96bed8bd819fcc7076c0f8556dc2",
+      "contentHash": "sha256:f338a6836e18aefb8d90e8dc82dab58bb4ae0af1a20efc878f81bb3fd1e42483",
       "file": "Data_Centric_Machine_Learning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -935,12 +939,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.365Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.897Z",
+      "modifiedAt": "2026-12-26T13:35:38.586Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -964,18 +968,18 @@
       "tags": [
         "en",
         "research",
-        "topic",
-        "research-topic"
+        "area",
+        "research-area"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Data-centric machine learning",
-      "type": "Research topic",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "type": "Research area",
+      "reviewedAt": "2026-12-26T13:35:40.365Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8865de70e86fd86d583e3818de8e6394919d96bed8bd819fcc7076c0f8556dc2",
+        "contentHash": "sha256:f338a6836e18aefb8d90e8dc82dab58bb4ae0af1a20efc878f81bb3fd1e42483",
         "textFields": [
           "title",
           "aliases",
@@ -1003,6 +1007,7 @@
         "log",
         "Machine_Unlearning",
         "Meng_Zhang",
+        "Publications",
         "Random_Forest",
         "Research",
         "The_Chinese_University_of_Hong_Kong",
@@ -1017,7 +1022,7 @@
         "数据选择与加权"
       ],
       "citationSourceIds": [],
-      "contentHash": "sha256:4b00fced84ff848e2aed5d578d836ed22573bba13cb0b562d50cdf31a3abb59e",
+      "contentHash": "sha256:6e5ee4dba5d2adad574331d708f55d24da87e204908b3ed2e7a6ddce2c591927",
       "file": "Data_Centric_Machine_Learning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1027,12 +1032,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.365Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.896Z",
+      "modifiedAt": "2026-12-26T13:35:38.585Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -1056,18 +1061,18 @@
       "tags": [
         "zh",
         "research",
-        "topic",
-        "研究专题"
+        "area",
+        "研究方向"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "以数据为中心的机器学习",
-      "type": "研究专题",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "type": "研究方向",
+      "reviewedAt": "2026-12-26T13:35:40.365Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4b00fced84ff848e2aed5d578d836ed22573bba13cb0b562d50cdf31a3abb59e",
+        "contentHash": "sha256:6e5ee4dba5d2adad574331d708f55d24da87e204908b3ed2e7a6ddce2c591927",
         "textFields": [
           "title",
           "aliases",
@@ -1095,6 +1100,7 @@
         "log_zh",
         "Machine_Unlearning_zh",
         "Meng_Zhang_zh",
+        "Publications_zh",
         "Qiao_Xinbao_zh",
         "Random_Forest_zh",
         "Research_zh",
@@ -1105,22 +1111,22 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:8fe584bdb0418e14574898eaf00069ecfe1ca359d6b5b7616b4c1c415e87a33c",
+      "contentHash": "sha256:1b78140485741b3776cc1c36e79bb5183f43ec24a61a6f5a142b1e1015909a3f",
       "file": "Data_Selection.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.366Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.228Z",
+      "modifiedAt": "2026-12-26T13:35:38.588Z",
       "outgoing": [
         "Data_Centric_Machine_Learning",
         "Distributed_Learning",
@@ -1135,22 +1141,22 @@
       ],
       "slug": "Data_Selection",
       "sourceIds": [],
-      "summary": "Selection of training or evaluation data under reliability constraints.",
+      "summary": "Which records to keep, how much weight each should have and how to detect gaps left by a selection rule.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept"
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Data Selection",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.366Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Selection",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8fe584bdb0418e14574898eaf00069ecfe1ca359d6b5b7616b4c1c415e87a33c",
+        "contentHash": "sha256:1b78140485741b3776cc1c36e79bb5183f43ec24a61a6f5a142b1e1015909a3f",
         "textFields": [
           "title",
           "aliases",
@@ -1170,34 +1176,36 @@
       "backlinks": [
         "Data_Centric_Machine_Learning",
         "Distributed_Learning",
+        "Fairness_and_Robustness",
         "index",
         "Influence_Functions",
         "Research",
         "Sample_Selection_Bias",
         "Synthetic_Data",
         "Synthetic_Data_and_Model_Collapse",
+        "Trustworthy_AI",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
       ]
     },
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:bb23187e57fb6f6fee6eb3d29105c7a5e4b68b9015ca4db177ab0f66fbca27da",
+      "contentHash": "sha256:310d97ea39f04e9dba9d97cee063590163cc6a923ca0fdb91cba3e7320599e52",
       "file": "Data_Selection_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.365Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.227Z",
+      "modifiedAt": "2026-12-26T13:35:38.587Z",
       "outgoing": [
         "Data_Centric_Machine_Learning_zh",
         "Distributed_Learning_zh",
@@ -1212,22 +1220,22 @@
       ],
       "slug": "Data_Selection_zh",
       "sourceIds": [],
-      "summary": "可靠性约束下的训练与评估数据选择。",
+      "summary": "哪些记录值得保留、每条记录应占多大权重，以及如何发现筛选规则造成的遗漏。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念"
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "数据选择",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.365Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Selection_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bb23187e57fb6f6fee6eb3d29105c7a5e4b68b9015ca4db177ab0f66fbca27da",
+        "contentHash": "sha256:310d97ea39f04e9dba9d97cee063590163cc6a923ca0fdb91cba3e7320599e52",
         "textFields": [
           "title",
           "aliases",
@@ -1247,12 +1255,14 @@
       "backlinks": [
         "Data_Centric_Machine_Learning_zh",
         "Distributed_Learning_zh",
+        "Fairness_and_Robustness_zh",
         "index_zh",
         "Influence_Functions_zh",
         "Research_zh",
         "Sample_Selection_Bias_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
         "Synthetic_Data_zh",
+        "Trustworthy_AI_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ]
     },
@@ -1422,7 +1432,7 @@
         "src-3c6b6ab4b4a87fc0",
         "src-9c87e838427e2bfd"
       ],
-      "contentHash": "sha256:9f016e6f491e7bcc214d636ff86e9ca30319ddce9d8d8a9a39d879b946c78597",
+      "contentHash": "sha256:426521af57b409add6401c4da186a95b1f9aadd8da670ff5b9881389e7e0d835",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1432,14 +1442,15 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.366Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.235Z",
+      "modifiedAt": "2026-12-26T13:34:25.226Z",
       "outgoing": [
         "AI_and_Networks",
+        "Collaborative_Evaluation",
         "Data_Centric_Machine_Learning",
         "Distributed_Wasserstein_Barycenter",
         "Wasserstein_Geometry",
@@ -1465,12 +1476,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.366Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9f016e6f491e7bcc214d636ff86e9ca30319ddce9d8d8a9a39d879b946c78597",
+        "contentHash": "sha256:426521af57b409add6401c4da186a95b1f9aadd8da670ff5b9881389e7e0d835",
         "textFields": [
           "title",
           "aliases",
@@ -1496,7 +1507,6 @@
         "log",
         "Projects",
         "Publications",
-        "Research",
         "Xinbao_Qiao"
       ]
     },
@@ -1506,7 +1516,7 @@
         "src-3c6b6ab4b4a87fc0",
         "src-9c87e838427e2bfd"
       ],
-      "contentHash": "sha256:2be0badfb992cb8f15fa1a287a20a27c05afcd1b0187c009ac56ff607ae4501e",
+      "contentHash": "sha256:ddbcc260a3b43230f2f4e3764679a2ab4d6bb9097d71136b51a550286ffca4cd",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1516,14 +1526,15 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.366Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.233Z",
+      "modifiedAt": "2026-12-26T13:34:25.223Z",
       "outgoing": [
         "AI_and_Networks_zh",
+        "Collaborative_Evaluation_zh",
         "Data_Centric_Machine_Learning_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "Qiao_Xinbao_zh",
@@ -1549,12 +1560,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.366Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2be0badfb992cb8f15fa1a287a20a27c05afcd1b0187c009ac56ff607ae4501e",
+        "contentHash": "sha256:ddbcc260a3b43230f2f4e3764679a2ab4d6bb9097d71136b51a550286ffca4cd",
         "textFields": [
           "title",
           "aliases",
@@ -1580,57 +1591,57 @@
         "log_zh",
         "Projects_zh",
         "Publications_zh",
-        "Qiao_Xinbao_zh",
-        "Research_zh"
+        "Qiao_Xinbao_zh"
       ]
     },
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:80878bd0925de8d2fa937de706504ea0ad55db5cc6162b7a6d664816aba79170",
+      "contentHash": "sha256:70b585181e66b15f5da7abb727b1ec57ce218dfc279c9e10850de5232172b5b7",
       "file": "Distributed_Learning.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.367Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.237Z",
+      "modifiedAt": "2026-12-26T13:35:38.595Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
         "Data_Selection",
         "Data_Silos",
-        "Decentralized_Free_Support_Wasserstein_Barycenter"
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Distributed_Wasserstein_Barycenter"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Distributed_Learning",
       "sourceIds": [],
-      "summary": "Learning with data, computation, or evaluation distributed across participants.",
+      "summary": "How the placement of data, computation and communication affects what each participant can learn.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept"
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-05-06T06:22:22+08:00",
       "title": "Distributed Learning",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.367Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Distributed_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:80878bd0925de8d2fa937de706504ea0ad55db5cc6162b7a6d664816aba79170",
+        "contentHash": "sha256:70b585181e66b15f5da7abb727b1ec57ce218dfc279c9e10850de5232172b5b7",
         "textFields": [
           "title",
           "aliases",
@@ -1662,50 +1673,51 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:e76e1277fb1f9ea97641267af7700778021376ad86167032eb2944ec1fd7e55a",
+      "contentHash": "sha256:fe84bc5fc1d258fa86143971587148c1b8c29700835915787224f2b1ffdf83c4",
       "file": "Distributed_Learning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.367Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.236Z",
+      "modifiedAt": "2026-12-26T13:35:38.594Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
         "Data_Selection_zh",
         "Data_Silos_zh",
-        "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Distributed_Wasserstein_Barycenter_zh"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Distributed_Learning_zh",
       "sourceIds": [],
-      "summary": "数据、计算或评估分散于多个参与方的学习方式。",
+      "summary": "数据和计算分散在各处时，设备之间的通信如何影响各自学到的结果。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念"
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-05-06T06:22:22+08:00",
       "title": "分布式学习",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.367Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Distributed_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e76e1277fb1f9ea97641267af7700778021376ad86167032eb2944ec1fd7e55a",
+        "contentHash": "sha256:fe84bc5fc1d258fa86143971587148c1b8c29700835915787224f2b1ffdf83c4",
         "textFields": [
           "title",
           "aliases",
@@ -1744,7 +1756,7 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "contentHash": "sha256:4ac3e80baf609ef6a82a5b2e95952bdb4c89e2397a7829b321796f45421f1207",
+      "contentHash": "sha256:ce585bc8539a4b21a13b08ce33d4294b344fbbafcc56176467303e1b2341934b",
       "file": "Distributed_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [
         "src-0d6548913a8c228f",
@@ -1754,15 +1766,15 @@
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:03:23.582Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.367Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:03:16.654Z",
+      "modifiedAt": "2026-12-26T13:35:38.597Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -1780,23 +1792,23 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "summary": "Computing a shared Wasserstein reference distribution from locally held data.",
+      "summary": "How sites with separate observations estimate a common distribution and measure the cost of reaching agreement.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept",
-        "wasserstein"
+        "wasserstein",
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Distributed Wasserstein barycenters",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:03:23.582Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.367Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4ac3e80baf609ef6a82a5b2e95952bdb4c89e2397a7829b321796f45421f1207",
+        "contentHash": "sha256:ce585bc8539a4b21a13b08ce33d4294b344fbbafcc56176467303e1b2341934b",
         "textFields": [
           "title",
           "aliases",
@@ -1817,11 +1829,13 @@
         "AI_and_Networks",
         "Collaborative_Evaluation",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Distributed_Learning",
         "Experience",
         "index",
         "log",
         "Projects",
         "Publications",
+        "Research",
         "The_Chinese_University_of_Hong_Kong",
         "Wasserstein_Geometry",
         "Xinbao_Qiao"
@@ -1837,7 +1851,7 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "contentHash": "sha256:05c10111f71b039c150c60ce3ba0a4eac66baab080f2f346c960d37550820da5",
+      "contentHash": "sha256:0681580dd79968c3bc1ee4417b87779a36d9008e1506ccb3f3fff5d865a731bf",
       "file": "Distributed_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [
         "src-0d6548913a8c228f",
@@ -1847,15 +1861,15 @@
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:03:23.582Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.367Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:03:16.653Z",
+      "modifiedAt": "2026-12-26T13:35:38.596Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -1873,23 +1887,23 @@
         "src-0d6548913a8c228f",
         "src-3157a848b3737221"
       ],
-      "summary": "根据各方本地数据计算共享的 Wasserstein 参考分布。",
+      "summary": "各方保留本地观测时，如何估计共同分布，并衡量为达成一致所需的通信代价。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念",
-        "wasserstein"
+        "wasserstein",
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "分布式 Wasserstein 重心",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:03:23.582Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.367Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:05c10111f71b039c150c60ce3ba0a4eac66baab080f2f346c960d37550820da5",
+        "contentHash": "sha256:0681580dd79968c3bc1ee4417b87779a36d9008e1506ccb3f3fff5d865a731bf",
         "textFields": [
           "title",
           "aliases",
@@ -1910,12 +1924,14 @@
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Distributed_Learning_zh",
         "Experience_zh",
         "index_zh",
         "log_zh",
         "Projects_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh",
+        "Research_zh",
         "The_Chinese_University_of_Hong_Kong_zh",
         "Wasserstein_Geometry_zh"
       ]
@@ -1923,7 +1939,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:12a765d4c54ed06e3cb3d4f242da9e8cb2de601eba1a249819b2be23507e3075",
+      "contentHash": "sha256:f7d4b545e8a8481aaadc24a43b7e0650a3dd92469c88ecbb21d94fb7f75bdade",
       "file": "DynFrs.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1933,12 +1949,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.368Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.241Z",
+      "modifiedAt": "2026-12-26T13:34:25.232Z",
       "outgoing": [
         "Hessian_Free_Online_Certified_Unlearning",
         "Machine_Unlearning",
@@ -1967,12 +1983,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.368Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:DynFrs",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:12a765d4c54ed06e3cb3d4f242da9e8cb2de601eba1a249819b2be23507e3075",
+        "contentHash": "sha256:f7d4b545e8a8481aaadc24a43b7e0650a3dd92469c88ecbb21d94fb7f75bdade",
         "textFields": [
           "title",
           "aliases",
@@ -2005,7 +2021,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:60ff2a38e92ef6baeccf02aa1b20b33f46b38fb028c07fde1a02c960ef1f2979",
+      "contentHash": "sha256:05150a1ab97688323146f7c6ac5b8210c65d157386a174cc7a6b95e46f8ee211",
       "file": "DynFrs_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2015,12 +2031,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.368Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.240Z",
+      "modifiedAt": "2026-12-26T13:34:25.230Z",
       "outgoing": [
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Machine_Unlearning_zh",
@@ -2049,12 +2065,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.368Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:DynFrs_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:60ff2a38e92ef6baeccf02aa1b20b33f46b38fb028c07fde1a02c960ef1f2979",
+        "contentHash": "sha256:05150a1ab97688323146f7c6ac5b8210c65d157386a174cc7a6b95e46f8ee211",
         "textFields": [
           "title",
           "aliases",
@@ -2227,7 +2243,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:357e52eab7ca5f3776e34e5ffcdfa34c7ea3dd2b857e98be4f0bee10104ee16f",
+      "contentHash": "sha256:4b4e5c08f6d9b57a8308dd29784cbbd83aee3eaa91efad258f28b806abb12840",
       "file": "EviCon.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2237,13 +2253,14 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.368Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.246Z",
+      "modifiedAt": "2026-12-26T13:34:25.236Z",
       "outgoing": [
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
         "Publications",
         "Xinbao_Qiao"
@@ -2267,12 +2284,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.368Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:357e52eab7ca5f3776e34e5ffcdfa34c7ea3dd2b857e98be4f0bee10104ee16f",
+        "contentHash": "sha256:4b4e5c08f6d9b57a8308dd29784cbbd83aee3eaa91efad258f28b806abb12840",
         "textFields": [
           "title",
           "aliases",
@@ -2291,12 +2308,13 @@
       },
       "backlinks": [
         "CV",
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "index",
         "LLM_Reliability",
         "log",
         "Projects",
         "Publications",
-        "Research",
+        "Trustworthy_AI",
         "Xinbao_Qiao"
       ]
     },
@@ -2305,7 +2323,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:24bf8636c28b99baf1a5673394a54e9c80b81dabba07e96efe1666c52ce04080",
+      "contentHash": "sha256:bf38789e1496beb8e4aa5707672e5aa1b457a87e062fdfca38f92d71e049dde3",
       "file": "EviCon_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2315,13 +2333,14 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.368Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.244Z",
+      "modifiedAt": "2026-12-26T13:34:25.234Z",
       "outgoing": [
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh"
@@ -2345,12 +2364,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.368Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:24bf8636c28b99baf1a5673394a54e9c80b81dabba07e96efe1666c52ce04080",
+        "contentHash": "sha256:bf38789e1496beb8e4aa5707672e5aa1b457a87e062fdfca38f92d71e049dde3",
         "textFields": [
           "title",
           "aliases",
@@ -2369,13 +2388,14 @@
       },
       "backlinks": [
         "CV_zh",
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "index_zh",
         "LLM_Reliability_zh",
         "log_zh",
         "Projects_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh",
-        "Research_zh"
+        "Trustworthy_AI_zh"
       ]
     },
     {
@@ -2527,24 +2547,25 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:1ce529a4dc2ad9b77083be309c4feb9e359bbce9444f4e73fbe507b987a5160d",
+      "contentHash": "sha256:a645666e176c2d5a0934fc9dc43bf676596d30142ad77e3295a406eff536d808",
       "file": "Fairness_and_Robustness.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.369Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.249Z",
+      "modifiedAt": "2026-12-26T13:35:38.605Z",
       "outgoing": [
         "Data_Centric_Machine_Learning",
+        "Data_Selection",
         "Influence_Functions",
         "Machine_Unlearning",
         "Soft_Weighted_Machine_Unlearning",
@@ -2555,22 +2576,22 @@
       ],
       "slug": "Fairness_and_Robustness",
       "sourceIds": [],
-      "summary": "Fairness and robustness as goals of data-driven model correction.",
+      "summary": "How to identify unequal error rates across groups and test whether a model remains useful when conditions change.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept"
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
       "title": "Fairness and Robustness",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.369Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Fairness_and_Robustness",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1ce529a4dc2ad9b77083be309c4feb9e359bbce9444f4e73fbe507b987a5160d",
+        "contentHash": "sha256:a645666e176c2d5a0934fc9dc43bf676596d30142ad77e3295a406eff536d808",
         "textFields": [
           "title",
           "aliases",
@@ -2592,6 +2613,9 @@
         "index",
         "Influence_Functions",
         "Machine_Unlearning",
+        "Projects",
+        "Publications",
+        "Research",
         "Soft_Weighted_Machine_Unlearning",
         "Trustworthy_AI"
       ]
@@ -2599,24 +2623,25 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:71fd05b3a9d9f8a4db2d737a09080fb892afff9942cd257ed2399286fe809833",
+      "contentHash": "sha256:f3ca43ac2ff7d768243371201cf1c152e0764e117550a6b6f622a2849d477c51",
       "file": "Fairness_and_Robustness_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.369Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.248Z",
+      "modifiedAt": "2026-12-26T13:35:38.604Z",
       "outgoing": [
         "Data_Centric_Machine_Learning_zh",
+        "Data_Selection_zh",
         "Influence_Functions_zh",
         "Machine_Unlearning_zh",
         "Soft_Weighted_Machine_Unlearning_zh",
@@ -2627,22 +2652,22 @@
       ],
       "slug": "Fairness_and_Robustness_zh",
       "sourceIds": [],
-      "summary": "以公平性与鲁棒性为目标的数据驱动模型修正。",
+      "summary": "如何辨别不同群体承担的错误，并检查条件改变后模型表现是否稳定。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念"
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "公平性与鲁棒性",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.369Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Fairness_and_Robustness_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:71fd05b3a9d9f8a4db2d737a09080fb892afff9942cd257ed2399286fe809833",
+        "contentHash": "sha256:f3ca43ac2ff7d768243371201cf1c152e0764e117550a6b6f622a2849d477c51",
         "textFields": [
           "title",
           "aliases",
@@ -2664,6 +2689,9 @@
         "index_zh",
         "Influence_Functions_zh",
         "Machine_Unlearning_zh",
+        "Projects_zh",
+        "Publications_zh",
+        "Research_zh",
         "Soft_Weighted_Machine_Unlearning_zh",
         "Trustworthy_AI_zh"
       ]
@@ -2671,7 +2699,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:11d9b08de0d75acfbf65d762933ba0acb69e3c8b7345c1f599ad729ef5cdb5ea",
+      "contentHash": "sha256:d303127c5c5d8228e84c92c0ab2f12dfdf3110a0683367a5fa180e94f0ad2706",
       "file": "Hessian_Free_Online_Certified_Unlearning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2681,12 +2709,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.370Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.251Z",
+      "modifiedAt": "2026-12-26T13:34:25.240Z",
       "outgoing": [
         "Certified_Data_Removal",
         "DynFrs",
@@ -2715,12 +2743,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "Hessian-Free Online Certified Unlearning",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.370Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:11d9b08de0d75acfbf65d762933ba0acb69e3c8b7345c1f599ad729ef5cdb5ea",
+        "contentHash": "sha256:d303127c5c5d8228e84c92c0ab2f12dfdf3110a0683367a5fa180e94f0ad2706",
         "textFields": [
           "title",
           "aliases",
@@ -2757,7 +2785,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:515320130cb480919d8b3db1404da2f2bcd402aa27e84138fc59a160d715adcc",
+      "contentHash": "sha256:7de08ccba3d6153d4a77e143a9460b6e2bc012f2b198a96c5877ed3a853595bd",
       "file": "Hessian_Free_Online_Certified_Unlearning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -2767,12 +2795,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.369Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.250Z",
+      "modifiedAt": "2026-12-26T13:34:25.239Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
         "DynFrs_zh",
@@ -2801,12 +2829,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "Hessian-Free Online Certified Unlearning",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.369Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:515320130cb480919d8b3db1404da2f2bcd402aa27e84138fc59a160d715adcc",
+        "contentHash": "sha256:7de08ccba3d6153d4a77e143a9460b6e2bc012f2b198a96c5877ed3a853595bd",
         "textFields": [
           "title",
           "aliases",
@@ -2844,7 +2872,7 @@
       "citationSourceIds": [
         "src-af06ca5886446072"
       ],
-      "contentHash": "sha256:50e8bf45f300973c3ff4421073dd9328584c37ec8c5ac40deb9af6a27b86b8c7",
+      "contentHash": "sha256:181ee82a510b0edeeec13682fdbf97378258bab4049b105814725ffc8125dbff",
       "file": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md",
       "footnoteSourceIds": [
         "src-af06ca5886446072"
@@ -2856,13 +2884,14 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.370Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.255Z",
+      "modifiedAt": "2026-12-26T13:34:25.243Z",
       "outgoing": [
+        "EviCon",
         "LLM_Reliability",
         "Trustworthy_AI",
         "Xinbao_Qiao"
@@ -2890,12 +2919,12 @@
       "timestamp": "2026-09-25T13:49:35+09:00",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.370Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:50e8bf45f300973c3ff4421073dd9328584c37ec8c5ac40deb9af6a27b86b8c7",
+        "contentHash": "sha256:181ee82a510b0edeeec13682fdbf97378258bab4049b105814725ffc8125dbff",
         "textFields": [
           "title",
           "aliases",
@@ -2913,6 +2942,7 @@
         ]
       },
       "backlinks": [
+        "EviCon",
         "Experience",
         "index",
         "Interpretability",
@@ -2921,7 +2951,7 @@
         "NUSRI_CQ",
         "Projects",
         "Publications",
-        "Research",
+        "Trustworthy_AI",
         "Xinbao_Qiao"
       ]
     },
@@ -2930,7 +2960,7 @@
       "citationSourceIds": [
         "src-af06ca5886446072"
       ],
-      "contentHash": "sha256:032107109e47bbfd4ef93f8984b60f4803871dc1a6deed65a4fcb6c6a94e121b",
+      "contentHash": "sha256:fbb2b4c4143e775c6a746f896a70b85ec9dd62e77bcba69ac29779ffb4fc94bb",
       "file": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md",
       "footnoteSourceIds": [
         "src-af06ca5886446072"
@@ -2942,13 +2972,14 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.370Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.253Z",
+      "modifiedAt": "2026-12-26T13:34:25.241Z",
       "outgoing": [
+        "EviCon_zh",
         "LLM_Reliability_zh",
         "Qiao_Xinbao_zh",
         "Trustworthy_AI_zh"
@@ -2976,12 +3007,12 @@
       "timestamp": "2026-09-25T13:49:35+09:00",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.370Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:032107109e47bbfd4ef93f8984b60f4803871dc1a6deed65a4fcb6c6a94e121b",
+        "contentHash": "sha256:fbb2b4c4143e775c6a746f896a70b85ec9dd62e77bcba69ac29779ffb4fc94bb",
         "textFields": [
           "title",
           "aliases",
@@ -2999,6 +3030,7 @@
         ]
       },
       "backlinks": [
+        "EviCon_zh",
         "Experience_zh",
         "index_zh",
         "Interpretability_zh",
@@ -3008,13 +3040,13 @@
         "Projects_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh",
-        "Research_zh"
+        "Trustworthy_AI_zh"
       ]
     },
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:a7a29fe487e2c64f15724adc3cf5cc7c3555360fbf89d626bc3f50929a5128c0",
+      "contentHash": "sha256:387deec72873c38369f104364c85e8335d9fb5267c42c5e11ba074b7ec5cf70a",
       "file": "index.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3024,12 +3056,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.371Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.257Z",
+      "modifiedAt": "2026-12-26T13:34:25.244Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -3081,7 +3113,7 @@
       ],
       "slug": "index",
       "sourceIds": [],
-      "summary": "Navigation index for public Xinbaopedia pages.",
+      "summary": "Research areas, topics and related concepts, with links to projects, papers and academic records.",
       "tags": [
         "en",
         "index",
@@ -3091,12 +3123,12 @@
       "timestamp": "2026-05-07T17:34:07+08:00",
       "title": "Site index",
       "type": "Wiki index",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.371Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:index",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a7a29fe487e2c64f15724adc3cf5cc7c3555360fbf89d626bc3f50929a5128c0",
+        "contentHash": "sha256:387deec72873c38369f104364c85e8335d9fb5267c42c5e11ba074b7ec5cf70a",
         "textFields": [
           "title",
           "aliases",
@@ -3118,7 +3150,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:7c24ae2b0c139a8b68ab48fea791fd4c4af43ef5a81e85ba6ac83ba65584e180",
+      "contentHash": "sha256:eb40714a0fcdbd46c2586e6c22f331c024120e2b9695a3400e218801ebbe8c17",
       "file": "index_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3128,12 +3160,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.370Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.256Z",
+      "modifiedAt": "2026-12-26T13:34:25.244Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -3185,7 +3217,7 @@
       ],
       "slug": "index_zh",
       "sourceIds": [],
-      "summary": "Xinbaopedia 公开页面导航索引。",
+      "summary": "按研究方向浏览专题与相关概念，查找项目、论文和学术经历。",
       "tags": [
         "zh",
         "index",
@@ -3195,12 +3227,12 @@
       "timestamp": "2026-05-07T17:34:07+08:00",
       "title": "全站索引",
       "type": "Wiki 索引",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.370Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:index_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7c24ae2b0c139a8b68ab48fea791fd4c4af43ef5a81e85ba6ac83ba65584e180",
+        "contentHash": "sha256:eb40714a0fcdbd46c2586e6c22f331c024120e2b9695a3400e218801ebbe8c17",
         "textFields": [
           "title",
           "aliases",
@@ -3521,7 +3553,7 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "contentHash": "sha256:e3d85a345248c2b8c00954b3edf4f087d9ec191ebda53fd14286a1afe407d1ed",
+      "contentHash": "sha256:06346ff65cab42947a123c9e9b2aa59d9a84eb071743f201b59af6898d3f9482",
       "file": "LLM_Reliability.md",
       "footnoteSourceIds": [
         "src-11be10768dbb7de0",
@@ -3532,15 +3564,15 @@
       "language": "en",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.371Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.922Z",
+      "modifiedAt": "2026-12-26T13:35:38.615Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "EviCon",
@@ -3558,23 +3590,23 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "summary": "When language models infer patterns from noise or revise correct answers in response to misleading evidence.",
+      "summary": "How to assess the evidence behind a language model’s answer, its willingness to revise and the limits of benchmark scores.",
       "tags": [
         "en",
         "research",
-        "concept",
-        "research-concept",
-        "llm"
+        "llm",
+        "topic",
+        "research-topic"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
       "title": "Language model reliability",
-      "type": "Research concept",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "type": "Research topic",
+      "reviewedAt": "2026-12-26T13:35:40.371Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:LLM_Reliability",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e3d85a345248c2b8c00954b3edf4f087d9ec191ebda53fd14286a1afe407d1ed",
+        "contentHash": "sha256:06346ff65cab42947a123c9e9b2aa59d9a84eb071743f201b59af6898d3f9482",
         "textFields": [
           "title",
           "aliases",
@@ -3613,7 +3645,7 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "contentHash": "sha256:5042233000e07d7769440bfce30b3393bb6cafbd7e79362113c862f67d9fa74b",
+      "contentHash": "sha256:8ed52e9527821b63719c4bfe35520bbac467ad59d665593e1a5226cd1c9a2966",
       "file": "LLM_Reliability_zh.md",
       "footnoteSourceIds": [
         "src-11be10768dbb7de0",
@@ -3624,15 +3656,15 @@
       "language": "zh",
       "lifecycle": {
         "status": "active",
-        "confidence": 0.8,
-        "review": "periodic or when linked evidence changes",
-        "retention": "semantic memory with quality warnings",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "confidence": 0.9,
+        "review": "periodic",
+        "retention": "semantic memory",
+        "reviewedAt": "2026-12-26T13:35:40.371Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.921Z",
+      "modifiedAt": "2026-12-26T13:35:38.615Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "EviCon_zh",
@@ -3650,23 +3682,23 @@
         "src-44708abf72c85407",
         "src-8e21f24eb6b80d2c"
       ],
-      "summary": "语言模型何时会从噪声中推断出关联，又为何会在误导性证据面前放弃正确答案。",
+      "summary": "如何评估语言模型回答的证据、改判的依据和评测分数的适用范围。",
       "tags": [
         "zh",
         "research",
-        "concept",
-        "研究概念",
-        "llm"
+        "llm",
+        "topic",
+        "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "大语言模型可靠性",
-      "type": "研究概念",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "type": "研究专题",
+      "reviewedAt": "2026-12-26T13:35:40.371Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:LLM_Reliability_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:5042233000e07d7769440bfce30b3393bb6cafbd7e79362113c862f67d9fa74b",
+        "contentHash": "sha256:8ed52e9527821b63719c4bfe35520bbac467ad59d665593e1a5226cd1c9a2966",
         "textFields": [
           "title",
           "aliases",
@@ -3862,7 +3894,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:a1bb66293199a09de53c1c5ad9586a0270ea5d5f256e119a73f7a9f58cc99d2e",
+      "contentHash": "sha256:ce837f4c6531d3f97d23bf09a07e0d63cda0a6468412232005f642d69708ef09",
       "file": "Machine_Unlearning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3872,12 +3904,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.372Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.269Z",
+      "modifiedAt": "2026-12-26T13:35:38.618Z",
       "outgoing": [
         "Certified_Data_Removal",
         "Data_Centric_Machine_Learning",
@@ -3893,23 +3925,23 @@
       ],
       "slug": "Machine_Unlearning",
       "sourceIds": [],
-      "summary": "What must a trained model recompute when a record is withdrawn?",
+      "summary": "How to remove the effect of training records, verify the result and account for work deferred to later predictions.",
       "tags": [
         "en",
         "research",
+        "machine-unlearning",
         "topic",
-        "research-topic",
-        "machine-unlearning"
+        "research-topic"
       ],
       "timestamp": "2026-05-05T22:09:30+08:00",
       "title": "Machine Unlearning",
       "type": "Research topic",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.372Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a1bb66293199a09de53c1c5ad9586a0270ea5d5f256e119a73f7a9f58cc99d2e",
+        "contentHash": "sha256:ce837f4c6531d3f97d23bf09a07e0d63cda0a6468412232005f642d69708ef09",
         "textFields": [
           "title",
           "aliases",
@@ -3938,6 +3970,7 @@
         "Interpretability",
         "log",
         "Meng_Zhang",
+        "Projects",
         "Publications",
         "Random_Forest",
         "Research",
@@ -3952,7 +3985,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:af176328f21f825d4af7acaa748a2a301e5ff6fd38e5792b1296b9a156d86f79",
+      "contentHash": "sha256:ed219e30507dab7937ddce26f3f085b4c4f0cc1d2e4e5205e312bc5079d5700b",
       "file": "Machine_Unlearning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3962,12 +3995,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.372Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.268Z",
+      "modifiedAt": "2026-12-26T13:35:38.617Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -3983,23 +4016,23 @@
       ],
       "slug": "Machine_Unlearning_zh",
       "sourceIds": [],
-      "summary": "一条记录撤回后，训练好的模型需要重新计算哪些部分？",
+      "summary": "怎样消除训练记录的影响、验证遗忘效果，并核算推迟到预测时才发生的计算开销。",
       "tags": [
         "zh",
         "research",
+        "machine-unlearning",
         "topic",
-        "研究专题",
-        "machine-unlearning"
+        "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "机器遗忘",
       "type": "研究专题",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.372Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:af176328f21f825d4af7acaa748a2a301e5ff6fd38e5792b1296b9a156d86f79",
+        "contentHash": "sha256:ed219e30507dab7937ddce26f3f085b4c4f0cc1d2e4e5205e312bc5079d5700b",
         "textFields": [
           "title",
           "aliases",
@@ -4027,6 +4060,7 @@
         "Influence_Functions_zh",
         "Interpretability_zh",
         "Meng_Zhang_zh",
+        "Projects_zh",
         "Publications_zh",
         "Qiao_Xinbao_zh",
         "Random_Forest_zh",
@@ -4674,7 +4708,7 @@
       "citationSourceIds": [
         "src-9c87e838427e2bfd"
       ],
-      "contentHash": "sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb",
+      "contentHash": "sha256:3798c4873e0b0991c186977da4e87a85e8a8a113fada6cbe6a9210670f35a551",
       "file": "Projects.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4684,24 +4718,27 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:47:49.947Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.277Z",
+      "modifiedAt": "2026-12-26T13:47:48.084Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
         "EviCon",
+        "Fairness_and_Robustness",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
+        "Machine_Unlearning",
         "Publications",
         "Research",
         "Soft_Weighted_Machine_Unlearning",
+        "Synthetic_Data_and_Model_Collapse",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
       ],
       "relationTypes": [
@@ -4711,7 +4748,7 @@
       "sourceIds": [
         "src-9c87e838427e2bfd"
       ],
-      "summary": "From computing a shared distribution across a network to testing how language models respond to peer advice.",
+      "summary": "Research on distributed estimation, verification of generated data, model updates and evidence in language models.",
       "tags": [
         "en",
         "project",
@@ -4721,12 +4758,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Research projects",
       "type": "Project overview",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:47:49.947Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Projects",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb",
+        "contentHash": "sha256:3798c4873e0b0991c186977da4e87a85e8a8a113fada6cbe6a9210670f35a551",
         "textFields": [
           "title",
           "aliases",
@@ -4749,6 +4786,7 @@
         "log",
         "Old_Homepage_Resources",
         "Research",
+        "Trustworthy_AI",
         "Xinbao_Qiao"
       ]
     },
@@ -4757,7 +4795,7 @@
       "citationSourceIds": [
         "src-9c87e838427e2bfd"
       ],
-      "contentHash": "sha256:4facfdcf9e19b76c6791372c6fb6a5b66285dd43e3254f21a119fc87d3ba2765",
+      "contentHash": "sha256:a67910be996a256f6a761ffd2d8a687ab44594e36aad8c3a2e76657271357cb4",
       "file": "Projects_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4767,24 +4805,27 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:47:49.946Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.276Z",
+      "modifiedAt": "2026-12-26T13:47:48.083Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
         "EviCon_zh",
+        "Fairness_and_Robustness_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
+        "Machine_Unlearning_zh",
         "Publications_zh",
         "Research_zh",
         "Soft_Weighted_Machine_Unlearning_zh",
+        "Synthetic_Data_and_Model_Collapse_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ],
       "relationTypes": [
@@ -4794,7 +4835,7 @@
       "sourceIds": [
         "src-9c87e838427e2bfd"
       ],
-      "summary": "研究项目包括跨节点计算共享分布、更新已训练的模型，以及检验同伴意见对语言模型判断的影响。",
+      "summary": "分布式估计、合成数据验证、训练后的模型更新与语言模型决策研究。",
       "tags": [
         "zh",
         "project",
@@ -4804,12 +4845,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "研究项目",
       "type": "项目概览",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:47:49.946Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Projects_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4facfdcf9e19b76c6791372c6fb6a5b66285dd43e3254f21a119fc87d3ba2765",
+        "contentHash": "sha256:a67910be996a256f6a761ffd2d8a687ab44594e36aad8c3a2e76657271357cb4",
         "textFields": [
           "title",
           "aliases",
@@ -4832,7 +4873,8 @@
         "log_zh",
         "Old_Homepage_Resources_zh",
         "Qiao_Xinbao_zh",
-        "Research_zh"
+        "Research_zh",
+        "Trustworthy_AI_zh"
       ]
     },
     {
@@ -4862,7 +4904,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5",
+      "contentHash": "sha256:e67efd1f21cb929c13a74809914ea80ecc2ee28028ee41b6805528bf4745fea1",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -4872,23 +4914,28 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.373Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.279Z",
+      "modifiedAt": "2026-12-26T13:34:25.258Z",
       "outgoing": [
+        "AI_and_Networks",
+        "Collaborative_Evaluation",
+        "Data_Centric_Machine_Learning",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Wasserstein_Barycenter",
         "DynFrs",
         "EviCon",
+        "Fairness_and_Robustness",
         "Hessian_Free_Online_Certified_Unlearning",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
         "Machine_Unlearning",
         "Soft_Weighted_Machine_Unlearning",
         "Synthetic_Data_and_Model_Collapse",
+        "Trustworthy_AI",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
       ],
       "relationTypes": [
@@ -4930,12 +4977,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.373Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5",
+        "contentHash": "sha256:e67efd1f21cb929c13a74809914ea80ecc2ee28028ee41b6805528bf4745fea1",
         "textFields": [
           "title",
           "aliases",
@@ -4990,7 +5037,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492",
+      "contentHash": "sha256:8d6113f7537e55a6c0d842a415ae3803477c91dac53d2a3a989c3e433f22f4ce",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5000,23 +5047,28 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.373Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.278Z",
+      "modifiedAt": "2026-12-26T13:34:25.257Z",
       "outgoing": [
+        "AI_and_Networks_zh",
+        "Collaborative_Evaluation_zh",
+        "Data_Centric_Machine_Learning_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
         "EviCon_zh",
+        "Fairness_and_Robustness_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
         "Machine_Unlearning_zh",
         "Soft_Weighted_Machine_Unlearning_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
+        "Trustworthy_AI_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ],
       "relationTypes": [
@@ -5058,12 +5110,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.373Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492",
+        "contentHash": "sha256:8d6113f7537e55a6c0d842a415ae3803477c91dac53d2a3a989c3e433f22f4ce",
         "textFields": [
           "title",
           "aliases",
@@ -5112,7 +5164,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:a162a9d78058dcda2555a4857c0cdee583a5ce988af28d25bd631a1424a51947",
+      "contentHash": "sha256:409ab37bf4038362a0a5a5e7f0f584652a50ad1c55f1366581b8008a20a63617",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5129,12 +5181,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.373Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.931Z",
+      "modifiedAt": "2026-12-26T13:34:25.259Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5159,6 +5211,7 @@
         "Shandong_University_zh",
         "Soft_Weighted_Machine_Unlearning_zh",
         "The_Chinese_University_of_Hong_Kong_zh",
+        "Trustworthy_AI_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "Xinbao_Qiao",
         "Zhejiang_University_zh"
@@ -5191,12 +5244,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "reviewedAt": "2026-12-26T13:35:40.373Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a162a9d78058dcda2555a4857c0cdee583a5ce988af28d25bd631a1424a51947",
+        "contentHash": "sha256:409ab37bf4038362a0a5a5e7f0f584652a50ad1c55f1366581b8008a20a63617",
         "textFields": [
           "title",
           "aliases",
@@ -5534,7 +5587,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:7d2e06a12363b900abc5ae61e71a8c2ae0d21edd8a7e1b003fa44f65f1a70899",
+      "contentHash": "sha256:70b9e3a1de999eab9927a015913f574943229caf824783ab5960fedb207f2924",
       "file": "Research.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5544,35 +5597,33 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:11:35.372Z",
+        "reviewedAt": "2026-12-26T13:35:40.378Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:11:21.804Z",
+      "modifiedAt": "2026-12-26T13:34:25.264Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
         "Data_Centric_Machine_Learning",
         "Data_Selection",
-        "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Distributed_Learning",
-        "EviCon",
-        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
+        "Distributed_Wasserstein_Barycenter",
+        "Fairness_and_Robustness",
         "LLM_Reliability",
         "Machine_Unlearning",
         "Projects",
         "Publications",
         "Synthetic_Data_and_Model_Collapse",
-        "Trustworthy_AI",
-        "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
+        "Trustworthy_AI"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Research",
       "sourceIds": [],
-      "summary": "AI and networks, data-centric machine learning, and the evidence behind model decisions.",
+      "summary": "Xinbao Qiao studies how networks connect learners, how training examples shape models and when their predictions can be trusted.",
       "tags": [
         "en",
         "research",
@@ -5582,12 +5633,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Research",
       "type": "Research overview",
-      "reviewedAt": "2026-12-26T12:11:35.372Z",
+      "reviewedAt": "2026-12-26T13:35:40.378Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7d2e06a12363b900abc5ae61e71a8c2ae0d21edd8a7e1b003fa44f65f1a70899",
+        "contentHash": "sha256:70b9e3a1de999eab9927a015913f574943229caf824783ab5960fedb207f2924",
         "textFields": [
           "title",
           "aliases",
@@ -5609,14 +5660,13 @@
         "log",
         "Projects",
         "Skills",
-        "Trustworthy_AI",
         "Xinbao_Qiao"
       ]
     },
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:efb85ff1dbac551c6b7d8917ae217af272cf2f3ce749b1d623fc31ba7d37a39b",
+      "contentHash": "sha256:1db3097419ca6ba2a2c587efbb3f3afb2469f066fab8978cdf0a0e31cff0891d",
       "file": "Research_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5626,35 +5676,33 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:11:35.372Z",
+        "reviewedAt": "2026-12-26T13:47:49.947Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:11:21.804Z",
+      "modifiedAt": "2026-12-26T13:47:48.088Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
         "Data_Centric_Machine_Learning_zh",
         "Data_Selection_zh",
-        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "Distributed_Learning_zh",
-        "EviCon_zh",
-        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
+        "Distributed_Wasserstein_Barycenter_zh",
+        "Fairness_and_Robustness_zh",
         "LLM_Reliability_zh",
         "Machine_Unlearning_zh",
         "Projects_zh",
         "Publications_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
-        "Trustworthy_AI_zh",
-        "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
+        "Trustworthy_AI_zh"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Research_zh",
       "sourceIds": [],
-      "summary": "AI 与网络、以数据为中心的机器学习，以及如何评估模型决策的可靠性。",
+      "summary": "乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。",
       "tags": [
         "zh",
         "research",
@@ -5664,12 +5712,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "研究",
       "type": "研究概览",
-      "reviewedAt": "2026-12-26T12:11:35.372Z",
+      "reviewedAt": "2026-12-26T13:47:49.947Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:efb85ff1dbac551c6b7d8917ae217af272cf2f3ce749b1d623fc31ba7d37a39b",
+        "contentHash": "sha256:1db3097419ca6ba2a2c587efbb3f3afb2469f066fab8978cdf0a0e31cff0891d",
         "textFields": [
           "title",
           "aliases",
@@ -5691,8 +5739,7 @@
         "log_zh",
         "Projects_zh",
         "Qiao_Xinbao_zh",
-        "Skills_zh",
-        "Trustworthy_AI_zh"
+        "Skills_zh"
       ]
     },
     {
@@ -6147,7 +6194,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:cf6f213ec6b43e580a98be3b4772a50ddebeeaa75951a666c08cba2caee57afb",
+      "contentHash": "sha256:74fa6b10f7db7d50e5d69aaa2d2b6d214933587b73a5dc7b3838126515e3cf59",
       "file": "Soft_Weighted_Machine_Unlearning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6157,12 +6204,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.379Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.292Z",
+      "modifiedAt": "2026-12-26T13:34:25.270Z",
       "outgoing": [
         "Fairness_and_Robustness",
         "Hessian_Free_Online_Certified_Unlearning",
@@ -6193,12 +6240,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.379Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:cf6f213ec6b43e580a98be3b4772a50ddebeeaa75951a666c08cba2caee57afb",
+        "contentHash": "sha256:74fa6b10f7db7d50e5d69aaa2d2b6d214933587b73a5dc7b3838126515e3cf59",
         "textFields": [
           "title",
           "aliases",
@@ -6235,7 +6282,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:abce66d3558d28e0d5b0f89eb4fe58947c749863d04e8443db1a9463cdb7577e",
+      "contentHash": "sha256:f3b67d008454f554b5572c23f5b5c7869757960523965986ae9465f9378ef5de",
       "file": "Soft_Weighted_Machine_Unlearning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6245,12 +6292,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.378Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.290Z",
+      "modifiedAt": "2026-12-26T13:34:25.269Z",
       "outgoing": [
         "Fairness_and_Robustness_zh",
         "Hessian_Free_Online_Certified_Unlearning_zh",
@@ -6281,12 +6328,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.378Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:abce66d3558d28e0d5b0f89eb4fe58947c749863d04e8443db1a9463cdb7577e",
+        "contentHash": "sha256:f3b67d008454f554b5572c23f5b5c7869757960523965986ae9465f9378ef5de",
         "textFields": [
           "title",
           "aliases",
@@ -6400,7 +6447,7 @@
       "citationSourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "contentHash": "sha256:40cafb45f6034705cc3ecaadf6cd089a012c68e029652fad637bda22305700cb",
+      "contentHash": "sha256:4c60d467fe2c8b9740b03f4f1eb02b67890c09f14ba4f040cc393c999bed6494",
       "file": "Synthetic_Data_and_Model_Collapse.md",
       "footnoteSourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -6412,12 +6459,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.380Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.294Z",
+      "modifiedAt": "2026-12-26T13:35:38.635Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Data_Selection",
@@ -6437,23 +6484,23 @@
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "summary": "Why repeated filtering can make rare but valid examples disappear.",
+      "summary": "How the source, selection and repeated use of generated examples change what later models can reproduce.",
       "tags": [
         "en",
         "research",
+        "synthetic-data",
         "topic",
-        "research-topic",
-        "synthetic-data"
+        "research-topic"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Synthetic data and model collapse",
       "type": "Research topic",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.380Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:40cafb45f6034705cc3ecaadf6cd089a012c68e029652fad637bda22305700cb",
+        "contentHash": "sha256:4c60d467fe2c8b9740b03f4f1eb02b67890c09f14ba4f040cc393c999bed6494",
         "textFields": [
           "title",
           "aliases",
@@ -6478,11 +6525,11 @@
         "log",
         "Model_Collapse",
         "NUSRI_CQ",
+        "Projects",
         "Publications",
         "Research",
         "Sample_Selection_Bias",
         "Synthetic_Data",
-        "Trustworthy_AI",
         "Wasserstein_Geometry",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
       ]
@@ -6494,7 +6541,7 @@
       "citationSourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "contentHash": "sha256:6a222ced80419c7ae132d155c5233bb246361f9d631396cb7366aecaf3e22bc2",
+      "contentHash": "sha256:7e14aeff476fe1e51f3140689988adacad38385ec71af84de748baed1fa5247f",
       "file": "Synthetic_Data_and_Model_Collapse_zh.md",
       "footnoteSourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -6506,12 +6553,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.379Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.293Z",
+      "modifiedAt": "2026-12-26T13:35:38.635Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Data_Selection_zh",
@@ -6531,23 +6578,23 @@
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "summary": "多轮筛选为什么会让少见但有效的样本逐渐消失。",
+      "summary": "生成样本的来源、筛选和反复使用如何改变后续模型能再现的数据特征。",
       "tags": [
         "zh",
         "research",
+        "synthetic-data",
         "topic",
-        "研究专题",
-        "synthetic-data"
+        "研究专题"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "合成数据与模型坍缩",
       "type": "研究专题",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "reviewedAt": "2026-12-26T13:35:40.379Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6a222ced80419c7ae132d155c5233bb246361f9d631396cb7366aecaf3e22bc2",
+        "contentHash": "sha256:7e14aeff476fe1e51f3140689988adacad38385ec71af84de748baed1fa5247f",
         "textFields": [
           "title",
           "aliases",
@@ -6571,11 +6618,11 @@
         "LLM_Reliability_zh",
         "Model_Collapse_zh",
         "NUSRI_CQ_zh",
+        "Projects_zh",
         "Publications_zh",
         "Research_zh",
         "Sample_Selection_Bias_zh",
         "Synthetic_Data_zh",
-        "Trustworthy_AI_zh",
         "Wasserstein_Geometry_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ]
@@ -6848,7 +6895,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:f4d95e4866947d32cc3a0b863312d9c4b2282df5bf14912986241254ac75b4fa",
+      "contentHash": "sha256:2c8eb764a9d2c1e5861b1cbf3226ebc3cbfd440fab6ffe7b954aeb62cf4e55ae",
       "file": "Trustworthy_AI.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6858,44 +6905,45 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.380Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.300Z",
+      "modifiedAt": "2026-12-26T13:35:38.638Z",
       "outgoing": [
         "Certified_Data_Removal",
-        "Collaborative_Evaluation",
+        "Data_Selection",
+        "EviCon",
         "Fairness_and_Robustness",
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "Interpretability",
         "LLM_Reliability",
         "Machine_Unlearning",
-        "Research",
-        "Soft_Weighted_Machine_Unlearning",
-        "Synthetic_Data_and_Model_Collapse"
+        "Projects",
+        "Soft_Weighted_Machine_Unlearning"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Trustworthy_AI",
       "sourceIds": [],
-      "summary": "How to test the effects of data removal, uneven errors across groups and advice from other models.",
+      "summary": "Evidence behind model decisions, differences in group errors and stability under changing conditions.",
       "tags": [
         "en",
         "research",
-        "topic",
-        "research-topic"
+        "area",
+        "research-area"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
       "title": "Trustworthy AI",
-      "type": "Research topic",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "Research area",
+      "reviewedAt": "2026-12-26T13:35:40.380Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f4d95e4866947d32cc3a0b863312d9c4b2282df5bf14912986241254ac75b4fa",
+        "contentHash": "sha256:2c8eb764a9d2c1e5861b1cbf3226ebc3cbfd440fab6ffe7b954aeb62cf4e55ae",
         "textFields": [
           "title",
           "aliases",
@@ -6921,14 +6969,16 @@
         "index",
         "Interpretability",
         "LLM_Reliability",
+        "Publications",
         "Research",
-        "Soft_Weighted_Machine_Unlearning"
+        "Soft_Weighted_Machine_Unlearning",
+        "Xinbao_Qiao"
       ]
     },
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:89de5b90835c13aa04a0c843bea507e6be2dbfa9291c79d949a3c143e87532d1",
+      "contentHash": "sha256:c2e4f419d81673db38bdbe1d7f65ed8e13831749a148cb4c6c79961c71db23c0",
       "file": "Trustworthy_AI_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6938,44 +6988,45 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewedAt": "2026-12-26T13:35:40.380Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:02:04.299Z",
+      "modifiedAt": "2026-12-26T13:35:38.637Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
-        "Collaborative_Evaluation_zh",
+        "Data_Selection_zh",
+        "EviCon_zh",
         "Fairness_and_Robustness_zh",
+        "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "Interpretability_zh",
         "LLM_Reliability_zh",
         "Machine_Unlearning_zh",
-        "Research_zh",
-        "Soft_Weighted_Machine_Unlearning_zh",
-        "Synthetic_Data_and_Model_Collapse_zh"
+        "Projects_zh",
+        "Soft_Weighted_Machine_Unlearning_zh"
       ],
       "relationTypes": [
         "wikilink"
       ],
       "slug": "Trustworthy_AI_zh",
       "sourceIds": [],
-      "summary": "如何检验数据删除的效果、群体间的误差差异和其他模型的建议对判断的影响。",
+      "summary": "模型判断的证据、不同群体的误差差异，以及条件变化下的稳定性。",
       "tags": [
         "zh",
         "research",
-        "topic",
-        "研究专题"
+        "area",
+        "研究方向"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "可信 AI",
-      "type": "研究专题",
-      "reviewedAt": "2026-12-26T12:02:47.133Z",
+      "type": "研究方向",
+      "reviewedAt": "2026-12-26T13:35:40.380Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:89de5b90835c13aa04a0c843bea507e6be2dbfa9291c79d949a3c143e87532d1",
+        "contentHash": "sha256:c2e4f419d81673db38bdbe1d7f65ed8e13831749a148cb4c6c79961c71db23c0",
         "textFields": [
           "title",
           "aliases",
@@ -7001,6 +7052,8 @@
         "index_zh",
         "Interpretability_zh",
         "LLM_Reliability_zh",
+        "Publications_zh",
+        "Qiao_Xinbao_zh",
         "Research_zh",
         "Soft_Weighted_Machine_Unlearning_zh"
       ]
@@ -7174,7 +7227,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:274027388b0f8f23baaa9d0b22e151039214b92b23ede4a1f0090887f6407cf3",
+      "contentHash": "sha256:23603d14ee70d593631256ad30fa31328ea243667a8824e66ad7987a10d75c0e",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -7184,12 +7237,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.381Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.945Z",
+      "modifiedAt": "2026-12-26T13:34:25.276Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Data_Selection",
@@ -7224,12 +7277,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "reviewedAt": "2026-12-26T13:35:40.381Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:274027388b0f8f23baaa9d0b22e151039214b92b23ede4a1f0090887f6407cf3",
+        "contentHash": "sha256:23603d14ee70d593631256ad30fa31328ea243667a8824e66ad7987a10d75c0e",
         "textFields": [
           "title",
           "aliases",
@@ -7260,7 +7313,6 @@
         "Projects",
         "Publications",
         "Recursive_Synthetic_Data_Training",
-        "Research",
         "Sample_Selection_Bias",
         "Synthetic_Data",
         "Synthetic_Data_and_Model_Collapse",
@@ -7273,7 +7325,7 @@
         "样本选择偏差何以促成模型坍缩"
       ],
       "citationSourceIds": [],
-      "contentHash": "sha256:6c20c944a92c6d1c7809bfc3d3f394bf879d4881a2d6578518492e021af50f2b",
+      "contentHash": "sha256:96a2131a0c95f3f98fa0df40afb2c984703c7df029ced9b7d45ffd5389b7be31",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -7283,12 +7335,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.380Z",
         "reviewDue": "2027-12-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.944Z",
+      "modifiedAt": "2026-12-26T13:34:25.275Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Data_Selection_zh",
@@ -7323,12 +7375,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "reviewedAt": "2026-12-26T13:35:40.380Z",
       "reviewDue": "2027-12-26",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6c20c944a92c6d1c7809bfc3d3f394bf879d4881a2d6578518492e021af50f2b",
+        "contentHash": "sha256:96a2131a0c95f3f98fa0df40afb2c984703c7df029ced9b7d45ffd5389b7be31",
         "textFields": [
           "title",
           "aliases",
@@ -7360,7 +7412,6 @@
         "Publications_zh",
         "Qiao_Xinbao_zh",
         "Recursive_Synthetic_Data_Training_zh",
-        "Research_zh",
         "Sample_Selection_Bias_zh",
         "Synthetic_Data_and_Model_Collapse_zh",
         "Synthetic_Data_zh",
@@ -7387,7 +7438,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:b66d0b569d2985e555c2db64a4b8cfb98e626f68faf807106bb527adf817ae9c",
+      "contentHash": "sha256:c8f184e4529422136c96c1cc227a1d3acf3069ff73a3003f0b9c705e81ba95b9",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7404,12 +7455,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewedAt": "2026-12-26T13:35:40.381Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T12:06:57.945Z",
+      "modifiedAt": "2026-12-26T13:34:25.278Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7435,6 +7486,7 @@
         "Shandong_University",
         "Soft_Weighted_Machine_Unlearning",
         "The_Chinese_University_of_Hong_Kong",
+        "Trustworthy_AI",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "Zhejiang_University"
       ],
@@ -7466,12 +7518,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-12-26T12:07:08.287Z",
+      "reviewedAt": "2026-12-26T13:35:40.381Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b66d0b569d2985e555c2db64a4b8cfb98e626f68faf807106bb527adf817ae9c",
+        "contentHash": "sha256:c8f184e4529422136c96c1cc227a1d3acf3069ff73a3003f0b9c705e81ba95b9",
         "textFields": [
           "title",
           "aliases",
@@ -7733,7 +7785,7 @@
     },
     {
       "from": "AI_and_Networks_zh",
-      "label": "共同参考分布",
+      "label": "分布式重心计算",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
@@ -7824,7 +7876,7 @@
     },
     {
       "from": "AI_and_Networks",
-      "label": "A shared reference distribution",
+      "label": "Distributed barycenters",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -8062,7 +8114,7 @@
     },
     {
       "from": "Collaborative_Evaluation_zh",
-      "label": "参考分布",
+      "label": "共同的参考分布",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
@@ -8083,7 +8135,7 @@
     },
     {
       "from": "Collaborative_Evaluation_zh",
-      "label": "合成数据递归训练",
+      "label": "验证合成数据",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
@@ -8125,7 +8177,7 @@
     },
     {
       "from": "Collaborative_Evaluation",
-      "label": "recursive training on synthetic data",
+      "label": "verification of synthetic data",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
@@ -8300,7 +8352,7 @@
     },
     {
       "from": "Data_Centric_Machine_Learning_zh",
-      "label": "数据删除与机器遗忘",
+      "label": "机器遗忘",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning_zh"
@@ -8328,7 +8380,7 @@
     },
     {
       "from": "Data_Centric_Machine_Learning_zh",
-      "label": "数据生成",
+      "label": "合成数据",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse_zh"
@@ -8356,7 +8408,7 @@
     },
     {
       "from": "Data_Centric_Machine_Learning",
-      "label": "Selecting and weighting examples",
+      "label": "Selection and weighting",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection"
@@ -8405,7 +8457,7 @@
     },
     {
       "from": "Data_Centric_Machine_Learning",
-      "label": "Data deletion and unlearning",
+      "label": "Machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
@@ -8433,7 +8485,7 @@
     },
     {
       "from": "Data_Centric_Machine_Learning",
-      "label": "Data generation",
+      "label": "Synthetic data",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse"
@@ -8475,6 +8527,13 @@
     },
     {
       "from": "Data_Selection_zh",
+      "label": "样本选择偏差",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Sample_Selection_Bias_zh"
+    },
+    {
+      "from": "Data_Selection_zh",
       "label": "软加权机器遗忘",
       "relation": "wikilink",
       "source": "body",
@@ -8489,7 +8548,7 @@
     },
     {
       "from": "Data_Selection_zh",
-      "label": "局部选择偏差",
+      "label": "反复筛选",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
@@ -8517,6 +8576,13 @@
     },
     {
       "from": "Data_Selection",
+      "label": "selection bias",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Sample_Selection_Bias"
+    },
+    {
+      "from": "Data_Selection",
       "label": "",
       "relation": "wikilink",
       "source": "body",
@@ -8538,7 +8604,7 @@
     },
     {
       "from": "Data_Selection",
-      "label": "local selection bias",
+      "label": "repeated filtering",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
@@ -8636,6 +8702,13 @@
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+      "label": "共同评估陌生样本",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Collaborative_Evaluation_zh"
+    },
+    {
+      "from": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
       "label": "以数据为中心的机器学习",
       "relation": "wikilink",
       "source": "body",
@@ -8643,7 +8716,7 @@
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
-      "label": "分布式 Wasserstein 重心",
+      "label": "分布式重心计算",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
@@ -8664,28 +8737,35 @@
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter",
-      "label": "",
+      "label": "AI and networks",
       "relation": "wikilink",
       "source": "body",
       "to": "AI_and_Networks"
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter",
-      "label": "",
+      "label": "evaluate unfamiliar examples together",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Collaborative_Evaluation"
+    },
+    {
+      "from": "Decentralized_Free_Support_Wasserstein_Barycenter",
+      "label": "data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter",
-      "label": "",
+      "label": "distributed barycenter computation",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
     },
     {
       "from": "Decentralized_Free_Support_Wasserstein_Barycenter",
-      "label": "",
+      "label": "Wasserstein geometry",
       "relation": "wikilink",
       "source": "body",
       "to": "Wasserstein_Geometry"
@@ -8733,6 +8813,13 @@
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
     },
     {
+      "from": "Distributed_Learning_zh",
+      "label": "共同的参考分布",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Distributed_Wasserstein_Barycenter_zh"
+    },
+    {
       "from": "Distributed_Learning",
       "label": "",
       "relation": "wikilink",
@@ -8741,7 +8828,7 @@
     },
     {
       "from": "Distributed_Learning",
-      "label": "evaluation",
+      "label": "collaborative evaluation",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
@@ -8762,10 +8849,17 @@
     },
     {
       "from": "Distributed_Learning",
-      "label": "work on decentralized barycenters",
+      "label": "a study of decentralized barycenters",
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
+    },
+    {
+      "from": "Distributed_Learning",
+      "label": "shared distribution",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Distributed_Wasserstein_Barycenter"
     },
     {
       "from": "Distributed_Wasserstein_Barycenter_zh",
@@ -8797,7 +8891,7 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter_zh",
-      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "label": "去中心化重心计算",
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
@@ -8811,6 +8905,13 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter_zh",
+      "label": "最优传输",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Wasserstein_Geometry_zh"
+    },
+    {
+      "from": "Distributed_Wasserstein_Barycenter_zh",
       "label": "Wasserstein 几何",
       "relation": "wikilink",
       "source": "body",
@@ -8818,7 +8919,7 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter_zh",
-      "label": "合成数据筛选",
+      "label": "合成数据验证",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
@@ -8853,7 +8954,7 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter",
-      "label": "Decentralized Free-Support Wasserstein Barycenter",
+      "label": "decentralized barycenter computation",
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
@@ -8867,6 +8968,13 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter",
+      "label": "optimal transport",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Wasserstein_Geometry"
+    },
+    {
+      "from": "Distributed_Wasserstein_Barycenter",
       "label": "",
       "relation": "wikilink",
       "source": "body",
@@ -8874,7 +8982,7 @@
     },
     {
       "from": "Distributed_Wasserstein_Barycenter",
-      "label": "synthetic data verification",
+      "label": "study of synthetic data verification",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
@@ -8944,28 +9052,28 @@
     },
     {
       "from": "DynFrs",
-      "label": "",
+      "label": "machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
     },
     {
       "from": "DynFrs",
-      "label": "random forests",
+      "label": "random forest",
       "relation": "wikilink",
       "source": "body",
       "to": "Random_Forest"
     },
     {
       "from": "DynFrs",
-      "label": "",
+      "label": "random forest",
       "relation": "wikilink",
       "source": "body",
       "to": "Random_Forest"
     },
     {
       "from": "DynFrs",
-      "label": "",
+      "label": "trustworthy AI",
       "relation": "wikilink",
       "source": "body",
       "to": "Trustworthy_AI"
@@ -9049,6 +9157,13 @@
     },
     {
       "from": "EviCon_zh",
+      "label": "关于错觉模式感知的研究",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh"
+    },
+    {
+      "from": "EviCon_zh",
       "label": "大语言模型可靠性",
       "relation": "wikilink",
       "source": "body",
@@ -9056,7 +9171,7 @@
     },
     {
       "from": "EviCon_zh",
-      "label": "论文列表",
+      "label": "全部论文",
       "relation": "wikilink",
       "source": "body",
       "to": "Publications_zh"
@@ -9070,14 +9185,21 @@
     },
     {
       "from": "EviCon",
-      "label": "LLM reliability",
+      "label": "Related work on pattern perception",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models"
+    },
+    {
+      "from": "EviCon",
+      "label": "language model reliability",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability"
     },
     {
       "from": "EviCon",
-      "label": "publication list",
+      "label": "All publications",
       "relation": "wikilink",
       "source": "body",
       "to": "Publications"
@@ -9203,10 +9325,17 @@
     },
     {
       "from": "Fairness_and_Robustness_zh",
-      "label": "以数据为中心的机器学习",
+      "label": "以数据为中心的方法",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning_zh"
+    },
+    {
+      "from": "Fairness_and_Robustness_zh",
+      "label": "调整训练样本权重",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Data_Selection_zh"
     },
     {
       "from": "Fairness_and_Robustness_zh",
@@ -9214,6 +9343,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Influence_Functions_zh"
+    },
+    {
+      "from": "Fairness_and_Robustness_zh",
+      "label": "机器遗忘",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning_zh"
     },
     {
       "from": "Fairness_and_Robustness_zh",
@@ -9244,18 +9380,18 @@
       "to": "Trustworthy_AI_zh"
     },
     {
-      "from": "Fairness_and_Robustness_zh",
-      "label": "可信 AI",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Trustworthy_AI_zh"
-    },
-    {
       "from": "Fairness_and_Robustness",
-      "label": "data-centric machine learning",
+      "label": "data-centric approach",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
+    },
+    {
+      "from": "Fairness_and_Robustness",
+      "label": "changing training weights",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Data_Selection"
     },
     {
       "from": "Fairness_and_Robustness",
@@ -9263,6 +9399,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Influence_Functions"
+    },
+    {
+      "from": "Fairness_and_Robustness",
+      "label": "machine unlearning",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning"
     },
     {
       "from": "Fairness_and_Robustness",
@@ -9287,13 +9430,6 @@
     },
     {
       "from": "Fairness_and_Robustness",
-      "label": "Trustworthy AI",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Trustworthy_AI"
-    },
-    {
-      "from": "Fairness_and_Robustness",
       "label": "",
       "relation": "wikilink",
       "source": "body",
@@ -9308,14 +9444,7 @@
     },
     {
       "from": "Hessian_Free_Online_Certified_Unlearning_zh",
-      "label": "认证数据删除",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Certified_Data_Removal_zh"
-    },
-    {
-      "from": "Hessian_Free_Online_Certified_Unlearning_zh",
-      "label": "DynFrs",
+      "label": "",
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs_zh"
@@ -9353,25 +9482,18 @@
       "label": "",
       "relation": "wikilink",
       "source": "body",
-      "to": "Certified_Data_Removal"
-    },
-    {
-      "from": "Hessian_Free_Online_Certified_Unlearning",
-      "label": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
-      "relation": "wikilink",
-      "source": "body",
       "to": "DynFrs"
     },
     {
       "from": "Hessian_Free_Online_Certified_Unlearning",
-      "label": "",
+      "label": "machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
     },
     {
       "from": "Hessian_Free_Online_Certified_Unlearning",
-      "label": "",
+      "label": "trustworthy AI",
       "relation": "wikilink",
       "source": "body",
       "to": "Trustworthy_AI"
@@ -9382,6 +9504,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Xinbao_Qiao"
+    },
+    {
+      "from": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
+      "label": "",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
@@ -9409,11 +9538,18 @@
       "label": "",
       "relation": "wikilink",
       "source": "body",
+      "to": "EviCon"
+    },
+    {
+      "from": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
+      "label": "how language models weigh evidence",
+      "relation": "wikilink",
+      "source": "body",
       "to": "LLM_Reliability"
     },
     {
       "from": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
-      "label": "",
+      "label": "trustworthy AI",
       "relation": "wikilink",
       "source": "body",
       "to": "Trustworthy_AI"
@@ -9469,7 +9605,7 @@
     },
     {
       "from": "index_zh",
-      "label": "数据选择",
+      "label": "样本选择与加权",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection_zh"
@@ -9735,7 +9871,7 @@
     },
     {
       "from": "index",
-      "label": "AI and Networks",
+      "label": "AI and networks",
       "relation": "wikilink",
       "source": "body",
       "to": "AI_and_Networks"
@@ -9749,14 +9885,14 @@
     },
     {
       "from": "index",
-      "label": "Certified Data Removal",
+      "label": "Certified data removal",
       "relation": "wikilink",
       "source": "body",
       "to": "Certified_Data_Removal"
     },
     {
       "from": "index",
-      "label": "Collaborative Evaluation",
+      "label": "Collaborative evaluation",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
@@ -9777,14 +9913,14 @@
     },
     {
       "from": "index",
-      "label": "Data Selection",
+      "label": "Sample selection and weighting",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection"
     },
     {
       "from": "index",
-      "label": "Data Silos",
+      "label": "Data silos",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Silos"
@@ -9798,7 +9934,7 @@
     },
     {
       "from": "index",
-      "label": "Distributed Learning",
+      "label": "Distributed learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Learning"
@@ -9840,7 +9976,7 @@
     },
     {
       "from": "index",
-      "label": "Fairness and Robustness",
+      "label": "Fairness and robustness",
       "relation": "wikilink",
       "source": "body",
       "to": "Fairness_and_Robustness"
@@ -9861,7 +9997,7 @@
     },
     {
       "from": "index",
-      "label": "Influence Functions",
+      "label": "Influence functions",
       "relation": "wikilink",
       "source": "body",
       "to": "Influence_Functions"
@@ -9889,7 +10025,7 @@
     },
     {
       "from": "index",
-      "label": "Machine Unlearning",
+      "label": "Machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
@@ -9903,7 +10039,7 @@
     },
     {
       "from": "index",
-      "label": "Model Collapse",
+      "label": "Model collapse",
       "relation": "wikilink",
       "source": "body",
       "to": "Model_Collapse"
@@ -9938,14 +10074,14 @@
     },
     {
       "from": "index",
-      "label": "Random Forest",
+      "label": "Random forests",
       "relation": "wikilink",
       "source": "body",
       "to": "Random_Forest"
     },
     {
       "from": "index",
-      "label": "Recursive Synthetic Data Training",
+      "label": "Recursive training on synthetic data",
       "relation": "wikilink",
       "source": "body",
       "to": "Recursive_Synthetic_Data_Training"
@@ -9959,7 +10095,7 @@
     },
     {
       "from": "index",
-      "label": "Sample Selection Bias",
+      "label": "Sample selection bias",
       "relation": "wikilink",
       "source": "body",
       "to": "Sample_Selection_Bias"
@@ -10015,7 +10151,7 @@
     },
     {
       "from": "index",
-      "label": "Wasserstein Geometry",
+      "label": "Wasserstein geometry",
       "relation": "wikilink",
       "source": "body",
       "to": "Wasserstein_Geometry"
@@ -10316,7 +10452,7 @@
     },
     {
       "from": "LLM_Reliability_zh",
-      "label": "EviCon",
+      "label": "",
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon_zh"
@@ -10379,7 +10515,7 @@
     },
     {
       "from": "LLM_Reliability",
-      "label": "EviCon",
+      "label": "",
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon"
@@ -10414,7 +10550,7 @@
     },
     {
       "from": "LLM_Reliability",
-      "label": "synthetic-data evaluation",
+      "label": "synthetic data evaluation",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse"
@@ -11079,6 +11215,13 @@
     },
     {
       "from": "Machine_Unlearning_zh",
+      "label": "认证数据删除",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Certified_Data_Removal_zh"
+    },
+    {
+      "from": "Machine_Unlearning_zh",
       "label": "以数据为中心的机器学习",
       "relation": "wikilink",
       "source": "body",
@@ -11107,7 +11250,7 @@
     },
     {
       "from": "Machine_Unlearning_zh",
-      "label": "无 Hessian 在线认证遗忘",
+      "label": "在线认证遗忘",
       "relation": "wikilink",
       "source": "body",
       "to": "Hessian_Free_Online_Certified_Unlearning_zh"
@@ -11149,6 +11292,13 @@
     },
     {
       "from": "Machine_Unlearning",
+      "label": "Certified removal",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Certified_Data_Removal"
+    },
+    {
+      "from": "Machine_Unlearning",
       "label": "Certified data removal",
       "relation": "wikilink",
       "source": "body",
@@ -11184,7 +11334,7 @@
     },
     {
       "from": "Machine_Unlearning",
-      "label": "Hessian-Free Online Certified Unlearning",
+      "label": "Online certified unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Hessian_Free_Online_Certified_Unlearning"
@@ -11716,59 +11866,73 @@
     },
     {
       "from": "Projects_zh",
-      "label": "多方协作评估",
+      "label": "多方协作验证",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "去中心化自由支撑 Wasserstein 重心",
+      "label": "Decentralized Free-Support Wasserstein Barycenter",
       "relation": "wikilink",
       "source": "body",
       "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "参考分布的计算方法",
+      "label": "共同分布",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "",
+      "label": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "无 Hessian 在线认证遗忘",
+      "label": "公平性与鲁棒性",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Fairness_and_Robustness_zh"
+    },
+    {
+      "from": "Projects_zh",
+      "label": "Hessian-Free Online Certified Unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Hessian_Free_Online_Certified_Unlearning_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "错觉模式感知研究",
+      "label": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "relation": "wikilink",
       "source": "body",
       "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "回答背后的证据是否充分",
+      "label": "语言模型可靠性",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability_zh"
+    },
+    {
+      "from": "Projects_zh",
+      "label": "删除请求",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning_zh"
     },
     {
       "from": "Projects_zh",
@@ -11786,21 +11950,28 @@
     },
     {
       "from": "Projects_zh",
-      "label": "超越二元擦除",
+      "label": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning_zh"
     },
     {
       "from": "Projects_zh",
-      "label": "样本选择偏差何以促成模型坍缩",
+      "label": "合成样本",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Synthetic_Data_and_Model_Collapse_zh"
+    },
+    {
+      "from": "Projects_zh",
+      "label": "When Sample Selection Bias Precipitates Model Collapse",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
     },
     {
       "from": "Projects",
-      "label": "evaluation across sites",
+      "label": "verification across sites",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
@@ -11814,24 +11985,31 @@
     },
     {
       "from": "Projects",
-      "label": "How the reference is computed",
+      "label": "reference distribution",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
     },
     {
       "from": "Projects",
-      "label": "DynFrs",
+      "label": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "relation": "wikilink",
       "source": "body",
       "to": "DynFrs"
     },
     {
       "from": "Projects",
-      "label": "EviCon",
+      "label": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "relation": "wikilink",
       "source": "body",
       "to": "EviCon"
+    },
+    {
+      "from": "Projects",
+      "label": "fairness and robustness",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Fairness_and_Robustness"
     },
     {
       "from": "Projects",
@@ -11842,17 +12020,24 @@
     },
     {
       "from": "Projects",
-      "label": "Illusory Pattern Perception",
+      "label": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "relation": "wikilink",
       "source": "body",
       "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models"
     },
     {
       "from": "Projects",
-      "label": "the quality of evidence behind an answer",
+      "label": "language model reliability",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability"
+    },
+    {
+      "from": "Projects",
+      "label": "deletion requests",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning"
     },
     {
       "from": "Projects",
@@ -11870,10 +12055,17 @@
     },
     {
       "from": "Projects",
-      "label": "Beyond Binary Erasure",
+      "label": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning"
+    },
+    {
+      "from": "Projects",
+      "label": "generated examples",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Synthetic_Data_and_Model_Collapse"
     },
     {
       "from": "Projects",
@@ -11884,6 +12076,27 @@
     },
     {
       "from": "Publications_zh",
+      "label": "AI 与网络",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "AI_and_Networks_zh"
+    },
+    {
+      "from": "Publications_zh",
+      "label": "应参考哪些参与方的观测？",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Collaborative_Evaluation_zh"
+    },
+    {
+      "from": "Publications_zh",
+      "label": "以数据为中心的机器学习",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Data_Centric_Machine_Learning_zh"
+    },
+    {
+      "from": "Publications_zh",
       "label": "Decentralized Free-Support Wasserstein Barycenter",
       "relation": "wikilink",
       "source": "body",
@@ -11891,7 +12104,7 @@
     },
     {
       "from": "Publications_zh",
-      "label": "各方怎样计算共同的参考分布？",
+      "label": "怎样估计共同分布？",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter_zh"
@@ -11912,6 +12125,13 @@
     },
     {
       "from": "Publications_zh",
+      "label": "谁承担了更多错误？",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Fairness_and_Robustness_zh"
+    },
+    {
+      "from": "Publications_zh",
       "label": "Hessian-Free Online Certified Unlearning",
       "relation": "wikilink",
       "source": "body",
@@ -11926,14 +12146,14 @@
     },
     {
       "from": "Publications_zh",
-      "label": "证据不足时，模型为何仍会改判？",
+      "label": "何时应改变答案？",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability_zh"
     },
     {
       "from": "Publications_zh",
-      "label": "撤回数据后，怎样更新模型？",
+      "label": "删除数据后还留下什么影响？",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning_zh"
@@ -11947,10 +12167,17 @@
     },
     {
       "from": "Publications_zh",
-      "label": "哪些样本会在反复筛选中消失？",
+      "label": "哪些样本会消失？",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse_zh"
+    },
+    {
+      "from": "Publications_zh",
+      "label": "可信 AI",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Trustworthy_AI_zh"
     },
     {
       "from": "Publications_zh",
@@ -11961,6 +12188,27 @@
     },
     {
       "from": "Publications",
+      "label": "AI and networks",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "AI_and_Networks"
+    },
+    {
+      "from": "Publications",
+      "label": "Whose observations should count?",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Collaborative_Evaluation"
+    },
+    {
+      "from": "Publications",
+      "label": "Data-centric ML",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Data_Centric_Machine_Learning"
+    },
+    {
+      "from": "Publications",
       "label": "Decentralized Free-Support Wasserstein Barycenter",
       "relation": "wikilink",
       "source": "body",
@@ -11968,7 +12216,7 @@
     },
     {
       "from": "Publications",
-      "label": "How can sites estimate a shared distribution?",
+      "label": "How can sites estimate a common distribution?",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Wasserstein_Barycenter"
@@ -11989,6 +12237,13 @@
     },
     {
       "from": "Publications",
+      "label": "Who bears the cost of errors?",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Fairness_and_Robustness"
+    },
+    {
+      "from": "Publications",
       "label": "Hessian-Free Online Certified Unlearning",
       "relation": "wikilink",
       "source": "body",
@@ -12003,14 +12258,14 @@
     },
     {
       "from": "Publications",
-      "label": "What evidence makes a model change its answer?",
+      "label": "When should an answer change?",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability"
     },
     {
       "from": "Publications",
-      "label": "How should a model change after a deletion?",
+      "label": "What remains after deletion?",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
@@ -12024,10 +12279,17 @@
     },
     {
       "from": "Publications",
-      "label": "Which examples disappear after repeated filtering?",
+      "label": "Which examples disappear?",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse"
+    },
+    {
+      "from": "Publications",
+      "label": "Trustworthy AI",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Trustworthy_AI"
     },
     {
       "from": "Publications",
@@ -12231,6 +12493,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "The_Chinese_University_of_Hong_Kong_zh"
+    },
+    {
+      "from": "Qiao_Xinbao_zh",
+      "label": "可信 AI",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Trustworthy_AI_zh"
     },
     {
       "from": "Qiao_Xinbao_zh",
@@ -12451,7 +12720,7 @@
     },
     {
       "from": "Research_zh",
-      "label": "共同评估样本",
+      "label": "共同评估证据",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation_zh"
@@ -12465,49 +12734,42 @@
     },
     {
       "from": "Research_zh",
-      "label": "选择样本与分配权重",
+      "label": "选择样本与调整权重",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection_zh"
     },
     {
       "from": "Research_zh",
-      "label": "去中心化重心计算",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
-    },
-    {
-      "from": "Research_zh",
-      "label": "协同训练模型",
+      "label": "协同学习",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Learning_zh"
     },
     {
       "from": "Research_zh",
-      "label": "听取其他模型的意见后改判",
+      "label": "估计共享分布",
       "relation": "wikilink",
       "source": "body",
-      "to": "EviCon_zh"
+      "to": "Distributed_Wasserstein_Barycenter_zh"
     },
     {
       "from": "Research_zh",
-      "label": "从噪声中看出规律",
+      "label": "不同群体和环境",
       "relation": "wikilink",
       "source": "body",
-      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh"
+      "to": "Fairness_and_Robustness_zh"
     },
     {
       "from": "Research_zh",
-      "label": "大语言模型可靠性",
+      "label": "语言模型的回答",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability_zh"
     },
     {
       "from": "Research_zh",
-      "label": "消除特定记录的影响",
+      "label": "消除指定记录的影响",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning_zh"
@@ -12541,13 +12803,6 @@
       "to": "Trustworthy_AI_zh"
     },
     {
-      "from": "Research_zh",
-      "label": "选择偏差如何促成模型坍缩",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
-    },
-    {
       "from": "Research",
       "label": "AI and networks",
       "relation": "wikilink",
@@ -12556,63 +12811,56 @@
     },
     {
       "from": "Research",
-      "label": "evaluate samples together",
+      "label": "evaluate evidence",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
     },
     {
       "from": "Research",
-      "label": "Data-centric ML",
+      "label": "Data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
     },
     {
       "from": "Research",
-      "label": "selection and weighting",
+      "label": "selected and reweighted",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection"
     },
     {
       "from": "Research",
-      "label": "decentralized barycenter computation",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Decentralized_Free_Support_Wasserstein_Barycenter"
-    },
-    {
-      "from": "Research",
-      "label": "train a model",
+      "label": "learn together",
       "relation": "wikilink",
       "source": "body",
       "to": "Distributed_Learning"
     },
     {
       "from": "Research",
-      "label": "the influence of another model’s advice",
+      "label": "estimate a shared distribution",
       "relation": "wikilink",
       "source": "body",
-      "to": "EviCon"
+      "to": "Distributed_Wasserstein_Barycenter"
     },
     {
       "from": "Research",
-      "label": "patterns inferred from noise",
+      "label": "across groups and changing conditions",
       "relation": "wikilink",
       "source": "body",
-      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models"
+      "to": "Fairness_and_Robustness"
     },
     {
       "from": "Research",
-      "label": "language model reliability",
+      "label": "language model’s answer",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability"
     },
     {
       "from": "Research",
-      "label": "deletion",
+      "label": "removed after training",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
@@ -12633,7 +12881,7 @@
     },
     {
       "from": "Research",
-      "label": "generation",
+      "label": "generated",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse"
@@ -12644,13 +12892,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Trustworthy_AI"
-    },
-    {
-      "from": "Research",
-      "label": "how selection bias leads to model collapse",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
     },
     {
       "from": "Sample_Selection_Bias_zh",
@@ -12969,7 +13210,7 @@
     },
     {
       "from": "Soft_Weighted_Machine_Unlearning",
-      "label": "",
+      "label": "fairness and robustness",
       "relation": "wikilink",
       "source": "body",
       "to": "Fairness_and_Robustness"
@@ -12983,21 +13224,21 @@
     },
     {
       "from": "Soft_Weighted_Machine_Unlearning",
-      "label": "",
+      "label": "influence functions",
       "relation": "wikilink",
       "source": "body",
       "to": "Influence_Functions"
     },
     {
       "from": "Soft_Weighted_Machine_Unlearning",
-      "label": "",
+      "label": "machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
     },
     {
       "from": "Soft_Weighted_Machine_Unlearning",
-      "label": "",
+      "label": "trustworthy AI",
       "relation": "wikilink",
       "source": "body",
       "to": "Trustworthy_AI"
@@ -13011,7 +13252,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse_zh",
-      "label": "协作评估",
+      "label": "其他地点的观测",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation_zh"
@@ -13060,7 +13301,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse_zh",
-      "label": "合成样本",
+      "label": "合成数据",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_zh"
@@ -13074,7 +13315,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse_zh",
-      "label": "ICML 2026 论文",
+      "label": "合成数据验证",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
@@ -13088,7 +13329,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse",
-      "label": "Collaborative evaluation",
+      "label": "evidence from other sites",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
@@ -13137,7 +13378,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse",
-      "label": "generated examples",
+      "label": "Synthetic data",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data"
@@ -13151,7 +13392,7 @@
     },
     {
       "from": "Synthetic_Data_and_Model_Collapse",
-      "label": "their ICML 2026 study",
+      "label": "synthetic data verification",
       "relation": "wikilink",
       "source": "body",
       "to": "When_Sample_Selection_Bias_Precipitates_Model_Collapse"
@@ -13494,10 +13735,17 @@
     },
     {
       "from": "Trustworthy_AI_zh",
-      "label": "协作评估",
+      "label": "数据选择",
       "relation": "wikilink",
       "source": "body",
-      "to": "Collaborative_Evaluation_zh"
+      "to": "Data_Selection_zh"
+    },
+    {
+      "from": "Trustworthy_AI_zh",
+      "label": "",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon_zh"
     },
     {
       "from": "Trustworthy_AI_zh",
@@ -13508,6 +13756,13 @@
     },
     {
       "from": "Trustworthy_AI_zh",
+      "label": "随机观测",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh"
+    },
+    {
+      "from": "Trustworthy_AI_zh",
       "label": "可解释性",
       "relation": "wikilink",
       "source": "body",
@@ -13515,7 +13770,7 @@
     },
     {
       "from": "Trustworthy_AI_zh",
-      "label": "大语言模型可靠性",
+      "label": "语言模型可靠性",
       "relation": "wikilink",
       "source": "body",
       "to": "LLM_Reliability_zh"
@@ -13529,10 +13784,10 @@
     },
     {
       "from": "Trustworthy_AI_zh",
-      "label": "研究概览",
+      "label": "研究项目",
       "relation": "wikilink",
       "source": "body",
-      "to": "Research_zh"
+      "to": "Projects_zh"
     },
     {
       "from": "Trustworthy_AI_zh",
@@ -13542,32 +13797,39 @@
       "to": "Soft_Weighted_Machine_Unlearning_zh"
     },
     {
-      "from": "Trustworthy_AI_zh",
-      "label": "合成数据与模型坍缩",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Synthetic_Data_and_Model_Collapse_zh"
-    },
-    {
       "from": "Trustworthy_AI",
-      "label": "A certificate",
+      "label": "A removal certificate",
       "relation": "wikilink",
       "source": "body",
       "to": "Certified_Data_Removal"
     },
     {
       "from": "Trustworthy_AI",
-      "label": "Collaborative evaluation",
+      "label": "Data selection",
       "relation": "wikilink",
       "source": "body",
-      "to": "Collaborative_Evaluation"
+      "to": "Data_Selection"
     },
     {
       "from": "Trustworthy_AI",
-      "label": "fairness and robustness",
+      "label": "",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "EviCon"
+    },
+    {
+      "from": "Trustworthy_AI",
+      "label": "Fairness and robustness",
       "relation": "wikilink",
       "source": "body",
       "to": "Fairness_and_Robustness"
+    },
+    {
+      "from": "Trustworthy_AI",
+      "label": "random observations",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models"
     },
     {
       "from": "Trustworthy_AI",
@@ -13585,17 +13847,17 @@
     },
     {
       "from": "Trustworthy_AI",
-      "label": "machine unlearning",
+      "label": "Machine unlearning",
       "relation": "wikilink",
       "source": "body",
       "to": "Machine_Unlearning"
     },
     {
       "from": "Trustworthy_AI",
-      "label": "Research overview",
+      "label": "Research projects",
       "relation": "wikilink",
       "source": "body",
-      "to": "Research"
+      "to": "Projects"
     },
     {
       "from": "Trustworthy_AI",
@@ -13603,13 +13865,6 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning"
-    },
-    {
-      "from": "Trustworthy_AI",
-      "label": "Synthetic data and model collapse",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Synthetic_Data_and_Model_Collapse"
     },
     {
       "from": "Wasserstein_Geometry_zh",
@@ -13760,7 +14015,7 @@
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "数据选择",
+      "label": "样本选择",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection_zh"
@@ -13781,13 +14036,6 @@
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "模型坍缩",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Model_Collapse_zh"
-    },
-    {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
       "label": "乔鑫宝",
       "relation": "wikilink",
       "source": "body",
@@ -13795,35 +14043,28 @@
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "递归合成数据训练",
+      "label": "递归训练",
       "relation": "wikilink",
       "source": "body",
       "to": "Recursive_Synthetic_Data_Training_zh"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "样本选择偏差",
+      "label": "选择偏差",
       "relation": "wikilink",
       "source": "body",
       "to": "Sample_Selection_Bias_zh"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "样本选择偏差",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Sample_Selection_Bias_zh"
-    },
-    {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "合成数据",
+      "label": "合成数据与模型坍缩",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse_zh"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "合成数据（概念）",
+      "label": "合成数据",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_zh"
@@ -13836,29 +14077,22 @@
       "to": "Wasserstein_Geometry_zh"
     },
     {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-      "label": "Wasserstein 几何",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Wasserstein_Geometry_zh"
-    },
-    {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
+      "label": "collaborative evaluation",
       "relation": "wikilink",
       "source": "body",
       "to": "Collaborative_Evaluation"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
+      "label": "selection",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Selection"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
+      "label": "isolated datasets",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Silos"
@@ -13872,14 +14106,7 @@
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "model collapse",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Model_Collapse"
-    },
-    {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
+      "label": "recursive training",
       "relation": "wikilink",
       "source": "body",
       "to": "Recursive_Synthetic_Data_Training"
@@ -13893,21 +14120,14 @@
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Sample_Selection_Bias"
-    },
-    {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "Synthetic Data",
+      "label": "synthetic data and model collapse",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data_and_Model_Collapse"
     },
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
+      "label": "generated examples",
       "relation": "wikilink",
       "source": "body",
       "to": "Synthetic_Data"
@@ -13915,13 +14135,6 @@
     {
       "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
       "label": "Wasserstein geometry",
-      "relation": "wikilink",
-      "source": "body",
-      "to": "Wasserstein_Geometry"
-    },
-    {
-      "from": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-      "label": "",
       "relation": "wikilink",
       "source": "body",
       "to": "Wasserstein_Geometry"
@@ -14138,6 +14351,13 @@
     },
     {
       "from": "Xinbao_Qiao",
+      "label": "trustworthy AI",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Trustworthy_AI"
+    },
+    {
+      "from": "Xinbao_Qiao",
       "label": "When Sample Selection Bias Precipitates Model Collapse",
       "relation": "wikilink",
       "source": "body",
@@ -14348,7 +14568,7 @@
     },
     "pages": 90,
     "publicPages": 90,
-    "relations": 950,
+    "relations": 974,
     "types": {
       "Academic advisor": 4,
       "CV summary": 1,
@@ -14361,11 +14581,12 @@
       "Public research university": 3,
       "publication": 14,
       "Publication list": 1,
-      "Research concept": 15,
+      "Research area": 3,
+      "Research concept": 9,
       "Research experience": 1,
       "Research institute": 1,
       "Research overview": 1,
-      "Research topic": 5,
+      "Research topic": 8,
       "Resource inventory": 1,
       "Technical skills": 1,
       "Wiki index": 1,
@@ -14375,8 +14596,9 @@
       "技术技能": 1,
       "教育时间线": 1,
       "模型族": 1,
-      "研究专题": 5,
-      "研究概念": 15,
+      "研究专题": 8,
+      "研究方向": 3,
+      "研究概念": 9,
       "研究概览": 1,
       "研究经历": 1,
       "研究院": 1,

@@ -8,9 +8,9 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-26T12:02:04.278Z'
-content_hash: 'sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.257Z'
+content_hash: 'sha256:8d6113f7537e55a6c0d842a415ae3803477c91dac53d2a3a989c3e433f22f4ce'
+reviewed_at: '2026-12-26T13:35:40.373Z'
 review_due: '2027-03-26'
 name: 论文
 language: zh
@@ -35,7 +35,6 @@ translation_of: Publications
 
 ## 按研究问题浏览
 
-- **分布式计算**　[[Distributed_Wasserstein_Barycenter|各方怎样计算共同的参考分布？]]
-- **合成数据**　[[Synthetic_Data_and_Model_Collapse|哪些样本会在反复筛选中消失？]]
-- **机器遗忘**　[[Machine_Unlearning|撤回数据后，怎样更新模型？]]
-- **语言模型**　[[LLM_Reliability|证据不足时，模型为何仍会改判？]]
+- **[[AI_and_Networks|AI 与网络]]**　[[Distributed_Wasserstein_Barycenter|怎样估计共同分布？]] · [[Collaborative_Evaluation|应参考哪些参与方的观测？]]
+- **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]**　[[Synthetic_Data_and_Model_Collapse|哪些样本会消失？]] · [[Machine_Unlearning|删除数据后还留下什么影响？]]
+- **[[Trustworthy_AI|可信 AI]]**　[[LLM_Reliability|何时应改变答案？]] · [[Fairness_and_Robustness|谁承担了更多错误？]]

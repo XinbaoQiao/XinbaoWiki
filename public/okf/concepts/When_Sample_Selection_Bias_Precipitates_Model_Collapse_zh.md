@@ -10,9 +10,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T12:06:57.944Z'
-content_hash: 'sha256:6c20c944a92c6d1c7809bfc3d3f394bf879d4881a2d6578518492e021af50f2b'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:34:25.275Z'
+content_hash: 'sha256:96a2131a0c95f3f98fa0df40afb2c984703c7df029ced9b7d45ffd5389b7be31'
+reviewed_at: '2026-12-26T13:35:40.380Z'
 review_due: '2027-12-26'
 language: zh
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T12:07:08.287Z'
+  reviewedAt: '2026-12-26T13:35:40.380Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md
 ---
-本地数据有限时，验证器可能把少见却有效的合成样本当成错误。经过多轮训练，这种[样本选择偏差](./Sample_Selection_Bias_zh.md)可能加速[模型坍缩](./Model_Collapse_zh.md)。论文探讨各方如何借助 [Wasserstein 几何](./Wasserstein_Geometry_zh.md)共同构建更广泛的评估依据，同时把原始数据留在本地。
+筛选过的合成样本看起来可能更一致，下一代模型能生成的样本却可能更单一。真实参照有限时，筛选器容易反复排除少见却有效的样本。作者研究这种[选择偏差](./Sample_Selection_Bias_zh.md)如何加速[模型坍缩](./Model_Collapse_zh.md)，并检验多方共同提供参照能否缓解这一问题。
 
 **[乔鑫宝](./Qiao_Xinbao_zh.md)**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严合著的论文获 ICML 2026 录用。
 
@@ -44,36 +44,36 @@ source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md
 
 ## 概述
 
-论文研究递归合成数据训练中的 [模型坍缩](./Model_Collapse_zh.md)。已有工作常把数据选择视为稳定工具：验证器过滤生成样本，只让高质量合成数据进入下一轮训练。本文反过来把验证器本身作为分析对象。当验证器只看到目标分布中小规模、碎片化且有偏的局部切片时，选择过程可能反复保留接近本地参考分布的样本，却删除目标分布中下一轮训练仍需保留的尾部模式。
+在递归训练中，每一代模型都为下一代生成训练样本。偶尔筛掉一条记录只改变当前批次。每一轮都偏爱熟悉的样本，就可能改变后续模型能学到哪些特征。
 
-论文关注参考数据有限且分散于不同机构的场景。医疗联合体、银行或专有机构可能因为原始数据不能汇集，只能使用自身有限参考数据评估合成样本。选择因此变成一种确认偏差机制：接近本地视角的样本被保留，而稀有但有效的模式被剪掉。低资源社区对此尤其脆弱：尾部区域在合成数据增强开始前就已经代表不足，本地过滤会把数据稀缺放大为持续性的覆盖损失。
+以医院为例，一家医院用自己的病历评估合成图像，在当地少见的病症可能在别处很常见。各家医院无法汇集原始记录时，低分可能只说明本地经验有限。原本就缺少样本的人群更容易在多轮筛选中逐渐消失。
 
 ![局部选择偏差会收窄递归合成数据；协作 Wasserstein 验证有助于保持多样性](/papers/model-collapse/teaser.webp)
 
 ## 方法
 
-论文首先在 Gaussian 建模下形式化有偏 top-$\alpha$ 选择，并把它与递归代际中的方差坍缩联系起来。随后提出协作评估方法，用多方计算的分布代理替代单个本地验证器，并且不交换原始数据。方法上的转变是：从单个低资源孤岛判断样本质量，转向评估合成池与全局目标代理分布的拟合程度。
+作者在高斯模型下分析了反复保留得分最高的 $\alpha$ 比例样本如何导致生成分布的方差收缩。随后，研究借助 [Wasserstein 几何](./Wasserstein_Geometry_zh.md)，在各方保留原始观测的条件下构建覆盖面更广的参照。
 
-论文描述了两个方案：
+两种方案的差别在于如何汇集各地的信息。
 
-- **Scheme I**：协作测地插值，在合成分布与本地真实分布之间的 Wasserstein 测地线 上构造代理测度；
-- **Scheme II**：协作 Wasserstein barycenter 估计，为集体参考分布计算可复用的 barycenter 代理。
+- **方案一采用协作测地插值。** 沿合成分布与各地真实分布之间的 Wasserstein 测地线构造中间分布。
+- **方案二采用协作重心估计。** 各方共同计算 Wasserstein 重心，供多轮评估使用。
 
-两个方案都使用基于 Wasserstein 梯度的样本评分，使评估依据涵盖多方分布信息。
+两种方法都用 Wasserstein 梯度为样本评分。共同参照能在多大程度上反映目标人群，取决于参与各方的数据覆盖范围。
 
 ## 关键启示
 
-- **数据筛选并不天然保护模型。** 参考数据有限的验证器可能保留熟悉的样本，却误删稀有但有效的模式。
-- **选择过程会影响后续生成。** 反复过滤改变了下一轮训练可用的数据，并可能放大已有偏差。
-- **协作评估能够扩展分布参考。** Wasserstein 代理结合多方信息，无需交换各方的原始样本。
-- **尾部覆盖尤其需要关注。** 对低资源或代表不足的领域，本地过滤可能使有限的覆盖进一步退化为持续的多样性损失。
+- **筛选也可能加快多样性流失。** 实验中，依赖局部偏斜数据的筛选器有时表现得比随机选择更差。
+- **后一代模型会继承上一轮筛选的盲点。** 某类有效样本一旦从训练集中消失，下一代模型就更难生成这类样本。
+- **样本质量与尾部覆盖需要分别检验。** 即使每张图片看起来都很合理，整批图片仍可能缺少某些类别。
+- **谁参与评估会影响结果。** 本地少见的样本在其他机构有记录时，多方参照有助于降低误删风险。
 
 ## 结果
 
-手稿报告了 CIFAR-10、STL-10 和 CelebA 上的 DDPM 风格递归图像生成实验。基线包括 Random selection、K-means、CenterMatch 和 CovMatch。在非 IID 或本地偏斜参考下，本地选择基线可能落后于随机选择；协作方案则能更好保持样本质量和模式覆盖。
+作者在 CIFAR-10、STL-10 和 CelebA 上用 DDPM 类模型开展递归图像生成实验，并与随机选择、K-means、CenterMatch 和 CovMatch 比较。当各地数据分布不同或本地参照有偏时，局部筛选的效果可能不及随机选择。两种协作方案在这些实验中更好地保留了样本质量和模式覆盖。
 
-当真实数据覆盖稀缺或碎片化时，尾部模式本来就难以观测；本地参考选择会把稀有但有效的样本误认为低质量生成，从而系统性压制目标分布中代表不足的区域。附录中的 topic-local LLM 验证实验从语义角度支持了同一机制：用狭窄本地主题进行过滤，可能削弱 held-out 主题覆盖，而不是保护它。
+在附录的文本实验中，大语言模型只参考少数主题来筛选文本。未纳入参照的主题在筛选后覆盖率下降，说明文本生成也可能面临类似风险。
 
 ## 定位
 
-该工作属于 [合成数据](./Synthetic_Data_and_Model_Collapse_zh.md)、[合成数据（概念）](./Synthetic_Data_zh.md)、[递归合成数据训练](./Recursive_Synthetic_Data_Training_zh.md)、[数据选择](./Data_Selection_zh.md)、[样本选择偏差](./Sample_Selection_Bias_zh.md)、[数据孤岛](./Data_Silos_zh.md)、[协作评估](./Collaborative_Evaluation_zh.md) 和 [Wasserstein 几何](./Wasserstein_Geometry_zh.md)。它与乔鑫宝的机器遗忘研究分别关注数据生命周期的不同阶段：训练前的选择与验证，以及训练后的数据删除。对低资源场景的研究也揭示了模型坍缩的社会影响：分布尾部损失可能对应文化、语言或机构中代表不足内容的消失。
+这项研究聚焦[合成数据与模型坍缩](./Synthetic_Data_and_Model_Collapse_zh.md)。在[递归训练](./Recursive_Synthetic_Data_Training_zh.md)中，[样本选择](./Data_Selection_zh.md)决定下一代模型能从哪些[合成数据](./Synthetic_Data_zh.md)中学习。面对[数据孤岛](./Data_Silos_zh.md)，[协作评估](./Collaborative_Evaluation_zh.md)可以检验某一机构的判断在其他机构是否同样成立。流失的样本可能恰好代表原本就很少出现的语言、文化或机构。

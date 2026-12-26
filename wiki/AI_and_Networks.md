@@ -1,5 +1,5 @@
 ---
-type: Research topic
+type: Research area
 title: AI and networks
 description: >-
   How network conditions shape training and evaluation, and how predictions can
@@ -7,19 +7,19 @@ description: >-
 tags:
   - en
   - research
-  - topic
-  - research-topic
   - ai-and-networks
+  - area
+  - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:11:21.746Z'
-content_hash: 'sha256:73571b51b2cd2eee5d393c5562213719ade541b5f9bfaf84ad1315c3cd0a3c3f'
-reviewed_at: '2026-12-26T12:11:35.372Z'
+modified: '2026-12-26T13:35:38.574Z'
+content_hash: 'sha256:8f95595eb907fef6c0c2a1cbfc9cc3403a404c4e9c66586760646695f22fb6cf'
+reviewed_at: '2026-12-26T13:35:40.364Z'
 review_due: '2027-06-24'
 name: AI and networks
 summary: >-
   How network conditions shape training and evaluation, and how predictions can
   guide network decisions.
-occupation: Research topic
+occupation: Research area
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: >-
   Three phones display circles, triangles and squares on separate screens.
@@ -41,7 +41,7 @@ In his doctoral work at [[The_Chinese_University_of_Hong_Kong|CUHK]], [[Xinbao_Q
 
 1. **[[Distributed_Learning|Distributed learning]]** Which updates should a device send to its neighbors when every transmission costs time or energy?
 2. **[[Collaborative_Evaluation|Collaborative evaluation]]** Can one site recognize a valid example that is rare in its own records but common elsewhere?
-3. **[[Distributed_Wasserstein_Barycenter|A shared reference distribution]]** How can participants agree on representative points for their combined experience while keeping raw observations local?
+3. **[[Distributed_Wasserstein_Barycenter|Distributed barycenters]]** How can participants agree on representative points for their combined experience while keeping raw observations local?
 
 ## What communication buys
 

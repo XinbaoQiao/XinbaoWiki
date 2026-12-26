@@ -46,7 +46,7 @@ export const directorySections: CuratedDirectorySection[] = [
     group({ en: 'Concepts', zh: '概念' }, slugsOf(siteConfig.concepts))
   ]),
   section({ en: 'Publications and projects', zh: '论文与项目' }, [
-    group({ en: 'Indexes', zh: '索引' }, ['Publications', 'Projects']),
+    group({ en: 'Indexes', zh: '索引' }, ['Publications', 'Projects', 'index']),
     group({ en: 'Selected publications', zh: '代表论文' }, siteConfig.selectedPublications)
   ]),
   section({ en: 'Profile and affiliations', zh: '履历与机构' }, [
@@ -57,7 +57,7 @@ export const directorySections: CuratedDirectorySection[] = [
 ].filter((item): item is CuratedDirectorySection => item !== null);
 
 const sidebarCandidates = [
-  { key: 'navigation', label: { en: 'Navigation', zh: '导航' }, links: present(['Your_Name', 'Research', 'Projects', 'Publications', 'CV', 'index']) },
+  { key: 'navigation', label: { en: 'Navigation', zh: '导航' }, links: present(['Your_Name', 'Research', 'Publications', 'CV']) },
   { key: 'researchTopics', label: { en: 'Research areas', zh: '研究方向' }, links: slugsOf(presentEntries(siteConfig.researchAreas)) },
   { key: 'education', label: { en: 'Education', zh: '教育经历' }, links: slugsOf(presentEntries(siteConfig.education)) },
   { key: 'experience', label: { en: 'Experience', zh: '研究经历' }, links: slugsOf(presentEntries(siteConfig.experience)) }

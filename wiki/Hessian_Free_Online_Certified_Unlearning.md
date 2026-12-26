@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T12:02:04.251Z'
-content_hash: 'sha256:11d9b08de0d75acfbf65d762933ba0acb69e3c8b7345c1f599ad729ef5cdb5ea'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.240Z'
+content_hash: 'sha256:d303127c5c5d8228e84c92c0ab2f12dfdf3110a0683367a5fa180e94f0ad2706'
+reviewed_at: '2026-12-26T13:35:40.370Z'
 review_due: '2027-03-26'
 name: Hessian-Free Online Certified Unlearning
 summary: ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
@@ -72,7 +72,7 @@ paper_highlight:
       height: 449
 research_parent: Machine_Unlearning
 ---
-Removing a sample from a model trained with stochastic updates can be costly. This certified unlearning method uses the training trajectory to prepare for later deletions. Each request then calls for a vector update, avoiding explicit Hessian storage, inversion and repeated retraining.
+How would a model have changed if one training example had never appeared? The authors estimate that difference as stochastic training proceeds. When a deletion request arrives, the system uses the stored estimate to update the model. The authors bound the approximation error under the paper’s assumptions.
 
 The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Meng Zhang, Ming Tang, and Ermin Wei was accepted at ICLR 2025.
 
@@ -80,22 +80,21 @@ The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Meng Zhang, Ming Tang, and Ermin W
 
 ## Overview
 
-The paper studies [[Certified_Data_Removal|certified data removal]] for stochastic training, relaxing the requirement of a strictly convex empirical-risk minimizer and avoiding explicit Hessian construction or inversion. Earlier certified-unlearning methods often use Newton-style corrections from stored second-order statistics, but those matrix operations become impractical for high-dimensional and over-parameterized models.
+In [[Certified_Data_Removal|certified data removal]], the benchmark is a model retrained without the requested records. Earlier methods often approximate that model with a Newton correction. Storing and inverting the Hessian can be prohibitive when the number of parameters is large.
 
-The method tracks the stochastic optimization trajectory throughout training. It records per-sample trajectory statistics that approximate how the learned model would have changed if a sample had been absent during stochastic training.
+The authors follow the sequence of stochastic updates. They can estimate how a sample changes the path of training without requiring the final model to minimize a strictly convex empirical risk.
 
 ## Method
 
 The method accumulates an approximate influence vector for each training point through affine stochastic recursion. The recursion tracks the discrepancy between the model trained on the full dataset and the counterfactual model retrained without a requested sample. Because the update can be computed through Hessian-vector products, the algorithm avoids materializing the full Hessian matrix while retaining a certificate-style approximation guarantee.
 
-Once the recollected vectors have been computed, online deletion becomes additive: a batch of deletion requests is handled by summing the stored per-sample approximators and applying a vector update to the current model.
+Once those vectors are available, the system can add the vectors for a batch of requests and apply the sum in one update.
 
 ## Key takeaways
 
-- **Deletion costs depend on how training is organized.** Recording per-sample information during training can reduce the work needed when deletion requests arrive.
-- **Training trajectories contain reusable information about data influence.** Stored trajectory statistics support later vector updates without explicitly constructing or inverting the full Hessian.
-- **Efficiency and certification can be designed together.** The method combines low-cost updates with a formal approximation guarantee relative to retraining.
-- **Future deletion requests belong in the model lifecycle.** Planning for removal during training makes subsequent model maintenance more practical.
+- **Deletion begins during training.** Recording each sample’s influence in advance reduces the work needed when deletion requests arrive.
+- **Measure cost over the model lifecycle.** Fast responses depend on earlier computation and on space for the per-sample vectors. Both count toward the cost of the system.
+- **Accuracy and certification answer different questions.** Similar test accuracy indicates retained predictive utility. The formal guarantee concerns the approximation to retraining under the assumptions of the analysis.
 
 ## Results
 
@@ -105,4 +104,4 @@ The experiments also use membership-inference analysis to examine privacy leakag
 
 ## Placement
 
-This work belongs to [[Machine_Unlearning]], [[Certified_Data_Removal]], and [[Trustworthy_AI]]. Within Qiao's publication record, it is the differentiable-model counterpart to [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]], which studies exact unlearning for tree ensembles.
+This approach to [[Machine_Unlearning|machine unlearning]] estimates how training would have changed in a differentiable model. [[DynFrs]] handles the same removal request in a forest by repairing tree structures. For [[Trustworthy_AI|trustworthy AI]], the distinction lies in what each method guarantees about the model that remains.

@@ -3,6 +3,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
 import type { PaperHighlight } from '@/lib/paper-highlights';
+import type { GuideSource, ProjectSource } from '@/lib/research-guide';
 import { isChineseSlug, toChineseSlug, toEnglishSlug, wikiConceptType, wikiPageSummary, wikiPageTitle } from '@/lib/wiki-metadata';
 import { getManifestSearchIndex, getManifestWikiPage, getPublicManifestSlugs } from '@/lib/wiki-manifest';
 
@@ -39,6 +40,8 @@ export type WikiFrontmatter = {
   avatar?: string;
   image?: string;
   research_parent?: string;
+  research_guide?: GuideSource;
+  research_projects?: ProjectSource[];
   short_title?: string;
   image_alt?: string;
   image_caption?: string;
@@ -186,6 +189,7 @@ export function wikiSubjectClass(href: string) {
   const slug = wikiSlugFromHref(href);
   if (!slug) return;
   switch (getManifestWikiPage(slug)?.data.type) {
+    case 'Research area': case '研究方向':
     case 'Research topic': case '研究专题':
     case 'Research overview': case '研究概览':
     case 'Research concept': case '研究概念':

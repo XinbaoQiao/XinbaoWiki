@@ -1,16 +1,16 @@
 ---
-type: Research topic
+type: Research area
 title: Data-centric machine learning
 description: 'How generating, selecting and removing examples changes what a model learns.'
 tags:
   - en
   - research
-  - topic
-  - research-topic
+  - area
+  - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:06:57.897Z'
-content_hash: 'sha256:8865de70e86fd86d583e3818de8e6394919d96bed8bd819fcc7076c0f8556dc2'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:35:38.586Z'
+content_hash: 'sha256:f338a6836e18aefb8d90e8dc82dab58bb4ae0af1a20efc878f81bb3fd1e42483'
+reviewed_at: '2026-12-26T13:35:40.365Z'
 review_due: '2027-06-24'
 language: en
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:07:08.287Z'
+  reviewedAt: '2026-12-26T13:35:40.365Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -36,9 +36,9 @@ source_path: wiki/Data_Centric_Machine_Learning.md
 
 ## The data lifecycle
 
-1. **[Data generation](./Synthetic_Data_and_Model_Collapse.md)** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
-2. **[Selecting and weighting examples](./Data_Selection.md)** How can a learner keep informative observations when it has a limited budget for training or communication?
-3. **[Data deletion and unlearning](./Machine_Unlearning.md)** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
+1. **[Synthetic data](./Synthetic_Data_and_Model_Collapse.md)** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
+2. **[Selection and weighting](./Data_Selection.md)** How can a learner keep informative observations when it has a limited budget for training or communication?
+3. **[Machine unlearning](./Machine_Unlearning.md)** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
 
 ## When a rare example looks like an error
 

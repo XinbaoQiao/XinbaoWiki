@@ -8,9 +8,9 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:06:57.931Z'
-content_hash: 'sha256:a162a9d78058dcda2555a4857c0cdee583a5ce988af28d25bd631a1424a51947'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:34:25.259Z'
+content_hash: 'sha256:409ab37bf4038362a0a5a5e7f0f584652a50ad1c55f1366581b8008a20a63617'
+reviewed_at: '2026-12-26T13:35:40.373Z'
 review_due: '2027-03-26'
 name: 乔鑫宝
 summary: 香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。
@@ -65,7 +65,9 @@ show_summary: false
 
 [[AI_and_Networks|AI 与网络]]。**AI for Networks（用 AI 优化网络）** 研究如何通过机器学习和优化方法，让网络随环境变化调整资源分配。**Networks for AI（用网络支撑 AI）** 研究带宽、算力和数据访问受限时，设备如何协同训练模型、完成推理。
 
-他的另一项研究方向是[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。他从数据全生命周期考察一条记录在生成、筛选和删除时对模型的影响。例如，生成样本被反复筛选后，哪些少见的情况会逐渐消失？训练完成后，能否通过[[Machine_Unlearning|机器遗忘]]消除指定记录的影响？
+[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。乔鑫宝考察一条记录在生成、筛选和删除时对模型的影响。例如，生成样本被反复筛选后，哪些少见的情况会逐渐消失？训练完成后，能否通过[[Machine_Unlearning|机器遗忘]]消除指定记录的影响？
+
+[[Trustworthy_AI|可信 AI]]。乔鑫宝研究语言模型何时会听从错误建议，也考察改变训练数据后，哪些群体更容易遇到预测错误。
 
 ## 教育经历
 

@@ -1,22 +1,22 @@
 ---
-type: 研究专题
+type: 研究方向
 title: AI 与网络
 description: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
 tags:
   - zh
   - research
-  - topic
-  - 研究专题
   - ai-and-networks
+  - area
+  - 研究方向
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:06:57.885Z'
-content_hash: 'sha256:96d6693a12326fd548ca09a9c3f9ec00d4ad5d8d437fa8a5112a6b539602f06a'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:35:38.571Z'
+content_hash: 'sha256:cbc7bfbf2bd425d6f928eed2f8de523c0225cd036c8bdffc83206bdaa82d291a'
+reviewed_at: '2026-12-26T13:35:40.362Z'
 review_due: '2027-06-24'
 name: AI 与网络
 language: zh
 summary: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
-occupation: 研究专题
+occupation: 研究方向
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: 三部手机的屏幕分别显示圆点、三角形和方块，箭头将三部手机连成一圈。
 image_caption: 设备间交换更新（金色菱形），训练数据留在各自的设备上。
@@ -37,7 +37,7 @@ translation_of: AI_and_Networks
 
 1. **[[Distributed_Learning|分布式学习]]** 每次通信都要消耗时间或能量，设备应该把哪些更新发给邻居？
 2. **[[Collaborative_Evaluation|协作评估]]** 某条记录在本地很少见，在别处却很常见。各方怎样判断它是否有效？
-3. **[[Distributed_Wasserstein_Barycenter|共同参考分布]]** 原始观测保留在各自手中时，怎样共同选出一组能代表各地数据的点？
+3. **[[Distributed_Wasserstein_Barycenter|分布式重心计算]]** 原始观测保留在各自手中时，怎样共同选出一组能代表各地数据的点？
 
 ## 多一次通信有什么用
 

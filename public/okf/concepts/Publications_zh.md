@@ -8,9 +8,9 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-26T12:02:04.278Z'
-content_hash: 'sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T13:34:25.257Z'
+content_hash: 'sha256:8d6113f7537e55a6c0d842a415ae3803477c91dac53d2a3a989c3e433f22f4ce'
+reviewed_at: '2026-12-26T13:35:40.373Z'
 review_due: '2027-03-26'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T13:35:40.373Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -67,7 +67,6 @@ source_path: wiki/Publications_zh.md
 
 ## 按研究问题浏览
 
-- **分布式计算**　[各方怎样计算共同的参考分布？](./Distributed_Wasserstein_Barycenter_zh.md)
-- **合成数据**　[哪些样本会在反复筛选中消失？](./Synthetic_Data_and_Model_Collapse_zh.md)
-- **机器遗忘**　[撤回数据后，怎样更新模型？](./Machine_Unlearning_zh.md)
-- **语言模型**　[证据不足时，模型为何仍会改判？](./LLM_Reliability_zh.md)
+- **[AI 与网络](./AI_and_Networks_zh.md)**　[怎样估计共同分布？](./Distributed_Wasserstein_Barycenter_zh.md) · [应参考哪些参与方的观测？](./Collaborative_Evaluation_zh.md)
+- **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)**　[哪些样本会消失？](./Synthetic_Data_and_Model_Collapse_zh.md) · [删除数据后还留下什么影响？](./Machine_Unlearning_zh.md)
+- **[可信 AI](./Trustworthy_AI_zh.md)**　[何时应改变答案？](./LLM_Reliability_zh.md) · [谁承担了更多错误？](./Fairness_and_Robustness_zh.md)

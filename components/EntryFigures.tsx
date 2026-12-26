@@ -20,6 +20,9 @@ export function EntryFigures({ images, language, caption, kind }: {
   const multiple = images.length > 1;
   const label = zh ? '放大查看' : 'Enlarge';
   const title = caption || active.image_alt;
+  function step(delta: number) {
+    setIndex(current => (current + delta + images.length) % images.length);
+  }
   return (
     <figure className={`entry-figure entry-figure-${kind}`}>
       <button className="entry-visual" type="button" onClick={() => setOpen(true)}
@@ -36,15 +39,26 @@ export function EntryFigures({ images, language, caption, kind }: {
         </span>
       </button>
       {multiple && (
-        <div className="entry-thumbnails" role="group" aria-label={zh ? '论文配图' : 'Paper figures'}>
-          {images.map((item, i) => (
-            <button key={item.image} type="button" aria-pressed={index === i}
-              aria-label={`${i + 1} / ${images.length} · ${item.image_alt}`}
-              onClick={() => setIndex(i)}>
-              <img src={item.image} srcSet={gallerySrcSet(item.image, item.width)} sizes="112px"
-                alt="" loading="lazy" decoding="async" />
-            </button>
-          ))}
+        <div className="figure-selector">
+          <button type="button" className="step-figure" onClick={() => step(-1)} aria-label={zh ? '上一幅图' : 'Previous figure'}>‹</button>
+          <div className="entry-thumbnails" role="group" aria-label={zh ? '论文配图' : 'Paper figures'}>
+            {images.map((item, i) => (
+              <button key={item.image} type="button" aria-pressed={index === i}
+                aria-label={`${i + 1} / ${images.length} · ${item.image_alt}`}
+                onClick={() => setIndex(i)}
+                onKeyDown={event => {
+                  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                  event.preventDefault();
+                  const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + images.length) % images.length;
+                  setIndex(next);
+                  event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
+                }}>
+                <img src={item.image} srcSet={gallerySrcSet(item.image, item.width)} sizes="112px"
+                  alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+          <button type="button" className="step-figure" onClick={() => step(1)} aria-label={zh ? '下一幅图' : 'Next figure'}>›</button>
         </div>
       )}
       <figcaption aria-live={multiple ? 'polite' : undefined} aria-atomic="true">

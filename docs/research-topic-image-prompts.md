@@ -1,6 +1,6 @@
 # Research topic illustrations
 
-On 2026-12-26 ten research illustrations were generated individually in the built-in image generation tool’s new-image mode. The tool did not expose a model version. For the first five, each input combined the shared direction below, a blank line and one subject brief. The reference collection informed the visual decisions. No reference pixels were used as inputs or composited into the exports.
+On 2026-12-26 eleven research illustrations were generated individually in the built-in image generation tool’s new-image mode. The tool did not expose a model version. For the first five, each input combined the shared direction below, a blank line and one subject brief. The reference collection informed the visual decisions. No reference pixels were used as inputs or composited into the exports.
 
 The device drawings take their cue from explanations of federated learning. The sample field uses the changing symbol sizes of reweighting diagrams and the layered contours of density maps. The unlearning drawing turns a change in influence into a single physical action. One image connects loss of diversity to the site's fish motif. A magnifying glass illustrates scrutiny of model decisions. Each caption explains how to read the picture at sidebar scale. The artwork is qualitative throughout.
 
@@ -61,3 +61,9 @@ The following five subject briefs summarize a second round of original image gen
 - **Distributed Wasserstein barycenters** arranges particle clouds around a shared set of representative points. The diagram gives geometric intuition without specifying a transport plan or a numerical solution.
 - **Data selection** highlights the subset of examples retained for learning. Shape and placement help distinguish examples that a filter might treat differently.
 - **Language model reliability** shows a pencil sketching a bird on a transparent sheet above scattered stars. The observer supplies the connecting lines. The stars alone do not establish the pattern.
+
+## Fairness and robustness
+
+A square science-textbook illustration on white, with dark ink outlines, turquoise discs and coral triangles on the two pans of a brass balance. A faint offset outline suggests a perturbation. Keep the silhouette readable at thumbnail size, without lettering or numerical annotations.
+
+The two shapes stand for groups whose errors can be compared. Their equal height illustrates a question about balance. It does not report measured parity or establish any fairness criterion. The offset marks refer to a separate test of stability under changes to the inputs.

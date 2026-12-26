@@ -1,16 +1,16 @@
 ---
-type: Research topic
+type: Research area
 title: Data-centric machine learning
 description: 'How generating, selecting and removing examples changes what a model learns.'
 tags:
   - en
   - research
-  - topic
-  - research-topic
+  - area
+  - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:06:57.897Z'
-content_hash: 'sha256:8865de70e86fd86d583e3818de8e6394919d96bed8bd819fcc7076c0f8556dc2'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T13:35:38.586Z'
+content_hash: 'sha256:f338a6836e18aefb8d90e8dc82dab58bb4ae0af1a20efc878f81bb3fd1e42483'
+reviewed_at: '2026-12-26T13:35:40.365Z'
 review_due: '2027-06-24'
 name: Data-centric machine learning
 summary: 'How generating, selecting and removing examples changes what a model learns.'
@@ -18,7 +18,7 @@ aliases:
   - Data-Centric Machine Learning
   - Data lifecycle
   - Data selection and weighting
-occupation: Research topic
+occupation: Research area
 image: /topics/data-centric-ml.webp?v=5763eb4c7aaa
 image_alt: >-
   A magnifying glass highlights a sample on the curved boundary between teal
@@ -34,9 +34,9 @@ show_summary: false
 
 ## The data lifecycle
 
-1. **[[Synthetic_Data_and_Model_Collapse|Data generation]]** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
-2. **[[Data_Selection|Selecting and weighting examples]]** How can a learner keep informative observations when it has a limited budget for training or communication?
-3. **[[Machine_Unlearning|Data deletion and unlearning]]** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
+1. **[[Synthetic_Data_and_Model_Collapse|Synthetic data]]** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
+2. **[[Data_Selection|Selection and weighting]]** How can a learner keep informative observations when it has a limited budget for training or communication?
+3. **[[Machine_Unlearning|Machine unlearning]]** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
 
 ## When a rare example looks like an error
 

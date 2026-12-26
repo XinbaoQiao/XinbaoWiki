@@ -31,6 +31,29 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test.describe('Research guide touch navigation', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  for (const suffix of ['', '_zh']) {
+    test(`area to paper and back to its project in ${suffix ? 'Chinese' : 'English'}`, async ({ page }) => {
+      const wiki = slug => basePath + '/wiki/' + slug + suffix + '/';
+      const project = wiki('Projects') + '#project-training-records';
+      const tap = async (container, href) => {
+        await page.locator(container + ' a[href="' + href + '"]').first().tap({ timeout: 9000 });
+        await expect(page).toHaveURL(new URL(href, page.url()).href);
+        await expectNoPageOverflow(page);
+      };
+      await page.goto(wiki('Data_Centric_Machine_Learning'));
+      await tap('.wiki-research-stage strong', wiki('Data_Selection'));
+      await tap('.topic-path', project);
+      await expect(page.locator('#project-training-records')).toBeInViewport();
+      await tap('.wiki-body', wiki('DynFrs'));
+      await tap('.entry-trail', project);
+      await expect(page.locator('#project-training-records')).toBeInViewport();
+      await tap('.wiki-footer', wiki('index'));
+    });
+  }
+});
+
 async function expectResourceAlignment(links) {
   expect(await links.count()).toBeGreaterThan(0);
   const errors = await links.evaluateAll(items => items.flatMap(link => {
@@ -417,16 +440,16 @@ for (const zh of [false, true]) {
             await page.locator('.wiki-tabs-tools-menu a').last().click({ trial: true });
           }
         } else if (index === 1) {
-          const areas = page.locator('.wiki-research-area');
-          await expect(areas).toHaveCount(2);
-          await expect(areas.locator('strong a')).toHaveCount(2);
+          const areas = page.locator('[data-guide-area]');
+          await expect(areas).toHaveCount(3);
+          await expect(areas.locator('strong')).toHaveCount(3);
           expect(await areas.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0))).toBeTruthy();
           const boxes = await areas.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
-          if (width <= 720) expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
-          if (width > 1100) {
-            const titles = await areas.locator('strong').evaluateAll(nodes => nodes.map(e => e.getBoundingClientRect().top));
-            expect(Math.abs(titles[1] - titles[0])).toBeLessThan(2);
-          }
+          expect(Math.abs(boxes[1].top - boxes[0].top)).toBeLessThan(2);
+          expect(boxes[1].left).toBeGreaterThanOrEqual(boxes[0].right);
+          const titles = await areas.locator('strong').evaluateAll(nodes => nodes.map(e => e.getBoundingClientRect().top));
+          expect(Math.abs(titles[1] - titles[0])).toBeLessThan(2);
+          await expect(page.locator('[data-topic]')).toHaveCount(3);
         } else if (index === 2) {
           const papers = page.locator('.wiki-body tbody tr');
           const filters = page.locator('.publication-years');
@@ -556,3 +579,67 @@ test('Updates archive retains the older bilingual events and all seven first-pag
   expect(errors).toEqual([]);
 });
 
+
+for (const width of [320, 390, 768, 1440]) {
+  test('Research guide at ' + width + 'px keeps the scenario and links in both languages', async ({ page }) => {
+    const errors = captureErrors(page);
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(basePath + '/wiki/Research_zh/', { waitUntil: 'networkidle' });
+    const guide = page.locator('[data-research-guide]');
+    const steps = guide.locator('#guide-steps');
+    const initial = await steps.locator('img').first().getAttribute('src');
+    const options = guide.locator('[data-topic]');
+    for (const suffix of ['_zh', '']) {
+      await expect(options).toHaveCount(3);
+      expect(await options.evaluateAll(buttons => buttons.every(button => {
+        const label = button.querySelector('span').getBoundingClientRect();
+        const box = button.getBoundingClientRect();
+        return label.left - box.left >= 10 && Math.abs((box.top + box.bottom - label.top - label.bottom) / 2) < 2;
+      }))).toBeTruthy();
+      const scenarios = guide.locator('[data-comparison] button');
+      if (suffix) await scenarios.last().click();
+      await expect(scenarios.last()).toHaveAttribute('aria-pressed', 'true');
+      await expect(steps.locator('img').first()).toHaveAttribute('src', initial);
+      const papers = new Set();
+      const scopes = new Set();
+      const topics = new Set();
+      for (const area of await guide.locator('[data-guide-area]').all()) {
+        await area.click();
+        await expect(area).toHaveAttribute('aria-pressed', 'true');
+        scopes.add(await guide.locator('#guide-area > div').first().innerText());
+        await expect(page.getByText(/When local evidence is incomplete|当本地经验不足时/)).toHaveCount(0);
+        for (const option of await options.all()) {
+          await option.click();
+          await expect(option).toHaveAttribute('aria-pressed', 'true');
+          const key = await option.getAttribute('data-topic');
+          topics.add(key);
+          const link = guide.locator('#guide-reading a').first();
+          await expect(link).toHaveAttribute('href', basePath + '/wiki/' + key + suffix + '/');
+          await expect(steps.locator('img')).toHaveCount(['LLM_Reliability', 'Fairness_and_Robustness'].includes(key) ? 2 : 3);
+          await expect(steps.locator('svg')).toHaveCount(['LLM_Reliability', 'Fairness_and_Robustness'].includes(key) ? 0 : 2);
+          for (const detail of await guide.locator('details').all()) {
+            await detail.locator('summary').click();
+            const paper = detail.locator('a');
+            await expect(paper).toBeVisible();
+            const href = await paper.getAttribute('href');
+            expect(href.endsWith('_zh/')).toBe(Boolean(suffix));
+            papers.add(href);
+            await expectNoPageOverflow(page);
+          }
+        }
+      }
+      expect(scopes.size).toBe(3);
+      expect(topics.size).toBe(8);
+      expect(papers.size).toBe(7);
+      if (suffix) {
+        await guide.locator('[data-guide-area="AI_and_Networks"]').click();
+        await scenarios.last().click();
+        const toggle = page.locator('a.lang-toggle:visible').first();
+        await expect(toggle).toHaveAttribute('href', basePath + '/wiki/Research/?guide=Collaborative_Evaluation.alternate');
+        await toggle.click();
+        await expect(page).toHaveURL(/Research\/\?guide=Collaborative_Evaluation.alternate$/);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}
