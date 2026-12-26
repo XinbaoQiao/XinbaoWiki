@@ -119,6 +119,8 @@ const TYPE_TAGS = new Map([
   ['Research experience', ['experience', 'profile']],
   ['Research institute', ['institution', 'research']],
   ['Research overview', ['research', 'overview']],
+  ['Research area', ['research', 'area']],
+  ['研究方向', ['research', 'area', 'zh']],
   ['Research topic', ['research', 'topic']],
   ['Resource inventory', ['resource', 'archive']],
   ['style guide', ['style', 'guide']],

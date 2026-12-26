@@ -4,6 +4,8 @@ import { ArticleTabs } from '@/components/ArticleTabs';
 import { LanguageToggle, SitePalette } from '@/components/LanguageToggle';
 import { SiteCharacterOceanHost } from '@/components/SiteCharacterOceanHost';
 import { Sidebar } from '@/components/Sidebar';
+import { SiteIndexLink, FooterNote } from '@/components/SiteIndexLink';
+import footer from '@/components/SiteIndexLink.module.css';
 import { WikiSearch } from '@/components/WikiSearch';
 import { SiteActivityRecorder } from '@/components/SiteActivityRecorder';
 import { WikiLink } from '@/components/WikiLink';
@@ -102,8 +104,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <main className="wiki-main" id="main-content">{children}</main>
           </div>
           <footer className="wiki-footer">
-            <p>This page is maintained as a personal academic wiki. MyWiki is a stylistic tribute to Wikipedia and is not affiliated with the Wikimedia Foundation.</p>
-            <p>
+            <FooterNote />
+            <p className={footer.links}>
+              <SiteIndexLink />
+              {' · '}
               {siteConfig.footerLinks.map((link, index) => (
                 <span key={link.href}>
                   {index > 0 ? ' · ' : null}

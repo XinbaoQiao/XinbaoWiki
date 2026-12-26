@@ -6,6 +6,7 @@ import { ArticleFacts } from '@/components/ArticleFacts';
 import { HOME_SCROLL_INTRO_BY_LANG } from '@/lib/site-home-intro';
 import { CvDocument } from '@/components/CvDocument';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
+import { researchProjects, resolveResearchGuide } from '@/lib/research-guide';
 import { WikiTitleText } from '@/components/WikiTitleText';
 import {
   getPublicWikiSlugs,
@@ -108,16 +109,29 @@ export default async function WikiPage({ params }: Props) {
   const section = isProfile ? 'profile' : (['Research', 'Publications', 'CV'].includes(englishSlugForPage) ? englishSlugForPage.toLowerCase() : 'entry');
   const paper = pageType === 'publication';
   const topic = section === 'entry' && (page.data.tags?.includes('topic') || page.data.image?.startsWith('/topics/'));
-  const trail: { slug: string; label: string }[] = [];
+  const overview = language === 'zh' ? 'Research_zh' : 'Research';
+  const directory = page.data.research_projects || topic || paper ? researchProjects(language) : [];
+  const catalog = topic || paper ? getWikiPageBySlug(overview)?.data.research_guide : undefined;
+  const state = catalog?.areas.find(area => area.slug === englishSlugForPage)?.initial ??
+    (topic ? englishSlugForPage : paper && page.data.research_parent ? toEnglishSlug(page.data.research_parent) : undefined);
+  const diagrams = catalog && state ? catalog.topics[state] : undefined;
+  const mapHref = pathWithBasePath('/wiki/' + overview + '/');
+  const relatedProjects = directory.filter(group => group.papers.some(key => diagrams?.papers.includes(key)));
+  const project = paper ? directory.find(group => group.papers.includes(englishSlugForPage)) : undefined;
+  const trail: { href: string; label: string }[] = [];
   const seen = new Set([page.slug]);
   let parent = page.data.research_parent;
   while (parent && !seen.has(parent)) {
     const target = getWikiPageBySlug(parent);
     if (!target) break;
     seen.add(parent);
-    trail.unshift({ slug: parent, label: target.data.short_title || target.title });
+    const href = parent === overview && state && diagrams
+      ? mapHref + '?guide=' + encodeURIComponent(state)
+      : pathWithBasePath('/wiki/' + encodeURIComponent(parent) + '/');
+    trail.unshift({ href, label: target.data.short_title || target.title });
     parent = target.data.research_parent;
   }
+  if (project) trail.push({ href: pathWithBasePath(project.href), label: project.label });
   const illustration = topic && page.data.image ? page.data.image : undefined;
   const facts = illustration ? { ...page.data, image: undefined } : page.data;
   const hasFacts = hasInfoboxDetails(facts);
@@ -128,6 +142,7 @@ export default async function WikiPage({ params }: Props) {
       className={isCvPage ? 'wiki-page wiki-page-cv' : 'wiki-page'}
       data-section={section}
       data-topic={topic || undefined}
+      data-projects={page.data.research_projects ? true : undefined}
       data-page-language={language}
       data-page-slug={page.slug}
       data-page-type={pageType}
@@ -137,8 +152,8 @@ export default async function WikiPage({ params }: Props) {
         <div className="entry-context">
           {trail.length > 0 && (
             <nav className="entry-trail" aria-label={language === 'zh' ? '所属研究方向' : 'Research hierarchy'}>
-              {trail.map(({ slug: destination, label }) => (
-                <a key={destination} href={pathWithBasePath('/wiki/' + encodeURIComponent(destination) + '/')}>{label}</a>
+              {trail.map(({ href, label }) => (
+                <a key={href} href={href}>{label}</a>
               ))}
             </nav>
           )}
@@ -181,6 +196,12 @@ export default async function WikiPage({ params }: Props) {
           <CvDocument editLabel={editLabel} language={language === 'zh' ? 'zh' : 'en'} sourceHref={sourceHref} />
         ) : (
           <WikiMarkdown editLabel={editLabel} section={section} highlight={paper ? page.data.paper_highlight : undefined}
+            projects={page.data.research_projects ? directory : undefined}
+            topicContext={topic && state && diagrams ? {
+              mapHref, state, projects: relatedProjects,
+              area: !!catalog?.areas.some(area => area.slug === englishSlugForPage)
+            } : undefined}
+            guide={section === 'research' ? resolveResearchGuide(page.data.research_guide, language) : undefined}
             sourceHref={sourceHref} markdown={preprocessWikiLinks(page.content, { language })} />
         )}
       </div>

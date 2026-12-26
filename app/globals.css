@@ -6948,8 +6948,12 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
 
 /* wiki view transitions - Jim Nielsen style:
    soft page crossfade + shared title name for position morph (link -> H1). */
-@view-transition {
-  navigation: auto;
+/* A native cross-document transition can hold the next tap after a fragment
+   navigation on touch screens. Keep the desktop effect for fine pointers. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 .wiki-topbar {
@@ -8406,6 +8410,14 @@ body:has(.wiki-page) .site-character-ocean {
   line-height: 1.7;
 }
 
+.wiki-page[data-section="research"] .wiki-body > h2:has(+ [data-research-guide]) {
+  margin-block: 1em .32em;
+}
+
+.wiki-page[data-section="research"] .wiki-body:has(> [data-research-guide]) > p:first-child {
+  text-wrap: balance;
+}
+
 .wiki-body > ol:has(> .wiki-research-area, > .wiki-research-stage) {
   list-style: none;
   padding: 0;
@@ -9166,4 +9178,87 @@ section[data-footnotes] .publication-resource-icon {
     color: var(--wiki-text-soft);
     font-size: .92em;
   }
+}
+
+/* Projects keep the same anchored sections in the article outline and in citations. */
+.wiki-page[data-projects] .wiki-article-layout-text { max-width: 980px; }
+.wiki-body .project-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding: 1.1rem 0 0;
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--site-theme-chrome-border);
+  scroll-margin-top: 7rem;
+}
+.wiki-body .project-heading img {
+  margin: 0;
+  flex: 0 0 auto;
+  width: clamp(80px, 9vw, 106px);
+  height: auto;
+  border: 0;
+  object-fit: contain;
+}
+.wiki-body .project-heading h2 {
+  font: 600 clamp(1.25rem, 2.2vw, 1.65rem)/1.3 var(--font-academic);
+  text-wrap: balance;
+  border: 0;
+  margin: .35rem 0 0;
+  padding: 0;
+  scroll-margin-top: 11rem;
+}
+.project-path, .topic-path {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  color: var(--wiki-text-soft);
+  font: 500 .91rem/1.5 var(--font-sans);
+}
+.topic-path { gap: .3rem 1.25rem; margin-block: .4rem .7rem; }
+.topic-path a, .topic-example { display: inline-flex; align-items: center; min-height: 32px; }
+.wiki-research-stage .topic-example { display: flex; width: fit-content; font-size: .9em; }
+.wiki-body > p:has(> a[href*="/wiki/Projects"]):last-child { margin-block: 1.25rem; }
+.wiki-page[data-projects] .wiki-body > ul { margin-bottom: 1.5rem; }
+.wiki-page[data-projects] .wiki-body > ul li { padding-block: .15rem; }
+.wiki-page[data-projects] .wiki-body > ul a.wiki-subject-paper { font-family: var(--font-academic); font-size: 1.04em; }
+#guide-reading { scroll-margin-top: 7rem; }
+.figure-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+  gap: 6px;
+}
+.figure-selector .entry-thumbnails {
+  min-width: 0;
+  padding-top: 0;
+  flex: 0 1 auto;
+}
+.figure-selector .entry-thumbnails button { width: 105px; }
+.figure-selector .step-figure {
+  width: 44px;
+  min-height: 46px;
+  flex: 0 0 44px;
+  border: 0;
+  color: var(--site-theme-action-ink);
+  background: transparent;
+  font: 400 2rem/1 var(--font-academic);
+  cursor: pointer;
+}
+.step-figure:is(:hover, :focus-visible) { background: var(--site-theme-chrome-surface-strong); }
+@media (max-width: 720px) {
+  .wiki-body .project-heading img { width: clamp(56px, 17vw, 90px); }
+  .project-path { gap: .1rem .45rem; font-size: .85rem; }
+  .project-path a { display: inline; }
+  .topic-path a, .wiki-research-stage .topic-example { min-height: 44px; }
+  .topic-path { gap: 0 .8rem; }
+  .figure-selector, .figure-selector .entry-thumbnails { gap: 4px; }
+  .figure-selector .entry-thumbnails { flex-wrap: wrap; }
+  .figure-selector .entry-thumbnails button { flex: 1 1 44px; max-width: 92px; }
+  .entry-figure .entry-thumbnails img { width: 100%; object-fit: contain; }
+  .wiki-body .project-heading h2 { margin-top: .3rem; }
+}
+@media (max-width: 400px) {
+  .project-path span, .project-path a:first-child { display: none; }
 }
