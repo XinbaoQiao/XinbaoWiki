@@ -239,9 +239,8 @@ export function VisitorAtlasDisclosure({ language, onOpenChange, open, detailsRe
   const ownerDialogRef = useRef<HTMLDialogElement>(null);
   const ownerRequestRef = useRef<AbortController | null>(null);
   const payloadRef = useRef(payload);
-  const statusRef = useRef(status);
+  const latestRequest = useRef<AbortController | null>(null);
   payloadRef.current = payload;
-  statusRef.current = status;
   const labels = copy[language];
   const apiPath = withBasePath(SITE_ACTIVITY_API_PATH);
   const preferencePath = withBasePath('/api/site-activity/preference/');
@@ -344,15 +343,25 @@ export function VisitorAtlasDisclosure({ language, onOpenChange, open, detailsRe
     setOwnerGateStatus('idle');
   }
 
+  // A prefetch and a user opening the atlas share one in-flight request.
+  useEffect(() => () => {
+    latestRequest.current?.abort();
+    latestRequest.current = null;
+  }, [apiPath]);
+
   useEffect(() => {
-    const controller = new AbortController();
     let idleHandle: number | null = null;
     let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
     const run = () => {
-      // Keep a warm summary visible while a background re-prefetch runs (name-only / idle).
-      setStatus((prev) => (prev === 'ready' || prev === 'empty' || prev === 'unavailable' ? prev : 'loading'));
+      if (latestRequest.current) return;
+      const controller = new AbortController();
+      // A first load has no data yet. An empty response is a real, reusable result.
+      const hasResult = payloadRef.current !== null;
+      latestRequest.current = controller;
+      if (!hasResult) setStatus('loading');
       void fetchSiteActivity(apiPath, controller.signal)
         .then((nextPayload) => {
+          if (controller.signal.aborted || latestRequest.current !== controller) return;
           setPayload(nextPayload);
           if (!nextPayload.enabled) {
             setStatus('unavailable');
@@ -362,42 +371,17 @@ export function VisitorAtlasDisclosure({ language, onOpenChange, open, detailsRe
             setStatus('ready');
           }
         })
-        .catch((error: unknown) => {
-          if (error instanceof DOMException && error.name === 'AbortError') {
-            // Warm prefetch may be cancelled when leaving name-only; don't stick on loading.
-            setStatus((prev) => (prev === 'loading' ? 'empty' : prev));
-            return;
-          }
-          setStatus('error');
+        .catch(() => {
+          if (controller.signal.aborted || latestRequest.current !== controller) return;
+          if (!hasResult) setStatus('error');
+        })
+        .finally(() => {
+          if (latestRequest.current === controller) latestRequest.current = null;
         });
     };
-    // Homepage load: do not hit the activity API until the section is opened
-    // (or a late idle after first input / name-only priority). Collapsed summary
-    // stays light until then.
-    if (open) {
-      // Warm from name-only / idle: keep summary visible; refresh quietly in background.
-      const warmStatus = statusRef.current;
-      const warm =
-        payloadRef.current !== null &&
-        (warmStatus === 'ready' || warmStatus === 'empty' || warmStatus === 'unavailable');
-      if (!warm) {
-        run();
-      } else {
-        void fetchSiteActivity(apiPath, controller.signal)
-          .then((nextPayload) => {
-            setPayload(nextPayload);
-            if (!nextPayload.enabled) setStatus('unavailable');
-            else if (nextPayload.uniqueBrowsersEstimate === null || nextPayload.cells.length === 0) setStatus('empty');
-            else setStatus('ready');
-          })
-          .catch((error: unknown) => {
-            if (error instanceof DOMException && error.name === 'AbortError') return;
-            setStatus((prev) => (prev === 'ready' || prev === 'empty' || prev === 'unavailable' ? prev : 'error'));
-          });
-      }
-      return () => {
-        controller.abort();
-      };
+    if (open || priorityPrefetch) {
+      run();
+      return;
     }
 
     let armed = false;
@@ -430,17 +414,6 @@ export function VisitorAtlasDisclosure({ language, onOpenChange, open, detailsRe
       // without competing with homepage first paint.
       scheduleDeferred(1200, 600);
     };
-    // Name-only fold: user already interacted and will likely restore — prefetch soon.
-    if (priorityPrefetch) {
-      armed = true;
-      detachArm();
-      // Name-only already means the user interacted — warm immediately (no idle gap).
-      run();
-      return () => {
-        // Do not abort an in-flight warm fetch — restoring from name-only should stay ready.
-        clearPending();
-      };
-    }
     // No timer-based prefetch on cold collapsed load — first input arms a deferred
     // fetch, and opening the section fetches immediately (see `open` branch above).
     window.addEventListener('pointerdown', arm, { passive: true, once: true });
@@ -448,7 +421,6 @@ export function VisitorAtlasDisclosure({ language, onOpenChange, open, detailsRe
     window.addEventListener('touchstart', arm, { passive: true, once: true });
 
     return () => {
-      controller.abort();
       detachArm();
       clearPending();
     };

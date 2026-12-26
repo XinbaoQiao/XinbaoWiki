@@ -5,7 +5,7 @@ import { PaperAcceptancePreview } from '@/components/PaperAcceptancePreview';
 import { WikiLink } from '@/components/WikiLink';
 import { siteConfig } from '@/lib/site-config';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
+import type { CSSProperties, ReactNode, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { WikiSearch, type SearchLanguage } from '@/components/WikiSearch';
 import { getRecentSiteUpdates } from '@/lib/site-updates';
@@ -16,6 +16,7 @@ import {
   DISCLOSURE_HEIGHT_EASE,
   type DisclosureHeightAnimateInfo
 } from '@/components/useAnimatedDisclosure';
+import { HOME_SCROLL_INTRO_BY_LANG } from '@/lib/site-home-intro';
 import { HomeScrollIntro } from '@/components/HomeScrollIntro';
 import type { PaperHighlightCatalog } from '@/lib/paper-highlights';
 
@@ -33,7 +34,9 @@ type PortalSection = {
   title: LocalizedText;
   groups: PortalGroup[];
 };
+type PortalProfile = { summary: ReactNode; portrait: string | null; portraitAlt: string };
 type Props = {
+  profiles: Record<SearchLanguage, PortalProfile>;
   paperHighlights: PaperHighlightCatalog;
   updatesAsOf: string;
 };
@@ -124,7 +127,32 @@ async function fetchPortalDirectory() {
   return (await response.json()) as PortalSection[];
 }
 
-export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
+const profileLinks = [
+  { slug: '', en: 'Profile', zh: '简介', icon: 'M19 21v-2a7 5 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0' },
+  { slug: 'Research', en: 'Research', zh: '研究', icon: 'M10 7 6 15m8-8 4 8M8 18h8M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
+  { slug: 'Publications', en: 'Publications', zh: '论文', icon: 'M4 3h4v18H4zM8 5h4v16H8zm5 1 4-1 4 15-4 1z' },
+  { slug: 'CV', en: 'CV', zh: '简历', icon: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6' }
+] as const;
+
+function ProfileNavigation({ language }: { language: SearchLanguage }) {
+  return (
+    <nav className="wiki-portal-profile-links" aria-label={language === 'zh' ? '学术资料' : 'Academic profile'}>
+      {profileLinks.map(({ slug, icon, ...labels }) => {
+        const destination = slug ? slug + (language === 'zh' ? '_zh' : '') : HOME_SCROLL_INTRO_BY_LANG[language].slug;
+        return (
+          <WikiLink href={withBasePath(`/wiki/${destination}/`)} key={destination}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d={icon} />
+            </svg>
+            {labels[language]}
+          </WikiLink>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props) {
   const [language, setLanguage] = useState<SearchLanguage>('en');
   const [directorySections, setDirectorySections] = useState<PortalSection[]>([]);
   const [directoryStatus, setDirectoryStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -169,6 +197,8 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
   };
 
   const computeCollapsedCenterY = (portal: HTMLElement, heightOverride?: number) => {
+    // The phone header shares its first row with the page-level appearance controls.
+    if (window.matchMedia('(max-width: 720px)').matches) return 0;
     const height = heightOverride ?? portal.getBoundingClientRect().height;
     if (height <= 0) return 0;
     const currentY = readTranslateY(portal);
@@ -651,6 +681,7 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
     [language, updatesAsOfDate]
   );
   const latestUpdate = recentUpdates[0];
+  const profile = profiles[language];
   const latestAcceptance = useMemo(
     () => recentUpdates.find((item) => item.papers?.length),
     [recentUpdates]
@@ -902,6 +933,28 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
   return (
     <article ref={portalRef} className={portalClassName} data-page-slug="Your_Name">
       <section className="wiki-portal-hero" aria-labelledby="portal-title">
+        <div className="wiki-portal-header">
+          <span className="wiki-portal-site-name">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+              <path d="M12 6Q7 3 2 4.5V19q5-1.5 10 1 5-2.5 10-1V4.5Q17 3 12 6V20" />
+            </svg>
+            MyWiki
+          </span>
+          <SlidingSelection aria-label={language === 'zh' ? '页面语言' : 'Page language'} className="wiki-search-language-seg" role="group">
+            {([['en', 'EN'], ['zh', '中文']] as const).map(([code, label]) => (
+              <button
+                aria-pressed={language === code}
+                className={`wiki-search-language-seg-button${language === code ? ' is-active' : ''}`}
+                key={code}
+                lang={code}
+                onClick={() => setLanguage(code)}
+                type="button"
+              >
+                {label}
+              </button>
+            ))}
+          </SlidingSelection>
+        </div>
         <div className="wiki-portal-masthead">
           <div className="wiki-portal-brand">
             <div className="wiki-portal-name-wrap">
@@ -918,14 +971,16 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
               />
             </div>
           </div>
+          {profile.portrait && (
+            <div className="wiki-portal-portrait">
+              <img src={profile.portrait} alt={profile.portraitAlt} width={200} height={200} fetchPriority="high" />
+            </div>
+          )}
+          <p className="wiki-portal-bio">{profile.summary}</p>
+          <ProfileNavigation language={language} />
         </div>
         <div className="wiki-portal-search">
-          <WikiSearch
-            language={language}
-            onLanguageChange={setLanguage}
-            showLanguageSelect
-            variant="portal"
-          />
+          <WikiSearch language={language} variant="portal" />
         </div>
       </section>
 
@@ -964,8 +1019,10 @@ export function HomepagePortal({ paperHighlights, updatesAsOf }: Props) {
             {latestUpdate && <span className="wiki-portal-news-preview">
               <time dateTime={latestUpdate.dateTime}>{latestUpdate.date}</time>
               <span>
-                <b>{latestUpdate.title}</b>
-                <small>{latestUpdate.detail}</small>
+                <b>{latestUpdate.headline ?? latestUpdate.title}</b>
+                <small>{latestUpdate.detail.split(/(?<=[?？])\s*/).map((sentence, i) => (
+                  <span key={i}>{sentence}</span>
+                ))}</small>
               </span>
             </span>}
           </summary>

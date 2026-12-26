@@ -6,7 +6,9 @@ test.use({ userAgent: 'mywiki-deployment-browser-qa/1' });
 test.beforeEach(async ({ page }) => {
   await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({
     json: route.request().method() === 'POST' ? {} : {
-      cells: [], enabled: false, schemaVersion: 2, uniqueBrowsersEstimate: null
+      cells: [], enabled: true, generatedAt: '2026-11-02T00:00:00Z',
+      period: { scope: 'lifetime', since: '2026-08-09' }, schemaVersion: 2,
+      thresholds: { cell: 2, total: 2 }, uniqueBrowsersEstimate: null
     }
   }));
 });
@@ -60,6 +62,9 @@ test.describe('touch appearance controls', () => {
     const rect = await bar.boundingBox();
     const name = await page.locator('.wiki-portal-name').boundingBox();
     expect(rect.y + rect.height).toBeLessThanOrEqual(name.y);
+    const language = await page.locator('.wiki-search-language-seg').boundingBox();
+    expect(language.x + language.width).toBeLessThanOrEqual(rect.x - 4);
+    expect(Math.abs(language.y + language.height / 2 - rect.y - rect.height / 2)).toBeLessThan(3);
     await bar.locator('.site-palette-custom').tap();
     await expect(page.locator('.site-custom-bg-panel')).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
@@ -85,3 +90,57 @@ test('desktop retains the fixed palette and ocean controls', async ({ page }) =>
   await bar.locator('.site-palette-ocean').click();
   await expect(page.locator('.site-ocean-panel')).toBeInViewport({ ratio: 1 });
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test('homepage profile, navigation and reading space at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 670 : 844 });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    const languages = page.locator('.wiki-search-language-seg');
+    const search = page.locator('.wiki-portal-search input[role=combobox]');
+    const portrait = page.locator('.wiki-portal-portrait img');
+    for (const lang of ['en', 'zh']) {
+      const zh = lang === 'zh';
+      if (zh) {
+        await languages.getByRole('button', { name: '中文' }).focus();
+        await page.keyboard.press('Enter');
+      }
+      await expect(page.locator('html')).toHaveAttribute('lang', zh ? 'zh-CN' : 'en');
+      await expect(languages.locator('[aria-pressed=true]')).toHaveText(zh ? '中文' : 'EN');
+      await expect(page.locator('.wiki-portal-bio')).toContainText(zh ? '你的名字' : 'Your Name');
+      await expect(portrait).toHaveAttribute('alt', zh ? /你的名字/ : /Your Name/);
+      await portrait.evaluate(el => el.decode());
+      const topics = page.locator('.wiki-portal-bio a');
+      expect(await topics.evaluateAll(list => list.map(a => a.pathname))).toEqual(
+        ['AI_and_Networks', 'Data_Centric_Machine_Learning'].map(slug => base + '/wiki/' + slug + (zh ? '_zh' : '') + '/')
+      );
+      const slugs = zh ? ['Your_Name_zh', 'Research_zh', 'Publications_zh', 'CV_zh'] : ['Your_Name', 'Research', 'Publications', 'CV'];
+      const links = page.locator('.wiki-portal-profile-links a');
+      expect(await links.evaluateAll(list => list.map(a => a.pathname))).toEqual(slugs.map(slug => base + '/wiki/' + slug + '/'));
+      await expect(page.locator('.wiki-home-scroll-intro-link')).toHaveAttribute('href', base + '/wiki/' + slugs[0] + '/');
+      await expect(search).toHaveAttribute('placeholder', zh ? '搜索词条' : 'Search the wiki');
+      await page.evaluate(() => document.fonts.ready);
+      await expect.poll(() => page.evaluate(() => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect();
+        return document.documentElement.scrollWidth <= innerWidth + 1 &&
+          rect('.wiki-portal-name').right <= rect('.wiki-portal-portrait').left &&
+          rect('.wiki-portal-site-name').right <= rect('.wiki-search-language-seg').left &&
+          (rect('.site-palette-switcher').left >= rect('.wiki-search-language-seg').right + 4 ||
+            rect('.site-palette-switcher').right <= rect('.wiki-portal-header').left ||
+            rect('.site-palette-switcher').bottom <= rect('.wiki-portal-header').top) &&
+          rect('#portal-activity').bottom <= rect('.wiki-home-scroll-intro-link').top;
+      })).toBe(true);
+    }
+    await search.fill('机器遗忘');
+    await expect(page.locator('.wiki-search-result[href="' + base + '/wiki/Machine_Unlearning_zh/"]')).toBeVisible();
+    await languages.getByRole('button', { name: 'EN', exact: true }).click();
+    await expect(search).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('.wiki-portal-name-button').click();
+    await expect(page.locator('.wiki-portal-profile-links')).toBeHidden();
+    await expect(languages).toBeHidden();
+    await page.locator('.wiki-portal-name-button').click();
+    await expect(search).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}

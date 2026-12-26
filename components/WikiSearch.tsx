@@ -1,7 +1,6 @@
 'use client';
 
 import { WikiLink } from '@/components/WikiLink';
-import { SlidingSelection } from '@/components/SlidingSelection';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -12,9 +11,7 @@ import type { SearchIndexItem } from '@/lib/wiki';
 type Props = {
   hideOnPortal?: boolean;
   language?: SearchLanguage;
-  onLanguageChange?: (language: SearchLanguage) => void;
   showChat?: boolean;
-  showLanguageSelect?: boolean;
   variant?: 'topbar' | 'portal';
 };
 
@@ -33,8 +30,8 @@ const searchCopy = {
     loading: 'Loading search index...',
     unavailable: 'Search is temporarily unavailable',
     inputAria: 'Search MyWiki',
-    languageAria: 'Search language',
     placeholder: 'Search MyWiki',
+    portalPlaceholder: 'Search the wiki',
     submit: 'Search'
   },
   zh: {
@@ -42,8 +39,8 @@ const searchCopy = {
     loading: '正在加载搜索索引……',
     unavailable: '搜索暂时不可用',
     inputAria: '搜索 MyWiki',
-    languageAria: '搜索语言',
     placeholder: '搜索 MyWiki',
+    portalPlaceholder: '搜索词条',
     submit: '搜索'
   }
 };
@@ -134,9 +131,7 @@ function resultExcerpt(item: SearchIndexItem, terms: string[]) {
 export function WikiSearch({
   hideOnPortal = false,
   language,
-  onLanguageChange,
   showChat = true,
-  showLanguageSelect = false,
   variant = 'topbar'
 }: Props) {
   const pathname = usePathname();
@@ -155,8 +150,7 @@ export function WikiSearch({
   const [composing, setComposing] = useState(false);
 
   const preferredLanguage: SearchLanguage = pathname?.includes('_zh') || pathname?.includes('/Your_Name_zh/') ? 'zh' : 'en';
-  const [selectedLanguage, setSelectedLanguage] = useState<SearchLanguage>(preferredLanguage);
-  const activeLanguage = showLanguageSelect ? (language ?? selectedLanguage) : preferredLanguage;
+  const activeLanguage = language ?? preferredLanguage;
   const preparedItems = useMemo(() => items.map(prepareItem), [items]);
   const languageItems = useMemo(
     () => preparedItems.filter((item) => item.language === activeLanguage),
@@ -196,8 +190,9 @@ export function WikiSearch({
   }, [active, results.length]);
 
   useEffect(() => {
-    if (language === undefined) setSelectedLanguage(preferredLanguage);
-  }, [language, preferredLanguage]);
+    setOpen(false);
+    setActive(0);
+  }, [activeLanguage]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
@@ -286,48 +281,11 @@ export function WikiSearch({
                 goTo(results[active] || results[0]);
               }
             }}
-            placeholder={copy.placeholder}
+            placeholder={variant === 'portal' ? copy.portalPlaceholder : copy.placeholder}
             role="combobox"
             type="search"
             value={query}
           />
-          {showLanguageSelect && variant === 'portal' ? (
-            <SlidingSelection aria-label={copy.languageAria} className="wiki-search-language-seg" role="group">
-              {([
-                ['en', 'EN'],
-                ['zh', '中文']
-              ] as const).map(([code, label]) => (
-                <button
-                  aria-pressed={activeLanguage === code}
-                  className={['wiki-search-language-seg-button', activeLanguage === code ? 'is-active' : ''].filter(Boolean).join(' ')}
-                  key={code}
-                  onClick={() => {
-                    setSelectedLanguage(code);
-                    onLanguageChange?.(code);
-                    setOpen(false);
-                  }}
-                  type="button"
-                >
-                  {label}
-                </button>
-              ))}
-            </SlidingSelection>
-          ) : showLanguageSelect ? (
-            <select
-              aria-label={copy.languageAria}
-              className="wiki-search-language-select"
-              onChange={(event) => {
-                const nextLanguage = event.target.value === 'zh' ? 'zh' : 'en';
-                setSelectedLanguage(nextLanguage);
-                onLanguageChange?.(nextLanguage);
-                setOpen(false);
-              }}
-              value={activeLanguage}
-            >
-              <option value="en">English</option>
-              <option value="zh">中文</option>
-            </select>
-          ) : null}
           <button className="wiki-search-submit" type="submit">{copy.submit}</button>
         </div>
       </form>

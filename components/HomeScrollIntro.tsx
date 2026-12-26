@@ -132,7 +132,7 @@ function isIntroGestureIgnoredTarget(target: EventTarget | null) {
   if (target.closest('.wiki-portal-name-button')) return true;
   if (
     target.closest(
-      '.wiki-search, .lang-toggle, .site-palette-root, .site-custom-bg-panel, .site-ocean-panel, .chat-owner-shell, .chat-owner-minimized, .chat-owner-backdrop, .wiki-portal-cube-stage, .wiki-portal-cube-touch-angles, .wiki-portal-cube-touch-return, .wiki-portal-cube-pin, .wiki-portal-view-switcher'
+      '.wiki-search, .wiki-search-language-seg, .lang-toggle, .site-palette-root, .site-custom-bg-panel, .site-ocean-panel, .chat-owner-shell, .chat-owner-minimized, .chat-owner-backdrop, .wiki-portal-cube-stage, .wiki-portal-cube-touch-angles, .wiki-portal-cube-touch-return, .wiki-portal-cube-pin, .wiki-portal-view-switcher'
     )
   ) {
     return true;
@@ -177,8 +177,7 @@ function bottomSlackPx() {
 function isAtPageBottom() {
   const { maxScroll, scrollTop } = pageScrollMetrics();
   if (maxScroll <= 4) return true;
-  // Name-only: tiny leftover chrome/ocean height should not force a phantom scroll.
-  if (!hasOpenPortalSection() && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
+  if (document.querySelector('.wiki-portal-name-only') && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
   return scrollTop >= maxScroll - bottomSlackPx();
 }
 
@@ -206,17 +205,11 @@ function shouldBlockIntroGesture() {
   return false;
 }
 
-/**
- * Fixed hint sits on the viewport bottom. When page content is taller than the
- * viewport, that spot overlays mid-content — hide until the user reaches the
- * very bottom (same slack as the intro gesture gate).
- * Touch UIs reveal earlier (near-bottom) so swipe-into-intro is discoverable.
- */
+/** Reveal the cue near the end of the page, in the space below the disclosures. */
 function shouldShowScrollHint() {
   if (!pageCanScroll()) return true;
   const { maxScroll, scrollTop } = pageScrollMetrics();
-  // Name-only short leftover: always show the cue (no phantom scroll hunt).
-  if (!hasOpenPortalSection() && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
+  if (document.querySelector('.wiki-portal-name-only') && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
   if (!prefersTouchScrollUi()) return isAtPageBottom();
   // Short mobile layouts: keep the cue visible so users know swipe-up exists.
   if (maxScroll < 96) return true;
@@ -459,14 +452,8 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
     const onTouchMove = (event: TouchEvent) => {
       if (touchIgnored || navigatingRef.current || touchStartY.current == null || event.touches.length !== 1) return;
       if (isNestedScrollableTarget(event.target, 1)) return;
-      // Rubber-band can briefly leave "bottom"; keep a gesture that started there.
-      if (!touchGestureFromBottom) {
-        if (shouldBlockIntroGesture()) {
-          resetProgress();
-          return;
-        }
-        touchGestureFromBottom = true;
-      }
+      // Reaching the bottom is still reading. Only a new swipe may navigate.
+      if (!touchGestureFromBottom) return;
       if (performance.now() < cooldownUntil) return;
       const touch = event.touches[0];
       const currentX = touch.clientX;
@@ -524,7 +511,7 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
       touchGestureFromBottom = false;
       touchArmed = false;
       if (endY == null || navigatingRef.current) return;
-      if (!fromBottom && shouldBlockIntroGesture()) {
+      if (!fromBottom) {
         resetProgress();
         return;
       }
@@ -655,6 +642,7 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
       data-hint-visible={hintVisible ? '1' : '0'}
       data-touch-ui={touchUi ? '1' : '0'}
       aria-hidden={!hintVisible && !leaving ? true : undefined}
+      inert={!hintVisible && !leaving}
       style={{ ['--home-scroll-progress' as string]: String(progress) }}
     >
       <WikiLink
@@ -692,7 +680,7 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
     </div>
   );
 
-  // Portal affordance to body so position:fixed pins to the homepage viewport.
+  // Keep the cue outside the animated portal and anchor it to the document.
   // Leave ripple is mounted imperatively on document.body (playHomeLeaveRipple)
   // so it survives this component's unmount after router.push.
   if (!mounted || typeof document === 'undefined') return null;

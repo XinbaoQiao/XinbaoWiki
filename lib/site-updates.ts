@@ -4,6 +4,7 @@ export type SiteUpdate = {
   date: string;
   dateTime: string;
   detail: string;
+  headline?: string;
   href: string;
   title: string;
   papers?: readonly AcceptedPaper[];

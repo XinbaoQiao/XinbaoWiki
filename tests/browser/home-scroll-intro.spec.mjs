@@ -167,3 +167,33 @@ test('collapsed narrow viewport does not enter intro after a horizontal swipe', 
   await page.waitForTimeout(500);
   expect(new URL(page.url()).pathname).toBe('/');
 });
+
+test('reaching the end of a short screen does not reuse the reading swipe for navigation', async ({page}) => {
+  await page.setViewportSize({width: 375, height: 550});
+  await page.goto('/', {waitUntil: 'networkidle'});
+  const cue = page.locator('.wiki-home-scroll-intro');
+  await expect(cue).toHaveAttribute('inert', '');
+  await cue.locator('a').evaluate(link => link.focus());
+  await expect(cue.locator('a')).not.toBeFocused();
+
+  // A finger is still moving when native scrolling reaches the bottom.
+  await page.evaluate(() => {
+    const target = document.querySelector('.wiki-portal-bio');
+    const swipe = (type, y) => {
+      const touch = new Touch({identifier: 1, target, clientX: 125, clientY: y});
+      target.dispatchEvent(new TouchEvent(type, {
+        bubbles: true, touches: type === 'touchend' ? [] : [touch], changedTouches: [touch]
+      }));
+    };
+    swipe('touchstart', 410);
+    window.scrollTo({top: document.scrollingElement.scrollHeight, behavior: 'instant'});
+    for (const y of [340, 290, 240, 180]) swipe('touchmove', y);
+    swipe('touchend', 180);
+  });
+  await expect(cue).not.toHaveAttribute('inert', '');
+  await expect(cue).toHaveAttribute('data-progress', '0.00');
+  await cue.locator('a').focus();
+  await expect(cue.locator('a')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/wiki\/Your_Name\/?$/);
+});
