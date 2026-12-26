@@ -33,10 +33,11 @@ export function EntryFigures({ images, language, caption, kind }: {
     <figure className={`entry-figure entry-figure-${kind}`}>
       <button className="entry-visual" type="button" onClick={() => setOpen(true)}
         aria-label={`${label} · ${active.image_alt}`} aria-haspopup="dialog">
-        <img src={active.image} alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
+        {/* Update candidates before src so switching does not refetch the previous image. */}
+        <img alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
           decoding="async" loading={kind === 'inline' ? 'lazy' : 'eager'}
           srcSet={kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
-          sizes="(max-width: 720px) 92vw, 780px"
+          sizes="(max-width: 720px) 92vw, 780px" src={active.image}
           onLoad={({ currentTarget }) => {
             const from = direction.current;
             direction.current = 0;
