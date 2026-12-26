@@ -30,8 +30,7 @@ const searchCopy = {
     loading: 'Loading search index...',
     unavailable: 'Search is temporarily unavailable',
     inputAria: 'Search MyWiki',
-    placeholder: 'Search MyWiki',
-    portalPlaceholder: 'Search the wiki',
+    placeholder: 'Search the wiki',
     submit: 'Search'
   },
   zh: {
@@ -39,8 +38,7 @@ const searchCopy = {
     loading: '正在加载搜索索引……',
     unavailable: '搜索暂时不可用',
     inputAria: '搜索 MyWiki',
-    placeholder: '搜索 MyWiki',
-    portalPlaceholder: '搜索词条',
+    placeholder: '搜索词条',
     submit: '搜索'
   }
 };
@@ -281,7 +279,7 @@ export function WikiSearch({
                 goTo(results[active] || results[0]);
               }
             }}
-            placeholder={variant === 'portal' ? copy.portalPlaceholder : copy.placeholder}
+            placeholder={copy.placeholder}
             role="combobox"
             type="search"
             value={query}

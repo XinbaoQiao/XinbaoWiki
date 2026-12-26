@@ -1,4 +1,4 @@
-/* PDF-faithful CV layout; scoped module CSS — do not edit TOC globals here. */
+/* Keep the PDF section order and use a fluid, screen-readable measure. */
 .cvDocument {
   --cv-black: color-mix(in srgb, var(--site-theme-heading, #0d0d0d) 92%, #000);
   --cv-text: color-mix(in srgb, var(--wiki-text, #575757) 88%, #2f2f2f);
@@ -6,96 +6,134 @@
   --cv-rule: color-mix(in srgb, var(--wiki-border, #4c4c4c) 70%, transparent);
   --cv-blue: var(--site-theme-action-ink, #5b8fc1);
   --cv-red: #b92c24;
-  --cv-author: color-mix(in srgb, var(--wiki-text-soft, #c6c6c6) 70%, #888);
-  max-width: 52rem;
+  --cv-author: var(--wiki-text-soft);
+  max-width: 58rem;
   margin: 0 auto;
   color: var(--cv-text);
   font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 0.95rem;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .header {
-  text-align: center;
-  margin: 0 0 1.1rem;
+  margin-bottom: 1.4rem;
 }
 
-.name {
+.identity {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cvDocument .name {
   margin: 0;
+  border: 0;
+  padding: 0;
   color: var(--cv-black);
-  font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: clamp(1.55rem, 2.4vw, 1.85rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.15;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+  line-height: 1.25;
 }
 
+.identity a.contactPdf {
+  display: inline-flex;
+  gap: .45rem;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border-radius: 7px;
+  background: var(--cv-blue);
+  color: var(--wiki-bg);
+  text-decoration: none;
+  font-size: max(.92rem, 14px);
+  font-weight: 650;
+}
 
-.contact {
+.identity a.contactPdf:hover {
+  filter: brightness(.9);
+}
+
+.cvDocument .contact {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.15rem 0;
-  margin: 0;
+  gap: 0 1.1rem;
   padding: 0;
+  margin: .7rem 0 1rem;
   list-style: none;
-  color: var(--cv-black);
-  font-size: 0.78rem;
+  font-size: max(.92rem, 14px);
 }
 
 .contact li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  flex: 0 1 auto;
-  white-space: nowrap;
+  margin: 0;
   max-width: 100%;
 }
 
-.contact li:not(:last-child)::after {
-  content: '|';
-  margin: 0 0.55em;
-  color: var(--cv-black);
-  opacity: 0.85;
-}
-
 .contact a {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
+  display: inline-flex;
+  gap: .38rem;
+  align-items: center;
+  min-height: 36px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-.contactPdf :global(a) {
-  color: var(--cv-muted, #666);
+.contact a::after {
+  display: none;
 }
 
-.contact a:hover,
-.contact a:focus-visible {
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.65rem;
+  border-block: 1px solid var(--cv-rule);
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--cv-blue);
-  text-decoration: underline;
+  font-weight: 600;
+  font-size: max(.95rem, 15px);
+}
+
+.cvDocument a:focus-visible {
+  outline: 2px solid var(--cv-blue);
+  outline-offset: 2px;
 }
 
 .section {
-  margin: 1.05rem 0 0;
+  margin-top: 2rem;
 }
 
-.sectionTitle {
+.cvDocument .sectionTitle {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
-  margin: 0 0 0.55rem;
+  gap: .75rem;
+  margin: 0 0 1rem;
   color: var(--cv-black);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font: 600 clamp(1.3rem, 2vw, 1.55rem)/1.32 var(--font-serif);
+  scroll-margin-top: 1.4rem;
+  text-wrap: balance;
+}
+
+.cvDocument .sectionTitle:target {
+  color: var(--cv-blue);
 }
 
 .sectionTitle::after {
   content: '';
   flex: 1 1 auto;
-  height: 0.76pt;
+  height: 1px;
   background: var(--cv-rule);
-  transform: translateY(-0.18em);
+  transform: translateY(-.25em);
+}
+
+.section > div + div {
+  margin-top: 1.15rem;
 }
 
 .row {
@@ -117,18 +155,18 @@
 
 .when {
   color: var(--cv-muted);
-  font-style: italic;
-  font-weight: 300;
-  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  font-size: .96em;
   text-align: right;
   white-space: nowrap;
 }
 
-.researchAreas {
-  margin: 0.15rem 0 0.75rem 0.75rem;
+.cvDocument .researchAreas {
+  margin: .5rem 0 .85rem;
+  padding-left: .9rem;
+  border-left: 2px solid var(--cv-rule);
   color: var(--cv-text);
-  font-size: 0.92em;
-  line-height: 1.4;
+  font-size: .98em;
 }
 
 .researchAreas strong {
@@ -141,31 +179,25 @@
   margin: 0 0 0.85rem;
 }
 
-.stageBrief {
-  margin: 0.1rem 0 0.25rem 0.85rem;
+.cvDocument .stageBrief {
+  margin: .3rem 0 .6rem;
   color: var(--cv-text);
-  font-size: 0.92em;
+  font-size: .97em;
 }
 
-.paperList {
+.cvDocument .paperList {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.paperItem {
+.cvDocument .paperItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem 0.75rem;
   margin: 0 0 0.28rem;
-  padding-left: 0.85rem;
-  font-size: 0.92em;
-}
-
-.paperItem::before {
-  content: '·';
-  position: absolute;
-  /* keep bullet via text indent alternative */
+  padding-left: 0;
+  font-size: .97em;
 }
 
 .paperText {
@@ -174,31 +206,35 @@
 }
 
 .paperText::before {
-  content: '·';
+  content: '•';
   position: absolute;
   left: 0;
-  color: var(--cv-black);
+  color: var(--cv-blue);
 }
 
 .paperLabel {
-  color: var(--cv-text);
-  font-size: 0.92em;
+  color: var(--cv-blue);
+  display: inline-flex;
+  width: fit-content;
+  min-height: 32px;
+  text-underline-offset: 3px;
+  font-size: .97em;
   white-space: nowrap;
 }
 
-.serviceList {
+.cvDocument .serviceList {
   margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.serviceItem {
+.cvDocument .serviceItem {
   display: flex;
   gap: 0.45rem;
   align-items: baseline;
   margin: 0 0 0.35rem;
-  padding-left: 0.85rem;
-  font-size: 0.9em;
+  padding-left: 0;
+  font-size: .96em;
 }
 
 .serviceIcon {
@@ -215,28 +251,39 @@
   font-weight: 700;
 }
 
-.note {
-  margin: 0.15rem 0 0.35rem 1.2rem;
+.cvDocument .note {
+  margin: 0 0 .5rem;
   color: var(--cv-muted);
-  font-size: 0.78rem;
+  font-size: .91rem;
 }
 
-.pubList {
+.cvDocument .pubList {
   margin: 0.2rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.pubItem {
+.cvDocument .pubItem {
   display: grid;
   grid-template-columns: 1.4rem minmax(0, 1fr);
   gap: 0.15rem 0.45rem;
-  margin: 0 0 0.72rem;
+  margin: 0;
+  border-bottom: 1px solid var(--cv-rule);
+  padding: 1.1rem 0;
+}
+
+.cvDocument .pubItem {
+  scroll-margin-top: 1rem;
+}
+
+.cvDocument .pubItem:target {
+  background: var(--site-theme-chrome-surface);
+  box-shadow: -3px 0 var(--cv-blue);
 }
 
 .pubNum {
   color: var(--cv-text);
-  font-size: 0.86em;
+  font-size: 1em;
   text-align: right;
 }
 
@@ -252,8 +299,9 @@
 }
 
 .pubTitle {
-  color: var(--cv-text);
-  font-size: 0.9em;
+  color: var(--cv-black);
+  font-size: 1.06em;
+  font-family: var(--font-academic);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -270,8 +318,8 @@
   align-items: center;
   gap: 0.25rem 0.45rem;
   color: var(--cv-text);
-  font-size: 0.78em;
-  font-style: italic;
+  font-size: .92rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -281,27 +329,31 @@
   gap: 0.2rem;
 }
 
-.pubLinks a {
+.cvDocument .pubLinks a {
   display: inline-flex;
+  min-width: 38px;
+  min-height: 40px;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.08rem;
   color: var(--cv-blue);
 }
 
-.pubAuthors,
-.pubSummary {
-  margin: 0.08rem 0 0;
+.cvDocument .pubAuthors,
+.cvDocument .pubSummary {
+  margin: .35rem 0 0;
   color: var(--cv-author);
-  font-size: 0.8em;
-  font-weight: 300;
-  line-height: 1.35;
+  font-size: .95em;
+  line-height: 1.55;
 }
 
-.pubSummary {
-  color: var(--cv-blue);
+.cvDocument .pubSummary {
+  color: var(--cv-text);
 }
 
 @media (max-width: 720px) {
   .row,
-  .paperItem,
+  .cvDocument .paperItem,
   .pubTop {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -317,11 +369,68 @@
     justify-content: flex-start;
   }
 
-  .contact {
-    font-size: 0.74rem;
+  .cvDocument .contact {
+    column-gap: .8rem;
+    margin: .6rem 0;
   }
 
-  .contact li:not(:last-child)::after {
-    margin: 0 0.35em;
+  .identity {
+    padding-right: 52px;
+    gap: .5rem;
+  }
+
+  .cvDocument .name {
+    font-size: clamp(1.45rem, 6.4vw, 1.8rem);
+  }
+
+  .identity a.contactPdf {
+    padding-inline: .55rem;
+    font-size: .88rem;
+  }
+
+  .contact a {
+    min-height: 40px;
+  }
+
+  .jump {
+    justify-content: space-between;
+    gap: 0 .4rem;
+  }
+
+  .jump a {
+    font-size: clamp(.83rem, 3.5vw, .93rem);
+  }
+
+  .cvDocument .paperItem {
+    gap: .1rem;
+    margin-bottom: .8rem;
+  }
+
+  .paperLabel {
+    padding-left: .85rem;
+    font-size: .94em;
+  }
+}
+
+@media (max-width: 370px) {
+  .jump:lang(en) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cvDocument .contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 .55rem;
+  }
+
+  .contact li:has(a[href^="mailto:"], a[href^="tel:"]) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .jump, .identity a.contactPdf {
+    display: none;
   }
 }

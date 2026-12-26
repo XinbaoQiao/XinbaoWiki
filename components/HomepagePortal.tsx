@@ -16,7 +16,7 @@ import {
   DISCLOSURE_HEIGHT_EASE,
   type DisclosureHeightAnimateInfo
 } from '@/components/useAnimatedDisclosure';
-import { HOME_SCROLL_INTRO_BY_LANG } from '@/lib/site-home-intro';
+import { ProfileNavigation } from '@/components/ProfileNavigation';
 import { HomeScrollIntro } from '@/components/HomeScrollIntro';
 import type { PaperHighlightCatalog } from '@/lib/paper-highlights';
 
@@ -125,31 +125,6 @@ async function fetchPortalDirectory() {
   });
   if (!response.ok) throw new Error(`directory ${response.status}`);
   return (await response.json()) as PortalSection[];
-}
-
-const profileLinks = [
-  { slug: '', en: 'Profile', zh: '简介', icon: 'M19 21v-2a7 5 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0' },
-  { slug: 'Research', en: 'Research', zh: '研究', icon: 'M10 7 6 15m8-8 4 8M8 18h8M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
-  { slug: 'Publications', en: 'Publications', zh: '论文', icon: 'M4 3h4v18H4zM8 5h4v16H8zm5 1 4-1 4 15-4 1z' },
-  { slug: 'CV', en: 'CV', zh: '简历', icon: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6' }
-] as const;
-
-function ProfileNavigation({ language }: { language: SearchLanguage }) {
-  return (
-    <nav className="wiki-portal-profile-links" aria-label={language === 'zh' ? '学术资料' : 'Academic profile'}>
-      {profileLinks.map(({ slug, icon, ...labels }) => {
-        const destination = slug ? slug + (language === 'zh' ? '_zh' : '') : HOME_SCROLL_INTRO_BY_LANG[language].slug;
-        return (
-          <WikiLink href={withBasePath(`/wiki/${destination}/`)} key={destination}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-              <path d={icon} />
-            </svg>
-            {labels[language]}
-          </WikiLink>
-        );
-      })}
-    </nav>
-  );
 }
 
 export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props) {

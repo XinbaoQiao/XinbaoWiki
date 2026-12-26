@@ -54,6 +54,15 @@ function ContactIcon({ kind }: { kind: 'phone' | 'mail' | 'home' | 'github' | 'l
   );
 }
 
+function contactKind(href: string) {
+  if (href.startsWith('mailto:')) return 'mail';
+  if (href.startsWith('tel:')) return 'phone';
+  if (href.includes('github.com/')) return 'github';
+  if (href.includes('linkedin.com/')) return 'linkedin';
+  if (href.includes('scholar.google.')) return 'scholar';
+  return 'home';
+}
+
 function serviceIcon(kind: 'github' | 'home' | 'scholar') {
   return <ContactIcon kind={kind === 'scholar' ? 'scholar' : kind} />;
 }
@@ -65,30 +74,42 @@ function hrefWithBase(href: string) {
 
 export function CvDocument({ language, editLabel, sourceHref }: Props) {
   const cv = getCvDocument(language);
-  const contactKinds = ['phone', 'mail', 'home', 'github', 'linkedin', 'scholar'] as const;
 
   return (
     <div className={`wiki-body ${styles.cvDocument}`} data-cv-document={language}>
       <header className={styles.header}>
-        <h2 className={styles.name}>
-          {cv.name}
-          {sourceHref ? (
-            <span className="edit-link">
-              <a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a>
-            </span>
-          ) : null}
-        </h2>
+        <div className={styles.identity}>
+          <h2 className={styles.name}>
+            {cv.name}
+            {sourceHref ? (
+              <span className="edit-link">
+                <a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a>
+              </span>
+            ) : null}
+          </h2>
+          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download>
+            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            {language === 'zh' ? '下载简历 PDF' : 'Download PDF'}
+          </a>
+        </div>
         <ul className={styles.contact}>
-          {cv.contact.map((item, index) => (
+          {cv.contact.map((item) => (
             <li key={item.href}>
-              <ContactIcon kind={contactKinds[index]} />
-              <WikiHrefLink href={item.href} applyBasePath={false}>{item.label}</WikiHrefLink>
+              <WikiHrefLink href={item.href} applyBasePath={false}>
+                <ContactIcon kind={contactKind(item.href)} />
+                {contactKind(item.href) === 'home' ? (language === 'zh' ? '主页' : 'Website') : item.label}
+              </WikiHrefLink>
             </li>
           ))}
-          <li className={styles.contactPdf} key={cv.pdfHref}>
-            <WikiHrefLink href={cv.pdfHref}>{cv.pdfLabel}</WikiHrefLink>
-          </li>
         </ul>
+        <nav className={styles.jump} aria-label={language === 'zh' ? '简历目录' : 'CV sections'}>
+          <a href="#cv-education">{cv.sections.education}</a>
+          <a href="#cv-experience">{cv.sections.experience}</a>
+          <a href="#cv-service">{language === 'zh' ? '开源与服务' : 'Service'}</a>
+          <a href="#cv-publications">{language === 'zh' ? '精选论文' : 'Publications'}</a>
+        </nav>
       </header>
 
       <section className={styles.section} aria-labelledby="cv-education">
@@ -125,7 +146,9 @@ export function CvDocument({ language, editLabel, sourceHref }: Props) {
               {stage.papers.map((paper) => (
                 <li className={styles.paperItem} key={paper.label}>
                   <span className={styles.paperText}>{paper.text}</span>
-                  <span className={styles.paperLabel}>{paper.label}</span>
+                  <a className={styles.paperLabel} href={`#cv-paper-${paper.label.split('#').pop()}`}>
+                    {language === 'zh' ? paper.label.replace('Paper ', '论文 ') : paper.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -163,7 +186,7 @@ export function CvDocument({ language, editLabel, sourceHref }: Props) {
         <PublicationLinkLegend language={language} />
         <ol className={styles.pubList}>
           {cv.publications.map((pub) => (
-            <li className={styles.pubItem} key={pub.number} data-cv-paper={pub.number}>
+            <li className={styles.pubItem} key={pub.number} id={`cv-paper-${pub.number}`} data-cv-paper={pub.number}>
               <span className={styles.pubNum}>{pub.number}.</span>
               <div className={styles.pubMain}>
                 <div className={styles.pubTop}>
