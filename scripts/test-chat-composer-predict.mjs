@@ -451,7 +451,7 @@ assert.match(panel, /acceptSuggestion: 'Accept'/);
 assert.match(panel, /acceptSuggestion: '采纳'/);
 assert.match(panel, /pointerType === 'mouse'/);
 assert.match(panel, /if \(!suffix \|\| composing\) return;/);
-assert.match(panel, /disabled=\{\!input\.trim\(\) \|\| quotaExhausted\}/);
+assert.match(panel, /disabled=\{\!input\.trim\(\) \|\| composerDisabled \|\| Boolean\(retryAfterSeconds\)\}/);
 assert.doesNotMatch(panel, /COMPOSER_PREDICT_DEBOUNCE_MS|canRequestComposerPredict/);
 assert.match(panel, /armComposerPredictAfterQuotaSpend/);
 

@@ -112,8 +112,9 @@ for (const width of [1440, 390, 320]) {
       return { slug: element.dataset.paperSlug, left: rect.left, top: rect.top, width: rect.width };
     }));
     expect(geometry.map(item => item.slug)).toEqual(['Hessian_Free_Online_Certified_Unlearning', 'DynFrs']);
-    expect(geometry[0].left).toBeLessThan(geometry[1].left);
-    expect(Math.abs(geometry[0].top - geometry[1].top)).toBeLessThanOrEqual(1);
+    expect(geometry[0].top).toBeLessThan(geometry[1].top);
+    expect(Math.abs(geometry[0].left - geometry[1].left)).toBeLessThanOrEqual(1);
+    expect(await iclr.locator('[role="region"]').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     for (const image of await iclr.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0 && Number(element.getAttribute('width')) >= 1200)).toBe(true);
@@ -492,8 +493,19 @@ test('Updates archive retains the older bilingual events and all seven first-pag
   await expect(page.locator('time[datetime="2022-09"]')).toHaveCount(2);
   await expect(page.locator('time[datetime="2022-07"]')).toHaveCount(2);
   await expect(page.locator('[data-paper-acceptance]')).toHaveCount(10);
-  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(0);
-  for (const disclosure of await page.locator('[data-paper-acceptance]').all()) await disclosure.locator('summary').click();
+  for (const language of ['en', 'zh']) {
+    if (language === 'zh') await page.locator('#updates-en a[href="#updates-zh"]').click();
+    const edition = page.locator('#updates-' + language);
+    await expect(edition).toBeVisible();
+    await expect(page.locator('article h1:visible')).toHaveCount(1);
+    await expect(page.locator('.wiki-search input')).toHaveAttribute('placeholder', language === 'zh' ? '搜索词条' : 'Search the wiki');
+    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(2);
+    for (const disclosure of await edition.locator('[data-paper-acceptance]').all()) {
+      if (await disclosure.getAttribute('open') === null) await disclosure.locator('summary').click();
+    }
+    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(7);
+    await expectNoPageOverflow(page);
+  }
   await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(14);
   expect(errors).toEqual([]);
 });

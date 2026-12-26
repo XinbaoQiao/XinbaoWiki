@@ -375,3 +375,44 @@
     transition: none;
   }
 }
+
+/* In the compact feed the page is a thumbnail beside its citation. */
+.gallery:not(.detailedGallery) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 4px 0 8px;
+  overflow: visible;
+}
+
+.gallery:not(.detailedGallery) .paper {
+  display: grid;
+  grid-template-columns: clamp(68px, 21%, 98px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  content-visibility: visible;
+}
+
+.gallery:not(.detailedGallery) figcaption {
+  padding: 0;
+  border: none;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  background: transparent;
+}
+
+.gallery:not(.detailedGallery) figcaption > a {
+  font-size: max(15px, var(--fs-ui));
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.gallery:not(.detailedGallery) figcaption > span {
+  margin-top: 5px;
+}

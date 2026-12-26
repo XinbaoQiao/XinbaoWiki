@@ -17,8 +17,8 @@ function prefetchChatPanelAssets() {
 }
 
 const openLabels: Record<Language, string> = {
-  en: 'Open Chat with Xinbao',
-  zh: '打开 Chat with Xinbao'
+  en: 'Ask Xinbaopedia with AI',
+  zh: '打开 AI 站内问答'
 };
 
 export function ChatWithXinbao({ language }: Props) {
@@ -45,7 +45,7 @@ export function ChatWithXinbao({ language }: Props) {
   function closeChat() {
     setOpen(false);
     requestAnimationFrame(() => {
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     });
   }
 

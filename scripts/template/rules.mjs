@@ -155,8 +155,8 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   }
 }`],
   ['components/ChatWithOwnerPanel.tsx', "import { WikiHrefLink } from '@/components/WikiHrefLink';\n", "import { WikiHrefLink } from '@/components/WikiHrefLink';\nimport { siteConfig } from '@/lib/site-config';\n"],
-  ['components/ChatWithOwnerPanel.tsx', /    greeting: 'Hi — welcome to MyWiki\.[^\n]*\n    quickPrompts: \[\n[\s\S]*?\n    \] as QuickPrompt\[\],/, '    greeting: siteConfig.chat.en.greeting,\n    quickPrompts: [...siteConfig.chat.en.quickPrompts] as QuickPrompt[],'],
-  ['components/ChatWithOwnerPanel.tsx', /    greeting: '嗨，欢迎来 MyWiki。[^\n]*\n    quickPrompts: \[\n[\s\S]*?\n    \] as QuickPrompt\[\],/, '    greeting: siteConfig.chat.zh.greeting,\n    quickPrompts: [...siteConfig.chat.zh.quickPrompts] as QuickPrompt[],'],
+  ['components/ChatWithOwnerPanel.tsx', /    greeting: 'AI answers draw on public pages[^\n]*\n    quickPrompts: \[\n[\s\S]*?\n    \] as QuickPrompt\[\],/, '    greeting: siteConfig.chat.en.greeting,\n    quickPrompts: [...siteConfig.chat.en.quickPrompts] as QuickPrompt[],'],
+  ['components/ChatWithOwnerPanel.tsx', /    greeting: 'AI 根据本站公开资料[^\n]*\n    quickPrompts: \[\n[\s\S]*?\n    \] as QuickPrompt\[\],/, '    greeting: siteConfig.chat.zh.greeting,\n    quickPrompts: [...siteConfig.chat.zh.quickPrompts] as QuickPrompt[],'],
   ['app/layout.tsx', "import { pathWithBasePath } from '@/lib/wiki';\n", "import { pathWithBasePath } from '@/lib/wiki';\nimport { siteConfig } from '@/lib/site-config';\n"],
   ['app/layout.tsx', /^const siteDescription = .*;$/m, 'const siteDescription = siteConfig.description;'],
   ['app/layout.tsx', '<span className="wiki-logo-subtitle">The Academic Wiki</span>', '<span className="wiki-logo-subtitle">{siteConfig.subtitle}</span>'],

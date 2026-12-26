@@ -73,6 +73,7 @@ type Props = {
   'aria-label'?: string;
   'aria-selected'?: ComponentProps<'a'>['aria-selected'];
   id?: string;
+  tabIndex?: ComponentProps<'a'>['tabIndex'];
   role?: string;
   title?: string;
 };

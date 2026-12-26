@@ -1,5 +1,7 @@
 'use client';
 
+import { useChineseArchive } from '@/components/useChineseArchive';
+
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { usePathname } from 'next/navigation';
@@ -125,7 +127,7 @@ function SidebarSections({
 
       <h4>{sectionLabels.updates[language]}</h4>
       <ul>
-        <li><WikiLink href={withBasePath('/updates/')} aria-current={currentSlug === 'Updates' ? 'page' : undefined} onClick={onNavigate} titleMorphSlug="Updates">{sectionLabels.feed[language]}</WikiLink></li>
+        <li><WikiLink href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')} aria-current={currentSlug === 'Updates' ? 'page' : undefined} onClick={onNavigate} titleMorphSlug="Updates">{sectionLabels.feed[language]}</WikiLink></li>
       </ul>
     </div>
   );
@@ -134,7 +136,7 @@ function SidebarSections({
 export function SidebarClient({ sections }: Props) {
   const pathname = usePathname() || '';
   const currentSlug = activeSlug(pathname);
-  const language: SidebarLanguage = isChineseSlug(currentSlug) ? 'zh' : 'en';
+  const language: SidebarLanguage = useChineseArchive() || isChineseSlug(currentSlug) ? 'zh' : 'en';
   const [mobileOpen, setMobileOpen] = useState(false);
   // Defer mounting mobile nav links until first open — halves [data-wiki-title-vt]
   // chips that prepareWikiTitleMorph / clearWikiTitleMorphPeers walk on every click.

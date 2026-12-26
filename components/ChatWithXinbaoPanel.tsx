@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import ReactMarkdown from 'react-markdown';
@@ -28,7 +28,7 @@ type ChatSource = {
 };
 type Message = { role: MessageRole; content: string; sources?: ChatSource[] };
 type RetryRequest = { message: string; language: Language };
-type QuickPrompt = { id: string; label: string; message: string };
+type QuickPrompt = { id: string; message: string };
 
 type Props = {
   language: Language;
@@ -44,40 +44,34 @@ const copy = {
   en: {
     close: 'Close',
     minimize: 'Minimize',
-    restore: 'Restore Chat with Xinbao',
+    restore: 'Restore Ask Xinbaopedia',
     newChat: 'New chat',
-    greeting: 'Hi — welcome to Xinbaopedia. I can walk you through Xinbao Qiao’s public research, papers, projects, or how to reach him. What would you like to open with?',
+    title: 'Ask Xinbaopedia',
+    intro: 'What would you like to know?',
+    privacy: 'Keep personal details private.',
+    greeting: 'AI answers draw on public pages about Xinbao Qiao. Check the sources for details.',
     quickPrompts: [
-      { id: 'research', label: 'Research', message: 'What are Xinbao’s research interests?' },
-      { id: 'papers', label: 'Papers', message: 'Which papers should I start with?' },
-      { id: 'projects', label: 'Projects', message: 'What projects has Xinbao worked on?' },
-      { id: 'contact', label: 'Contact', message: 'How can I contact Xinbao?' }
+      { id: 'research', message: 'What are Xinbao’s research interests?' },
+      { id: 'papers', message: 'Which papers should I start with?' },
+      { id: 'projects', message: 'What projects has Xinbao worked on?' },
+      { id: 'contact', message: 'How can I contact Xinbao?' }
     ] as QuickPrompt[],
     quickPromptsLabel: 'Quick starts',
-    inputLabel: 'Message Chat with Xinbao',
-    placeholder: 'Try research, a paper, a project, or contact info...',
+    inputLabel: 'Ask a question',
+    placeholder: 'Ask a question…',
     send: 'Send',
     cancel: 'Cancel',
     retry: 'Retry',
     sources: 'Sources',
     genericError: 'Xinbao AI is temporarily unavailable. Please try again later.',
     networkError: 'Network connection failed. Check your connection and retry.',
-    timeoutError: 'Chat with Xinbao took too long to respond. Please retry.',
+    timeoutError: 'The answer took too long. Please retry.',
     cancelledError: 'Request cancelled. Your question is ready to retry.',
     quotaExhausted: 'Daily limit reached. Please come back tomorrow.',
     retryAfter: (seconds: number) => `Please wait ${seconds}s before trying again.`,
-    typing: [
-      'Checking Xinbaopedia notes',
-      'Looking through public pages',
-      'Tracing the research thread',
-      'Sorting papers and projects',
-      'Checking the CV context',
-      'Drafting a grounded answer',
-      'Keeping unsupported claims out',
-      'Almost ready'
-    ],
+    typing: 'Preparing an answer…',
     quotaUnknown: '10 messages/day',
-    quota: (remaining: number, limit: number) => `${remaining}/${limit} messages left today`,
+    quota: (remaining: number, limit: number) => `${remaining}/${limit} left today`,
     empty: 'Please enter a question.',
     tooLong: `Please keep the message within ${MAX_INPUT_LENGTH} characters.`,
     acceptSuggestionHint: 'Tab to accept',
@@ -86,39 +80,34 @@ const copy = {
   zh: {
     close: '关闭',
     minimize: '最小化',
-    restore: '恢复 Chat with Xinbao',
+    restore: '恢复站内问答',
     newChat: '新对话',
-    greeting: '嗨，欢迎来 Xinbaopedia。想看乔鑫宝的研究方向、论文、项目，或怎么联系，直接点下面、或随口问我；我按公开 wiki 答。',
+    title: '站内问答',
+    intro: '想了解什么？',
+    privacy: '请勿输入敏感个人信息。',
+    greeting: 'AI 根据本站公开资料回答有关乔鑫宝的问题。重要信息请核对原文。',
     quickPrompts: [
-      { id: 'research', label: '研究', message: '乔鑫宝的研究方向是什么？' },
-      { id: 'papers', label: '论文', message: '有哪些代表性论文可以先看？' },
-      { id: 'projects', label: '项目', message: '乔鑫宝做过哪些项目？' },
-      { id: 'contact', label: '联系', message: '怎么联系乔鑫宝？' }
+      { id: 'research', message: '乔鑫宝的研究方向是什么？' },
+      { id: 'papers', message: '有哪些代表性论文可以先看？' },
+      { id: 'projects', message: '乔鑫宝做过哪些项目？' },
+      { id: 'contact', message: '怎么联系乔鑫宝？' }
     ] as QuickPrompt[],
     quickPromptsLabel: '快捷提问',
-    inputLabel: '向 Chat with Xinbao 发送消息',
-    placeholder: '试试研究方向、论文、项目或联系方式...',
+    inputLabel: '输入问题',
+    placeholder: '输入问题…',
     send: '发送',
     cancel: '取消',
     retry: '重试',
     sources: '参考页面',
     genericError: 'Xinbao AI 暂时不可用，请稍后重试。',
     networkError: '网络连接失败，请检查连接后重试。',
-    timeoutError: 'Chat with Xinbao 响应超时，请重试。',
+    timeoutError: '回答超时，请重试。',
     cancelledError: '请求已取消，当前问题可以直接重试。',
     quotaExhausted: '今日消息次数已用完，请明天再来。',
     retryAfter: (seconds: number) => `请等待 ${seconds} 秒后再试。`,
-    typing: [
-      '正在查公开资料',
-      '正在整理相关页面',
-      '正在串一下论文和项目',
-      '正在核对简历信息',
-      '先看资料，不硬编',
-      '正在组织成好读的回答',
-      '马上就好'
-    ],
+    typing: '正在生成回答…',
     quotaUnknown: '每天 10 条消息',
-    quota: (remaining: number, limit: number) => `今天还剩 ${remaining}/${limit} 条消息`,
+    quota: (remaining: number, limit: number) => `今日剩余 ${remaining}/${limit} 条`,
     empty: '请输入一个问题。',
     tooLong: `请将消息控制在 ${MAX_INPUT_LENGTH} 个字符以内。`,
     acceptSuggestionHint: '按 Tab 采纳',
@@ -134,10 +123,6 @@ function chatEndpoint() {
 function predictEndpoint() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
   return `${basePath}/api/chat-with-xinbao/complete/`;
-}
-
-function randomTypingMessage(options: string[]) {
-  return options[Math.floor(Math.random() * options.length)] ?? options[0] ?? '';
 }
 
 function parseRetryAfterSeconds(response: Response) {
@@ -213,17 +198,15 @@ function ChatMessageContent({ message, sourcesLabel }: { message: Message; sourc
 function getFocusableElements(root: HTMLElement) {
   return [...root.querySelectorAll<HTMLElement>(
     'button:not([disabled]), [href], textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )].filter((element) => !element.hasAttribute('disabled') && element.getAttribute('aria-hidden') !== 'true');
+  )].filter((element) => !element.hasAttribute('disabled') && element.getAttribute('aria-hidden') !== 'true' && element.getClientRects().length > 0);
 }
 
 export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }: Props) {
   const strings = copy[language];
-  const initialMessages = useMemo<Message[]>(() => [{ role: 'assistant', content: strings.greeting }], [strings.greeting]);
   const [minimized, setMinimized] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [typingMessage, setTypingMessage] = useState(() => randomTypingMessage(strings.typing));
   const [error, setError] = useState('');
   const [retryAfterSeconds, setRetryAfterSeconds] = useState<number | null>(null);
   const [retryRequest, setRetryRequest] = useState<RetryRequest | null>(null);
@@ -246,7 +229,11 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   const consumedPredictRef = useRef(0);
   const predictSpendSeqRef = useRef(0);
   const pagePathRef = useRef('');
-  const dragStartY = useRef<number | null>(null);
+  const drag = useRef<{ id: number; y: number } | null>(null);
+  const readingPosition = useRef(0);
+  const lastSeen = useRef<Message[]>([]);
+  const requestVersion = useRef(0);
+  const [refresh, setRefresh] = useState(0);
   const [suggestion, setSuggestion] = useState('');
   const [composing, setComposing] = useState(false);
   const [predictSpendId, setPredictSpendId] = useState(0);
@@ -281,8 +268,10 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   }, [open]);
 
   useEffect(() => {
-    // Language changes start a fresh localized session so chrome, greeting, and history stay consistent.
+    // Language changes start a fresh localized session.
     activeRequestRef.current?.abort();
+    activeRequestRef.current = null;
+    requestVersion.current++;
     predictAbortRef.current?.abort();
     setLoading(false);
     setInput('');
@@ -296,21 +285,45 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     setError('');
     setRetryAfterSeconds(null);
     setRetryRequest(null);
-    setMessages(initialMessages);
+    setMessages([]);
     conversationIdRef.current = crypto.randomUUID();
-  }, [initialMessages]);
+  }, [language]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open || minimized) return;
     const scroller = messagesRef.current;
     if (!scroller) return;
-    scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
-  }, [messages, loading, open, minimized]);
+    if (!messages.length) scroller.scrollTop = 0;
+    else if (messages !== lastSeen.current) {
+      const question = scroller.querySelectorAll<HTMLElement>('.chat-xinbao-message.user');
+      const latest = question[question.length - 1];
+      if (latest) {
+        const top = latest.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        // Keep the question in context without scrolling past the start of a long reply.
+        scroller.scrollTop = Math.max(0, top - 18 + Math.max(0, latest.offsetHeight - scroller.clientHeight * .4));
+      }
+    } else {
+      scroller.scrollTop = readingPosition.current;
+    }
+    lastSeen.current = messages;
+    readingPosition.current = scroller.scrollTop;
+  }, [messages, open, minimized]);
+
+  useEffect(() => {
+    if (!open || minimized) return;
+    const html = document.documentElement;
+    const previous = html.style.overflow;
+    html.style.overflow = 'hidden';
+    return () => { html.style.overflow = previous; };
+  }, [open, minimized]);
 
   useEffect(() => {
     if (!open || minimized) return;
     const coarse = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 720px)').matches;
-    if (coarse) return;
+    if (coarse || inputRef.current?.disabled) {
+      shellRef.current?.focus({ preventScroll: true });
+      return;
+    }
     const frame = requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
@@ -360,7 +373,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       const active = document.activeElement as HTMLElement | null;
-      if (event.shiftKey && active === first) {
+      if (event.shiftKey && (active === first || active === shellRef.current)) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && active === last) {
@@ -387,6 +400,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
+    const version = requestVersion.current;
 
     async function refreshQuota() {
       try {
@@ -397,7 +411,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
           meta?: { modelApiConfigured?: unknown };
           error?: unknown;
         } | null;
-        if (cancelled) return;
+        if (cancelled || version !== requestVersion.current) return;
         if (!response.ok) {
           if (response.status === 503) {
             setServiceAvailable(false);
@@ -426,15 +440,15 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     return () => {
       cancelled = true;
     };
-  }, [open]);
-
+  }, [open, language, refresh]);
 
   function syncComposerFieldSize() {
     const field = fieldRef.current;
     const sizer = sizerRef.current;
     if (!field || !sizer) return;
     const maxHeight = Number.parseFloat(window.getComputedStyle(field).maxHeight);
-    const grow = Number.isFinite(maxHeight) ? Math.min(sizer.scrollHeight, maxHeight) : sizer.scrollHeight;
+    const contentHeight = sizer.scrollHeight + field.offsetHeight - field.clientHeight;
+    const grow = Number.isFinite(maxHeight) ? Math.min(contentHeight, maxHeight) : contentHeight;
     field.style.setProperty('--chat-composer-grow', `${Math.ceil(grow)}px`);
   }
 
@@ -448,6 +462,8 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
 
   function syncComposerGhostLayout() {
     syncComposerFieldSize();
+    const textarea = inputRef.current;
+    if (textarea && textarea.selectionStart === textarea.value.length) textarea.scrollTop = textarea.scrollHeight;
     syncGhostScroll();
   }
 
@@ -604,6 +620,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   }
 
   async function sendMessage(message: string, language: Language, appendUserMessage: boolean) {
+    if (activeRequestRef.current || retryAfterSeconds) return;
     if (quotaExhausted) {
       setError(strings.quotaExhausted);
       return;
@@ -614,7 +631,6 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     setRetryRequest(null);
     setInput('');
     cancelComposerPredict();
-    setTypingMessage(randomTypingMessage(strings.typing));
     setLoading(true);
     let appended = false;
     if (appendUserMessage) {
@@ -623,6 +639,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     }
 
     const controller = new AbortController();
+    requestVersion.current++;
     activeRequestRef.current = controller;
     let timedOut = false;
     let shouldArmComposerPredict = false;
@@ -642,18 +659,19 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       const data = await response.json().catch(() => null) as
         | { reply?: unknown; error?: unknown; remaining?: unknown; limit?: unknown; sources?: unknown }
         | null;
+      if (activeRequestRef.current !== controller) return;
+      controller.signal.throwIfAborted();
 
       if (typeof data?.limit === 'number') setLimit(data.limit);
       if (typeof data?.remaining === 'number') setRemaining(data.remaining);
 
       if (!response.ok) {
         rollbackFailedUserMessage(message, appended);
+        setInput(message);
         const retryAfter = parseRetryAfterSeconds(response);
         if (retryAfter) setRetryAfterSeconds(retryAfter);
         const serverError = typeof data?.error === 'string' ? data.error : '';
-        const visibleError = response.status === 429
-          ? (serverError || (retryAfter ? strings.retryAfter(retryAfter) : strings.genericError))
-          : (serverError || strings.genericError);
+        const visibleError = serverError || (retryAfter ? '' : strings.genericError);
         setRetryRequest({ message, language });
         setError(visibleError);
         // A single POST failure is not a health verdict. Keep quick-asks usable when quota remains.
@@ -666,6 +684,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       const reply = typeof data?.reply === 'string' ? data.reply.trim() : '';
       if (!reply) {
         rollbackFailedUserMessage(message, appended);
+        setInput(message);
         setRetryRequest({ message, language });
         setError(strings.genericError);
         return;
@@ -680,6 +699,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       shouldArmComposerPredict = true;
       remainingAfterQuotaSpend = typeof data?.remaining === 'number' ? data.remaining : remaining;
     } catch (requestError) {
+      if (activeRequestRef.current !== controller) return;
       rollbackFailedUserMessage(message, appended);
       setInput(message);
       setRetryRequest({ message, language });
@@ -687,15 +707,20 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       setError(aborted ? (timedOut ? strings.timeoutError : strings.cancelledError) : strings.networkError);
     } finally {
       clearTimeout(timeout);
-      if (activeRequestRef.current === controller) activeRequestRef.current = null;
-      setLoading(false);
-      if (shouldArmComposerPredict) armComposerPredictAfterQuotaSpend(remainingAfterQuotaSpend);
+      if (activeRequestRef.current === controller) {
+        activeRequestRef.current = null;
+        setLoading(false);
+        if (shouldArmComposerPredict) armComposerPredictAfterQuotaSpend(remainingAfterQuotaSpend);
+        if (open && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+        }
+      }
     }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (composerDisabled) return;
+    if (composerDisabled || retryAfterSeconds) return;
     const message = input.trim();
     if (!message) {
       setError(strings.empty);
@@ -727,6 +752,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   function startNewChat() {
     conversationIdRef.current = crypto.randomUUID();
     activeRequestRef.current?.abort();
+    activeRequestRef.current = null;
     setLoading(false);
     setInput('');
     resetComposerPredictState();
@@ -734,30 +760,16 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     setError('');
     setRetryAfterSeconds(null);
     setRetryRequest(null);
-    setMessages(initialMessages);
-    void (async () => {
-      try {
-        const response = await fetch(chatEndpoint(), { method: 'GET' });
-        const data = await response.json().catch(() => null) as {
-          remaining?: unknown;
-          limit?: unknown;
-          meta?: { modelApiConfigured?: unknown };
-        } | null;
-        if (!response.ok) return;
-        if (typeof data?.limit === 'number') setLimit(data.limit);
-        if (typeof data?.remaining === 'number') setRemaining(data.remaining);
-        if (data?.meta?.modelApiConfigured === true) setServiceAvailable(true);
-        if (data?.meta?.modelApiConfigured === false) setServiceAvailable(false);
-      } catch {
-        // ignore health refresh failures on new chat
-      }
-    })();
-    requestAnimationFrame(() => inputRef.current?.focus());
+    setMessages([]);
+    setRefresh((value) => value + 1);
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
   }
 
-  const showQuickPrompts = messages.length === 1 && !loading && !quotaExhausted;
+  const showQuickPrompts = !input.trim() && !loading && !quotaExhausted && serviceAvailable && !retryAfterSeconds;
   const waitHint = retryAfterSeconds ? strings.retryAfter(retryAfterSeconds) : '';
-  const baseError = error || (quotaExhausted ? strings.quotaExhausted : '');
+  const baseError = error || (quotaExhausted ? strings.quotaExhausted : !serviceAvailable ? strings.genericError : '');
   const visibleError = baseError && waitHint && !baseError.includes(String(retryAfterSeconds))
     ? `${baseError} ${waitHint}`
     : (baseError || waitHint);
@@ -773,7 +785,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
           onClick={() => setMinimized(false)}
           type="button"
         >
-          Chat with Xinbao
+          {strings.title}
         </button>
       )}
       {open && !minimized && (
@@ -781,61 +793,85 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
         <button
           aria-label={strings.close}
           className="chat-xinbao-backdrop"
+          tabIndex={-1}
           onClick={onClose}
           type="button"
         />
         <section
           aria-busy={loading || undefined}
-          aria-label="Chat with Xinbao"
+          aria-labelledby="chat-xinbao-heading"
           aria-modal="true"
           className="chat-xinbao-shell"
+          tabIndex={-1}
+          lang={language === 'zh' ? 'zh-CN' : 'en'}
           onPointerDown={(event) => {
-            if ((event.target as HTMLElement).closest('.chat-xinbao-grab')) {
-              dragStartY.current = event.clientY;
+            if (event.isPrimary && (event.target as HTMLElement).closest('.chat-xinbao-grab')) {
+              drag.current = { id: event.pointerId, y: event.clientY };
+              event.currentTarget.setPointerCapture(event.pointerId);
             }
           }}
+          onPointerCancel={() => { drag.current = null; }}
+          onLostPointerCapture={() => { drag.current = null; }}
           onPointerUp={(event) => {
-            if (dragStartY.current === null) return;
-            const delta = event.clientY - dragStartY.current;
-            dragStartY.current = null;
+            if (drag.current?.id !== event.pointerId) return;
+            const delta = event.clientY - drag.current.y;
+            drag.current = null;
             if (delta > 72) onClose();
           }}
           ref={shellRef}
           role="dialog"
         >
-          <button
-            aria-label={strings.close}
-            className="chat-xinbao-grab"
-            onClick={onClose}
-            type="button"
-          >
-            <span aria-hidden="true" />
-          </button>
+          <div aria-hidden="true" className="chat-xinbao-grab"><span /></div>
           <header className="chat-xinbao-header">
             <div>
-              <h2><span aria-hidden="true" className="chat-xinbao-mark">AI</span>Chat with Xinbao</h2>
+              <h2 id="chat-xinbao-heading">{strings.title}</h2>
               <p>{remaining === null ? strings.quotaUnknown : strings.quota(remaining, limit)}</p>
             </div>
             <div className="chat-xinbao-actions">
               <button aria-label={strings.newChat} className="chat-xinbao-new-chat" onClick={startNewChat} type="button">{strings.newChat}</button>
-              <button aria-label={strings.minimize} onClick={() => setMinimized(true)} type="button">-</button>
+              <button aria-label={strings.minimize} onClick={() => setMinimized(true)} type="button">−</button>
               <button aria-label={strings.close} onClick={onClose} type="button">×</button>
             </div>
           </header>
-          <div className="chat-xinbao-messages" ref={messagesRef}>
+          <div
+            className="chat-xinbao-messages"
+            ref={messagesRef}
+            onScroll={(event) => { readingPosition.current = event.currentTarget.scrollTop; }}
+            role="log"
+            aria-label={strings.title}
+            tabIndex={0}
+            onClick={(event) => {
+              const link = (event.target as Element).closest('a');
+              if (link && link.target !== '_blank' && !event.metaKey && !event.ctrlKey && !event.shiftKey) onClose();
+            }}
+          >
+            {!messages.length && (
+              <div className="chat-xinbao-welcome">
+                <h3>{strings.intro}</h3>
+                <p>{strings.greeting}</p>
+                {showQuickPrompts && (
+                  <div aria-label={strings.quickPromptsLabel} className="chat-xinbao-quick-replies" role="group">
+                    {strings.quickPrompts.map((prompt) => (
+                      <button
+                        className="chat-xinbao-quick-reply"
+                        disabled={composerDisabled}
+                        key={prompt.id}
+                        onClick={() => sendQuickPrompt(prompt.message)}
+                        type="button"
+                      >
+                        {prompt.message}<span aria-hidden="true">↗</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             {messages.map((message, index) => (
               <div className={`chat-xinbao-message ${message.role}`} key={`${message.role}-${index}`}>
                 <ChatMessageContent message={message} sourcesLabel={strings.sources} />
               </div>
             ))}
-            {loading && (
-              <div className="chat-xinbao-typing" role="status">
-                <span>{typingMessage}</span>
-                <i />
-                <i />
-                <i />
-              </div>
-            )}
+            {loading && <div className="chat-xinbao-typing" role="status">{strings.typing}</div>}
           </div>
           {visibleError && (
             <div className="chat-xinbao-error" role="alert">
@@ -848,21 +884,6 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
             </div>
           )}
           <form className="chat-xinbao-composer" onSubmit={submit}>
-            {showQuickPrompts && (
-              <div aria-label={strings.quickPromptsLabel} className="chat-xinbao-quick-replies" role="group">
-                {strings.quickPrompts.map((prompt) => (
-                  <button
-                    className="chat-xinbao-quick-reply"
-                    disabled={composerDisabled}
-                    key={prompt.id}
-                    onClick={() => sendQuickPrompt(prompt.message)}
-                    type="button"
-                  >
-                    {prompt.label}
-                  </button>
-                ))}
-              </div>
-            )}
             <label className="sr-only" htmlFor="chat-with-xinbao-input">{strings.inputLabel}</label>
             <div className="chat-xinbao-composer-row">
               <div className={`chat-xinbao-composer-field${composerDisabled ? ' is-disabled' : ''}${suggestion ? ' has-ghost' : ''}`} ref={fieldRef}>
@@ -900,6 +921,10 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
                     setSuggestion(nextSuggestion);
                     if (!atEnd) cancelComposerPredict();
                     if ('isComposing' in event.nativeEvent && event.nativeEvent.isComposing) setComposing(true);
+                    if (retryRequest) {
+                      setRetryRequest(null);
+                      setError('');
+                    }
                     setInput(next);
                   }}
                   onCompositionStart={() => setComposing(true)}
@@ -948,9 +973,18 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
                 />
               </div>
               {loading ? (
-                <button className="chat-xinbao-cancel" onClick={cancelRequest} type="button">{strings.cancel}</button>
+                <button
+                  className="chat-xinbao-cancel"
+                  key="cancel"
+                  onClick={(event) => {
+                    // Aborting can synchronously replace Cancel with Send before the click's default action.
+                    event.preventDefault();
+                    cancelRequest();
+                  }}
+                  type="button"
+                >{strings.cancel}</button>
               ) : (
-                <button disabled={!input.trim() || quotaExhausted} type="submit">{strings.send}</button>
+                <button key="send" disabled={!input.trim() || composerDisabled || Boolean(retryAfterSeconds)} type="submit">{strings.send}</button>
               )}
             </div>
             <div className="chat-xinbao-composer-footer">
@@ -967,9 +1001,9 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
                       {strings.acceptSuggestion}
                     </button>
                   </>
-                ) : null}
+                ) : strings.privacy}
               </span>
-              <span>{MAX_INPUT_LENGTH - Math.min(MAX_INPUT_LENGTH, input.length + suggestion.length)}</span>
+              <span>{input.length > 0 && MAX_INPUT_LENGTH - Math.min(MAX_INPUT_LENGTH, input.length + suggestion.length)}</span>
             </div>
           </form>
         </section>

@@ -132,6 +132,8 @@ for (const width of [320, 390, 768, 1440]) {
           rect('#portal-activity').bottom <= rect('.wiki-home-scroll-intro-link').top;
       })).toBe(true);
     }
+    await search.fill('Machine Unlearning');
+    await expect(page.locator('.wiki-search-result').first()).toHaveAttribute('href', base + '/wiki/Machine_Unlearning_zh/');
     await search.fill('机器遗忘');
     await expect(page.locator('.wiki-search-result[href="' + base + '/wiki/Machine_Unlearning_zh/"]')).toBeVisible();
     await languages.getByRole('button', { name: 'EN', exact: true }).click();
@@ -144,3 +146,28 @@ for (const width of [320, 390, 768, 1440]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('bilingual search keeps long titles and keyboard selection in view', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 620 });
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  const input = page.locator('.wiki-search input');
+  await input.fill('机器遗忘');
+  const results = page.locator('.wiki-search-result');
+  await expect(results.first()).toHaveAttribute('href', base + '/wiki/Machine_Unlearning/');
+  await input.fill('unlearning');
+  await expect(results.first().locator('mark').first()).toBeVisible();
+  await expect(page.locator('.wiki-home-scroll-intro')).toBeHidden();
+  expect(await results.evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth + 1))).toBe(true);
+  await input.press('ArrowUp');
+  await expect(results.last()).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => results.last().evaluate(row => {
+    const box = row.getBoundingClientRect();
+    const list = row.parentElement.getBoundingClientRect();
+    return box.top >= list.top - 1 && box.bottom <= list.bottom + 1;
+  })).toBe(true);
+  await input.press('Escape');
+  await expect(input).toHaveValue('unlearning');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await input.fill('qzzzzzq');
+  await expect(page.getByText('No matching pages')).toBeVisible();
+});

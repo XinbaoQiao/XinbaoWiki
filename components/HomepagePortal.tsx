@@ -1016,6 +1016,9 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
             </span>}
           </summary>
           <div className="wiki-portal-view-switcher wiki-portal-updates-view-switcher" role="group" aria-label={updatesViewLabels[language].group}>
+            <WikiLink className="wiki-portal-archive" href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')}>
+              {language === 'zh' ? '全部动态' : 'All updates'} <span aria-hidden="true">→</span>
+            </WikiLink>
             <SlidingSelection>
               {(['compact', 'detailed'] as const).map((view) => (
                 <button
@@ -1039,7 +1042,7 @@ export function HomepagePortal({ paperHighlights, profiles, updatesAsOf }: Props
           >
             <ol className="wiki-portal-news-list">
               {recentUpdates.map((item) => {
-                const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.title}</WikiLink>;
+                const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.headline ?? item.title}</WikiLink>;
                 return (
                   <li key={`${item.dateTime}-${item.title}`}>
                     <time dateTime={item.dateTime}>{item.date}</time>
