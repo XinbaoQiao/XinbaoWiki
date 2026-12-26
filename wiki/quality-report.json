@@ -850,7 +850,7 @@
     "footnoteCoverage": 0.3333
   },
   "reviewFreshness": {
-    "asOf": "2026-12-14",
+    "asOf": "2026-12-21",
     "policy": "review status is recalculated at the start of each UTC week",
     "currentPages": 90,
     "overduePages": [],
@@ -929,17 +929,17 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:16:29.426Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T05:05:01.387Z",
+        "reviewedAt": "2026-12-26T05:05:57.411Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:16:29.415Z",
-        "reviewedAt": "2026-12-18T13:16:29.690Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T05:05:01.385Z",
+        "reviewedAt": "2026-12-26T05:05:57.412Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Data_Centric_Machine_Learning",

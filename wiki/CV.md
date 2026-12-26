@@ -8,10 +8,10 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-18T13:16:29.426Z'
-content_hash: 'sha256:b8a311bea371e804f47033da2e7b46f1fd38f63eb8a40b79446006393e36d323'
-reviewed_at: '2026-12-18T13:16:29.690Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T05:05:01.387Z'
+content_hash: 'sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e'
+reviewed_at: '2026-12-26T05:05:57.411Z'
+review_due: '2027-03-26'
 name: Curriculum Vitae
 summary: Academic CV summary for Xinbao Qiao.
 occupation: CV summary
@@ -43,8 +43,8 @@ Related wiki pages: [[Zhejiang_University]], [[NUSRI_CQ]], [[Publications|public
 
 ## Experience
 
-- **Doctoral Research @ The Chinese University of Hong Kong**, Hong Kong. Aug 2026 ∼ present. Studies data acquisition, use, and removal in distributed AI, including federated learning.
-  - Paper #8: Proposed optimal-transport federated learning with barycentric multi-prototype classification.
+- **Doctoral Research @ The Chinese University of Hong Kong**, Hong Kong. Aug 2026 ∼ present. Studies data acquisition, use, and removal in distributed AI, with a focus on decentralized learning.
+  - Paper #8: Developed DeCenter, a decentralized classifier that learns class prototypes via Wasserstein barycenters.
 - **Master's Research on Data-Centric ML Systems @ Zhejiang University**, Zhejiang. Mar 2023 ∼ Dec 2025. Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.
   - Paper #5: Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.
   - Paper #6: Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.
@@ -101,7 +101,7 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
   Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.\
   ICLR 2025.\
   Links: [OpenReview](https://openreview.net/forum?id=nsCOeCLR8e), [arXiv](https://arxiv.org/abs/2410.01588), [GitHub](https://github.com/shurongwang/DynFrs).
-- **Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**.\
+- **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**.\
   **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\
-  Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.\
+  Nodes use the same frozen pretrained encoder and communicate only with neighbors to learn multiple prototypes per class without pooling data.\
   Under review.

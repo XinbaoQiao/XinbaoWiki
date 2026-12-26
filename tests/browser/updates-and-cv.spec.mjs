@@ -346,7 +346,11 @@ for (const slug of ['CV', 'CV_zh']) {
         const icons = await row.locator('a.publication-resource-link svg').evaluateAll(elements => elements.map(element => element.dataset.linkIcon));
         expect(icons).toEqual(['openreview', 'arxiv', index === 4 ? 'publisher' : 'code']);
       }
-      await expect(cv.locator('[data-cv-paper="8"] a.publication-resource-link')).toHaveCount(0);
+      const manuscript = cv.locator('[data-cv-paper="8"]');
+      await expect(manuscript).toContainText('DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification');
+      await expect(manuscript).toContainText(slug === 'CV_zh' ? '仅与邻居通信' : 'communicate only with neighbors');
+      await expect(manuscript).toContainText(slug === 'CV_zh' ? '在审。' : 'Under review.');
+      await expect(manuscript.locator('a.publication-resource-link')).toHaveCount(0);
       for (const [number, id] of [[1, 'F6JfzMBdJT'], [2, 'hPMK4TNqK6']]) {
         const row = cv.locator('[data-cv-paper="' + number + '"]');
         await expect(row).toContainText('ICLR 2027');

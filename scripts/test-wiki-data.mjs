@@ -2831,7 +2831,7 @@ const cvPublicationOrder = [
   'Beyond Binary Erasure:',
   '\\red{Hessian-Free}',
   '\\red{DynFrs}',
-  '\\red{Federated Learning as Optimal Transport}',
+  '\\red{DeCenter}: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification',
 ];
 const cvPublicationPositions = cvPublicationOrder.map((marker) => cvPublicationBlock.indexOf('\\pubentry{' + marker));
 assert.ok(cvPublicationPositions.every((position) => position >= 0), 'CV contains all eight selected publications');
@@ -2895,7 +2895,7 @@ const cvWikiPublicationOrder = [
   'Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness',
   'Paper #6: Hessian-Free Online Certified Unlearning',
   'Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest',
-  'Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification',
+  'Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification',
 ];
 for (const page of ['CV.md', 'CV_zh.md']) {
   const content = read(page);

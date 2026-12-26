@@ -8,10 +8,10 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-18T13:16:29.415Z'
-content_hash: 'sha256:e4c996a4fefb1ab1f3f413cbae85c3d003601e2ea8dbd31d5bf814e948a0517d'
-reviewed_at: '2026-12-18T13:16:29.690Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T05:05:01.385Z'
+content_hash: 'sha256:e75c85df01cdda411c3adb69be591b69d92bf827f2ab8b1482bd4f29ef37f20f'
+reviewed_at: '2026-12-26T05:05:57.412Z'
+review_due: '2027-03-26'
 name: 简历
 language: zh
 summary: 乔鑫宝的学术简历摘要。
@@ -45,8 +45,8 @@ translation_of: CV
 
 ## 研究经历
 
-- **博士阶段研究 @ 香港中文大学**，香港。2026年8月 ∼ 至今。研究分布式 AI 中数据生命周期管理，覆盖获取、使用、删除与联邦学习。
-  - Paper #8：提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。
+- **博士阶段研究 @ 香港中文大学**，香港。2026年8月 ∼ 至今。研究分布式 AI 中的数据获取、使用与删除，重点关注去中心化学习。
+  - Paper #8：提出去中心化分类方法 DeCenter，利用 Wasserstein 重心学习各类别的原型。
 - **硕士阶段的数据中心机器学习系统研究 @ 浙江大学**，浙江。2023年3月 ∼ 2025年12月。构建面向连续影响控制、在线认证删除与动态树集成的数据删除方法。
   - Paper #5：将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。
   - Paper #6：基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。
@@ -103,7 +103,7 @@ translation_of: CV
   通过更新受影响树统计量，在动态环境中实现精确的随机森林遗忘。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
-- **Paper #8: Federated Learning as Optimal Transport: Barycentric Multi-Prototype Classification**。\
+- **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**。\
   **乔鑫宝**、闫文静†、张颖珺。\
-  在通信约束下，将联邦学习表述为最优传输，并构建 barycentric multi-prototype classification。\
+  各节点使用同一个冻结的预训练编码器，仅与邻居通信，为每个类别共同学习多个原型，训练数据保留在本地。\
   在审。

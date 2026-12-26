@@ -74,7 +74,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 18, 2026}}}
+\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 26, 2026}}}
 \fancyfoot[R]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont 1}}
 \setlength{\footskip}{12.0pt}
 \setlength{\parindent}{0pt}
@@ -225,8 +225,8 @@
 
 \cvsection{Experience}
 \cvrowstage{\entrytitle{Doctoral Research @ The Chinese University of Hong Kong}}{\entryright{Hong Kong. Aug 2026 \datesep{} present}}
-\stagebrief{Studies data acquisition, use, and removal in distributed AI, including federated learning.}
-\paperitem{Paper \#8}{Proposed optimal-transport federated learning with barycentric multi-prototype classification.}
+\stagebrief{Studies data acquisition, use, and removal in distributed AI, with a focus on decentralized learning.}
+\paperitem{Paper \#8}{Developed DeCenter, a decentralized classifier that learns class prototypes via Wasserstein barycenters.}
 \cvrowstage{\entrytitle{Master's Research on Data-Centric ML Systems @ Zhejiang University}}{\entryright{Zhejiang. Mar 2023 \datesep{} Dec 2025}}
 \stagebrief{Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.}
 \paperitem{Paper \#5}{Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.}
@@ -287,9 +287,9 @@
 {Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.}
 {\namediconlink{https://openreview.net/forum?id=nsCOeCLR8e}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2410.01588}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/shurongwang/DynFrs}{Code (GitHub)}{\icongithub{cvblue}}}
 {ICLR 2025.}
-\pubentry{\red{Federated Learning as Optimal Transport}: Barycentric Multi-Prototype Classification}
+\pubentry{\red{DeCenter}: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification}
 {\textbf{Xinbao Qiao}, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
-{Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.}
+{Nodes use the same frozen pretrained encoder and communicate only with neighbors to learn multiple prototypes per class without pooling data.}
 {}
 {Under review.}
 

@@ -97,9 +97,9 @@ const en: CvDocumentModel = {
     {
       title: 'Doctoral Research @ The Chinese University of Hong Kong',
       when: 'Hong Kong. Aug 2026 ∼ present',
-      brief: 'Studies data acquisition, use, and removal in distributed AI, including federated learning.',
+      brief: 'Studies data acquisition, use, and removal in distributed AI, with a focus on decentralized learning.',
       papers: [
-        { label: 'Paper #8', text: 'Proposed optimal-transport federated learning with barycentric multi-prototype classification.' }
+        { label: 'Paper #8', text: 'Developed DeCenter, a decentralized classifier that learns class prototypes via Wasserstein barycenters.' }
       ]
     },
     {
@@ -227,10 +227,10 @@ const en: CvDocumentModel = {
     {
       number: 8,
       titleParts: [
-        { text: 'Federated Learning as Optimal Transport', emph: true }, { text: ': Barycentric Multi-Prototype Classification' }
+        { text: 'DeCenter', emph: true }, { text: ': Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification' }
       ],
       authors: 'Xinbao Qiao, Wenjing Yan†, Ying-Jun Angela Zhang',
-      summary: 'Frames federated learning as optimal transport with barycentric multi-prototype classification under communication constraints.',
+      summary: 'Nodes use the same frozen pretrained encoder and communicate only with neighbors to learn multiple prototypes per class without pooling data.',
       venue: 'Under review.',
       links: []
     }
@@ -280,9 +280,9 @@ const zh: CvDocumentModel = {
     {
       title: '博士阶段研究 @ 香港中文大学',
       when: '香港。2026年8月 ∼ 至今',
-      brief: '研究分布式 AI 中数据生命周期管理，覆盖获取、使用、删除与联邦学习。',
+      brief: '研究分布式 AI 中的数据获取、使用与删除，重点关注去中心化学习。',
       papers: [
-        { label: 'Paper #8', text: '提出面向通信受限设置的最优传输联邦学习与 barycentric multi-prototype classification。' }
+        { label: 'Paper #8', text: '提出去中心化分类方法 DeCenter，利用 Wasserstein 重心学习各类别的原型。' }
       ]
     },
     {
@@ -410,10 +410,10 @@ const zh: CvDocumentModel = {
     {
       number: 8,
       titleParts: [
-        { text: 'Federated Learning as Optimal Transport', emph: true }, { text: ': Barycentric Multi-Prototype Classification' }
+        { text: 'DeCenter', emph: true }, { text: ': Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification' }
       ],
       authors: '乔鑫宝、闫文静†、张颖珺',
-      summary: '在通信约束下，将联邦学习表述为最优传输，并构建 barycentric multi-prototype classification。',
+      summary: '各节点使用同一个冻结的预训练编码器，仅与邻居通信，为每个类别共同学习多个原型，训练数据保留在本地。',
       venue: '在审。',
       links: []
     }
