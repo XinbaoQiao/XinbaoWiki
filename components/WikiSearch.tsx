@@ -5,7 +5,7 @@ import { SlidingSelection } from '@/components/SlidingSelection';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 import { ChatWithXinbao } from '@/components/ChatWithXinbao';
 import type { SearchIndexItem } from '@/lib/wiki';
 
@@ -131,14 +131,6 @@ function resultExcerpt(item: SearchIndexItem, terms: string[]) {
   return start > 0 ? `... ${excerpt}` : excerpt;
 }
 
-function isPortalPath(pathname: string | null) {
-  // Only the homepage uses the portal search; other non-wiki routes (e.g. /updates/)
-  // should keep the topbar search.
-  const cleaned = decodeURIComponent(pathname || '').replace(/\/+$/, '') || '/';
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
-  return cleaned === '/' || cleaned === '' || (basePath !== '' && cleaned === basePath);
-}
-
 export function WikiSearch({
   hideOnPortal = false,
   language,
@@ -148,6 +140,9 @@ export function WikiSearch({
   variant = 'topbar'
 }: Props) {
   const pathname = usePathname();
+  // The root layout has no child segment on the homepage, even when Vercel
+  // prerenders it at /index and the browser subsequently hydrates at /.
+  const segment = useSelectedLayoutSegment();
   const generatedId = useId();
   const comboboxId = `${generatedId}-combobox`;
   const listboxId = `${generatedId}-listbox`;
@@ -228,7 +223,7 @@ export function WikiSearch({
     router.push(item.href);
   }
 
-  if (hideOnPortal && isPortalPath(pathname)) return null;
+  if (hideOnPortal && segment === null) return null;
   const copy = searchCopy[activeLanguage];
 
   const rootClassName = [

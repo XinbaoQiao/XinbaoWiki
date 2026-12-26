@@ -48,7 +48,13 @@ test.describe('touch appearance controls', () => {
 
   test('the homepage keeps the controls clear of the wordmark and search', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const response = await page.goto(base + '/', { waitUntil: 'networkidle' });
+    const html = await response.text();
+    expect(html).toContain('wiki-search-portal');
+    expect(html).not.toContain('wiki-search-topbar');
+    await expect(page.locator('.wiki-search')).toHaveCount(1);
     const bar = page.locator('.site-palette-switcher');
     await expect(bar).toBeInViewport({ ratio: 1 });
     const rect = await bar.boundingBox();
@@ -59,7 +65,14 @@ test.describe('touch appearance controls', () => {
     await page.keyboard.press('Escape');
     await page.locator('.wiki-portal-search input[role="combobox"]').tap();
     await expect(page.locator('.wiki-portal-search input[role="combobox"]')).toBeFocused();
+    expect(errors).toEqual([]);
   });
+});
+
+test('updates keeps its header search without a portal search', async ({ page }) => {
+  await page.goto(base + '/updates/', { waitUntil: 'networkidle' });
+  await expect(page.locator('.wiki-search-topbar input[role="combobox"]')).toBeVisible();
+  await expect(page.locator('.wiki-search-portal')).toHaveCount(0);
 });
 
 test('desktop retains the fixed palette and ocean controls', async ({ page }) => {

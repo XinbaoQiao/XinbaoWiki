@@ -416,7 +416,7 @@ assert.match(languageToggle, /group: isChinese \? '[^']+' : 'Site color theme an
 assert.match(languageToggle, /prefersCoarsePalettePointer[\s\S]*setExpanded\(\(current\) => !current\)/, 'touch palette toggles expansion from the active swatch instead of staying fully open');
 assert.match(languageToggle, /aria-expanded=\{expanded \|\| panelOpen \|\| oceanPanelOpen \|\| colorMenuOpen\}/, 'site palette exposes expanded state for assistive technology');
 assert.match(wikiSearch, /hideOnPortal\?: boolean;/, 'search component exposes a homepage suppression prop for the topbar instance');
-assert.match(wikiSearch, /if \(hideOnPortal && isPortalPath\(pathname\)\) return null;/, 'topbar search can hide on the portal homepage');
+assert.match(wikiSearch, /const segment = useSelectedLayoutSegment\(\);[\s\S]*if \(hideOnPortal && segment === null\) return null;/, 'topbar search follows the root layout segment across prerender and hydration');
 assert.doesNotMatch(wikiPageTsx, /Qiao Xinbao Academic Wiki/, 'article metadata no longer uses old Academic Wiki suffix');
 assert.match(wikiPageTsx, /title: page\.title[\s\S]*alternates: \{[\s\S]*canonical,[\s\S]*languages[\s\S]*\}[\s\S]*openGraph:/, 'article metadata supplies canonical, hreflang, and share metadata through the root title template');
 for (const dependency of ['remark-math', 'rehype-katex', 'katex']) {
