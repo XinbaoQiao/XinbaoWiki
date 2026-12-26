@@ -4,6 +4,8 @@ import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import { EntryFigures, type ReadingImage } from '@/components/EntryFigures';
+import type { PaperHighlight } from '@/lib/paper-highlights';
 import { ArticleContents } from '@/components/ArticleContents';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, PublicationLinkLegend, publicationLinkLegendTexts, publicationLinkKind, publicationLinkTitle } from '@/components/PublicationLinkLegend';
@@ -13,7 +15,7 @@ import { PublicationTable } from '@/components/PublicationTable';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
 import { rehypeWikiOutline, textContent } from '@/lib/wiki-outline';
 
-type Props = { section?: string; editLabel: string; markdown: string; sourceHref?: string };
+type Props = { highlight?: PaperHighlight; section?: string; editLabel: string; markdown: string; sourceHref?: string };
 
 
 function wikiUrlTransform(value: string) {
@@ -75,16 +77,35 @@ function publicationYears(table: Element) {
   });
 }
 
-export function WikiMarkdown({ editLabel, markdown, sourceHref, section }: Props) {
+export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlight }: Props) {
+  const language = editLabel === '编辑' ? 'zh' : 'en';
+  // Keep the full poster available while using its smaller preview in the strip.
+  const poster = highlight?.poster;
+  const posterPath = poster?.image.replace(/poster-preview\.webp$/, 'poster.webp');
+  const original = posterPath && markdown.includes(`](${posterPath})`) ? posterPath : undefined;
+  const figures: ReadingImage[] = [];
+  if (highlight) {
+    const seen = new Set<string>();
+    for (const { image, image_alt, width, height } of [highlight, ...highlight.figures, ...(poster ? [poster] : [])]) {
+      if (seen.has(image)) continue;
+      seen.add(image);
+      figures.push({ image: pathWithBasePath(image), image_alt, width, height,
+        original: image === poster?.image && original ? pathWithBasePath(original) : undefined });
+    }
+  }
   const legendLanguage = markdown.includes(publicationLinkLegendTexts.zh) ? 'zh' : markdown.includes(publicationLinkLegendTexts.en) ? 'en' : undefined;
   return (
     <div className="wiki-body">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         remarkRehypeOptions={{ footnoteLabel: editLabel === '编辑' ? '脚注' : 'Footnotes' }}
-        rehypePlugins={[[rehypeWikiOutline, { label: editLabel === '编辑' ? '目录' : 'Contents' }], rehypeKatex]}
+        rehypePlugins={[[rehypeWikiOutline, { gallery: figures.length > 0, label: editLabel === '编辑' ? '目录' : 'Contents' }], rehypeKatex]}
         urlTransform={wikiUrlTransform}
         components={{
+          figure({ className, children }) {
+            if (className === 'entry-gallery') return <EntryFigures kind="paper" language={language} images={figures} />;
+            return <figure className={className}>{children}</figure>;
+          },
           nav({ children, className }) {
             if (className === 'wiki-article-contents') {
               return <ArticleContents label={editLabel === '编辑' ? '目录' : 'Contents'}>{children}</ArticleContents>;
@@ -129,7 +150,17 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section }: Props
           h3({ id, tabIndex, children }) {
             return <h3 id={id} tabIndex={tabIndex}><span className="wiki-heading-text">{children}</span>{editLink(sourceHref, editLabel)}</h3>;
           },
-          p({ children }) {
+          p({ node, children }) {
+            const image = node?.children.length === 1 && node.children[0];
+            if (section === 'entry' && image && image.type === 'element' && image.tagName === 'img') {
+              const { src, alt } = image.properties;
+              if (original && src === original) return null;
+              if (typeof src === 'string' && src.startsWith('/') && !src.startsWith('//') && typeof alt === 'string' && alt) {
+                return <EntryFigures kind="inline" language={language} images={[
+                  { image: pathWithBasePath(src), image_alt: alt, width: 0, height: 0 }
+                ]} />;
+              }
+            }
             if (children === publicationLinkLegendTexts.en) return <PublicationLinkLegend language="en" />;
             if (children === publicationLinkLegendTexts.zh) return <PublicationLinkLegend language="zh" />;
             const authorshipNote = children === '* Co-first authors.' || children === '* 共同第一作者。'

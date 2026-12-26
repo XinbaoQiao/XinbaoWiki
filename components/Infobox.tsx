@@ -200,10 +200,20 @@ export function hasInfoboxDetails(data: WikiFrontmatter) {
     || (Array.isArray(data.links) && data.links.some(isLink));
 }
 
+export function PaperResources({ data, language = 'en' }: Props) {
+  const links = data.links?.filter(isLink).filter(link => publicationLinkKind(link.url)) ?? [];
+  if (!links.length) return null;
+  return (
+    <nav className="entry-resources" aria-label={language === 'zh' ? '论文资源' : 'Paper resources'}>
+      {links.map(item => <span key={item.url}>{render(item, language)}</span>)}
+    </nav>
+  );
+}
+
 export function Infobox({ data, language = 'en' }: Props) {
   const title = typeof data.name === 'string' ? data.name : 'Infobox';
   const image = typeof data.image === 'string' ? data.image : '';
-  const imageAlt = typeof data.image_alt === 'string' ? data.image_alt : `${title} image`;
+  const imageAlt = data.image_alt || data.image_caption || title;
   const caption = typeof data.image_caption === 'string' ? data.image_caption : '';
   const galleryItems: WikiImageItem[] = image
     ? [
@@ -215,7 +225,9 @@ export function Infobox({ data, language = 'en' }: Props) {
       ]
     : [];
   const rowLabels = language === 'zh' ? zhLabels : labels;
+  const paper = data.type === 'publication';
   const rows = order
+    .filter(key => !paper || (key !== 'type' && (key !== 'year' || !data.venue?.includes(String(data.year)))))
     .filter((key) => !empty(data[key]) && (key !== 'type' || !sameInfoboxText(data.type, data.occupation)))
     .map((key) => (
       <tr key={key}>
@@ -223,8 +235,8 @@ export function Infobox({ data, language = 'en' }: Props) {
         <td>{render(data[key], language)}</td>
       </tr>
     ));
-  const links = Array.isArray(data.links) ? data.links.filter(isLink) : [];
-  if (!rows.length && !image) return null;
+  const links = Array.isArray(data.links) ? data.links.filter(isLink).filter(link => !paper || !publicationLinkKind(link.url)) : [];
+  if (!rows.length && !image && !links.length) return null;
   return (
     <aside className="wiki-infobox">
       <div className="wiki-infobox-title">{title}</div>
@@ -243,7 +255,7 @@ export function Infobox({ data, language = 'en' }: Props) {
       )}
       {links.length > 0 && (
         <>
-          <div className="wiki-infobox-section">{language === 'zh' ? '联系方式' : 'Contact'}</div>
+          <div className="wiki-infobox-section">{paper ? (language === 'zh' ? '会议官网' : 'Conference') : language === 'zh' ? '联系方式' : 'Contact'}</div>
           <table>
             <tbody>
               {links.map((item) => {
@@ -253,8 +265,11 @@ export function Infobox({ data, language = 'en' }: Props) {
                   || (kind ? publicationResourceLabel(item.url, language, item.label) : item.label);
                 return (
                   <tr key={`${item.label}-${item.url}`}>
-                    <th>{label}</th>
-                    <td>{render(item, language)}</td>
+                    {!data.image_gallery && label === item.label && !kind && !item.url.startsWith('mailto:') ? (
+                      <td colSpan={2}>{render(item, language)}</td>
+                    ) : (
+                      <><th>{label}</th><td>{render(item, language)}</td></>
+                    )}
                   </tr>
                 );
               })}

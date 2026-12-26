@@ -7,13 +7,15 @@ import styles from './PaperImageLightbox.module.css';
 
 export type ExpandedPaperImage = PaperHighlightImage & { title: string };
 
-export function PaperImageLightbox({ image, closeLabel, onClose }: {
+export function PaperImageLightbox({ image, closeLabel, onClose, language }: {
   image: ExpandedPaperImage | null;
   closeLabel: string;
+  language?: 'en' | 'zh';
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [closing, setClosing] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const titleId = useId();
 
   useEffect(() => {
@@ -39,6 +41,8 @@ export function PaperImageLightbox({ image, closeLabel, onClose }: {
   }
 
   if (!image) return null;
+  const zoomLabel = language === 'zh' ? '原图尺寸' : 'Original size';
+  const toggleZoom = () => setZoom(value => !value);
   return createPortal(
     <dialog
       aria-labelledby={titleId}
@@ -46,7 +50,7 @@ export function PaperImageLightbox({ image, closeLabel, onClose }: {
       data-closing={closing || undefined}
       data-paper-image-dialog=""
       onCancel={(event) => { event.preventDefault(); requestClose(); }}
-      onClose={() => { setClosing(false); onClose(); }}
+      onClose={() => { setClosing(false); setZoom(false); onClose(); }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -56,10 +60,16 @@ export function PaperImageLightbox({ image, closeLabel, onClose }: {
     >
       <header className={styles.header}>
         <h2 id={titleId}>{image.title}</h2>
+        <button type="button" className={styles.zoom} aria-label={zoomLabel} aria-pressed={zoom} onClick={toggleZoom}>
+          {zoom ? (language === 'zh' ? '适应' : 'Fit') : '100%'}
+        </button>
         <button aria-label={closeLabel} onClick={requestClose} type="button">×</button>
       </header>
-      <div className={styles.visual}>
-        <img src={image.image} width={image.width} height={image.height} alt={image.image_alt} />
+      <div className={styles.visual} data-zoom={zoom || undefined}>
+        <button type="button" aria-pressed={zoom} onClick={toggleZoom}
+          aria-label={language === 'zh' ? '切换图片缩放' : 'Toggle image zoom'}>
+          <img src={image.image} alt={image.image_alt} />
+        </button>
       </div>
     </dialog>, document.body
   );
