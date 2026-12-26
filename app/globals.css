@@ -2283,6 +2283,22 @@ body:has(.wiki-portal) .wiki-toc-return {
   line-height: 1.4;
 }
 
+/* The topic artwork extends to the edge of its square canvas. */
+.wiki-infobox-image > img[src*="/topics/"] {
+  width: min(100%, 330px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: white;
+}
+
+.wiki-infobox-image > img[src*="/topics/"] + .wiki-infobox-caption {
+  max-width: 330px;
+  margin: 10px auto 0;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
 .wiki-portrait-gallery .wiki-infobox-caption {
   font-size: var(--fs-xs);
   line-height: 1.4;
