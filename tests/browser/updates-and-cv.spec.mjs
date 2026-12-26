@@ -340,6 +340,10 @@ for (const zh of [false, true]) {
   for (const width of [320, 390, 768, 1024, 1440]) {
     test(`Academic pages: ${zh ? 'zh' : 'en'} navigation, filters and CV anchors at ${width}px`, async ({ page }) => {
       const errors = captureErrors(page);
+      const pending = new Set();
+      page.on('request', request => pending.add(request));
+      page.on('requestfinished', request => pending.delete(request));
+      page.on('requestfailed', request => pending.delete(request));
       await page.setViewportSize({ width, height: 860 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       for (const [index, slug] of slugs.entries()) {
@@ -353,6 +357,19 @@ for (const zh of [false, true]) {
         expect(await page.locator('.wiki-tabs-inner').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
         if (index === 0) {
           await expect(page.locator('.wiki-title-sub')).toHaveCount(0);
+          await page.evaluate(() => document.fonts.ready);
+          const detached = await page.locator('.wiki-body > p a.wiki-link-page').evaluateAll(links => links.flatMap(link => {
+            const next = link.nextSibling;
+            if (next?.nodeType !== Node.TEXT_NODE || !/^[.,;:!?。，；：！？]/u.test(next.textContent)) return [];
+            const mark = document.createRange();
+            mark.setStart(next, 0);
+            mark.setEnd(next, 1);
+            const text = document.createRange();
+            text.selectNodeContents(link);
+            const last = Array.from(text.getClientRects()).filter(rect => rect.width > 0).at(-1);
+            return last && mark.getBoundingClientRect().top >= last.bottom - 2 ? [link.textContent] : [];
+          }));
+          expect(detached).toEqual([]);
           const facts = page.locator('.wiki-article-facts');
           await expect(facts).toHaveJSProperty('open', width > 1100);
           if (width <= 1100) {
@@ -386,6 +403,13 @@ for (const zh of [false, true]) {
           }
           await filters.getByRole('button').first().click();
           await expect(papers).toHaveCount(venues.length);
+          // Returning to all years can bring new links into view. Let Next.js
+          // finish those prefetches before navigating to the CV.
+          let quietSince = Date.now();
+          await expect.poll(() => {
+            if (pending.size) quietSince = Date.now();
+            return Date.now() - quietSince;
+          }, { intervals: [100, 150, 250] }).toBeGreaterThanOrEqual(500);
           if (width <= 720) {
             expect(await papers.first().evaluate(row => row.cells[1].getBoundingClientRect().top < row.cells[0].getBoundingClientRect().top)).toBeTruthy();
             expect(await papers.locator('.publication-resource-link').evaluateAll(links => links.every(el => el.offsetHeight >= 44))).toBeTruthy();
