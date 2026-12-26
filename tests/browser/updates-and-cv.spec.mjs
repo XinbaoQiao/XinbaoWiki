@@ -213,7 +213,11 @@ for (const width of [1440, 390, 320]) {
     const latestFirstPage = latestAcceptance.locator('[data-paper-image="first-page"] img');
     const detailedImageWidth = (await latestFirstPage.boundingBox()).width;
     if (width === 1440) {
-      expect(detailedWidth).toBeGreaterThan(compactWidth * 1.5);
+      const profileWidth = (await page.locator('.wiki-portal-hero').boundingBox()).width;
+      expect(compactWidth).toBeCloseTo(profileWidth, 0);
+      const availableWidth = (await page.locator('.wiki-main').boundingBox()).width;
+      expect(detailedWidth).toBeCloseTo(Math.min(1084, availableWidth), 0);
+      expect(detailedWidth).toBeGreaterThan(compactWidth);
     }
     expect(detailedImageWidth).toBeGreaterThan(compactImageWidth * (width >= 1024 ? 1 : 1.1));
     expect((await detailedButton.boundingBox()).height).toBeGreaterThanOrEqual((width <= 760 ? 44 : 30) - .1);
@@ -297,7 +301,7 @@ for (const width of [1440, 390, 320]) {
     await toggle.click();
     await viewControls.getByRole('button', { name: 'Compact', exact: true }).click();
     expect(Math.abs((await news.boundingBox()).width - compactWidth)).toBeLessThanOrEqual(1);
-    await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
+    await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
     await expect(newsSummary).toContainText('9 条动态');
     await expect(newsSummary).not.toContainText('近四年');
     await expect(newsSummary.locator('time')).toHaveText(updateDates.zh[0]);

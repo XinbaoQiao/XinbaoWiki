@@ -25,7 +25,7 @@ function captureErrors(page) {
 
 async function openDetailed(page, language = 'en') {
   await page.goto('/', { waitUntil: 'networkidle' });
-  if (language === 'zh') await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
+  if (language === 'zh') await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
   await page.locator('#portal-news > summary').click();
   await page.getByRole('group', { name: language === 'zh' ? '动态视图' : 'Updates view', exact: true }).getByRole('button', { name: language === 'zh' ? '详细' : 'Full', exact: true }).click();
 }

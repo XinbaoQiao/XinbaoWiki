@@ -36,7 +36,7 @@ for (const scenario of [
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ remaining: 10, limit: 10, meta: { modelApiConfigured: true } }) });
     });
     await page.goto(`${basePath}/`, { waitUntil: 'networkidle' });
-    if (scenario.language === 'zh') await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
+    if (scenario.language === 'zh') await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
     await page.locator('.chat-xinbao-trigger').click();
     const dialog = page.getByRole('dialog', { name: 'Chat with Xinbao', exact: true });
     await expect(dialog.locator('.chat-xinbao-audit-notice')).toHaveCount(0);

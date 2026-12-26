@@ -859,14 +859,13 @@ export class CharacterOceanEngine {
     // disclosures wrapper, `main`, hero slab): they cover open water under the
     // portal and flatten alpha so swimming into the name shows no extra fade.
     const sels = [
+      '.wiki-portal-header',
       '.wiki-portal-masthead',
       '.wiki-portal-brand',
       '.wiki-portal-name',
       '.wiki-portal-name-text',
       '.wiki-portal-search',
       '.wiki-search-portal',
-      '.wiki-portal-editions',
-      '.wiki-portal-edition',
       '.wiki-portal-news',
       '.wiki-portal-timeline',
       '.wiki-portal-updates-window',

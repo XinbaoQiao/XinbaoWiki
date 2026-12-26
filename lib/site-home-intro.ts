@@ -1,6 +1,6 @@
 /**
  * Homepage scroll-down destination (biography / introduction).
- * Language follows the portal search-bar EN/ZH toggle -- not separate entry cards.
+ * Language follows the portal language selector.
  */
 export type HomeScrollIntroLanguage = 'en' | 'zh';
 

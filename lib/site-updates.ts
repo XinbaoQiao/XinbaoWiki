@@ -4,6 +4,7 @@ export type SiteUpdate = {
   date: string;
   dateTime: string;
   detail: string;
+  headline?: string;
   href: string;
   title: string;
   papers?: readonly AcceptedPaper[];
@@ -94,12 +95,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-12-17',
     en: {
+      headline: 'Two papers accepted at ICLR 2027',
       detail: 'How can neighboring nodes estimate a common distribution? When does peer advice help or mislead a language model?',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
+      headline: '两篇论文获 ICLR 2027 录用',
       detail: '相邻节点如何共同估计数据分布？同伴的建议何时能帮语言模型纠错，何时反而会让它放弃正确答案？',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',

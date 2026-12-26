@@ -105,6 +105,7 @@ export const patches = [
   ['app/page.tsx', "import { pathWithBasePath } from '@/lib/wiki';\n", "import { pathWithBasePath } from '@/lib/wiki';\nimport { siteConfig } from '@/lib/site-config';\n"],
   ['app/page.tsx', /^const title = .*;$/m, () => 'const title = siteConfig.ownerName.en + " | MyWiki";'],
   ['app/page.tsx', /^const description = .*;$/m, 'const description = siteConfig.description;'],
+  ['app/page.tsx', /^const profileIntros = \{[\s\S]*?^\};$/m, "const profileIntros = { en: '', zh: '' };"],
   // Text wordmark tinted by the palette accent replaces the per-palette PNG wordmarks.
   ['components/HomepagePortal.tsx', /\n *<span\n *aria-hidden="true"\n *className="wiki-portal-name-logos"[\s\S]*?\n *<\/span>\n( *)<span className="wiki-portal-name-text">Your Name<\/span>/, '\n$1<span className="wiki-portal-name-text">{siteConfig.ownerName[language]}</span>'],
   ['app/globals.css', /\.wiki-portal-name-logos,[\s\S]*?html\[data-site-palette="text"\] \.wiki-portal-name-text \{[\s\S]*?\}\n\}/, `.wiki-portal-name-logos,

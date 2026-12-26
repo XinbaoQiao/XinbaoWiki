@@ -22,8 +22,9 @@ const unavailableAggregate = {
 };
 
 const testPass = 'playwright-owner-password';
-const activityPath = '/api/site-activity/v2/';
-const ownerPreferencePath = '/api/site-activity/preference/';
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '');
+const activityPath = basePath + '/api/site-activity/v2/';
+const ownerPreferencePath = basePath + '/api/site-activity/preference/';
 
 test('owner inspection authenticates without changing cookies and private history rejects public access', async ({ request }) => {
   test.skip(Boolean(process.env.CUBE_GEOMETRY_BASE_URL), 'owner password fixture is local-only');
@@ -63,7 +64,7 @@ test('owner private IP inspection fits mobile and disappears when the dialog clo
     }) }
   });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
   const { dialog } = await waitForOwnerDialogReady(page);
   await expect(page.getByText('2001:db8:1234:5678:abcd:1234:5678:9012')).toHaveCount(0);
   await page.locator('#visitor-atlas-owner-password').fill(testPass);
@@ -82,7 +83,7 @@ test('owner setting success requires cookie readback rather than only a POST rec
     preferencePostResponse: { contentType: 'application/json', status: 200, body: JSON.stringify({ excluded: true, auditSaved: true }) }
   });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
   const { dialog } = await waitForOwnerDialogReady(page);
   await page.locator('#visitor-atlas-owner-password').fill(testPass);
   await dialog.getByRole('button', { name: 'Exclude this browser' }).click();
@@ -100,8 +101,8 @@ async function installRoutes(page, getResponse, {
     status: 200
   }));
   const interceptSiteActivity = async (route) => {
-    const pathname = new URL(route.request().url()).pathname.replace(/\/+$/, '');
-    if (pathname === activityPath.replace(/\/$/, '')) {
+    const pathname = new URL(route.request().url()).pathname;
+    if (pathname === activityPath) {
       if (route.request().method() === 'POST' && mockActivityPost) {
         return route.fulfill({ body: '', status: 204 });
       }
@@ -112,13 +113,12 @@ async function installRoutes(page, getResponse, {
       }
       return route.fallback();
     }
-    if (pathname.endsWith(ownerPreferencePath.replace(/\/$/, '')) && route.request().method() === 'POST' && preferencePostResponse) {
+    if (pathname === ownerPreferencePath && route.request().method() === 'POST' && preferencePostResponse) {
       return route.fulfill(preferencePostResponse);
     }
     return route.fallback();
   };
-  await page.route('**/api/site-activity', interceptSiteActivity);
-  await page.route('**/api/site-activity/**', interceptSiteActivity);
+  await page.route((url) => url.pathname === activityPath || url.pathname === ownerPreferencePath, interceptSiteActivity);
 }
 
 test('background recorder counts articles and client navigation once without sending query strings', async ({ page }) => {
@@ -176,12 +176,12 @@ function captureErrors(page, {
     const errorText = request.failure()?.errorText || 'failed';
     if (
       allowSiteActivityAbort &&
-      request.url().includes('/api/site-activity/') &&
+      [activityPath, ownerPreferencePath].includes(new URL(request.url()).pathname) &&
       errorText === 'net::ERR_ABORTED'
     ) return;
     if (
       allowSiteActivityRetryFailure &&
-      request.url().includes(activityPath) &&
+      new URL(request.url()).pathname === activityPath &&
       errorText === 'net::ERR_FAILED'
     ) return;
     errors.push(`request: ${request.url()} (${errorText})`);
@@ -252,21 +252,24 @@ test('homepage visitor atlas is scoped, accessible, bilingual, and responsive', 
   await expect(activity).not.toHaveAttribute('open', '');
   await expect(homepageToggle).toHaveAttribute('aria-controls', 'portal-news portal-activity portal-directory');
   await expect(homepageToggle).toHaveAttribute('aria-expanded', 'false');
-  await expect(activity.locator('summary')).toContainText('7 browsers · all history');
+  await expect(activity.locator('summary')).toContainText('All history');
 
-  await homepageToggle.click({ force: true });
+  for (const id of ['portal-news', 'portal-directory', 'portal-activity']) {
+    await page.locator('#' + id + ' > summary').click();
+  }
   await expect(page.locator('#portal-news')).toHaveAttribute('open', '');
   await expect(activity).toHaveAttribute('open', '');
   await expect(page.locator('#portal-directory')).toHaveAttribute('open', '');
   await expect(homepageToggle).toHaveAttribute('aria-expanded', 'true');
-  await homepageToggle.click({ force: true });
-  await expect(activity).not.toHaveAttribute('open', '');
+  await homepageToggle.click();
+  await expect(page.locator('.wiki-portal-disclosures > details[open]')).toHaveCount(0);
   await expect(homepageToggle).toHaveAttribute('aria-expanded', 'false');
 
-  await homepageToggle.click({ force: true });
+  await activity.locator('summary').click();
   const map = activity.locator('svg[role="img"]');
   await expect(activity).toHaveAttribute('open', '');
   await expect(map).toBeVisible();
+  await expect(activity.locator('summary')).toContainText('7 browsers · all history');
   await expect(map).toHaveAccessibleName('Visitor activity world map');
   await expect(activity.locator('.wiki-visitor-atlas-cluster')).toHaveCount(3);
   await expect(activity.locator('.wiki-visitor-atlas-legend')).toContainText('Not public');
@@ -287,7 +290,7 @@ test('homepage visitor atlas is scoped, accessible, bilingual, and responsive', 
   await expect(activity).not.toContainText('latitude');
   await expect(activity).not.toContainText('longitude');
 
-  await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
+  await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
   await expect(map).toHaveAccessibleName('访问足迹世界地图');
   await expect(activity.locator('summary')).toContainText('约 7 个浏览器 · 全部历史');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
@@ -314,9 +317,31 @@ test('homepage visitor atlas is scoped, accessible, bilingual, and responsive', 
   expect(triggerBounds.x).toBeGreaterThanOrEqual(legendBounds.x - 0.5);
   expect(triggerBounds.x + triggerBounds.width).toBeLessThanOrEqual(legendBounds.x + legendBounds.width + 0.5);
 
-  await page.getByRole('group', { name: '搜索语言', exact: true }).getByRole('button', { name: 'EN', exact: true }).click();
+  await page.getByRole('group', { name: '页面语言', exact: true }).getByRole('button', { name: 'EN', exact: true }).click();
   expectSingleLineLegend(await readLegendMetrics(legend));
   expect(errors).toEqual([]);
+});
+
+test('visitor atlas reuses a pending prefetch across signature toggles', async ({ page }) => {
+  let release;
+  let reads = 0;
+  const pending = new Promise(resolve => { release = resolve; });
+  await installRoutes(page, async () => {
+    reads += 1;
+    await pending;
+    return { body: JSON.stringify(aggregate), contentType: 'application/json', status: 200 };
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const signature = page.locator('.wiki-portal-name-button');
+  await signature.click();
+  await expect.poll(() => reads).toBe(1);
+  await signature.click();
+  await page.locator('#portal-activity > summary').click();
+  const atlas = page.locator('#portal-activity .wiki-visitor-atlas');
+  await expect(atlas).toHaveAttribute('aria-busy', 'true');
+  release();
+  await expect(atlas).toHaveAttribute('data-status', 'ready');
+  expect(reads).toBe(1);
 });
 
 test('visitor atlas exposes loading and disabled states without sample markers', async ({ page }) => {
@@ -336,8 +361,8 @@ test('visitor atlas exposes loading and disabled states without sample markers',
   });
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#portal-activity > summary').click();
   await requestStarted;
-  await page.locator('.wiki-portal-name-button').click({ force: true });
   const atlas = page.locator('#portal-activity .wiki-visitor-atlas');
   await expect(page.locator('#portal-activity')).toHaveAttribute('open', '');
   await expect(atlas).toBeVisible();
@@ -376,24 +401,27 @@ test('visitor atlas retries migration, then distinguishes a persistent error fro
   await page.goto('/', { waitUntil: 'networkidle' });
   const atlas = page.locator('#portal-activity .wiki-visitor-atlas');
   const status = page.locator('#portal-activity .wiki-visitor-atlas-status');
+  await page.locator('#portal-activity > summary').click();
   await expect(atlas).toHaveAttribute('data-status', 'ready');
   await expect(page.locator('#portal-activity .wiki-visitor-atlas-cluster')).toHaveCount(3);
 
   responseMode = 'error';
   await page.reload({ waitUntil: 'networkidle' });
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
   await expect(page.locator('#portal-activity')).toHaveAttribute('open', '');
-  await expect(status).toContainText('temporarily unavailable');
+  // The three automatic retry delays total five seconds before network time.
+  await expect(status).toContainText('temporarily unavailable', { timeout: 10_000 });
   const retry = page.getByRole('button', { name: 'Retry' });
   await expect(retry).toBeVisible();
 
   responseMode = 'ready';
-  await retry.evaluate((element) => element.click());
+  await retry.click();
   await expect(atlas).toHaveAttribute('data-status', 'ready');
   await expect(retry).toHaveCount(0);
 
   responseMode = 'empty';
   await page.reload({ waitUntil: 'networkidle' });
+  await page.locator('#portal-activity > summary').click();
   await expect(atlas).toHaveAttribute('data-status', 'empty');
   await expect(atlas.locator('.wiki-visitor-atlas-status')).toHaveCount(0);
   await expect(page.locator('#portal-activity')).not.toContainText('No map cell');
@@ -414,6 +442,7 @@ test('visitor atlas retries a transport failure before exposing an error', async
   });
 
   await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('#portal-activity > summary').click();
   await expect(page.locator('#portal-activity .wiki-visitor-atlas')).toHaveAttribute('data-status', 'ready');
   expect(reads).toBe(2);
   expect(errors).toEqual([]);
@@ -424,7 +453,7 @@ test('hidden owner dialog is keyboard accessible and remains inside a 320px view
   const errors = captureErrors(page, { allowSiteActivityAbort: true });
   await installRoutes(page, () => ({ body: JSON.stringify(aggregate), contentType: 'application/json', status: 200 }));
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
 
   const trigger = page.getByRole('button', { name: 'Public intensity' });
   const preferenceResponse = page.waitForResponse((response) => (
@@ -471,7 +500,7 @@ test('wrong owner password leaves the browser included and exposes only a generi
     if (new URL(request.url()).pathname === ownerPreferencePath && request.method() === 'POST') ownerRequests.push(request);
   });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
   const { dialog } = await waitForOwnerDialogReady(page);
   await page.locator('#visitor-atlas-owner-password').fill('wrong-owner-password');
   await dialog.getByRole('button', { name: 'Exclude this browser' }).click({ force: true });
@@ -500,7 +529,7 @@ test('correct owner password sets an exclusion cookie across simulated locations
     url: new URL(page.url()).origin,
     value: 'test-preserved-visitor-cookie'
   }]);
-  await page.locator('.wiki-portal-name-button').click({ force: true });
+  await page.locator('#portal-activity > summary').click();
   const { dialog } = await waitForOwnerDialogReady(page);
   await page.locator('#visitor-atlas-owner-password').fill(testPass);
   await dialog.getByRole('button', { name: 'Exclude this browser' }).click({ force: true });
@@ -553,7 +582,7 @@ test('owner dialog surfaces rate-limit and unavailable responses without changin
     await context.clearCookies();
     await installRoutes(page, () => ({ body: JSON.stringify(aggregate), contentType: 'application/json', status: 200 }), { preferencePostResponse: scenario.response });
     await page.goto('/', { waitUntil: 'networkidle' });
-    await page.locator('.wiki-portal-name-button').click({ force: true });
+    await page.locator('#portal-activity > summary').click();
     const { dialog } = await waitForOwnerDialogReady(page);
     await page.locator('#visitor-atlas-owner-password').fill(testPass);
     await dialog.getByRole('button', { name: 'Exclude this browser' }).click({ force: true });
