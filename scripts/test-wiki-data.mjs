@@ -157,6 +157,11 @@ assert.match(zhHome, /\[\[Angela_Yingjun_Zhang\|张颖珺\]\]/, 'Chinese home ar
 assert.match(zhHome, /\[\[Meng_Zhang\|张萌\]\]/, 'Chinese home article uses the master advisor\'s Chinese name');
 assert.match(home, /## See also[\s\S]*\[\[CV\|Résumé\]\]/, 'English homepage See also labels the CV link as Résumé');
 assert.match(zhHome, /## 参见[\s\S]*\[\[CV_zh\|Résumé\]\]/, 'Chinese homepage uses 参见 and labels the CV link as Résumé');
+const cvDocumentData = fs.readFileSync(path.join(root, 'lib/cv-document-data.ts'), 'utf8');
+for (const file of ['CV.md', 'CV_zh.md']) {
+  const overview = read(file).match(/\*\*(?:Research Areas|研究方向)\*\* (.+)/)?.[1];
+  assert.ok(overview && cvDocumentData.includes(overview), file + ' and the rendered CV share the reviewed research introduction');
+}
 assert.match(read('CV.md'), /\/files\/XinbaoQiao_CV\.pdf/, 'CV page links to local PDF');
 
 const contactCount = (home.match(/mailto:/g) || []).length;
@@ -316,6 +321,7 @@ for (const logoPath of themedSiteWordmarks) {
 }
 const languageToggle = fs.readFileSync(path.join(root, 'components/LanguageToggle.tsx'), 'utf8');
 const sitePaletteLib = fs.readFileSync(path.join(root, 'lib/site-palette.ts'), 'utf8');
+const profileNavigation = fs.readFileSync(path.join(root, 'components/ProfileNavigation.tsx'), 'utf8');
 const articleTabs = fs.readFileSync(path.join(root, 'components/ArticleTabs.tsx'), 'utf8');
 const wikiSearch = fs.readFileSync(path.join(root, 'components/WikiSearch.tsx'), 'utf8');
 const chatWithXinbao = fs.readFileSync(path.join(root, 'components/ChatWithXinbao.tsx'), 'utf8');
@@ -1561,6 +1567,7 @@ assert.match(articleTabs, /Talk: \$\{slug\}/, 'Talk issue title is page-specific
 assert.match(articleTabs, /const source = GITHUB_BASE;/, 'View source opens the repository root');
 assert.doesNotMatch(articleTabs, /const source = `\$\{GITHUB_BASE\}\/edit\/main\/wiki\//, 'View source no longer opens a page-specific edit URL');
 assert.match(articleTabs, /commits\/main\/wiki\/\$\{encodeURIComponent\(fileName\)\}/, 'History opens the current markdown page commits');
+assert.match(articleTabs, /<ProfileNavigation language=\{language\} current=\{slug\}/, 'academic pages share the portal destinations and identify the current section');
 assert.match(articleTabs, /className="wiki-tabs-primary"[\s\S]*className="wiki-tabs-actions"/, 'article and discussion tabs stay separate from source and history actions');
 assert.match(wikiMarkdownTsx, /editLink\(sourceHref, editLabel\)/, 'Markdown section edit links use the route-localized label');
 
@@ -2357,8 +2364,8 @@ assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-contents-mobil
 assert.match(styles, /\/\* Homepage portal: never show the floating Contents \/ 目录 return chip\. \*\/\s*body:has\(\.wiki-portal\) \.wiki-toc-return \{/, 'homepage portal comment does not swallow neighboring Contents rules');
 assert.match(styles, /\.wiki-main :is\(h2, h3\)\.wiki-heading-flash \.wiki-heading-text/, 'heading flash highlight is applied to the heading text, not the full-width heading box');
 assert.match(wikiMarkdownTsx, /className="wiki-heading-text"/, 'article headings wrap title text so the flash highlight can hug it');
-assert.match(styles, /@media \(max-width: 640px\) \{[\s\S]*Publications[\s\S]*\.wiki-body tr \{[\s\S]*padding: 14px 14px 12px;[\s\S]*border-radius: 14px;/, 'Publications mobile rows render as padded cards with radius');
-assert.match(styles, /Publications[\s\S]*td:nth-child\(2\) \{[\s\S]*margin-top: 8px;[\s\S]*color: var\(--wiki-text-soft\)/, 'Publications mobile card meta is quieter and spaced under the title');
+assert.match(styles, /tbody tr \{[^}]*flex-direction: column;[^}]*border-top: 1px solid var\(--wiki-border-subtle\)/, 'the narrow publication index separates stacked entries with a fine rule');
+assert.match(styles, /data-section="publications"[^\n]+td:nth-child\(2\) \{[^}]*order: -1;/, 'phone readers see conference context before each title');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-cube-stage-cube \{[\s\S]*height: 320px;/, 'homepage cube stage shrinks on phones so search and editions stay above the fold');
 assert.match(styles, /\.wiki-search \{[\s\S]*--wiki-search-control-size: 32px;[\s\S]*\}/, 'shared search chrome defines the default square Chat with Xinbao trigger size');
 assert.match(styles, /\.wiki-search-portal \{[\s\S]*--wiki-search-control-size: 44px;[\s\S]*\}/, 'homepage search makes the square Chat with Xinbao trigger match the 44px search bar');
@@ -2379,7 +2386,7 @@ assert.match(styles, /html\[data-site-palette="text"\] \.chat-xinbao-trigger,[\s
 assert.match(homePage, /getManifestWikiPage\(slug\)[\s\S]*pathWithBasePath\(page\.data\.image\)/, 'the portrait follows the public profile and base path');
 assert.match(homepagePortal, /wiki-portal-portrait[\s\S]*alt=\{profile\.portraitAlt\}[\s\S]*wiki-portal-bio[\s\S]*<ProfileNavigation language=\{language\}/, 'the hero includes the localized portrait, biography and navigation');
 assert.doesNotMatch(homepagePortal, /wiki-portal-editions|wiki-portal-edition|languageEntries/, 'homepage no longer renders dual English/Chinese entry cards; intro language follows the language selector');
-assert.match(homepagePortal, /HOME_SCROLL_INTRO_BY_LANG\[language\]\.slug[\s\S]*<WikiLink href=\{withBasePath/, 'profile navigation uses the same biography as the scroll cue');
+assert.match(profileNavigation, /HOME_SCROLL_INTRO_BY_LANG\[language\]\.slug[\s\S]*<WikiLink href=\{withBasePath/, 'profile navigation uses the same biography as the scroll cue');
 assert.match(styles, /\.wiki-portal-profile-links a:focus-visible \{[^}]*outline: 2px solid var\(--site-theme-action-ink\);/, 'the profile links keep a visible focus outline');
 assert.doesNotMatch(homepagePortal + styles, /quickLinkLabels|wiki-portal-quicklinks|feedHref/, 'homepage removes the redundant Latest, All updates, and Topics shortcut row without leaving dead styles or data');
 assert.doesNotMatch(homepagePortal, /const latestHref|href=\{latestHref\}|const topicsHref|href=\{topicsHref\}/, 'homepage quick links do not link Latest or Topics to arbitrary article pages');

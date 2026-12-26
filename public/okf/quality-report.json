@@ -5,7 +5,7 @@
     "pages": 90,
     "publicPages": 90,
     "hiddenPages": 4,
-    "edges": 1055,
+    "edges": 1061,
     "warnings": 0,
     "languages": {
       "en": 45,
@@ -335,17 +335,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:24:06.844Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.019Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:24:06.836Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.018Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -712,17 +712,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:24:06.844Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.019Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:24:06.836Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.018Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -904,16 +904,16 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:05:01.387Z",
-        "reviewedAt": "2026-12-26T05:05:57.411Z",
+        "modifiedAt": "2026-12-26T08:12:27.543Z",
+        "reviewedAt": "2026-12-26T08:12:43.628Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:05:01.385Z",
-        "reviewedAt": "2026-12-26T05:05:57.412Z",
+        "modifiedAt": "2026-12-26T08:12:27.542Z",
+        "reviewedAt": "2026-12-26T08:12:43.629Z",
         "reviewDue": "2027-03-26"
       },
       {
@@ -1320,9 +1320,9 @@
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-12-20T09:34:51.221Z",
-        "reviewedAt": "2026-12-20T09:34:51.463Z",
-        "reviewDue": "2027-03-20"
+        "modifiedAt": "2026-12-26T08:19:29.891Z",
+        "reviewedAt": "2026-12-26T08:19:38.379Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Random_Forest",
@@ -1360,17 +1360,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:24:06.844Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.019Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:24:06.836Z",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T08:05:23.018Z",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -1520,9 +1520,9 @@
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-12-20T09:34:51.240Z",
-        "reviewedAt": "2026-12-20T09:34:51.463Z",
-        "reviewDue": "2027-03-20"
+        "modifiedAt": "2026-12-26T08:19:29.902Z",
+        "reviewedAt": "2026-12-26T08:19:38.378Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Zhejiang_University",
@@ -1543,7 +1543,7 @@
     ],
     "coverage": 0.0222,
     "structuredEdges": 2,
-    "totalEdges": 1055
+    "totalEdges": 1061
   },
   "retrievalReadiness": {
     "pages": 90,

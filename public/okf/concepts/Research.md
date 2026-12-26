@@ -10,18 +10,18 @@ tags:
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:06.844Z'
-content_hash: 'sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627'
-reviewed_at: '2026-12-18T13:25:32.238Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T08:05:23.019Z'
+content_hash: 'sha256:1569c02046ff96098c3f33f3e7e4fffc4cc49ea07bbecbc699260613b9d1ff53'
+reviewed_at: '2026-12-26T08:05:46.355Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.238Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T08:05:46.355Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -30,15 +30,15 @@ retrieval:
 source_ids: []
 source_path: wiki/Research.md
 ---
-Xinbao Qiao studies how a learning system can make reliable decisions when each participant sees only part of the data. His work connects [data-centric machine learning](./Data_Centric_Machine_Learning.md) with [AI and networks](./AI_and_Networks.md) through the question of which information participants need to exchange.
+What should participants share when each sees only part of the data? Xinbao Qiao studies this question in [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md).
 
 ## Research thesis
 
-A training example raises different questions at each stage of the data lifecycle.
+A training example raises three questions over its lifetime.
 
-1. **Data acquisition.** How can a verifier distinguish a rare observation from a faulty synthetic example?
-2. **Data use.** What can participants learn together when communication is limited and each keeps its own records?
-3. **Data deletion.** How much of a trained model must change when a participant withdraws an example?
+1. **[Data acquisition](./Synthetic_Data_and_Model_Collapse.md)** How can a verifier distinguish a rare observation from an error in synthetic data?
+2. **[Data use](./AI_and_Networks.md)** What can participants learn together if they keep their records local and exchange only a few messages?
+3. **[Data deletion](./Machine_Unlearning.md)** Which parts of a trained model need to change when a participant withdraws an example?
 
 ## AI and networks
 
@@ -60,9 +60,9 @@ Research on [LLM reliability](./LLM_Reliability.md) asks whether model responses
 
 [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) (ICLR 2027) extends this question to social influence. A model that readily accepts good advice may also follow a peer into error. Measuring these two kinds of revision separately reveals a trade-off that a single agreement rate conceals.
 
-## Data centric ML and trustworthy AI
+## Data-centric ML and trustworthy AI
 
-[Data Centric ML](./Data_Centric_Machine_Learning.md) covers data selection, valuation, filtering, and evaluation. [Trustworthy AI](./Trustworthy_AI.md) connects unlearning, fairness, robustness, privacy, security, interpretability, and reliability.
+[Data-centric machine learning](./Data_Centric_Machine_Learning.md) covers data selection, valuation, filtering, and evaluation. [Trustworthy AI](./Trustworthy_AI.md) connects unlearning, fairness, robustness, privacy, security, interpretability, and reliability.
 
 ## Geometry and distributed learning
 

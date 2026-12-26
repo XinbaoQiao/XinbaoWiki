@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-20T09:34:51.221Z'
-content_hash: 'sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601'
-reviewed_at: '2026-12-20T09:34:51.463Z'
-review_due: '2027-03-20'
+modified: '2026-12-26T08:19:29.891Z'
+content_hash: 'sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e'
+reviewed_at: '2026-12-26T08:19:38.379Z'
+review_due: '2027-03-26'
 name: 乔鑫宝
 summary: 香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习。
 aliases:
@@ -59,12 +59,13 @@ links:
     label: XinbaoQiao
     url: 'https://github.com/XinbaoQiao'
 nationality: 中国
+show_summary: false
 ---
-**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[[The_Chinese_University_of_Hong_Kong|香港中文大学]]信息工程系博士生。他的[[Research|研究]]关注一个问题：当数据获取和网络通信受到限制时，AI 系统能学到什么，又能在哪些环境中发挥作用？
+**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[[The_Chinese_University_of_Hong_Kong|香港中文大学]]信息工程系博士生。当数据分散在不同设备上、通信成本又很高时，AI 系统能从这些数据中学到什么？这是他[[Research|研究]]的核心问题。
 
-[[AI_and_Networks|AI 与网络]]。乔鑫宝从两个相辅相成的方向研究人工智能与通信网络的交叉问题。**AI for Networks（用 AI 优化网络）** 利用机器学习和优化方法提升网络运行效率，改善资源分配，增强网络适应变化的能力。**Networks for AI（用网络支撑 AI）** 通过设计通信开销较低的学习与推理系统，使分布式智能在带宽、算力和数据访问受限的条件下仍能运行。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并使这些系统能够可靠运行、扩展到更大规模。
+[[AI_and_Networks|AI 与网络]]。**AI for Networks（用 AI 优化网络）** 研究如何通过机器学习和优化方法，让网络随环境变化调整资源分配。**Networks for AI（用网络支撑 AI）** 研究带宽、算力和数据访问受限时，设备如何协同训练模型、完成推理。
 
-[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。他的研究围绕数据生命周期的三个阶段展开。在**数据生成**方面，研究合成数据对数据质量、隐私和泛化能力的影响；在**数据使用**方面，设计数据模型、协同优化方法和学习系统；在**数据删除**方面，衡量并消除训练数据对模型的影响。
+[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。他的研究围绕数据生命周期的三个阶段展开。在**数据生成**阶段，他考察合成数据如何影响数据质量、隐私和模型的泛化能力。在**数据使用**阶段，他研究各方如何让数据留在本地并协作学习。在**数据删除**阶段，他研究如何衡量并消除一条记录对模型的影响。
 
 ## 教育经历
 

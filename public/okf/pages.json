@@ -252,9 +252,9 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-26T05:05:01.387Z",
-      "contentHash": "sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e",
-      "reviewedAt": "2026-12-26T05:05:57.411Z",
+      "modifiedAt": "2026-12-26T08:12:27.543Z",
+      "contentHash": "sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f",
+      "reviewedAt": "2026-12-26T08:12:43.628Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -312,7 +312,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e",
+        "contentHash": "sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f",
         "textFields": [
           "title",
           "aliases",
@@ -1596,17 +1596,17 @@
         "research-overview"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:24:06.844Z",
-      "contentHash": "sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627",
-      "reviewedAt": "2026-12-18T13:25:32.238Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T08:05:23.019Z",
+      "contentHash": "sha256:1569c02046ff96098c3f33f3e7e4fffc4cc49ea07bbecbc699260613b9d1ff53",
+      "reviewedAt": "2026-12-26T08:05:46.355Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627",
+        "contentHash": "sha256:1569c02046ff96098c3f33f3e7e4fffc4cc49ea07bbecbc699260613b9d1ff53",
         "textFields": [
           "title",
           "aliases",
@@ -2053,10 +2053,10 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-20T09:34:51.240Z",
-      "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
-      "reviewedAt": "2026-12-20T09:34:51.463Z",
-      "reviewDue": "2027-03-20",
+      "modifiedAt": "2026-12-26T08:19:29.902Z",
+      "contentHash": "sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8",
+      "reviewedAt": "2026-12-26T08:19:38.378Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2096,7 +2096,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
+        "contentHash": "sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8",
         "textFields": [
           "title",
           "aliases",
@@ -2708,10 +2708,10 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-20T09:34:51.221Z",
-      "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
-      "reviewedAt": "2026-12-20T09:34:51.463Z",
-      "reviewDue": "2027-03-20",
+      "modifiedAt": "2026-12-26T08:19:29.891Z",
+      "contentHash": "sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e",
+      "reviewedAt": "2026-12-26T08:19:38.379Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2751,7 +2751,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
+        "contentHash": "sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e",
         "textFields": [
           "title",
           "aliases",
@@ -3798,17 +3798,17 @@
         "研究概览"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-18T13:24:06.836Z",
-      "contentHash": "sha256:10683910051a2ebe814db633a9e686d72757d428f1359e24494ff3ef8352d7e8",
-      "reviewedAt": "2026-12-18T13:25:32.238Z",
-      "reviewDue": "2027-03-18",
+      "modifiedAt": "2026-12-26T08:05:23.018Z",
+      "contentHash": "sha256:82aa66fc29c1c1dbb3bcb739bde0096d48233231191a0f04c9f0ab4ab67b203a",
+      "reviewedAt": "2026-12-26T08:05:46.355Z",
+      "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:10683910051a2ebe814db633a9e686d72757d428f1359e24494ff3ef8352d7e8",
+        "contentHash": "sha256:82aa66fc29c1c1dbb3bcb739bde0096d48233231191a0f04c9f0ab4ab67b203a",
         "textFields": [
           "title",
           "aliases",
@@ -3880,9 +3880,9 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-26T05:05:01.385Z",
-      "contentHash": "sha256:e75c85df01cdda411c3adb69be591b69d92bf827f2ab8b1482bd4f29ef37f20f",
-      "reviewedAt": "2026-12-26T05:05:57.412Z",
+      "modifiedAt": "2026-12-26T08:12:27.542Z",
+      "contentHash": "sha256:59bd922c3c77fdc79f5448405ee14a021cfc1d1925c3e0b7267444399f581822",
+      "reviewedAt": "2026-12-26T08:12:43.629Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -3940,7 +3940,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e75c85df01cdda411c3adb69be591b69d92bf827f2ab8b1482bd4f29ef37f20f",
+        "contentHash": "sha256:59bd922c3c77fdc79f5448405ee14a021cfc1d1925c3e0b7267444399f581822",
         "textFields": [
           "title",
           "aliases",

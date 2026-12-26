@@ -1,5 +1,5 @@
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
-import { Fragment, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import remarkGfm from 'remark-gfm';
@@ -7,10 +7,13 @@ import remarkMath from 'remark-math';
 import { ArticleContents } from '@/components/ArticleContents';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, PublicationLinkLegend, publicationLinkLegendTexts, publicationLinkKind, publicationLinkTitle } from '@/components/PublicationLinkLegend';
-import { pathWithBasePath, wikiSubjectClass } from '@/lib/wiki';
-import { rehypeWikiOutline } from '@/lib/wiki-outline';
+import { getWikiPageBySlug, pathWithBasePath, wikiSubjectClass } from '@/lib/wiki';
+import type { Element } from 'hast';
+import { PublicationTable } from '@/components/PublicationTable';
+import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
+import { rehypeWikiOutline, textContent } from '@/lib/wiki-outline';
 
-type Props = { editLabel: string; markdown: string; sourceHref?: string };
+type Props = { section?: string; editLabel: string; markdown: string; sourceHref?: string };
 
 
 function wikiUrlTransform(value: string) {
@@ -44,7 +47,35 @@ function renderTableLineBreaks(children: ReactNode): ReactNode {
   return children;
 }
 
-export function WikiMarkdown({ editLabel, markdown, sourceHref }: Props) {
+function publicationFields(children: ReactNode) {
+  // Markdown uses line breaks between the title, authors, synopsis and resources.
+  // Group those fields without flattening links, author emphasis or Oral markers.
+  const fields: ReactNode[][] = [[]];
+  Children.forEach(children, child => {
+    if (typeof child !== 'string') {
+      fields[fields.length - 1].push(child);
+      return;
+    }
+    child.split(/<br\s*\/?>/i).forEach((part, index) => {
+      if (index) fields.push([]);
+      fields[fields.length - 1].push(index ? part.trimStart() : part);
+    });
+  });
+  return fields.map((field, index) => <span className="publication-field" key={index}>{Children.toArray(field)}</span>);
+}
+
+function publicationYears(table: Element) {
+  const body = table.children.find(child => child.type === 'element' && child.tagName === 'tbody');
+  if (body?.type !== 'element') return [];
+  return body.children.flatMap(row => {
+    if (row.type !== 'element' || row.tagName !== 'tr') return [];
+    const cells = row.children.filter(cell => cell.type === 'element' && cell.tagName === 'td');
+    const venue = cells[1];
+    return [venue ? textContent(venue).match(/\b(?:19|20)\d{2}\b/)?.[0] ?? '' : ''];
+  });
+}
+
+export function WikiMarkdown({ editLabel, markdown, sourceHref, section }: Props) {
   const legendLanguage = markdown.includes(publicationLinkLegendTexts.zh) ? 'zh' : markdown.includes(publicationLinkLegendTexts.en) ? 'en' : undefined;
   return (
     <div className="wiki-body">
@@ -106,8 +137,37 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref }: Props) {
               || children === '星号（*）表示共同第一作者；剑号（†）表示通讯作者。';
             return <p className={authorshipNote ? 'publication-authorship-note' : undefined}>{children}</p>;
           },
+          li({ node, children, ...attributes }) {
+            // Only the research overview's linked stage labels receive illustrations.
+            const first = node?.children[0];
+            const link = section === 'research' && first?.type === 'element' && first.tagName === 'strong'
+              ? first.children[0] : undefined;
+            const slug = link?.type === 'element' && link.tagName === 'a'
+              ? wikiSlugFromHref(String(link.properties.href)) : null;
+            const image = slug ? getWikiPageBySlug(slug)?.data.image : null;
+            if (typeof image !== 'string') return <li {...attributes}>{children}</li>;
+            return (
+              <li className="wiki-research-stage">
+                <img width="108" height="108" src={pathWithBasePath(image)} alt="" decoding="async" />
+                <div>{children}</div>
+              </li>
+            );
+          },
+          table({ node, children, ...attributes }) {
+            if (section === 'publications' && node) {
+              const years = publicationYears(node);
+              const parts = Children.toArray(children).filter(isValidElement<{ children: ReactNode }>);
+              const body = parts.find(part => part.type === 'tbody');
+              const header = parts.find(part => part.type === 'thead');
+              const rows = Children.toArray(body?.props.children).filter(isValidElement);
+              if (header && years.length === rows.length && years.every(Boolean) && new Set(years).size > 1) {
+                return <PublicationTable chinese={editLabel === '编辑'} header={header} rows={rows} years={years} />;
+              }
+            }
+            return <table {...attributes}>{children}</table>;
+          },
           td({ children }) {
-            return <td>{renderTableLineBreaks(children)}</td>;
+            return <td>{section === 'publications' ? publicationFields(children) : renderTableLineBreaks(children)}</td>;
           },
           strong({ children }) {
             return <strong className={children === 'Oral' ? 'publication-oral' : undefined}>{children}</strong>;

@@ -720,7 +720,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e",
+      "contentHash": "sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -730,12 +730,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T05:05:57.411Z",
+        "reviewedAt": "2026-12-26T08:12:43.628Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T05:05:01.387Z",
+      "modifiedAt": "2026-12-26T08:12:27.543Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "EviCon",
@@ -783,12 +783,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-12-26T05:05:57.411Z",
+      "reviewedAt": "2026-12-26T08:12:43.628Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e",
+        "contentHash": "sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f",
         "textFields": [
           "title",
           "aliases",
@@ -841,7 +841,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:e75c85df01cdda411c3adb69be591b69d92bf827f2ab8b1482bd4f29ef37f20f",
+      "contentHash": "sha256:59bd922c3c77fdc79f5448405ee14a021cfc1d1925c3e0b7267444399f581822",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -851,12 +851,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T05:05:57.412Z",
+        "reviewedAt": "2026-12-26T08:12:43.629Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T05:05:01.385Z",
+      "modifiedAt": "2026-12-26T08:12:27.542Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "EviCon_zh",
@@ -904,12 +904,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-12-26T05:05:57.412Z",
+      "reviewedAt": "2026-12-26T08:12:43.629Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e75c85df01cdda411c3adb69be591b69d92bf827f2ab8b1482bd4f29ef37f20f",
+        "contentHash": "sha256:59bd922c3c77fdc79f5448405ee14a021cfc1d1925c3e0b7267444399f581822",
         "textFields": [
           "title",
           "aliases",
@@ -5490,7 +5490,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
+      "contentHash": "sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e",
       "file": "Qiao_Xinbao_zh.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -5507,12 +5507,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-20T09:34:51.463Z",
-        "reviewDue": "2027-03-20",
+        "reviewedAt": "2026-12-26T08:19:38.379Z",
+        "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-20T09:34:51.221Z",
+      "modifiedAt": "2026-12-26T08:19:29.891Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Angela_Yingjun_Zhang_zh",
@@ -5568,12 +5568,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "乔鑫宝",
       "type": "博士生",
-      "reviewedAt": "2026-12-20T09:34:51.463Z",
-      "reviewDue": "2027-03-20",
+      "reviewedAt": "2026-12-26T08:19:38.379Z",
+      "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6a6cb6042fa9c45830f33e800e3a89b358fa9b86909bbbabbaa1b5f5e24df601",
+        "contentHash": "sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e",
         "textFields": [
           "title",
           "aliases",
@@ -5913,7 +5913,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627",
+      "contentHash": "sha256:1569c02046ff96098c3f33f3e7e4fffc4cc49ea07bbecbc699260613b9d1ff53",
       "file": "Research.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5923,12 +5923,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:24:06.844Z",
+      "modifiedAt": "2026-12-26T08:05:23.019Z",
       "outgoing": [
         "AI_and_Networks",
         "Certified_Data_Removal",
@@ -5968,12 +5968,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Research",
       "type": "Research overview",
-      "reviewedAt": "2026-12-18T13:25:32.238Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-26T08:05:46.355Z",
+      "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fb592f18faacee24c413fed059a31f6431a6dc679908a1a8376c1f5bd7062627",
+        "contentHash": "sha256:1569c02046ff96098c3f33f3e7e4fffc4cc49ea07bbecbc699260613b9d1ff53",
         "textFields": [
           "title",
           "aliases",
@@ -6000,7 +6000,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:10683910051a2ebe814db633a9e686d72757d428f1359e24494ff3ef8352d7e8",
+      "contentHash": "sha256:82aa66fc29c1c1dbb3bcb739bde0096d48233231191a0f04c9f0ab4ab67b203a",
       "file": "Research_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6010,12 +6010,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-03-18",
+        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:24:06.836Z",
+      "modifiedAt": "2026-12-26T08:05:23.018Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Certified_Data_Removal_zh",
@@ -6055,12 +6055,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "研究",
       "type": "研究概览",
-      "reviewedAt": "2026-12-18T13:25:32.238Z",
-      "reviewDue": "2027-03-18",
+      "reviewedAt": "2026-12-26T08:05:46.355Z",
+      "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:10683910051a2ebe814db633a9e686d72757d428f1359e24494ff3ef8352d7e8",
+        "contentHash": "sha256:82aa66fc29c1c1dbb3bcb739bde0096d48233231191a0f04c9f0ab4ab67b203a",
         "textFields": [
           "title",
           "aliases",
@@ -7787,7 +7787,7 @@
         "src-dac65e05df6e888f",
         "src-e1d67502167d29ad"
       ],
-      "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
+      "contentHash": "sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8",
       "file": "Xinbao_Qiao.md",
       "footnoteSourceIds": [
         "src-264e39cbec8d2f89",
@@ -7804,12 +7804,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-20T09:34:51.463Z",
-        "reviewDue": "2027-03-20",
+        "reviewedAt": "2026-12-26T08:19:38.378Z",
+        "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-20T09:34:51.240Z",
+      "modifiedAt": "2026-12-26T08:19:29.902Z",
       "outgoing": [
         "AI_and_Networks",
         "Angela_Yingjun_Zhang",
@@ -7865,12 +7865,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Xinbao Qiao",
       "type": "PhD student",
-      "reviewedAt": "2026-12-20T09:34:51.463Z",
-      "reviewDue": "2027-03-20",
+      "reviewedAt": "2026-12-26T08:19:38.378Z",
+      "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973",
+        "contentHash": "sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8",
         "textFields": [
           "title",
           "aliases",
@@ -13488,6 +13488,13 @@
     },
     {
       "from": "Research_zh",
+      "label": "数据使用",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "AI_and_Networks_zh"
+    },
+    {
+      "from": "Research_zh",
       "label": "认证数据删除",
       "relation": "wikilink",
       "source": "body",
@@ -13502,7 +13509,7 @@
     },
     {
       "from": "Research_zh",
-      "label": "数据中心 ML",
+      "label": "以数据为中心的机器学习",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning_zh"
@@ -13593,6 +13600,13 @@
     },
     {
       "from": "Research_zh",
+      "label": "数据删除",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning_zh"
+    },
+    {
+      "from": "Research_zh",
       "label": "机器遗忘",
       "relation": "wikilink",
       "source": "body",
@@ -13618,6 +13632,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning_zh"
+    },
+    {
+      "from": "Research_zh",
+      "label": "数据获取",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Synthetic_Data_and_Model_Collapse_zh"
     },
     {
       "from": "Research_zh",
@@ -13656,6 +13677,13 @@
     },
     {
       "from": "Research",
+      "label": "Data use",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "AI_and_Networks"
+    },
+    {
+      "from": "Research",
       "label": "AI and networks",
       "relation": "wikilink",
       "source": "body",
@@ -13677,7 +13705,7 @@
     },
     {
       "from": "Research",
-      "label": "Data Centric ML",
+      "label": "Data-centric machine learning",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"
@@ -13768,6 +13796,13 @@
     },
     {
       "from": "Research",
+      "label": "Data deletion",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Machine_Unlearning"
+    },
+    {
+      "from": "Research",
       "label": "machine unlearning",
       "relation": "wikilink",
       "source": "body",
@@ -13793,6 +13828,13 @@
       "relation": "wikilink",
       "source": "body",
       "to": "Soft_Weighted_Machine_Unlearning"
+    },
+    {
+      "from": "Research",
+      "label": "Data acquisition",
+      "relation": "wikilink",
+      "source": "body",
+      "to": "Synthetic_Data_and_Model_Collapse"
     },
     {
       "from": "Research",
@@ -15574,7 +15616,7 @@
     },
     "pages": 94,
     "publicPages": 90,
-    "relations": 1069,
+    "relations": 1075,
     "types": {
       "Academic advisor": 4,
       "CV summary": 1,

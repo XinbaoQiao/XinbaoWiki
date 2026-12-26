@@ -335,6 +335,79 @@ for (const width of [1440, 390, 320]) {
   });
 }
 
+for (const zh of [false, true]) {
+  const slugs = zh ? ['Qiao_Xinbao_zh', 'Research_zh', 'Publications_zh', 'CV_zh'] : ['Xinbao_Qiao', 'Research', 'Publications', 'CV'];
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    test(`Academic pages: ${zh ? 'zh' : 'en'} navigation, filters and CV anchors at ${width}px`, async ({ page }) => {
+      const errors = captureErrors(page);
+      await page.setViewportSize({ width, height: 860 });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      for (const [index, slug] of slugs.entries()) {
+        const path = basePath + '/wiki/' + slug + '/';
+        await page.goto(path, { waitUntil: 'networkidle' });
+        const links = page.locator('.wiki-section-links');
+        await expect(links.locator('a[aria-current="page"]')).toHaveAttribute('href', path);
+        expect(await links.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
+          .toEqual(slugs.map(s => basePath + '/wiki/' + s + '/'));
+        await expectNoPageOverflow(page);
+        expect(await page.locator('.wiki-tabs-inner').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        if (index === 0) {
+          await expect(page.locator('.wiki-title-sub')).toHaveCount(0);
+          const facts = page.locator('.wiki-article-facts');
+          await expect(facts).toHaveJSProperty('open', width > 1100);
+          if (width <= 1100) {
+            await expect(page.locator('.wiki-profile-portrait')).toBeVisible();
+            await facts.locator('summary').click();
+            await expect(facts.locator('img').first()).toBeVisible();
+            await expectNoPageOverflow(page);
+          }
+          if (width <= 720) {
+            await page.locator('.wiki-tabs-mobile-tools summary').click();
+            await expect(page.locator('.wiki-tabs-tools-menu a')).toHaveCount(4);
+            await page.locator('.wiki-tabs-tools-menu a').last().click({ trial: true });
+          }
+        } else if (index === 1) {
+          const stages = page.locator('.wiki-research-stage');
+          await expect(stages).toHaveCount(3);
+          expect(await stages.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0))).toBeTruthy();
+          await expect(stages.locator('strong a')).toHaveCount(3);
+        } else if (index === 2) {
+          const papers = page.locator('.wiki-body tbody tr');
+          const filters = page.locator('.publication-years');
+          const venues = await papers.locator('td:nth-child(2) a').allTextContents();
+          const years = venues.map(v => v.match(/\d{4}/)[0]);
+          expect(years.length).toBeGreaterThan(0);
+          for (const year of new Set(years)) {
+            const option = filters.getByRole('button', { name: year });
+            await option.click();
+            await expect(option).toHaveAttribute('aria-pressed', 'true');
+            await expect(papers).toHaveCount(years.filter(y => y === year).length);
+            expect((await papers.locator('td:nth-child(2) a').allTextContents()).every(v => v.includes(year))).toBeTruthy();
+          }
+          await filters.getByRole('button').first().click();
+          await expect(papers).toHaveCount(venues.length);
+          if (width <= 720) {
+            expect(await papers.first().evaluate(row => row.cells[1].getBoundingClientRect().top < row.cells[0].getBoundingClientRect().top)).toBeTruthy();
+            expect(await papers.locator('.publication-resource-link').evaluateAll(links => links.every(el => el.offsetHeight >= 44))).toBeTruthy();
+          }
+          await expectNoPageOverflow(page);
+        } else {
+          const cv = page.locator('[data-cv-document]');
+          await expect(cv.locator('a[download]')).toHaveAttribute('href', /\.pdf$/);
+          const anchors = cv.locator('a[href^="#cv-"]');
+          expect(await anchors.count()).toBeGreaterThan(4);
+          expect(await anchors.evaluateAll(nodes => nodes.every(a => document.getElementById(a.hash.slice(1))))).toBeTruthy();
+          await cv.locator('a[href="#cv-experience"]').click();
+          await expect(page).toHaveURL(/#cv-experience$/);
+          await cv.locator('a[href^="#cv-paper-"]').first().click();
+          await expect(cv.locator('[data-cv-paper]:target')).toBeInViewport();
+        }
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+}
+
 for (const slug of ['CV', 'CV_zh']) {
   for (const width of [1440, 320]) {
     test(`${slug}: PDF-aligned document, resource icons and section order at ${width}px`, async ({ page }) => {

@@ -8,25 +8,26 @@ tags:
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:06.836Z'
-content_hash: 'sha256:10683910051a2ebe814db633a9e686d72757d428f1359e24494ff3ef8352d7e8'
-reviewed_at: '2026-12-18T13:25:32.238Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T08:05:23.018Z'
+content_hash: 'sha256:82aa66fc29c1c1dbb3bcb739bde0096d48233231191a0f04c9f0ab4ab67b203a'
+reviewed_at: '2026-12-26T08:05:46.355Z'
+review_due: '2027-03-26'
 name: 研究
 language: zh
 summary: 数据分散在不同参与方手中时，如何选择训练样本、共同评估模型并消除特定数据的影响。
 occupation: 研究概览
+show_summary: false
 translation_of: Research
 ---
-乔鑫宝研究各方只能看到部分数据时，学习系统如何作出可靠判断。一个贯穿[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和[[AI_and_Networks|AI 与网络]]的问题是，各方需要交换哪些信息，才能弥补本地数据的局限。
+当每一方都只能看到一部分数据时，彼此需要交换哪些信息，才能共同作出可靠判断？这个问题贯穿乔鑫宝在[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和[[AI_and_Networks|AI 与网络]]两个方向上的研究。
 
 ## 研究主线
 
-同一个样本在不同阶段会带来不同的问题。
+从选入训练集到收到删除请求，同一个样本会带来三个问题。
 
-1. **数据获取**。验证器如何区分罕见的真实现象与生成错误？
-2. **数据使用**。各方分别保管原始数据、通信预算有限时，能从彼此的数据中学到什么？
-3. **数据删除**。一方撤回一个样本后，已训练的模型需要更新哪些部分？
+1. **[[Synthetic_Data_and_Model_Collapse|数据获取]]** 验证器如何区分罕见的真实现象和合成数据中的错误？
+2. **[[AI_and_Networks|数据使用]]** 各方保留原始数据、只能交换少量信息时，能从彼此的数据中学到什么？
+3. **[[Machine_Unlearning|数据删除]]** 一方撤回样本后，已训练的模型需要更新哪些部分？
 
 ## AI 与网络
 
@@ -48,9 +49,9 @@ translation_of: Research
 
 [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]（ICLR 2027）进一步考察同伴意见的影响。愿意接受正确建议的模型，也可能跟随同伴犯错。分别统计这两类改答，可以看出单一的一致率掩盖了哪些得失。
 
-## 数据中心 ML 与可信 AI
+## 以数据为中心的机器学习与可信 AI
 
-[[Data_Centric_Machine_Learning|数据中心 ML]] 覆盖数据选择、估值、过滤和评估。[[Trustworthy_AI|可信 AI]] 连接机器遗忘、公平性、鲁棒性、隐私、安全、可解释性和可靠性。
+[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]涵盖数据选择、估值、过滤和评估。[[Trustworthy_AI|可信 AI]] 连接机器遗忘、公平性、鲁棒性、隐私、安全、可解释性和可靠性。
 
 ## 几何与分布式学习
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasInfoboxDetails, Infobox } from '@/components/Infobox';
 import { ArticleFacts } from '@/components/ArticleFacts';
+import { HOME_SCROLL_INTRO_BY_LANG } from '@/lib/site-home-intro';
 import { CvDocument } from '@/components/CvDocument';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { WikiTitleText } from '@/components/WikiTitleText';
@@ -102,16 +103,23 @@ export default async function WikiPage({ params }: Props) {
   const updatedLabel = language === 'zh' ? '最后更新' : 'Last updated';
   const pageType = wikiConceptType(page.data, page.slug);
   const hasFacts = hasInfoboxDetails(page.data);
+  const isProfile = page.slug === HOME_SCROLL_INTRO_BY_LANG[language].slug;
+  const englishSlugForPage = toEnglishSlug(page.slug);
+  const section = isProfile ? 'profile' : (['Research', 'Publications', 'CV'].includes(englishSlugForPage) ? englishSlugForPage.toLowerCase() : undefined);
   const isCvPage = page.slug === 'CV' || page.slug === 'CV_zh';
   return (
     <article
       className={isCvPage ? 'wiki-page wiki-page-cv' : 'wiki-page'}
+      data-section={section}
       data-page-language={language}
       data-page-slug={page.slug}
       data-page-type={pageType}
       lang={language === 'zh' ? 'zh-CN' : 'en'}
     >
       <h1 className={isCvPage ? 'wiki-title wiki-title-cv-sr' : 'wiki-title'}>
+        {isProfile && typeof page.data.image === 'string' && (
+          <img className="wiki-profile-portrait" width="64" height="64" alt="" src={pathWithBasePath(page.data.image)} />
+        )}
         <WikiTitleText slug={page.slug}>
           {page.title}
         </WikiTitleText>
@@ -129,14 +137,14 @@ export default async function WikiPage({ params }: Props) {
       {page.data.show_summary !== false && page.summary && <p className="wiki-title-sub">{page.summary}</p>}
       <div className={hasFacts ? 'wiki-article-layout' : 'wiki-article-layout wiki-article-layout-text'}>
         {hasFacts && (
-          <ArticleFacts label={language === 'zh' ? '条目信息' : 'Page details'}>
+          <ArticleFacts label={isProfile ? (language === 'zh' ? '个人资料与照片' : 'Profile details and photos') : (language === 'zh' ? '条目信息' : 'Page details')}>
             <Infobox data={page.data} language={language} />
           </ArticleFacts>
         )}
         {isCvPage ? (
           <CvDocument editLabel={editLabel} language={language === 'zh' ? 'zh' : 'en'} sourceHref={sourceHref} />
         ) : (
-          <WikiMarkdown editLabel={editLabel} sourceHref={sourceHref} markdown={preprocessWikiLinks(page.content, { language })} />
+          <WikiMarkdown editLabel={editLabel} section={section} sourceHref={sourceHref} markdown={preprocessWikiLinks(page.content, { language })} />
         )}
       </div>
     </article>

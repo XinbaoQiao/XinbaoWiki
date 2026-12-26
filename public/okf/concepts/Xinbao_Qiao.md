@@ -10,10 +10,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-20T09:34:51.240Z'
-content_hash: 'sha256:0c3adcad8013d33dcd2153af2dfcbe750eebf9f84499e2a6961481b07762d973'
-reviewed_at: '2026-12-20T09:34:51.463Z'
-review_due: '2027-03-20'
+modified: '2026-12-26T08:19:29.902Z'
+content_hash: 'sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8'
+reviewed_at: '2026-12-26T08:19:38.378Z'
+review_due: '2027-03-26'
 language: en
 aliases:
   - Mr. Ciao
@@ -24,8 +24,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-20T09:34:51.463Z'
-  reviewDue: '2027-03-20'
+  reviewedAt: '2026-12-26T08:19:38.378Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -46,11 +46,11 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Xinbao_Qiao.md
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). A central question in his [research](./Research.md) is how limits on data and communication shape what AI systems can learn and where they can be used.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) asks what AI systems can learn when data are scattered across devices and communication is costly.
 
-[AI and networks](./AI_and_Networks.md). His research explores the intersection of artificial intelligence and communication networks from two complementary perspectives: **AI for Networks**, leveraging learning and optimization to improve network efficiency, resource allocation, and adaptability; and **Networks for AI**, designing communication-efficient learning and inference systems that enable distributed intelligence under limited bandwidth, computation, and data access. His broader goal is to make advanced AI capabilities more accessible, scalable, and reliable across resource-constrained environments.
+[AI and networks](./AI_and_Networks.md). **AI for Networks** uses learning and optimization to allocate resources as network conditions change. **Networks for AI** asks how devices can train models and run inference together with limited bandwidth, computing power and access to data.
 
-[Data-centric machine learning](./Data_Centric_Machine_Learning.md). He organizes his research around three stages of the data lifecycle: **data generation**, assessing how synthetic data affect quality, privacy, and generalization; **data use**, designing data models, collaborative optimization methods, and learning systems; and **data deletion**, measuring and removing the influence of training data.
+[Data-centric machine learning](./Data_Centric_Machine_Learning.md). He organizes his research around three stages of the data lifecycle. In **data generation**, he examines how synthetic data affect quality, privacy and generalization. In **data use**, he studies how participants can learn together while keeping records local. In **data deletion**, he measures and removes the influence of individual records on a trained model.
 
 ## Education
 

@@ -1,6 +1,6 @@
 import type { Element, Root, RootContent } from 'hast';
 
-function textContent(node: RootContent): string {
+export function textContent(node: RootContent): string {
   if (node.type === 'text') return node.value;
   if (node.type === 'element') return node.children.map(textContent).join('');
   return '';

@@ -79,7 +79,7 @@ const en: CvDocumentModel = {
       when: 'Aug 2026∼present',
       researchAreas: {
         label: 'Research Areas',
-        text: 'I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.'
+        text: 'Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.'
       }
     },
     {
@@ -262,7 +262,7 @@ const zh: CvDocumentModel = {
       when: '2026年8月∼至今',
       researchAreas: {
         label: '研究方向',
-        text: '我的研究主要关注 AI 模型中数据的生命周期管理，重点研究数据在获取、使用和删除过程中产生的理论方法与实际问题。近期工作旨在提升异构、计算受限与通信受限环境中 AI 模型的可靠性、可解释性与可控性。'
+        text: '乔鑫宝研究 AI 系统如何获取、使用和删除数据，关注各设备数据分布不同、算力或带宽有限时，如何提高模型的可靠性、可解释性与可控性。'
       }
     },
     {

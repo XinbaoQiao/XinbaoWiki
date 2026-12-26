@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-26T05:05:01.387Z'
-content_hash: 'sha256:a02bfc288fcf6b51081b004b0eeedc002c64e98d0b3b68b314786f31a697276e'
-reviewed_at: '2026-12-26T05:05:57.411Z'
+modified: '2026-12-26T08:12:27.543Z'
+content_hash: 'sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f'
+reviewed_at: '2026-12-26T08:12:43.628Z'
 review_due: '2027-03-26'
 name: Curriculum Vitae
 summary: Academic CV summary for Xinbao Qiao.
@@ -33,13 +33,13 @@ Related wiki pages: [[Zhejiang_University]], [[NUSRI_CQ]], [[Publications|public
 ## Education
 
 - **The Chinese University of Hong Kong** Ph.D., Information Engineering. Advisor: [Angela Yingjun Zhang](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/). Aug 2026∼present.
-  - **Research Areas** I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.
+  - **Research Areas** Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.
 - **Zhejiang University** M.Eng. in Artificial Intelligence. Advised by [Meng Zhang](https://person.zju.edu.cn/mengzhang). Zhejiang. Sep 2022 ∼ Dec 2025.
 - **Shandong University** B.Eng. in Communication Engineering. Shandong. Sep 2018 ∼ Jul 2022.
 
 ## Research interests
 
-- I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.
+- Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.
 
 ## Experience
 

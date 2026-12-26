@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { isProfileSection, ProfileNavigation } from '@/components/ProfileNavigation';
 
 const GITHUB_BASE = 'https://github.com/XinbaoQiao/XinbaoWiki';
 const labels = {
@@ -48,6 +49,7 @@ export function ArticleTabs() {
   const slug = activeSlug(pathname);
   const language = isChineseSlug(slug) ? 'zh' : 'en';
   const copy = labels[language];
+  const profile = isProfileSection(slug, language);
   const fileName = `${slug}.md`;
   const talk = `${GITHUB_BASE}/issues/new?title=${encodeURIComponent(`Talk: ${slug}`)}`;
   const source = GITHUB_BASE;
@@ -55,11 +57,13 @@ export function ArticleTabs() {
   const edit = `${GITHUB_BASE}/edit/main/wiki/${encodeURIComponent(fileName)}`;
 
   return (
-    <nav className="wiki-tabs" aria-label={copy.aria}>
+    <nav className="wiki-tabs" data-profile={profile || undefined} aria-label={copy.aria}>
       <div className="wiki-tabs-inner">
         <div className="wiki-tabs-content">
           <div className="wiki-tabs-primary">
-            <a aria-current="page" href="#" className="active">{copy.article}</a>
+            {profile ? <ProfileNavigation language={language} current={slug} /> : (
+              <a aria-current="page" href="#" className="active">{copy.article}</a>
+            )}
             <a
               className="external"
               href={talk}
@@ -90,8 +94,13 @@ export function ArticleTabs() {
               {copy.history}
             </a>
           </div>
-          <details className="wiki-tabs-mobile-tools">
-            <summary>{copy.tools}</summary>
+          <details key={slug} className="wiki-tabs-mobile-tools">
+            <summary title={copy.tools} aria-label={copy.tools}>
+              <span>{copy.tools}</span>
+              {profile && <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <circle cx="4" cy="10" r="1.7" /><circle cx="10" cy="10" r="1.7" /><circle cx="16" cy="10" r="1.7" />
+              </svg>}
+            </summary>
             <div className="wiki-tabs-tools-menu">
               <a className="external" href={talk} target="_blank" rel="noreferrer" title={copy.talkTitle}>{copy.talk}</a>
               <a className="external" href={edit} target="_blank" rel="noreferrer">{copy.edit}</a>
