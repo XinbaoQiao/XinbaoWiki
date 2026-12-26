@@ -5,7 +5,7 @@
     "pages": 94,
     "publicPages": 90,
     "hiddenPages": 4,
-    "edges": 1071,
+    "edges": 964,
     "warnings": 0,
     "languages": {
       "en": 47,
@@ -104,193 +104,193 @@
         "slug": "Certified_Data_Removal",
         "title": "Certified Data Removal",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.807Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.219Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Certified_Data_Removal_zh",
         "title": "认证数据删除",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.805Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.217Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation",
         "title": "Collaborative Evaluation",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:23.999Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.221Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation_zh",
         "title": "协作评估",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:23.991Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.220Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Centric_Machine_Learning",
-        "title": "Data Centric ML",
+        "title": "Data-centric machine learning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.558Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:06:57.897Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Centric_Machine_Learning_zh",
-        "title": "数据中心 ML",
+        "title": "以数据为中心的机器学习",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:25:16.681Z",
-        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "modifiedAt": "2026-12-26T12:06:57.896Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection",
         "title": "Data Selection",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.831Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.228Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection_zh",
         "title": "数据选择",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.826Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.227Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos",
         "title": "Data Silos",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.844Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.230Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos_zh",
         "title": "数据孤岛",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.837Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.229Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Learning",
         "title": "Distributed Learning",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.857Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.237Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Learning_zh",
         "title": "分布式学习",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.851Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.236Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Education",
         "title": "Education",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.063Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.243Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Education_zh",
         "title": "教育经历",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.562Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.242Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.391Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.390Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.247Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
         "title": "Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:11:31.524Z",
-        "reviewedAt": "2026-10-07T07:11:31.718Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.249Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Fairness_and_Robustness_zh",
         "title": "公平性与鲁棒性",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:11:31.523Z",
-        "reviewedAt": "2026-10-07T07:11:31.730Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "index",
-        "title": "Index",
+        "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.257Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "index_zh",
-        "title": "索引",
+        "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.256Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Influence_Functions",
         "title": "Influence Functions",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.897Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.259Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Influence_Functions_zh",
         "title": "影响函数",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.896Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.258Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability",
         "title": "Interpretability",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.395Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.263Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability_zh",
         "title": "可解释性",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.388Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.262Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "log",
@@ -312,16 +312,16 @@
         "slug": "Machine_Unlearning",
         "title": "Machine Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.579Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.269Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Machine_Unlearning_zh",
         "title": "机器遗忘",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:15:43.578Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.268Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
@@ -344,96 +344,96 @@
         "slug": "Random_Forest",
         "title": "Random Forest",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.935Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.282Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Random_Forest_zh",
         "title": "随机森林",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.933Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.281Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-26T08:05:23.019Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-26T08:05:23.018Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
         "title": "Sample Selection Bias",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.959Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Sample_Selection_Bias_zh",
         "title": "样本选择偏差",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.953Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills",
         "title": "Skills",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.099Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills_zh",
         "title": "技能",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.613Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Synthetic_Data",
-        "title": "Synthetic Data (concept)",
+        "title": "What is synthetic data?",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.981Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Synthetic_Data_zh",
-        "title": "合成数据（概念）",
+        "title": "合成数据的定义与用途",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.975Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.456Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.300Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.455Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.299Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       }
     ],
@@ -449,225 +449,225 @@
         "slug": "Certified_Data_Removal",
         "title": "Certified Data Removal",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.807Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.219Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Certified_Data_Removal_zh",
         "title": "认证数据删除",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.805Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.217Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation",
         "title": "Collaborative Evaluation",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:23.999Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.221Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation_zh",
         "title": "协作评估",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:23.991Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.220Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Centric_Machine_Learning",
-        "title": "Data Centric ML",
+        "title": "Data-centric machine learning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.558Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:06:57.897Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Centric_Machine_Learning_zh",
-        "title": "数据中心 ML",
+        "title": "以数据为中心的机器学习",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:25:16.681Z",
-        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "modifiedAt": "2026-12-26T12:06:57.896Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection",
         "title": "Data Selection",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.831Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.228Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection_zh",
         "title": "数据选择",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.826Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.227Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos",
         "title": "Data Silos",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.844Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.230Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos_zh",
         "title": "数据孤岛",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.837Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.229Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Learning",
         "title": "Distributed Learning",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.857Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.237Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Learning_zh",
         "title": "分布式学习",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.851Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.236Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "DynFrs",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.387Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.241Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "DynFrs_zh",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.386Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.240Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Education",
         "title": "Education",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.063Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.243Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Education_zh",
         "title": "教育经历",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.562Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.242Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.391Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.390Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.247Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
         "title": "Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:11:31.524Z",
-        "reviewedAt": "2026-10-07T07:11:31.718Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.249Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Fairness_and_Robustness_zh",
         "title": "公平性与鲁棒性",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:11:31.523Z",
-        "reviewedAt": "2026-10-07T07:11:31.730Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.394Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.251Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.347Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:02:04.250Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "index",
-        "title": "Index",
+        "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.257Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "index_zh",
-        "title": "索引",
+        "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.256Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Influence_Functions",
         "title": "Influence Functions",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.897Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.259Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Influence_Functions_zh",
         "title": "影响函数",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.896Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.258Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability",
         "title": "Interpretability",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.395Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.263Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability_zh",
         "title": "可解释性",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.388Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.262Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "log",
@@ -689,16 +689,16 @@
         "slug": "Machine_Unlearning",
         "title": "Machine Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.579Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.269Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Machine_Unlearning_zh",
         "title": "机器遗忘",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:15:43.578Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.268Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
@@ -721,128 +721,128 @@
         "slug": "Random_Forest",
         "title": "Random Forest",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.935Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.282Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Random_Forest_zh",
         "title": "随机森林",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.933Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.281Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-26T08:05:23.019Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-26T08:05:23.018Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
         "title": "Sample Selection Bias",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.959Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Sample_Selection_Bias_zh",
         "title": "样本选择偏差",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.953Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills",
         "title": "Skills",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.099Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills_zh",
         "title": "技能",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.613Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.451Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.292Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning_zh",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.368Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:02:04.290Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Synthetic_Data",
-        "title": "Synthetic Data (concept)",
+        "title": "What is synthetic data?",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.981Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Synthetic_Data_zh",
-        "title": "合成数据（概念）",
+        "title": "合成数据的定义与用途",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.975Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.456Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.300Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.455Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.299Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.459Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:06:57.945Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.373Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:06:57.944Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-12-26"
       }
     ],
@@ -855,7 +855,7 @@
     "currentPages": 90,
     "overduePages": [],
     "pendingReviewPages": [],
-    "nextReviewDue": "2027-03-18"
+    "nextReviewDue": "2027-03-26"
   },
   "typedRelationCoverage": {
     "pages": 90,
@@ -863,18 +863,18 @@
     "pagesWithoutTypedRelations": [
       {
         "slug": "AI_and_Networks",
-        "title": "AI and Networks",
+        "title": "AI and networks",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.553Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:11:21.746Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "AI_and_Networks_zh",
         "title": "AI 与网络",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:25:16.599Z",
-        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "modifiedAt": "2026-12-26T12:06:57.885Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
@@ -897,33 +897,33 @@
         "slug": "Certified_Data_Removal",
         "title": "Certified Data Removal",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.807Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.219Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Certified_Data_Removal_zh",
         "title": "认证数据删除",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.805Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.217Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation",
         "title": "Collaborative Evaluation",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:23.999Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.221Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Collaborative_Evaluation_zh",
         "title": "协作评估",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:23.991Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.220Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "CV",
@@ -943,275 +943,275 @@
       },
       {
         "slug": "Data_Centric_Machine_Learning",
-        "title": "Data Centric ML",
+        "title": "Data-centric machine learning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.558Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:06:57.897Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Centric_Machine_Learning_zh",
-        "title": "数据中心 ML",
+        "title": "以数据为中心的机器学习",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:25:16.681Z",
-        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "modifiedAt": "2026-12-26T12:06:57.896Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection",
         "title": "Data Selection",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.831Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.228Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Selection_zh",
         "title": "数据选择",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.826Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.227Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos",
         "title": "Data Silos",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.844Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.230Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Data_Silos_zh",
         "title": "数据孤岛",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.837Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.229Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.376Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.235Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.335Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:02:04.233Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Distributed_Learning",
         "title": "Distributed Learning",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.857Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.237Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Learning_zh",
         "title": "分布式学习",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.851Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.236Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Wasserstein_Barycenter",
-        "title": "Distributed Wasserstein Barycenter",
+        "title": "Distributed Wasserstein barycenters",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.033Z",
-        "reviewedAt": "2026-12-18T13:25:32.244Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:03:16.654Z",
+        "reviewedAt": "2026-12-26T12:03:23.582Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Distributed_Wasserstein_Barycenter_zh",
-        "title": "分布式 Wasserstein Barycenter",
+        "title": "分布式 Wasserstein 重心",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.026Z",
-        "reviewedAt": "2026-12-18T13:25:32.245Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:03:16.653Z",
+        "reviewedAt": "2026-12-26T12:03:23.582Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "DynFrs",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.387Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.241Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "DynFrs_zh",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.386Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.240Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Education",
         "title": "Education",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.063Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.243Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Education_zh",
         "title": "教育经历",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.562Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.242Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "EviCon",
         "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.050Z",
-        "reviewedAt": "2026-12-18T13:25:32.242Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T12:02:04.246Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "EviCon_zh",
         "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.043Z",
-        "reviewedAt": "2026-12-18T13:25:32.242Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T12:02:04.244Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience",
         "title": "Experience",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.391Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Experience_zh",
         "title": "研究经历",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.390Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.247Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Fairness_and_Robustness",
         "title": "Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:11:31.524Z",
-        "reviewedAt": "2026-10-07T07:11:31.718Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.249Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Fairness_and_Robustness_zh",
         "title": "公平性与鲁棒性",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:11:31.523Z",
-        "reviewedAt": "2026-10-07T07:11:31.730Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.248Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.394Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.251Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.347Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:02:04.250Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.396Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.255Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.395Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.253Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "index",
-        "title": "Index",
+        "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.257Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "index_zh",
-        "title": "索引",
+        "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-18T03:54:15.078Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-12-18"
+        "modifiedAt": "2026-12-26T12:02:04.256Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-12-26"
       },
       {
         "slug": "Influence_Functions",
         "title": "Influence Functions",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.897Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.259Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Influence_Functions_zh",
         "title": "影响函数",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.896Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.258Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability",
         "title": "Interpretability",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.395Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.263Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Interpretability_zh",
         "title": "可解释性",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.388Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.262Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "LLM_Reliability",
-        "title": "LLM Reliability",
+        "title": "Language model reliability",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.088Z",
-        "reviewedAt": "2026-12-18T13:25:32.241Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:06:57.922Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "LLM_Reliability_zh",
         "title": "大语言模型可靠性",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.079Z",
-        "reviewedAt": "2026-12-18T13:25:32.241Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:06:57.921Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "log",
@@ -1233,65 +1233,65 @@
         "slug": "Machine_Unlearning",
         "title": "Machine Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-26T05:15:43.579Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.269Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Machine_Unlearning_zh",
         "title": "机器遗忘",
         "language": "zh",
-        "modifiedAt": "2026-12-26T05:15:43.578Z",
-        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "modifiedAt": "2026-12-26T12:02:04.268Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Meng_Zhang",
         "title": "Meng Zhang",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.915Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.270Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Meng_Zhang_zh",
         "title": "张萌",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.914Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.270Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Model_Collapse",
         "title": "Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.925Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.272Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Model_Collapse_zh",
         "title": "模型坍缩",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.921Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.271Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "NUSRI_CQ",
         "title": "NUSRI-CQ",
         "language": "en",
-        "modifiedAt": "2026-10-12T04:54:44.497Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.274Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "NUSRI_CQ_zh",
         "title": "NUSRI-CQ",
         "language": "zh",
-        "modifiedAt": "2026-10-12T04:54:44.489Z",
-        "reviewedAt": "2026-10-12T04:55:39.589Z",
-        "reviewDue": "2027-04-10"
+        "modifiedAt": "2026-12-26T12:02:04.272Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Old_Homepage_Resources",
@@ -1311,171 +1311,171 @@
       },
       {
         "slug": "Projects",
-        "title": "Projects",
+        "title": "Research projects",
         "language": "en",
-        "modifiedAt": "2026-12-18T13:23:24.116Z",
-        "reviewedAt": "2026-12-18T13:25:32.241Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T12:02:04.277Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Projects_zh",
-        "title": "项目",
+        "title": "研究项目",
         "language": "zh",
-        "modifiedAt": "2026-12-18T13:23:24.110Z",
-        "reviewedAt": "2026-12-18T13:25:32.242Z",
-        "reviewDue": "2027-03-18"
+        "modifiedAt": "2026-12-26T12:02:04.276Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Publications",
         "title": "Publications",
         "language": "en",
-        "modifiedAt": "2026-12-19T18:21:53.493Z",
-        "reviewedAt": "2026-12-19T18:22:13.714Z",
-        "reviewDue": "2027-03-19"
+        "modifiedAt": "2026-12-26T12:02:04.279Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Publications_zh",
         "title": "论文",
         "language": "zh",
-        "modifiedAt": "2026-12-19T18:21:53.481Z",
-        "reviewedAt": "2026-12-19T18:22:13.714Z",
-        "reviewDue": "2027-03-19"
+        "modifiedAt": "2026-12-26T12:02:04.278Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-03-26"
       },
       {
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-12-26T08:19:29.891Z",
-        "reviewedAt": "2026-12-26T08:19:38.379Z",
+        "modifiedAt": "2026-12-26T12:06:57.931Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Random_Forest",
         "title": "Random Forest",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.935Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.282Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Random_Forest_zh",
         "title": "随机森林",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.933Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.281Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Recursive_Synthetic_Data_Training",
         "title": "Recursive Synthetic Data Training",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.947Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.283Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Recursive_Synthetic_Data_Training_zh",
         "title": "递归合成数据训练",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.941Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.282Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-26T08:05:23.019Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-26T08:05:23.018Z",
-        "reviewedAt": "2026-12-26T08:05:46.355Z",
+        "modifiedAt": "2026-12-26T12:11:21.804Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Sample_Selection_Bias",
         "title": "Sample Selection Bias",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.959Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Sample_Selection_Bias_zh",
         "title": "样本选择偏差",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.953Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.286Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Shandong_University",
         "title": "Shandong University",
         "language": "en",
-        "modifiedAt": "2026-10-24T12:24:21.664Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:11:21.808Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Shandong_University_zh",
         "title": "山东大学",
         "language": "zh",
-        "modifiedAt": "2026-10-24T12:24:21.663Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:11:21.807Z",
+        "reviewedAt": "2026-12-26T12:11:35.372Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills",
         "title": "Skills",
         "language": "en",
-        "modifiedAt": "2026-12-18T03:54:15.099Z",
-        "reviewedAt": "2026-12-18T03:54:30.340Z",
-        "reviewDue": "2027-06-16"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Skills_zh",
         "title": "技能",
         "language": "zh",
-        "modifiedAt": "2026-10-07T06:42:08.613Z",
-        "reviewedAt": "2026-10-07T06:43:53.160Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.289Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.451Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.292Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning_zh",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.368Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:02:04.290Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Synthetic_Data",
-        "title": "Synthetic Data (concept)",
+        "title": "What is synthetic data?",
         "language": "en",
-        "modifiedAt": "2026-10-07T07:07:23.981Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Synthetic_Data_zh",
-        "title": "合成数据（概念）",
+        "title": "合成数据的定义与用途",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.975Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.296Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "The_Chinese_University_of_Hong_Kong",
@@ -1489,86 +1489,86 @@
         "slug": "The_Chinese_University_of_Hong_Kong_zh",
         "title": "香港中文大学",
         "language": "zh",
-        "modifiedAt": "2026-10-07T07:07:23.982Z",
-        "reviewedAt": "2026-10-07T07:07:51.129Z",
-        "reviewDue": "2027-04-05"
+        "modifiedAt": "2026-12-26T12:02:04.297Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.456Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.300Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:17:46.455Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:02:04.299Z",
+        "reviewedAt": "2026-12-26T12:02:47.133Z",
         "reviewDue": "2027-06-24"
       },
       {
         "slug": "Wasserstein_Geometry",
         "title": "Wasserstein Geometry",
         "language": "en",
-        "modifiedAt": "2026-10-24T14:59:41.556Z",
-        "reviewedAt": "2026-10-24T14:59:43.820Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:06:57.943Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Wasserstein_Geometry_zh",
         "title": "Wasserstein 几何",
         "language": "zh",
-        "modifiedAt": "2026-10-24T14:59:41.555Z",
-        "reviewedAt": "2026-10-24T14:59:43.820Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:06:57.943Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-26T09:17:46.459Z",
-        "reviewedAt": "2026-12-26T09:18:39.002Z",
+        "modifiedAt": "2026-12-26T12:06:57.945Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-26T09:53:09.373Z",
-        "reviewedAt": "2026-12-26T09:53:24.742Z",
+        "modifiedAt": "2026-12-26T12:06:57.944Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-12-26"
       },
       {
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-12-26T08:19:29.902Z",
-        "reviewedAt": "2026-12-26T08:19:38.378Z",
+        "modifiedAt": "2026-12-26T12:06:57.945Z",
+        "reviewedAt": "2026-12-26T12:07:08.287Z",
         "reviewDue": "2027-03-26"
       },
       {
         "slug": "Zhejiang_University",
         "title": "Zhejiang University",
         "language": "en",
-        "modifiedAt": "2026-10-24T12:24:21.673Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:13:29.240Z",
+        "reviewedAt": "2026-12-26T12:13:38.002Z",
+        "reviewDue": "2027-06-24"
       },
       {
         "slug": "Zhejiang_University_zh",
         "title": "浙江大学",
         "language": "zh",
-        "modifiedAt": "2026-10-24T12:24:21.672Z",
-        "reviewedAt": "2026-10-24T12:24:35.447Z",
-        "reviewDue": "2027-04-22"
+        "modifiedAt": "2026-12-26T12:13:29.239Z",
+        "reviewedAt": "2026-12-26T12:13:38.002Z",
+        "reviewDue": "2027-06-24"
       }
     ],
     "coverage": 0.0222,
     "structuredEdges": 2,
-    "totalEdges": 1071
+    "totalEdges": 964
   },
   "retrievalReadiness": {
     "pages": 90,

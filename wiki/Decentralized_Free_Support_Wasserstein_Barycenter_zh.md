@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T09:53:09.335Z'
-content_hash: 'sha256:bdd27defd833e1165b879e3141de49f1b2ba168b95da5178898487a4cded0807'
-reviewed_at: '2026-12-26T09:53:24.742Z'
+modified: '2026-12-26T12:02:04.233Z'
+content_hash: 'sha256:2be0badfb992cb8f15fa1a287a20a27c05afcd1b0187c009ac56ff607ae4501e'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -59,6 +59,7 @@ paper_highlight:
       image_alt: 图 8：在高斯、MNIST 和点云数据上，对比精确聚合、固定深度 gossip 和递增深度 gossip 的驻点残差。
       width: 1440
       height: 1029
+research_parent: Distributed_Wasserstein_Barycenter_zh
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
 各方只能看到本地数据时，如何共同确定一个参考分布？论文研究如何移动代表这一分布的支撑点，让它们反映各方数据的几何结构。[^manuscript]
@@ -86,7 +87,7 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 ## 研究定位
 
-该工作连接 [[AI_and_Networks|AI 与网络]]、[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]、[[Wasserstein_Geometry|Wasserstein 几何]]与[[Data_Centric_Machine_Learning|数据中心 ML]]。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
+该工作连接 [[AI_and_Networks|AI 与网络]]、[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]、[[Wasserstein_Geometry|Wasserstein 几何]]与[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
 
 ## 发表信息
 

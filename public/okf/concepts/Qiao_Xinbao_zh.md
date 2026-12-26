@@ -8,9 +8,9 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T08:19:29.891Z'
-content_hash: 'sha256:f7416b0040167881d68cabb25a14cc619f778a6dcb8f80579883f7f2be60392e'
-reviewed_at: '2026-12-26T08:19:38.379Z'
+modified: '2026-12-26T12:06:57.931Z'
+content_hash: 'sha256:a162a9d78058dcda2555a4857c0cdee583a5ce988af28d25bd631a1424a51947'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-03-26'
 language: zh
 aliases:
@@ -23,7 +23,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T08:19:38.379Z'
+  reviewedAt: '2026-12-26T12:07:08.287Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -49,7 +49,7 @@ source_path: wiki/Qiao_Xinbao_zh.md
 
 [AI 与网络](./AI_and_Networks_zh.md)。**AI for Networks（用 AI 优化网络）** 研究如何通过机器学习和优化方法，让网络随环境变化调整资源分配。**Networks for AI（用网络支撑 AI）** 研究带宽、算力和数据访问受限时，设备如何协同训练模型、完成推理。
 
-[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。他的研究围绕数据生命周期的三个阶段展开。在**数据生成**阶段，他考察合成数据如何影响数据质量、隐私和模型的泛化能力。在**数据使用**阶段，他研究各方如何让数据留在本地并协作学习。在**数据删除**阶段，他研究如何衡量并消除一条记录对模型的影响。
+他的另一项研究方向是[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。他从数据全生命周期考察一条记录在生成、筛选和删除时对模型的影响。例如，生成样本被反复筛选后，哪些少见的情况会逐渐消失？训练完成后，能否通过[机器遗忘](./Machine_Unlearning_zh.md)消除指定记录的影响？
 
 ## 教育经历
 
@@ -71,9 +71,9 @@ source_path: wiki/Qiao_Xinbao_zh.md
 
 在 NeurIPS 2026 论文[《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)中，乔鑫宝与合作者比较了人和语言模型如何从无关事件中看出并不存在的规律。
 
-### 浙江大学的数据中心机器学习研究（2023–2025）
+### 浙江大学的以数据为中心的机器学习研究（2023–2025）
 
-2023年3月至2025年12月，乔鑫宝在[浙江大学](./Zhejiang_University_zh.md)师从[张萌](./Meng_Zhang_zh.md)，开展数据中心机器学习系统研究。他研究如何追溯训练样本对模型的影响，以及修改这种影响时如何兼顾公平性、鲁棒性、隐私和模型效用。
+2023年3月至2025年12月，乔鑫宝在[浙江大学](./Zhejiang_University_zh.md)师从[张萌](./Meng_Zhang_zh.md)，开展以数据为中心的机器学习系统研究。他研究如何追溯训练样本对模型的影响，以及修改这种影响时如何兼顾公平性、鲁棒性、隐私和模型效用。
 
 
 ## 学术项目

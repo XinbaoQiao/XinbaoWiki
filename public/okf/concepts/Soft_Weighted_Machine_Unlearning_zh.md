@@ -10,9 +10,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:53:09.368Z'
-content_hash: 'sha256:aafca22149e1f56d88442dc1d1009e27952c7617efc4f96c4c91d5fb926dd30a'
-reviewed_at: '2026-12-26T09:53:24.742Z'
+modified: '2026-12-26T12:02:04.290Z'
+content_hash: 'sha256:abce66d3558d28e0d5b0f89eb4fe58947c749863d04e8443db1a9463cdb7577e'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T09:53:24.742Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false

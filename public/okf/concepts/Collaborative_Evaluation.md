@@ -10,18 +10,18 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:23.999Z'
-content_hash: 'sha256:d2fd970be6635147ef5c47b3f999249e7c5b25a01e926bcbd9607a9a4a1e978d'
-reviewed_at: '2026-12-18T13:25:32.244Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T12:02:04.221Z'
+content_hash: 'sha256:f97424dccb9a1fef48d5985db9ed2df45a9dced3d92d54d9fee2748a81df4f77'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-18T13:25:32.244Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
@@ -30,15 +30,15 @@ retrieval:
 source_ids: []
 source_path: wiki/Collaborative_Evaluation.md
 ---
-**Collaborative Evaluation** refers to evaluation procedures in which multiple parties contribute evidence about model behavior, data quality, or distributional drift. In cross-silo settings, each participant has local observations but no participant has complete access to the global distribution.
+**Collaborative evaluation** brings together evidence from several sites to judge a model or a sample. It is useful when each site has seen a different part of the population.
 
-## Research context
+## A rare example at one site
 
-Evaluation across [data silos](./Data_Silos.md) is a networked problem, connecting [Wasserstein geometry](./Wasserstein_Geometry.md) with [AI and networks](./AI_and_Networks.md). A centralized benchmark assumes that all relevant data can be gathered and labeled in one place. Collaborative evaluation instead asks what can be inferred from partial, possibly biased local signals, especially when some parties operate in low-resource conditions.
+Consider a verifier trained on photographs from one coastline. A fish that rarely appears there may be common elsewhere. A low local score could mean the image is implausible, or simply that the verifier has seen few fish of that kind.
 
-## Connection to Qiao's work
+## Comparing local evidence
 
-In [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md), collaborative evaluation is used to reason about recursive synthetic-data failure when the original data distribution is split across low-resource silos. The project uses distributional proxies, including Wasserstein-style geometry, to compare generated behavior against multi-party evidence. This connects Qiao's synthetic-data work to his broader systems interest: reliable AI often depends on how evidence is shared, not only on how a model is trained.
+Qiao and his coauthors studied this distinction in [recursive training on synthetic data](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md). Once a local filter discards a rare example, the next generator has less evidence of it. Across rounds, the effect can grow. The researchers used a [shared reference distribution](./Distributed_Wasserstein_Barycenter.md) to compare samples against evidence from multiple sites. Its usefulness still depends on which populations those sites cover.
 
 ## See also
 

@@ -1,20 +1,23 @@
 ---
 type: 公立研究型大学
 title: 浙江大学
-description: 乔鑫宝硕士阶段所在机构。
+description: 乔鑫宝于 2025 年获得浙江大学人工智能工学硕士学位。
 tags:
   - zh
   - institution
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-24T12:24:21.672Z'
-content_hash: 'sha256:647c11716d95b06eb7dad5dc94ab7a1e6a24e2649e870701bd78802ab847eddd'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-04-22'
+modified: '2026-12-26T12:13:29.239Z'
+content_hash: 'sha256:fd36290be8566fc3960c3f992256304bf4c6386151a06ddc0561a9b40f5cef39'
+reviewed_at: '2026-12-26T12:13:38.002Z'
+review_due: '2027-06-24'
 name: 浙江大学
 language: zh
-summary: 乔鑫宝硕士阶段所在机构。
+summary: 乔鑫宝于 2025 年获得浙江大学人工智能工学硕士学位。
+aliases:
+  - 浙大
+  - 硕士院校
 person:
   label: 乔鑫宝
   url: /wiki/Qiao_Xinbao_zh/
@@ -30,9 +33,10 @@ links:
     url: 'https://www.zju.edu.cn/english/'
   - label: About Zhejiang University
     url: 'https://www.zju.edu.cn/english/_t874/about/list.htm'
+show_summary: false
 translation_of: Zhejiang_University
 ---
-**浙江大学**（**ZJU**）是 [[Xinbao_Qiao|乔鑫宝]] 2022 至 2025 年的硕士阶段所在机构。他在此期间的研究主要涉及机器遗忘、数据影响分析与 [[Data_Centric_Machine_Learning|数据中心 ML]]。
+[[Xinbao_Qiao|乔鑫宝]]于 2022 年至 2025 年在**浙江大学**（**ZJU**）攻读硕士学位。他在此期间研究[[Machine_Unlearning|机器遗忘]]，以及如何根据训练样本对预测的影响纠正模型。
 
 ## 项目
 
@@ -51,7 +55,7 @@ translation_of: Zhejiang_University
 - [[Xinbao_Qiao|乔鑫宝]]
 - [[Meng_Zhang|张萌]]
 - [[Machine_Unlearning|机器遗忘]]
-- [[Data_Centric_Machine_Learning|数据中心 ML]]
+- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 - [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]
 - [[Soft_Weighted_Machine_Unlearning|超越二元擦除]]
 

@@ -8,13 +8,14 @@ tags:
   - profile
   - education-timeline
 timestamp: '2026-05-06T23:05:52+08:00'
-modified: '2026-12-18T03:54:15.063Z'
-content_hash: 'sha256:1ff47702d129f3363a88edff756b1a0cfb5bfa8b008f455e152a6e8455248d73'
-reviewed_at: '2026-12-18T03:54:30.340Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T12:02:04.243Z'
+content_hash: 'sha256:69b4cc5de3fca73334b56f99a8a2ab0f0d566f76cce52e70e49ab37772185efb'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: Education
 summary: 'Xinbao Qiao’s degrees, academic record, and selected coursework.'
 occupation: Education timeline
+show_summary: false
 ---
 ## Timeline
 

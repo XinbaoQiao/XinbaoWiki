@@ -1,55 +1,60 @@
 ---
 type: 研究专题
-title: 数据中心 ML
-description: 选择训练样本、调整样本权重和修正数据如何改变模型行为。
+title: 以数据为中心的机器学习
+description: 研究样本的生成、选择与删除怎样改变模型学到的内容。
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T05:25:16.681Z'
-content_hash: 'sha256:a6fe4512c38788cd869e57a7a0fca009b7cc600d0d5939d8243e1d87b85bfb0a'
-reviewed_at: '2026-12-26T05:25:33.693Z'
+modified: '2026-12-26T12:06:57.896Z'
+content_hash: 'sha256:4b00fced84ff848e2aed5d578d836ed22573bba13cb0b562d50cdf31a3abb59e'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-06-24'
-name: 数据中心 ML
+name: 以数据为中心的机器学习
 language: zh
-summary: 选择训练样本、调整样本权重和修正数据如何改变模型行为。
+summary: 研究样本的生成、选择与删除怎样改变模型学到的内容。
 aliases:
   - Data-Centric Machine Learning
+  - 数据全生命周期
+  - 数据选择与加权
 occupation: 研究专题
 image: /topics/data-centric-ml.webp?v=5763eb4c7aaa
 image_alt: 放大镜下，青色圆点和橙色三角形之间有一条弯曲的分类边界，金色圆环标出边界上的一个样本。
 image_caption: 镜内符号越大，样本权重越高。空心符号代表权重为零的样本。
+research_parent: Research_zh
+short_title: 以数据为中心的机器学习
+show_summary: false
 translation_of: Data_Centric_Machine_Learning
 ---
-**数据中心 ML**（data-centric machine learning）研究如何通过改进数据来改变模型表现，将数据与模型结构同样视为重要的改进对象。相关操作包括选择、剪枝、加权、删除、合成和跨方评估。
+**以数据为中心的机器学习**研究训练样本的取舍如何改变模型。同一条记录可能因为少见而格外有价值，也可能因为看起来异常而被赋予很低的权重。训练结束后，数据提供者还可能要求删除它。
 
-## 引言
+## 数据生命周期
 
-数据中心 ML 研究以数据操作为主要干预手段。有些操作发生在训练之后，例如删除和重加权；有些发生在训练前或训练中，例如剪枝、合成数据筛选和跨孤岛评估。这些数据操作贯穿乔鑫宝早期的机器遗忘工作与当前的 AI 与网络研究。
+1. **[[Synthetic_Data_and_Model_Collapse|数据生成]]** 新模型反复使用上一代模型生成的样本，经过多轮筛选，哪些特征还能保留下来？
+2. **[[Data_Selection|样本选择与加权]]** 计算资源或通信预算有限时，怎样把训练机会留给能提供新信息的样本？
+3. **[[Machine_Unlearning|数据删除与机器遗忘]]** 收到删除请求后，模型的哪些部分需要更新？怎样检验更新后的模型与重新训练的结果有多接近？
 
-## 研究背景
+## 少见的样本为什么容易被误删
 
-[[Data_Selection|数据选择]]、[[Sample_Selection_Bias|样本选择偏差]]、[[Synthetic_Data|合成数据]]、[[Machine_Unlearning|机器遗忘]] 和 [[Collaborative_Evaluation|协作评估]] 共同关注：当数据过程发生变化时，模型行为如何变化，哪些数据重要，哪些数据会伤害可靠性，以及哪些数据可以在现实成本约束下被忽略。
+本地验证者能判断一个新样本与已有记录有多相似，却未必见过足够多的罕见情形。通过[[Collaborative_Evaluation|多方协作评估]]，它可以参考其他参与方的经验，区分陌生的样本和错误的样本。获取这些信息需要通信，这就把数据筛选与[[AI_and_Networks|网络设计]]联系起来。
+
+## 怎样改变已经训练好的模型
+
+从存储系统中删除一条记录，模型的参数并不会随之改变。乔鑫宝关于[[Hessian_Free_Online_Certified_Unlearning|认证删除]]和[[DynFrs|随机森林]]的研究讨论如何更新模型本身。若目标是改善公平性或鲁棒性，[[Soft_Weighted_Machine_Unlearning|软加权遗忘]]进一步考察应该把样本的影响降低多少。
 
 ## 论文
 
-| 论文 | 会议/状态 |
+| 论文 | 会议 |
 | --- | --- |
 | [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]] | ICLR 2025，2025年4月24日至28日，新加坡。 |
 | [[DynFrs|DynFrs：随机森林机器遗忘高效框架]] | ICLR 2025，2025年4月24日至28日，新加坡。 |
 | [[Soft_Weighted_Machine_Unlearning|超越二元擦除：用于公平性与鲁棒性的软加权遗忘]] | AAAI 2026，2026年1月20日至27日，新加坡。 |
 | [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]] | ICML 2026，2026年7月6日至11日，首尔。 |
 
-## 与乔鑫宝工作的关系
-
-在乔鑫宝的论文记录中，数据中心 ML 以多种形式出现。机器遗忘中，数据操作是训练后的删除或重加权；模型坍缩工作中，数据操作是递归训练前对真实或合成样本的选择，其中低资源验证场景暴露了本地过滤器可能把稀有有效模式误认为低质量样本的问题。共同主题是让学习系统在真实成本约束下识别“哪些数据重要”。
-
 ## 参见
 
-- [[Data_Selection|数据选择]]
 - [[Sample_Selection_Bias|样本选择偏差]]
-- [[Synthetic_Data_and_Model_Collapse|合成数据]]
-- [[Machine_Unlearning|机器遗忘]]
-- [[AI_and_Networks|AI 与网络]]
+- [[Influence_Functions|影响函数]]
+- [[Fairness_and_Robustness|公平性与鲁棒性]]

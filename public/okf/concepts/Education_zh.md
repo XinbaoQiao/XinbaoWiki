@@ -8,18 +8,18 @@ tags:
   - profile
   - 教育时间线
 timestamp: '2026-05-06T23:05:52+08:00'
-modified: '2026-10-07T06:42:08.562Z'
-content_hash: 'sha256:1dde7f957c78063e436685637fd1b8f6ceef0f0bb6b7568d9b157608fd6b31a2'
-reviewed_at: '2026-10-07T06:43:53.160Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.242Z'
+content_hash: 'sha256:6b19a8269569dd6fb64f68aa08197abea7e503e8d5a3434538f013f7404f8550'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-07T06:43:53.160Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,7 @@ source_path: wiki/Education_zh.md
 - **2022-2025**：[浙江大学](./Zhejiang_University_zh.md) 人工智能工学硕士，导师 [张萌](./Meng_Zhang_zh.md)。专业 GPA：90/100；排名 3/25。
 - **2018-2022**：[山东大学](./Shandong_University_zh.md) 通信工程工学学士。专业 GPA：82.47/100；2018-2019 年三等奖学金。
 
-## CV 中列出的课程
+## 部分课程与成绩
 
 - AI Algorithms and Systems：100。
 - Secure Artificial Intelligence：97。

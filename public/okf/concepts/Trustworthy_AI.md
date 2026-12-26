@@ -1,16 +1,18 @@
 ---
 type: Research topic
 title: Trustworthy AI
-description: How can people check a model’s decisions and correct its mistakes?
+description: >-
+  How to test the effects of data removal, uneven errors across groups and
+  advice from other models.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T09:17:46.456Z'
-content_hash: 'sha256:b1bad8a91decfec71bcbc7f36f8f0700b3599a7272db5169eb89a91267e6dc7e'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.300Z'
+content_hash: 'sha256:f4d95e4866947d32cc3a0b863312d9c4b2282df5bf14912986241254ac75b4fa'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -18,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -28,20 +30,20 @@ retrieval:
 source_ids: []
 source_path: wiki/Trustworthy_AI.md
 ---
-**Trustworthy AI** concerns model behavior that can be audited, corrected, updated, or evaluated under realistic constraints.
+A model may keep the same overall accuracy after an update even if it makes more mistakes for one group. Two language models may agree because both are right, or because one copied the other’s error. **Trustworthy AI** asks which observations can distinguish these outcomes.
 
-## Research context
+## Training data and model updates
 
-Trustworthy AI encompasses [machine unlearning](./Machine_Unlearning.md), [fairness and robustness](./Fairness_and_Robustness.md), [interpretability](./Interpretability.md), [LLM reliability](./LLM_Reliability.md), and [collaborative evaluation](./Collaborative_Evaluation.md). The unifying idea is that reliability is not only a property of a trained model. It also depends on the data process, who can inspect the data, how changes are requested, and how evidence is shared.
+A change in average performance can hide a shift in who benefits. Qiao’s work on [sample reweighting](./Soft_Weighted_Machine_Unlearning.md) examines how a change in individual training weights affects [fairness and robustness](./Fairness_and_Robustness.md). For [machine unlearning](./Machine_Unlearning.md), the reference is a model trained without the records in question. [A certificate](./Certified_Data_Removal.md) makes the assumptions and tolerance of that comparison explicit.
 
-## Connection to Qiao's work
+## Evidence behind an answer
 
-Qiao's work contributes to trustworthy AI through concrete mechanisms. Unlearning papers give methods for deleting or correcting data influence. Synthetic-data work studies how recursive training can fail and how distributed parties can detect the failure. The NeurIPS 2026 paper [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) examines a different reliability risk: unsupported relational inference from random, unrelated, or insufficient evidence. AI-and-networks projects study how reliability and efficiency change under communication constraints.
+1. **[Language model reliability](./LLM_Reliability.md)** Would the model still infer a pattern if the observations were random? Would it keep a correct answer if a peer offered a convincing but faulty explanation?
 
-## See also
+[Interpretability](./Interpretability.md) asks which features or examples help explain a prediction. The explanation provides a hypothesis that can be checked by changing the inputs or the training data.
 
-- [Machine Unlearning](./Machine_Unlearning.md)
-- [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md)
-- [AI and Networks](./AI_and_Networks.md)
-- [Fairness and Robustness](./Fairness_and_Robustness.md)
-- [Interpretability](./Interpretability.md)
+## Related research
+
+- [Research overview](./Research.md)
+- [Synthetic data and model collapse](./Synthetic_Data_and_Model_Collapse.md)
+- [Collaborative evaluation](./Collaborative_Evaluation.md)

@@ -9,29 +9,40 @@ tags:
   - 研究概念
   - llm
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-18T13:23:24.079Z'
-content_hash: 'sha256:2c551674769f4e8db0074c14c16f59ee342881c47e28b4cc7baa3dde7b7460b6'
-reviewed_at: '2026-12-18T13:25:32.241Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T12:06:57.921Z'
+content_hash: 'sha256:5042233000e07d7769440bfce30b3393bb6cafbd7e79362113c862f67d9fa74b'
+reviewed_at: '2026-12-26T12:07:08.287Z'
+review_due: '2027-06-24'
 name: 大语言模型可靠性
 language: zh
 summary: 语言模型何时会从噪声中推断出关联，又为何会在误导性证据面前放弃正确答案。
+aliases:
+  - LLM 可靠性
+  - 大语言模型可靠性评估
 occupation: 研究概念
+image: /topics/llm-reliability.webp?v=f33461eb7a0a
+image_alt: 铅笔在覆盖星点的透明纸上勾出一只飞鸟。
+image_caption: 星点可以有多种连法，飞鸟的轮廓来自观察者的解释。
+research_parent: Trustworthy_AI_zh
+short_title: 语言模型可靠性
+show_summary: false
 translation_of: LLM_Reliability
 ---
-**大语言模型可靠性** 关注大语言模型系统在真实使用中是否一致、安全且可信。可靠性不仅要求提高答对率，也包括在证据不足时能够适当弃答。
+证据不足时，大语言模型能否保留判断？有了更好的证据，它又能否及时改正答案？乔鑫宝等人的研究考察了两种错误，一种来自模型自己在噪声中发现的虚假关联，另一种来自对其他模型解释的过度信任。
 
-## 研究背景
+在[[NUSRI_CQ|新加坡国立大学重庆研究院]]实习期间，乔鑫宝也研究了[[Synthetic_Data_and_Model_Collapse|合成数据评估]]。这两类研究都需要判断，现有证据是否足以支持一个答案或接受一条样本。
 
-乔鑫宝于 2025 年在 [[NUSRI_CQ|NUSRI-CQ]] 研究实习期间，从事可信 LLM 系统与合成数据评估研究。这里的可靠性涵盖幻觉、数据污染、评估泄漏、递归合成数据使用，以及对生成输出的错误信任等问题。这一问题也影响 [[Synthetic_Data_and_Model_Collapse|合成数据]]，因为生成文本或多模态数据可能进入未来训练管线。
+## 从噪声中看出规律
 
-近期证据进一步区分了两个问题。第一，流畅但错误的输出并不只意味着“知识缺失”：TruthfulQA 表明语言模型可能复现人类常见误解；2026 年 Nature 的研究则指出，只按准确率评价会在证据不足时奖励猜测，而不是弃答。[^truthfulness] 第二，基准得分不等同于泛化能力。如果评测样本与预训练数据重叠，得分可能被抬高；一篇 ICML 2025 论文把这种重叠作为可测量的数据集泄漏来研究，而不只把它视为抽象风险。[^leakage] 因此，可靠评估需要同时检查事实证据、弃答行为、基准时效性与潜在污染。
+乔鑫宝等人通过[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|三项心理学任务]]，比较人类和语言模型如何解读随机、互不相关或数量不足的观察结果。模型有时能给出听起来很合理的解释，现有证据却不足以支持它推断出的关系。
 
-## 与乔鑫宝工作的关系
+## 另一个模型提出异议时
 
-乔鑫宝的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 论文]]比较大语言模型与人类从随机、无关或不足的证据中作出无依据关系推断的倾向。这项工作与其更广泛的研究关注相连：当证据有限、分散、由模型生成或可能具有误导性时，AI 系统能否基于充分证据作出结论。
+[[EviCon|EviCon]] 记录模型听取同伴建议前后的答案。两组模型最终的一致率可能相同，但一组纠正了原先的错误，另一组却放弃了正确答案。区分这两种变化，才能判断建议究竟起了什么作用。
 
-在 [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]（ICLR 2027）中，误导信息可能来自另一个模型。研究追踪每次改答的方向。即使两组模型最终的一致率相同，它们因听从同伴而放弃正确答案的频率也可能不同。
+## 评测分数能说明什么
+
+TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出，只按准确率评价会在证据不足时奖励猜测。[^truthfulness] 如果预训练数据包含测试题，得分还可能偏高。衡量这种数据集泄漏，有助于判断模型是见过题目，还是能够处理新问题。[^leakage]
 
 ## 参见
 

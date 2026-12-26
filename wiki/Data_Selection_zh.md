@@ -8,29 +8,35 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-07T07:07:23.826Z'
-content_hash: 'sha256:7a04836cb0ff56ee638c73e86fe0651fc744bf8d7bf66dc0145024ad1e0fdc80'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.227Z'
+content_hash: 'sha256:bb23187e57fb6f6fee6eb3d29105c7a5e4b68b9015ca4db177ab0f66fbca27da'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: 数据选择
 language: zh
 summary: 可靠性约束下的训练与评估数据选择。
 occupation: 研究概念
+image: /topics/data-selection.webp?v=303cb53fb877
+image_alt: 一只手从圆形和三角形中挑出一枚金色菱形。
+image_caption: 许多相似样本也未必能提供一条少见样本所包含的信息。
+research_parent: Data_Centric_Machine_Learning_zh
+short_title: 数据选择
+show_summary: false
 translation_of: Data_Selection
 ---
-**数据选择** 是为训练、剪枝、评估或合成数据复用选择样本的过程。选择可以降低成本、提升质量，但有偏选择也会扭曲模型对目标分布的理解。
+**数据选择**决定模型在训练时看到哪些样本。与之相关的另一个选择是给每个样本多大权重。去掉一个重复样本和删掉某类罕见事件的唯一记录，都会让数据集缩小一条，后果却截然不同。
 
-## 研究背景
+## 哪些样本能通过筛选？
 
-数据选择是 [[Data_Centric_Machine_Learning|数据中心 ML]]、[[AI_and_Networks|AI 与网络]] 和 [[Synthetic_Data_and_Model_Collapse|合成数据]] 研究中的共同问题。在去中心化或数据孤岛设置中，选择通常是局部的：每个参与方只看到一部分数据，并按本地目标或约束选择样本。因此，选择不是单纯的统计预处理，而是网络化学习问题的一部分。
+偏爱熟悉样本的筛选器可能让一批数据看起来质量更高，同时缩小它所覆盖的范围。乔鑫宝等人研究了[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|局部选择偏差]]如何在多轮合成数据训练中累积。某类事件在训练集中出现得越少，下一代模型再现它的机会也可能越少。
 
-## 与乔鑫宝工作的关系
+## 降低一条记录的权重
 
-数据选择出现在 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]] 中：有偏的本地选择会加剧递归合成数据训练的分布退化，并使低资源社区更容易发生尾部模式损失。在机器遗忘论文中，选择又以删除或重加权的形式出现。
+模型训练完成后，问题变成了另一种形式。降低某条记录的权重，会让预测改变多少？[[Influence_Functions|影响函数]]可以估计这种变化。乔鑫宝等人在[[Soft_Weighted_Machine_Unlearning|软加权机器遗忘]]中研究了如何局部调整权重来改善公平性或鲁棒性。仅仅降低权重并不能证明一条记录已被删除。
 
 ## 参见
 
 - [[Sample_Selection_Bias|样本选择偏差]]
-- [[Data_Centric_Machine_Learning|数据中心 ML]]
+- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 - [[Distributed_Learning|分布式学习]]
 - [[Synthetic_Data|合成数据（概念）]]

@@ -1,6 +1,6 @@
 ---
 type: 研究概念
-title: 分布式 Wasserstein Barycenter
+title: 分布式 Wasserstein 重心
 description: 根据各方本地数据计算共享的 Wasserstein 参考分布。
 tags:
   - zh
@@ -9,11 +9,11 @@ tags:
   - 研究概念
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.026Z'
-content_hash: 'sha256:bb5d8cf0d943e9b1c5974f305b174e3597feb538abde580219f00f617e13b82b'
-reviewed_at: '2026-12-18T13:25:32.245Z'
-review_due: '2027-06-16'
-name: 分布式 Wasserstein Barycenter
+modified: '2026-12-26T12:03:16.653Z'
+content_hash: 'sha256:05c10111f71b039c150c60ce3ba0a4eac66baab080f2f346c960d37550820da5'
+reviewed_at: '2026-12-26T12:03:23.582Z'
+review_due: '2027-06-24'
+name: 分布式 Wasserstein 重心
 language: zh
 summary: 根据各方本地数据计算共享的 Wasserstein 参考分布。
 aliases:
@@ -21,9 +21,15 @@ aliases:
   - Wasserstein barycenter
   - 分布式最优传输 barycenter
 occupation: 研究概念
+image: /topics/transport-reference.webp?v=66691e76f237
+image_alt: 绿圆、红三角和蓝方块构成三组点，曲线连向中央的五枚金色菱形。
+image_caption: 金色菱形表示根据三组局部分布求得的共同参考分布。
+research_parent: AI_and_Networks_zh
+short_title: Wasserstein 重心
+show_summary: false
 translation_of: Distributed_Wasserstein_Barycenter
 ---
-**分布式 Wasserstein barycenter** 是在最优传输距离下概括多个参与方所持分布的概率测度。计算或近似这一共同参考分布，需要考虑通信和数据访问约束。[^barycenter] [[Xinbao_Qiao|乔鑫宝]] 在 [[AI_and_Networks|AI 与网络]] 和 [[Data_Centric_Machine_Learning|数据中心 ML]] 方向的研究涉及这一问题。
+**分布式 Wasserstein 重心**是多个节点在无法直接汇集数据时共同计算的参考分布。它概括各地数据的位置和形状，计算时还要考虑节点之间能交换多少信息。[^barycenter]
 
 ## 定义
 
@@ -36,15 +42,11 @@ $$
 
 在中心化数学表述中，所有 $\mu_k$ 都可以被求解器直接访问。在分布式设置中，每个 $\mu_k$ 可能对应一个本地数据集、客户端、机构或设备。因此，研究问题还包括哪些信息需要跨网络传输、哪些信息可以被压缩，以及所得 barycenter 是否能作为有效的全局分布代理。
 
-## 研究背景
+## 为什么要计算共同的参照？
 
-分布式 barycenter 结合了 [[Wasserstein_Geometry|Wasserstein 几何]]、[[Distributed_Learning|分布式学习]] 和 [[Collaborative_Evaluation|协作评估]]：当没有任何单一参与方拥有完整数据分布时，barycenter 可以作为共享参考分布，用于模型评估、合成数据验证、样本打分或非独立同分布客户端之间的比较。
+在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成数据筛选]]中，一张图片在本地数据中很少见，在其他地方却可能很常见。用多个地点的分布建立参照，有助于[[Collaborative_Evaluation|协作评估]]。重心概括了各方的分布形状，通常与直接混合所有样本得到的分布不同。
 
-## 与乔鑫宝工作的关系
-
-乔鑫宝的 ICML 2026 工作 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]] 已经使用协作计算的 Wasserstein 几何信息分析低资源数据孤岛下的合成数据失效。分布式 Wasserstein barycenter 在基础设施层面延续这一方向：当证据被切分在网络中时，如何计算可靠参考分布，而不是默认先汇总评估数据。
-
-该问题连接 [[AI_and_Networks|AI 与网络]]，因为计算对象会被通信模式塑造；也连接 [[Synthetic_Data_and_Model_Collapse|合成数据]]，因为递归生成需要分布检查；同时连接 [[Data_Centric_Machine_Learning|数据中心 ML]]，因为 barycenter 可以成为跨参与方判断数据或样本重要性的工具。
+## 有限通信下的节点分歧
 
 [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]（ICLR 2027）固定每个支撑点的质量，允许其位置随数据分布移动。这样，有限的支撑点就能适应数据的几何结构。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间差异的上界，尚不能据此保证达到驻点。
 

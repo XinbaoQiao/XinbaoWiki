@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T09:17:46.387Z'
-content_hash: 'sha256:f83deec15ec391fae71ce29ecf3a406a5c7239bcf04237aedb45b5f22aeaff5a'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.241Z'
+content_hash: 'sha256:12a765d4c54ed06e3cb3d4f242da9e8cb2de601eba1a249819b2be23507e3075'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 summary: ICLR 2025 paper on efficient machine unlearning for random forests.
@@ -69,6 +69,7 @@ paper_highlight:
         2).
       width: 889
       height: 702
+research_parent: Machine_Unlearning
 ---
 **DynFrs** treats a random forest as a data structure that changes as samples arrive or leave. It aims to keep updates and predictions fast while producing the same distribution of forests after deletion as retraining would.
 

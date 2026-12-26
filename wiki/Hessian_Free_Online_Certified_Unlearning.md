@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T09:17:46.394Z'
-content_hash: 'sha256:d787801da854b1b4dbe0a0e1c2e3cd382d5fa9d1958f371f4f72882863cdca6f'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.251Z'
+content_hash: 'sha256:11d9b08de0d75acfbf65d762933ba0acb69e3c8b7345c1f599ad729ef5cdb5ea'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 name: Hessian-Free Online Certified Unlearning
 summary: ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
@@ -70,6 +70,7 @@ paper_highlight:
         (Figure 1).
       width: 1800
       height: 449
+research_parent: Machine_Unlearning
 ---
 Removing a sample from a model trained with stochastic updates can be costly. This certified unlearning method uses the training trajectory to prepare for later deletions. Each request then calls for a vector update, avoiding explicit Hessian storage, inversion and repeated retraining.
 

@@ -1,28 +1,28 @@
 ---
 type: Research topic
-title: Data Centric ML
-description: >-
-  How selecting, weighting, and correcting training examples changes model
-  behavior.
+title: Data-centric machine learning
+description: 'How generating, selecting and removing examples changes what a model learns.'
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T05:15:43.558Z'
-content_hash: 'sha256:8259b16fb776ab8b791a441ece76eb80edc3cd6f648ce9f6885b44bfbda90d84'
-reviewed_at: '2026-12-26T05:16:17.711Z'
+modified: '2026-12-26T12:06:57.897Z'
+content_hash: 'sha256:8865de70e86fd86d583e3818de8e6394919d96bed8bd819fcc7076c0f8556dc2'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-06-24'
 language: en
 aliases:
   - Data-Centric Machine Learning
+  - Data lifecycle
+  - Data selection and weighting
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewedAt: '2026-12-26T12:07:08.287Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -32,33 +32,33 @@ retrieval:
 source_ids: []
 source_path: wiki/Data_Centric_Machine_Learning.md
 ---
-**Data Centric ML**, or data-centric machine learning, studies how changes to data can improve model behavior, treating data alongside model architecture as a central focus of improvement. The relevant operations include selection, pruning, weighting, deletion, synthesis, and cross-party evaluation.
+**Data-centric machine learning** studies how the choice of training examples affects a model. The same record may be valuable because it is rare, receive little weight because it looks unusual, and later need to be removed at its owner’s request.
 
-## Introduction
+## The data lifecycle
 
-Data-centric ML studies interventions made through data operations. Some operations happen after training, such as deletion and reweighting; others happen before or during training, such as pruning, synthetic-data filtering, and cross-silo evaluation.
+1. **[Data generation](./Synthetic_Data_and_Model_Collapse.md)** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
+2. **[Selecting and weighting examples](./Data_Selection.md)** How can a learner keep informative observations when it has a limited budget for training or communication?
+3. **[Data deletion and unlearning](./Machine_Unlearning.md)** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
 
-## Research context
+## When a rare example looks like an error
 
-Data-centric ML connects Qiao's earlier machine-unlearning work with his current [AI and networks](./AI_and_Networks.md) direction. Research on [data selection](./Data_Selection.md), [sample selection bias](./Sample_Selection_Bias.md), [synthetic data](./Synthetic_Data.md), [machine unlearning](./Machine_Unlearning.md), and [collaborative evaluation](./Collaborative_Evaluation.md) examines how a model changes when the data process changes.
+A local filter has a blind spot. It can tell how closely a new example resembles the records it has seen, but it may have seen very few examples of a perfectly valid case. [Comparing evidence across sites](./Collaborative_Evaluation.md) can help distinguish an unfamiliar observation from an error. The cost of gathering that evidence links this problem to [AI and networks](./AI_and_Networks.md).
+
+## Changing a trained model
+
+Removing a record from storage leaves the model’s parameters unchanged. Qiao’s work on [certified removal](./Hessian_Free_Online_Certified_Unlearning.md) and [random forests](./DynFrs.md) studies how to update the model itself. [Soft-weighted unlearning](./Soft_Weighted_Machine_Unlearning.md) addresses a related decision, how far to reduce an example’s influence when the goal is to improve fairness or robustness.
 
 ## Publications
 
-| Paper | Venue/status |
+| Paper | Conference |
 | --- | --- |
 | [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) | ICLR 2025, 24-28 April 2025, Singapore. |
 | [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md) | ICLR 2025, 24-28 April 2025, Singapore. |
 | [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md) | AAAI 2026, 20-27 January 2026, Singapore. |
 | [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) | ICML 2026, 6-11 July 2026, Seoul. |
 
-## Connection to Qiao's work
-
-In Qiao's publication record, data-centric ML appears in several forms. In unlearning, the data operation is removal or reweighting after training. In model-collapse work, the operation is selection of real or synthetic examples before recursive training, with low-resource verification exposing how local filters can mistake rare valid modes for low-quality samples. The common question is whether a learning system can identify which data matter, which data harm reliability, and which data can be safely ignored under realistic cost constraints.
-
 ## See also
 
-- [Data Selection](./Data_Selection.md)
-- [Sample Selection Bias](./Sample_Selection_Bias.md)
-- [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md)
-- [Machine Unlearning](./Machine_Unlearning.md)
-- [AI and Networks](./AI_and_Networks.md)
+- [Sample selection bias](./Sample_Selection_Bias.md)
+- [Influence functions](./Influence_Functions.md)
+- [Fairness and robustness](./Fairness_and_Robustness.md)

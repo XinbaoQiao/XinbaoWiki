@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-07T07:07:23.805Z'
-content_hash: 'sha256:162f4178318d09c46918ee17539661a9c8f5880cbee839f5b518cbfdfcb8b146'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.217Z'
+content_hash: 'sha256:31165db2fecac45da6df11903cd40446c33953ae7c65fe3cc3075089936315c2'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-10-07T07:07:51.129Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
@@ -31,11 +31,11 @@ source_path: wiki/Certified_Data_Removal_zh.md
 ---
 **认证数据删除** 指机器学习方法对“删除某些数据后模型应如何变化”给出明确可检验保证。在 [机器遗忘](./Machine_Unlearning_zh.md) 中，认证保证约束更新后的模型与去除相应数据后重新训练所得模型之间的差距。[^certified]
 
-## 研究背景
+## 删除保证以什么为参照
 
 “认证”并不意味着模型整体安全或公平，而是指方法陈述了一个可度量的删除标准，例如参数、损失、预测或分布在删除前后的差异。
 
-## 与乔鑫宝工作的关系
+## 在线删除如何避免计算完整 Hessian 矩阵
 
 乔鑫宝的 Hessian-free 工作围绕在线更新约束下的认证删除展开。论文避免显式 Hessian 求逆，这一点对已部署系统很重要，因为精确二阶操作可能昂贵且不稳定。认证数据删除也涉及 [AI 与网络](./AI_and_Networks_zh.md) 中的系统问题：如何在可接受的计算成本和延迟下提供删除保证。
 

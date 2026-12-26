@@ -8,10 +8,10 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-07T07:07:23.982Z'
-content_hash: 'sha256:f07d5a0032333d8027d0ba57bc87da503432763434d3daeba18b098a39582a0e'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.297Z'
+content_hash: 'sha256:77f94173ad829c7e4af3e49bf95bde181f7221f21bf086761b790499c089dbcf'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: 香港中文大学
 language: zh
 summary: 乔鑫宝当前博士阶段所在机构。
@@ -37,7 +37,7 @@ translation_of: The_Chinese_University_of_Hong_Kong
 
 ## 项目
 
-乔鑫宝当前项目为 CUHK 工程学院的信息工程博士，导师为 [[Angela_Yingjun_Zhang|张颖珺]]。CUHK 信息工程 MPhil-PhD 项目面向通信、网络、信息处理与安全等基础和应用研究。[^cuhk-grad] 该项目背景与乔鑫宝当前[[Data_Centric_Machine_Learning|数据中心 ML]]和 [[AI_and_Networks|AI 与网络]]方向一致：学习算法与通信约束、去中心化数据访问、分布式计算和跨孤岛评估被放在一起研究。
+乔鑫宝当前项目为 CUHK 工程学院的信息工程博士，导师为 [[Angela_Yingjun_Zhang|张颖珺]]。CUHK 信息工程 MPhil-PhD 项目面向通信、网络、信息处理与安全等基础和应用研究。[^cuhk-grad] 该项目背景与乔鑫宝当前[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和 [[AI_and_Networks|AI 与网络]]方向一致：学习算法与通信约束、去中心化数据访问、分布式计算和跨孤岛评估被放在一起研究。
 
 ## 学术背景
 
@@ -45,7 +45,7 @@ CUHK 信息工程系成立于 1989 年，并在官方介绍中称其为香港首
 
 ## 与乔鑫宝的关系
 
-乔鑫宝的 CUHK 阶段开始于其硕士阶段的 [[Data_Centric_Machine_Learning|数据中心 ML]] 与 [[Machine_Unlearning|机器遗忘]] 工作之后。在 [[Angela_Yingjun_Zhang|张颖珺]] 指导下，博士阶段强调数据中心 ML、AI for Networks 与 Networks for AI：高效去中心化学习、跨 [[Data_Silos|数据孤岛]] 协作评估、通信感知可靠性，以及[[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]]计算等分布式方法。
+乔鑫宝的 CUHK 阶段开始于其硕士阶段的 [[Data_Centric_Machine_Learning|以数据为中心的机器学习]] 与 [[Machine_Unlearning|机器遗忘]] 工作之后。在 [[Angela_Yingjun_Zhang|张颖珺]] 指导下，博士阶段强调以数据为中心的机器学习、AI for Networks 与 Networks for AI：高效去中心化学习、跨 [[Data_Silos|数据孤岛]] 协作评估、通信感知可靠性，以及[[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]]计算等分布式方法。
 
 ## 参见
 

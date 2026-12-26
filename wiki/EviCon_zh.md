@@ -11,10 +11,10 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-18T13:23:24.043Z'
-content_hash: 'sha256:18ed0d20db1fab4411b1c9684b968e0f0ab61c52390d312dbaa7ca774839db0b'
-reviewed_at: '2026-12-18T13:25:32.242Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T12:02:04.244Z'
+content_hash: 'sha256:24bf8636c28b99baf1a5673394a54e9c80b81dabba07e96efe1666c52ce04080'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
@@ -61,6 +61,7 @@ paper_highlight:
       image_alt: 图 8：比较 ARBITER 与四种基线在同伴纠错、抵抗误导及综合得分上的表现。
       width: 1100
       height: 231
+research_parent: LLM_Reliability_zh
 translation_of: EviCon
 ---
 **EviCon** 研究同伴给出的证据如何影响语言模型改答。模型纠正自己的错误时，与同伴的一致率会上升。模型放弃正确答案、跟随同伴犯错时，一致率也会上升。研究分别衡量这两种变化。

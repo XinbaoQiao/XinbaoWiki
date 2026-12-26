@@ -1802,7 +1802,7 @@ assert.match(languageToggle, /if \(!isWikiPage && !pathname\.includes\('\/update
 assert.doesNotMatch(sidebarClient, /function NavSection|className="nav-section"|<section className="nav-section">/, 'sidebar uses flat Colarpedia h4 plus ul blocks');
 assert.match(sidebar, /localizedSlug: \{ en: enSlug, zh: zhSlug \}/, 'server sidebar builds localized article links');
 assert.match(siteUpdates, /navigationLabels[\s\S]*Xinbao_Qiao: \{ en: 'Main page', zh: '主页' \}/, 'sidebar keeps the homepage label compact and localized');
-assert.match(siteUpdates, /sidebarSections[\s\S]*navigation[\s\S]*links: \['Xinbao_Qiao', 'Publications', 'CV'\]/, 'primary navigation ends with CV immediately after Publications');
+assert.match(siteUpdates, /sidebarSections[\s\S]*navigation[\s\S]*links: \['Xinbao_Qiao', 'Research', 'Projects', 'Publications', 'CV', 'index'\]/, 'primary navigation connects the profile, areas, projects, papers, CV and site index');
 assert.match(siteUpdates, /CV: \{ en: 'CV', zh: '简历' \}/, 'sidebar gives the CV entry a compact bilingual label');
 assert.match(sidebarClient, /feed: { en: 'Latest updates', zh: '最新动态' }/, 'SidebarClient links ordinary visitors to readable localized updates');
 assert.doesNotMatch(siteUpdates + sidebarClient, /Research Atlas|研究图谱|\/atlas/, 'sidebar removes the retired Research Atlas entry');
@@ -1812,9 +1812,9 @@ assert.doesNotMatch(sidebarClient, /Contribute|LinkedIn|Email the author|mailto:
 for (const shortLabel of ['CUHK', 'NUSRI-CQ', 'ZJU', 'SDU']) {
   assert.match(siteUpdates, new RegExp(`en: '${shortLabel}'`), `sidebar uses short label ${shortLabel}`);
 }
-assert.match(siteUpdates, /AI_and_Networks: \{ en: 'AI and Networks', zh: 'AI 与网络' \}/, 'sidebar labels AI and Networks as a short topic');
+assert.match(siteUpdates, /AI_and_Networks: \{ en: 'AI and networks', zh: 'AI 与网络' \}/, 'sidebar labels AI and Networks as a short topic');
 assert.match(siteUpdates, /Synthetic_Data_and_Model_Collapse: \{ en: 'Synthetic Data', zh: '合成数据' \}/, 'sidebar shortens synthetic-data topic');
-assert.match(siteUpdates, /Data_Centric_Machine_Learning: \{ en: 'Data Centric ML', zh: '数据中心 ML' \}/, 'sidebar shortens data-centric topic');
+assert.match(siteUpdates, /Data_Centric_Machine_Learning: \{ en: 'Data-centric ML', zh: '以数据为中心的机器学习' \}/, 'sidebar localizes data-centric topic');
 assert.match(siteUpdates, /links: \['The_Chinese_University_of_Hong_Kong', 'Zhejiang_University', 'Shandong_University'\]/, 'sidebar education is reverse chronological');
 assert.match(siteUpdates, /links: \['NUSRI_CQ'\]/, 'sidebar experience keeps only NUSRI-CQ');
 assert.doesNotMatch(siteUpdates, /Synthetic Data and Model Collapse/, 'sidebar avoids long research-topic labels');
@@ -2585,14 +2585,14 @@ assert.match(visitorAtlas, /summaryFallback: 'All history'[\s\S]*summaryFallback
 assert.doesNotMatch(visitorAtlas, /Cells appear|Approximate IP|No map cell|wiki-visitor-atlas-note|至少 5|近 30 个完整日/, 'visitor atlas removes visible threshold, IP approximation, empty-state, and rolling-window explanations');
 assert.match(visitorAtlas, /<figcaption>[\s\S]*wiki-visitor-atlas-legend[\s\S]*<\/figcaption>[\s\S]*<dialog[\s\S]*visitor-atlas-owner-dialog/, 'visitor atlas keeps the one-row legend and hidden owner dialog in the same disclosure');
 assert.match(homepagePortal, /newsDisclosure\.toggle\(\)/, 'measured Updates disclosure handles summary activation through its reversible animation');
-assert.match(siteUpdates, /Core research[\s\S]*Methods and geometry[\s\S]*Reliability and trust/, 'homepage research topics are organized into a readable taxonomy');
-assert.match(siteUpdates, /核心研究[\s\S]*方法与几何[\s\S]*可靠性与可信/, 'homepage research taxonomy has Chinese labels');
-assert.match(siteUpdates, /Indexes[\s\S]*Selected publications[\s\S]*Project pages/, 'homepage publication and project links are organized into a readable taxonomy');
-assert.match(siteUpdates, /Selected publications[\s\S]*When_Sample_Selection_Bias_Precipitates_Model_Collapse'[\s\S]*'DynFrs'[\s\S]*Project pages[\s\S]*AI_and_Networks[\s\S]*Collaborative_Evaluation/, 'publication and project groups keep publication pages and genuine project themes in their correct categories');
+assert.match(siteUpdates, /Research areas[\s\S]*Networked learning[\s\S]*Training data[\s\S]*Reliability/, 'homepage research topics are organized into a readable taxonomy');
+assert.match(siteUpdates, /研究方向[\s\S]*网络协作[\s\S]*训练数据[\s\S]*可靠性/, 'homepage research taxonomy has Chinese labels');
+assert.match(siteUpdates, /Indexes[\s\S]*'Publications', 'Projects'[\s\S]*Selected publications/, 'homepage publication and project links are organized into a readable taxonomy');
+assert.doesNotMatch(sectionBetween(siteUpdates, "title: { en: 'Publications and projects'", "title: { en: 'Affiliations'"), /Project pages|AI_and_Networks|Collaborative_Evaluation/, 'research areas and concepts do not duplicate project records');
 assert.match(styles, /\.wiki-portal-grid-cube \.wiki-portal-group-label \{[\s\S]*border-left: 2px solid[\s\S]*font-size: var\(--fs-xs\)[\s\S]*font-weight: 820[\s\S]*letter-spacing: \.075em/, 'cube group headings are visibly stronger than link rows and clearly own the entries below them');
 assert.match(styles, /data-active-face="top"[\s\S]*data-cube-face="right"[\s\S]*\.wiki-portal-group-label \{[\s\S]*background:[\s\S]*box-shadow:[\s\S]*transform: none;/, 'every active cube face gives its group headings unmistakable theme-aware emphasis without reintroducing 3D hit geometry');
 assert.match(styles, /data-active-face="top"[\s\S]*data-cube-face="right"\] a \{[\s\S]*padding-block: 4px[\s\S]*font-size: 11\.5px/, 'all three reading faces use a larger direct-hit row while preserving the established typography scale');
-assert.match(siteUpdates, /索引[\s\S]*代表论文[\s\S]*项目页面/, 'homepage publication and project taxonomy has Chinese labels');
+assert.match(siteUpdates, /索引[\s\S]*代表论文/, 'homepage publication and project taxonomy has Chinese labels');
 assert.match(siteUpdates, /Profile[\s\S]*Institutions[\s\S]*Academic network/, 'homepage affiliation links are organized into a readable taxonomy');
 assert.match(siteUpdates, /个人资料[\s\S]*机构[\s\S]*学术网络/, 'homepage affiliation taxonomy has Chinese labels');
 assert.match(homepagePortal, /section\.title\[language\][\s\S]*group\.label\[language\][\s\S]*group\.links\[language\]/, 'homepage Browse category labels and links switch with the selected language');
@@ -2667,8 +2667,8 @@ for (const page of [
   'Wasserstein_Geometry.md'
 ]) {
   const body = read(page);
-  assert.match(body, /^## Research context$/m, `${page} explains the research context`);
-  assert.match(body, /^## Connection to Qiao's work$/m, `${page} connects the topic to Qiao's work`);
+  assert.ok(new Set(body.match(/^## .+$/gm)).size >= 3, page + ' has two distinct sections and related reading');
+  assert.doesNotMatch(body, /^## (Research context|Connection to Qiao's work)$/m, page + ' uses subject-specific headings');
   const maxSourceNotes = page === 'LLM_Reliability.md' ? 2 : 1;
   assert.ok(footnoteRefs(body).length <= maxSourceNotes, `${page} avoids over-footnoting background`);
   assert.ok(footnoteDefs(body).length <= maxSourceNotes, `${page} keeps source notes sparse`);
@@ -2695,7 +2695,7 @@ assert.match(read('LLM_Reliability.md'), /accuracy-only evaluation can reward gu
 assert.match(read('LLM_Reliability_zh.md'), /只按准确率评价会在证据不足时奖励猜测[\s\S]*s41586-026-10549-w[\s\S]*choi25b/, 'Chinese LLM reliability page mirrors the sourced reliability update');
 assert.match(read('Model_Collapse.md'), /s41586-024-07566-y/, 'English model-collapse concept cites the primary Nature study');
 assert.match(read('Model_Collapse_zh.md'), /s41586-024-07566-y/, 'Chinese model-collapse concept cites the primary Nature study');
-assert.match(read('index_zh.md'), /## 大语言模型与可解释性[\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|可解释性\]\]/, 'Chinese index mirrors the English LLM and interpretability navigation cluster');
+assert.match(read('index_zh.md'), /## 可靠性、公平性与可解释性[\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|可解释性\]\]/, 'Chinese index mirrors the English LLM and interpretability navigation cluster');
 
 function assertSectionOrder(page, sections) {
   const body = read(page);
@@ -2707,6 +2707,43 @@ function assertSectionOrder(page, sections) {
   }
 }
 
+const illustratedLists = {
+  Research: ['AI_and_Networks', 'Data_Centric_Machine_Learning'],
+  AI_and_Networks: ['Distributed_Learning', 'Collaborative_Evaluation', 'Distributed_Wasserstein_Barycenter'],
+  Data_Centric_Machine_Learning: ['Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
+  Trustworthy_AI: ['LLM_Reliability']
+};
+const publicEnglish = fs.readdirSync(wikiDir).filter(file => file.endsWith('.md') && !file.endsWith('_zh.md') && !frontmatterData(file).hidden)
+  .map(file => file.slice(0, -3));
+for (const suffix of ['', '_zh']) {
+  const indexLinks = [...read('index' + suffix + '.md').matchAll(/\[\[([^|\]]+)/g)].map(match => match[1]);
+  assert.deepEqual(indexLinks.sort(), publicEnglish.filter(slug => slug !== 'index').sort(), 'Each index links every other public page exactly once');
+  for (const [section, expected] of Object.entries(illustratedLists)) {
+    const rows = [...read(section + suffix + '.md').matchAll(/^\d+\. \*\*\[\[([^|\]]+)/gm)].map(match => match[1]);
+    assert.deepEqual(rows, expected, section + suffix + ' preserves the illustrated hierarchy');
+    for (const slug of rows) {
+      const data = frontmatterData(slug + suffix + '.md');
+      assert.equal(data.research_parent, section + suffix);
+      assert.match(data.image, /^\/topics\//);
+    }
+  }
+  for (const slug of publicEnglish) {
+    const visited = new Set();
+    const localized = slug === 'Xinbao_Qiao' && suffix ? 'Qiao_Xinbao' : slug;
+    let item = localized + suffix;
+    const primary = frontmatterData(slug + '.md').research_parent;
+    assert.equal(frontmatterData(item + '.md').research_parent, primary && primary + suffix);
+    while (item) {
+      assert.ok(!visited.has(item), 'No research hierarchy cycle at ' + item);
+      visited.add(item);
+      const data = frontmatterData(item + '.md');
+      assert.ok(!data.hidden);
+      item = data.research_parent;
+    }
+    if (primary) assert.ok(['Research', 'Trustworthy_AI'].some(key => visited.has(key + suffix)), slug + ' has a reachable overview');
+  }
+}
+
 const topicsWithPublications = new Map([
   ['AI_and_Networks.md', '/topics/ai-and-networks.webp'],
   ['Machine_Unlearning.md', '/topics/machine-unlearning.webp'],
@@ -2715,6 +2752,11 @@ const topicsWithPublications = new Map([
 ]);
 const researchTopicImages = new Map([
   ...topicsWithPublications,
+  ['Distributed_Learning.md', '/topics/distributed-learning.webp'],
+  ['Distributed_Wasserstein_Barycenter.md', '/topics/transport-reference.webp'],
+  ['Collaborative_Evaluation.md', '/topics/collaborative-evaluation.webp'],
+  ['Data_Selection.md', '/topics/data-selection.webp'],
+  ['LLM_Reliability.md', '/topics/llm-reliability.webp'],
   ['Trustworthy_AI.md', '/topics/trustworthy-ai.webp']
 ]);
 
@@ -2734,11 +2776,12 @@ for (const [page, image] of researchTopicImages) {
     assert.notEqual(data.image_alt, data.image_caption, `${file} distinguishes visual description from explanation`);
   }
   if (!topicsWithPublications.has(page)) {
-    assertSectionOrder(page, ['## Research context', "## Connection to Qiao's work", '## See also']);
+    if (page === 'Trustworthy_AI.md') assertSectionOrder(page, ['## Training data and model updates', '## Evidence behind an answer', '## Related research']);
+    else assert.ok(body.indexOf('## See also') > body.indexOf('## '), page + ' closes with related reading');
     continue;
   }
-  assertSectionOrder(page, ['## Introduction', '## Research context', '## Publications', "## Connection to Qiao's work", '## See also']);
-  assert.match(body, /\| Paper \| Venue\/status \|/, `${page} uses the shared publications table heading`);
+  assertSectionOrder(page, [body.match(/^## .+$/m)[0], '## Publications', '## See also']);
+  assert.match(body, /\| Paper \| Conference \|/, page + ' uses the shared conference heading');
   assert.doesNotMatch(body, /Central paper|Central publication/i, `${page} avoids inconsistent central-paper phrasing`);
 }
 
@@ -2771,10 +2814,10 @@ function sectionBetween(body, start, end) {
 
 const verboseStatusPattern = /owner-provided|author-notification|OpenReview published|accepted main track|presentation listed|ongoing journal manuscript|according to|listed in the CV|arXiv v1/i;
 for (const page of topicsWithPublications.keys()) {
-  const publicationsBlock = sectionBetween(read(page), '## Publications', "## Connection to Qiao's work");
+  const publicationsBlock = sectionBetween(read(page), '## Publications', '## See also');
   assert.doesNotMatch(publicationsBlock, verboseStatusPattern, `${page} keeps Venue/status cells concise`);
 }
-const publicationIndexBlock = sectionBetween(read('Publications.md'), '## Peer-reviewed and accepted papers', '## Topic index');
+const publicationIndexBlock = sectionBetween(read('Publications.md'), '## Peer-reviewed and accepted papers', '## By research question');
 assert.doesNotMatch(publicationIndexBlock, verboseStatusPattern, 'publication index keeps venue/status cells concise');
 
 for (const page of ['AI_and_Networks.md', 'Xinbao_Qiao.md', 'Qiao_Xinbao_zh.md', 'The_Chinese_University_of_Hong_Kong.md']) {

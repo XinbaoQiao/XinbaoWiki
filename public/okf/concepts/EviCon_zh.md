@@ -11,18 +11,18 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-18T13:23:24.043Z'
-content_hash: 'sha256:18ed0d20db1fab4411b1c9684b968e0f0ab61c52390d312dbaa7ca774839db0b'
-reviewed_at: '2026-12-18T13:25:32.242Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T12:02:04.244Z'
+content_hash: 'sha256:24bf8636c28b99baf1a5673394a54e9c80b81dabba07e96efe1666c52ce04080'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.242Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:

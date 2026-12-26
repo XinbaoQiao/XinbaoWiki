@@ -12,9 +12,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T09:17:46.459Z'
-content_hash: 'sha256:219260e42cce805ff61437251fdaa213f1b49331f0e2e05d3bf4ecbb8a8579fa'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:06:57.945Z'
+content_hash: 'sha256:274027388b0f8f23baaa9d0b22e151039214b92b23ede4a1f0090887f6407cf3'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-12-26'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T12:07:08.287Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md
 ---
-A verifier with little local data may reject rare but valid synthetic samples. Over successive rounds of training, this filtering can accelerate model collapse. The paper explores how participants can use Wasserstein geometry to broaden the basis for evaluation while keeping raw data local.
+A verifier with little local data may reject rare but valid synthetic samples. Over successive rounds of training, this [selection bias](./Sample_Selection_Bias.md) can accelerate [model collapse](./Model_Collapse.md). The paper explores how participants can use [Wasserstein geometry](./Wasserstein_Geometry.md) to broaden the basis for evaluation while keeping raw data local.
 
 The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, and Yan Pang was accepted at ICML 2026.
 

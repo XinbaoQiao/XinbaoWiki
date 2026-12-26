@@ -1,6 +1,6 @@
 # Research topic illustrations
 
-On 2026-12-26 the five research illustrations were generated individually in the built-in image generation tool’s new-image mode. The tool did not expose a model version. Each input combined the shared direction below, a blank line and one subject brief. The reference collection informed the visual decisions. No reference pixels were used as inputs or composited into the exports.
+On 2026-12-26 ten research illustrations were generated individually in the built-in image generation tool’s new-image mode. The tool did not expose a model version. For the first five, each input combined the shared direction below, a blank line and one subject brief. The reference collection informed the visual decisions. No reference pixels were used as inputs or composited into the exports.
 
 The device drawings take their cue from explanations of federated learning. The sample field uses the changing symbol sizes of reweighting diagrams and the layered contours of density maps. The unlearning drawing turns a change in influence into a single physical action. One image connects loss of diversity to the site's fish motif. A magnifying glass illustrates scrutiny of model decisions. Each caption explains how to read the picture at sidebar scale. The artwork is qualitative throughout.
 
@@ -51,3 +51,13 @@ The diamond represents a decision. Its connections invite the reader to ask whic
 ```text
 Trustworthy AI. One oversized circular magnifying lens with a deep navy rim and warm vermilion handle descending diagonally towards the lower right scrutinizes a small neural network of solid turquoise circular nodes joined by graceful dark ink paths across the white background. The eye goes immediately to ONE distinctive saffron gold diamond node with several dark connections clearly visible and magnified in the center of that lens, contrasting with the smaller round turquoise neighbors outside. A few bold white reflected glints by the edge can suggest glass, keep it transparent. One arresting asymmetric composition, spacious and precise. Keep the entire magnifying glass inside the square, about 5% white margin. No hands, no leaves, no computer, no ticks or checkmarks, no tiny decorative symbols. The picture is about checking the evidence behind a decision.
 ```
+
+## Illustrations for research questions
+
+The following five subject briefs summarize a second round of original image generation using the same reference collection for visual direction. Each composition uses the complete square canvas. The labels below identify the relevant concepts and do not appear in the artwork.
+
+- **Distributed learning** places computers on separate islands. Envelopes travel only along neighboring links. This illustrates decentralized communication.
+- **Collaborative evaluation** compares two records of marine life. The striped yellow fish is rare in one observer’s experience. The other record provides additional evidence.
+- **Distributed Wasserstein barycenters** arranges particle clouds around a shared set of representative points. The diagram gives geometric intuition without specifying a transport plan or a numerical solution.
+- **Data selection** highlights the subset of examples retained for learning. Shape and placement help distinguish examples that a filter might treat differently.
+- **Language model reliability** shows a pencil sketching a bird on a transparent sheet above scattered stars. The observer supplies the connecting lines. The stars alone do not establish the pattern.

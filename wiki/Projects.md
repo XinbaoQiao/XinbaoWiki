@@ -1,6 +1,6 @@
 ---
 type: Project overview
-title: Projects
+title: Research projects
 description: >-
   From computing a shared distribution across a network to testing how language
   models respond to peer advice.
@@ -10,42 +10,39 @@ tags:
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.116Z'
-content_hash: 'sha256:328855727b38619eadeac00f931e949a552da7dc6ab006762987fd51f129523d'
-reviewed_at: '2026-12-18T13:25:32.241Z'
-review_due: '2027-03-18'
-name: Projects
+modified: '2026-12-26T12:02:04.277Z'
+content_hash: 'sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
+name: Research projects
 summary: >-
   From computing a shared distribution across a network to testing how language
   models respond to peer advice.
 occupation: Project overview
+show_summary: false
 ---
-## Research projects
+Xinbao Qiao’s projects examine how a change in the available evidence alters a model’s predictions. The evidence can be a message from a neighbor, a training record, or an explanation from another model.
 
-### AI and networks
+## Distributed Wasserstein barycenters
 
-[[AI_and_Networks|AI and networks]] covers both AI for networked systems and networks for AI. Projects include data pruning for decentralized learning, communication-aware evaluation, reliability across data silos, and distributed computation of Wasserstein reference distributions.
+Each site has its own observations. Where should it place a small set of points that also represents the other sites? In [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]], neighboring nodes exchange updated point locations. The experiments measure the quality of the network average separately from agreement among the nodes.
 
-### Distributed Wasserstein barycenters
+[[Distributed_Wasserstein_Barycenter|How the reference is computed]] · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-[[Distributed_Wasserstein_Barycenter|Distributed Wasserstein barycenters]] give multiple parties a way to compute or approximate a shared reference distribution from local empirical measures. That reference can support collaborative evaluation, sample scoring, and synthetic-data verification.
+## Synthetic data verification
 
-In [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] (ICLR 2027), each node moves a set of representative points toward its local data and averages the updates with its neighbors. The experiments compare these movable points with fixed grids on synthetic distributions, images, and 3D point clouds. [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
+A filter can discard unfamiliar examples even when they are valid. [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] follows the effect over successive generations. The study compares verification based on a single site’s data with [[Collaborative_Evaluation|evaluation across sites]].
 
-### Machine unlearning
+## Machine unlearning
 
-[[Machine_Unlearning]] includes both approximate certified unlearning for differentiable models and exact or efficient unlearning for tree ensembles. Related work includes [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]], [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]], and [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]].
+Different training procedures leave different traces of an example. Three projects examine what can be changed after training.
 
-### Collaborative evaluation
+- [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] uses information from the training trajectory to process deletion requests as they arrive.
+- [[DynFrs|DynFrs]] updates a random forest and postpones some recomputation until a prediction needs it.
+- [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure]] changes sample weights continuously to study trade-offs between utility, fairness and robustness.
 
-A local verifier may reject a valid sample because similar examples are missing from its records. In the ICML 2026 study, [[Collaborative_Evaluation|collaborative evaluation]] uses a reference distribution built from several parties to assess such samples while keeping raw observations local.
+## Evidence in language model decisions
 
-### Synthetic data
+In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception]], the question is whether a model infers a relationship from chance observations. In [[EviCon|EviCon]], another model offers advice. The authors track when that advice corrects an error and when it overturns a correct answer. Both studies concern [[LLM_Reliability|the quality of evidence behind an answer]].
 
-[[Synthetic_Data_and_Model_Collapse|Synthetic Data]] asks when generated data can safely replace or augment real data, and when recursive training amplifies bias or erodes diversity. The current emphasis is low-resource communities, where fragmented real-data coverage makes local filtering more likely to prune valid tail modes. A central paper is [[When_Sample_Selection_Bias_Precipitates_Model_Collapse]].
-
-### Trustworthy LLM systems
-
-[[LLM_Reliability]] examines whether language models infer relations without adequate evidence. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares LLM and human illusory pattern perception across three psychological tasks.
-
-[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] (ICLR 2027) tests five models with three versions of a peer message. The peer gives an answer alone, supports it with accurate evidence, or supplies faulty evidence. The authors then examine how often each model revises its initial judgment.
+[[Research|Research areas]] · [[Publications|Papers and resources]]

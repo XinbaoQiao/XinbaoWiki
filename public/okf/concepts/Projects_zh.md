@@ -1,6 +1,6 @@
 ---
 type: 项目概览
-title: 项目
+title: 研究项目
 description: 研究项目包括跨节点计算共享分布、更新已训练的模型，以及检验同伴意见对语言模型判断的影响。
 tags:
   - zh
@@ -8,18 +8,18 @@ tags:
   - overview
   - 项目概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.110Z'
-content_hash: 'sha256:3b7b5ba68bd66e4d875249896e73d0999edd8755bee93168efb693c082a94d0c'
-reviewed_at: '2026-12-18T13:25:32.242Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T12:02:04.276Z'
+content_hash: 'sha256:4facfdcf9e19b76c6791372c6fb6a5b66285dd43e3254f21a119fc87d3ba2765'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.242Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -29,32 +29,28 @@ source_ids:
   - src-9c87e838427e2bfd
 source_path: wiki/Projects_zh.md
 ---
-## 研究项目
+多收到一条邻居的消息，少用一条训练记录，或是读到另一个模型的解释，模型的判断会怎样变化？乔鑫宝与合作者从以下几个问题入手。
 
-### AI 与网络
+## 分布式 Wasserstein 重心
 
-[AI 与网络](./AI_and_Networks_zh.md) 是当前主要研究方向。它包括 AI for Networks、Networks for AI、去中心化学习的数据剪枝、通信感知评估、跨数据孤岛的可靠性，以及基于 Wasserstein 几何的参考分布计算。
+每个站点只能访问自己的观测。怎样找到一组也能代表其他站点的点？在[去中心化自由支撑 Wasserstein 重心](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)研究中，相邻节点交换更新后的点的位置。实验分别衡量网络平均估计的质量和各节点之间的一致程度。
 
-### 分布式 Wasserstein barycenter
+[参考分布的计算方法](./Distributed_Wasserstein_Barycenter_zh.md) · [GitHub 代码](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-[分布式 Wasserstein barycenter](./Distributed_Wasserstein_Barycenter_zh.md) 是 AI 与网络方向的研究项目之一。它研究多方如何从局部经验分布计算或近似共享的分布参考，并服务于协作评估、样本打分和合成数据验证。
+## 合成数据验证
 
-在 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)（ICLR 2027）中，各节点先根据本地数据调整代表点的位置，再与邻居交换更新结果并取平均。实验在合成分布、图像和三维点云上比较了可移动支撑点和固定网格。[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
+筛选器有时会把陌生但有效的样本丢掉。[样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)追踪了这种选择在连续几代模型中造成的影响，比较了仅凭本地数据验证和[多方协作评估](./Collaborative_Evaluation_zh.md)两种情形。
 
-### 机器遗忘
+## 机器遗忘
 
-[机器遗忘](./Machine_Unlearning_zh.md) 包括可微模型的近似认证遗忘，以及树集成的精确或高效遗忘。相关工作包括 [无 Hessian 在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)、[超越二元擦除](./Soft_Weighted_Machine_Unlearning_zh.md) 和 [DynFrs](./DynFrs_zh.md)。
+不同训练过程留下的样本影响各不相同。三项工作分别考察了训练结束后可以怎样修改模型。
 
-### 协作评估
+- [无 Hessian 在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)利用训练轨迹中的信息，逐次处理到来的删除请求。
+- [DynFrs](./DynFrs_zh.md) 更新随机森林，把部分重新计算推迟到预测需要时再执行。
+- [超越二元擦除](./Soft_Weighted_Machine_Unlearning_zh.md)连续调整样本权重，考察模型效用、公平性和鲁棒性之间的取舍。
 
-本地验证器可能因为没有见过类似记录而拒绝有效样本。ICML 2026 的研究采用[协作评估](./Collaborative_Evaluation_zh.md)，利用多方数据构建参考分布来判断这类样本的质量，各方的原始记录保留在本地。
+## 语言模型判断的依据
 
-### 合成数据
+[错觉模式感知研究](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)考察模型是否会从偶然出现的现象中推断出关联。[EviCon](./EviCon_zh.md) 则让另一个模型提供建议，分别记录建议何时纠正了错误，何时又让模型放弃了正确答案。两项研究共同关注[回答背后的证据是否充分](./LLM_Reliability_zh.md)。
 
-[合成数据](./Synthetic_Data_and_Model_Collapse_zh.md) 追问生成数据何时能够安全替代或增强真实数据，以及递归训练何时放大偏差或侵蚀多样性。当前重点是低资源社区：当真实数据覆盖碎片化时，本地过滤更容易剪掉有效尾部模式。代表性论文是 [样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)。
-
-### 可信大语言模型系统
-
-[大语言模型可靠性](./LLM_Reliability_zh.md) 研究语言模型是否在缺乏充分证据时推断关联。获 NeurIPS 2026 录用的[《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)通过三个心理任务比较大语言模型与人类的错觉模式感知。
-
-[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)（ICLR 2027）在五个模型上比较三种同伴消息。实验分别让同伴只给出答案、附上可靠证据或附上错误证据，再观察模型在每种情况下如何修改最初的判断。
+[研究方向](./Research_zh.md) · [论文与资源](./Publications_zh.md)

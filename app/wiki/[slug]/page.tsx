@@ -107,7 +107,17 @@ export default async function WikiPage({ params }: Props) {
   const englishSlugForPage = toEnglishSlug(page.slug);
   const section = isProfile ? 'profile' : (['Research', 'Publications', 'CV'].includes(englishSlugForPage) ? englishSlugForPage.toLowerCase() : 'entry');
   const paper = pageType === 'publication';
-  const topic = section === 'entry' && page.data.tags?.includes('topic');
+  const topic = section === 'entry' && (page.data.tags?.includes('topic') || page.data.image?.startsWith('/topics/'));
+  const trail: { slug: string; label: string }[] = [];
+  const seen = new Set([page.slug]);
+  let parent = page.data.research_parent;
+  while (parent && !seen.has(parent)) {
+    const target = getWikiPageBySlug(parent);
+    if (!target) break;
+    seen.add(parent);
+    trail.unshift({ slug: parent, label: target.data.short_title || target.title });
+    parent = target.data.research_parent;
+  }
   const illustration = topic && page.data.image ? page.data.image : undefined;
   const facts = illustration ? { ...page.data, image: undefined } : page.data;
   const hasFacts = hasInfoboxDetails(facts);
@@ -125,7 +135,14 @@ export default async function WikiPage({ params }: Props) {
     >
       {section === 'entry' && (
         <div className="entry-context">
-          <span>{entryType}</span>
+          {trail.length > 0 && (
+            <nav className="entry-trail" aria-label={language === 'zh' ? '所属研究方向' : 'Research hierarchy'}>
+              {trail.map(({ slug: destination, label }) => (
+                <a key={destination} href={pathWithBasePath('/wiki/' + encodeURIComponent(destination) + '/')}>{label}</a>
+              ))}
+            </nav>
+          )}
+          {(!trail.length || paper) && <span>{entryType}</span>}
           {updatedAt && <span>{updatedLabel} <time dateTime={updatedAt}>{readableDate(updatedAt)}</time></span>}
           <span className="edit-link"><a href={sourceHref} target="_blank" rel="noreferrer">{editLabel}</a></span>
         </div>

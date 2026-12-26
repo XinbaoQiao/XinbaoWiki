@@ -10,9 +10,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T09:17:46.395Z'
-content_hash: 'sha256:62fa49c0bf1c6675785fd771b2ff7c7bdfa5e27652dc2925988c2a663d52f4d0'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.253Z'
+content_hash: 'sha256:032107109e47bbfd4ef93f8984b60f4803871dc1a6deed65a4fcb6c6a94e121b'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 language: zh
@@ -61,6 +61,7 @@ paper_highlight:
       image_alt: 按 SAE 特征类别汇总的激活变化（图 3）。
       width: 1723
       height: 617
+research_parent: LLM_Reliability_zh
 translation_of: Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models
 ---
 大语言模型何时会从随机或互不相关的观察中看出规律？这项研究考察模型如何在证据不足时仍然推断出关联。[^paper]

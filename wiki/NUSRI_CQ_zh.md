@@ -8,10 +8,10 @@ tags:
   - research
   - 研究院
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-12T04:54:44.489Z'
-content_hash: 'sha256:8eb38f6e39ca85f968eab4b71ce56af08bd699845d89028508dc55180c426891'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-26T12:02:04.272Z'
+content_hash: 'sha256:d7ca66ec66831f78f92501654ca6093e816c6b1e6ccd57d1cb3b198660eb0ff1'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: NUSRI-CQ
 language: zh
 summary: 乔鑫宝研究实习阶段所在机构。
@@ -30,9 +30,10 @@ links:
     url: 'https://en.nusricq.cn/'
   - label: Vision and Mission
     url: 'https://en.nusricq.cn/about/yjysm'
+show_summary: false
 translation_of: NUSRI_CQ
 ---
-**NUSRI-CQ** 指 NUS（重庆）研究院，[[Xinbao_Qiao|乔鑫宝]] 于 2025 年 6 月至 12 月在此担任全职研究实习生。这段实习位于 [[Zhejiang_University|浙江大学]] 硕士阶段与 [[The_Chinese_University_of_Hong_Kong|香港中文大学]] 博士阶段之间。
+**NUSRI-CQ** 指 NUS（重庆）研究院，[[Xinbao_Qiao|乔鑫宝]] 于 2025 年 6 月至 12 月在此担任全职研究实习生。实习期间，他仍在[[Zhejiang_University|浙江大学]]攻读硕士学位。
 
 ## 项目
 
@@ -42,9 +43,9 @@ translation_of: NUSRI_CQ
 
 公开 NUS 材料将 NUSRI-CQ 描述为新加坡国立大学与重庆两江新区合作建立的研究平台；研究院英文站点也把它表述为 NUS 在中国西部的合作窗口。[^nus-news]
 
-## 与乔鑫宝的关系
+## 实习期间的研究问题
 
-NUSRI-CQ 阶段的研究涉及 [[Synthetic_Data_and_Model_Collapse|合成数据]]、[[Collaborative_Evaluation|协作评估]]、[[Wasserstein_Geometry|Wasserstein 几何]]和[[LLM_Reliability|大语言模型可靠性]]。相关工作包括 ICML 2026 论文 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]]，关注资源有限的分布式参与方如何在不暴露全部本地数据的条件下诊断数据生成失效。获 NeurIPS 2026 录用的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]比较大语言模型与人类如何从随机、无关或不足的证据中推断关联。
+NUSRI-CQ 阶段的研究涉及 [[Synthetic_Data_and_Model_Collapse|合成数据]]、[[Collaborative_Evaluation|协作评估]]、[[Wasserstein_Geometry|Wasserstein 几何]]和[[LLM_Reliability|大语言模型可靠性]]。相关工作包括 ICML 2026 论文 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]]，研究多轮局部筛选如何让有效却罕见的样本从训练数据中逐渐消失。获 NeurIPS 2026 录用的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]比较大语言模型与人类如何从随机、无关或不足的证据中推断关联。
 
 ## 参见
 

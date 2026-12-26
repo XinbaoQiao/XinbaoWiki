@@ -8,10 +8,10 @@ tags:
   - research
   - research-institute
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-12T04:54:44.497Z'
-content_hash: 'sha256:723d96bea5747112188b5203b46bbdc19a40a08577eaa5b02a7715122091954e'
-reviewed_at: '2026-10-12T04:55:39.589Z'
-review_due: '2027-04-10'
+modified: '2026-12-26T12:02:04.274Z'
+content_hash: 'sha256:213c9f46757a9aa01fbc3a93c1942241ef4b582f2fb925af0e118d1c5721cc67'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: NUSRI-CQ
 summary: Research internship institution of Xinbao Qiao.
 person:
@@ -29,8 +29,9 @@ links:
     url: 'https://en.nusricq.cn/'
   - label: Vision and Mission
     url: 'https://en.nusricq.cn/about/yjysm'
+show_summary: false
 ---
-**NUSRI-CQ** refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|Xinbao Qiao]] worked as a full-time research intern from June to December 2025. This internship followed the [[Zhejiang_University|Zhejiang University]] master's phase and preceded the [[The_Chinese_University_of_Hong_Kong|CUHK]] doctoral phase.
+**NUSRI-CQ** refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|Xinbao Qiao]] worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [[Zhejiang_University|Zhejiang University]].
 
 ## Program
 
@@ -42,7 +43,7 @@ Public NUS material describes NUSRI-CQ as a joint effort between the National Un
 
 ## Connection to Qiao
 
-The NUSRI-CQ period involved research on [[Synthetic_Data_and_Model_Collapse|synthetic data]], [[Collaborative_Evaluation|collaborative evaluation]], [[Wasserstein_Geometry|Wasserstein geometry]], and [[LLM_Reliability|LLM reliability]]. Related work includes the ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]], which examines how distributed participants with limited resources can diagnose data-generation failures without exposing all local data. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares how LLMs and humans infer relations from random, unrelated, or insufficient evidence.
+The NUSRI-CQ period involved research on [[Synthetic_Data_and_Model_Collapse|synthetic data]], [[Collaborative_Evaluation|collaborative evaluation]], [[Wasserstein_Geometry|Wasserstein geometry]], and [[LLM_Reliability|LLM reliability]]. Related work includes the ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]], which examines how repeated local filtering can remove valid but rare examples from later generations of training data. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares how LLMs and humans infer relations from random, unrelated, or insufficient evidence.
 
 ## See also
 

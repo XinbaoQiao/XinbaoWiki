@@ -1,7 +1,7 @@
 ---
 type: 研究专题
-title: 合成数据
-description: 反复用生成数据训练模型时，筛选过程为何会让罕见但有效的样本逐渐消失。
+title: 合成数据与模型坍缩
+description: 多轮筛选为什么会让少见但有效的样本逐渐消失。
 tags:
   - zh
   - research
@@ -9,9 +9,9 @@ tags:
   - 研究专题
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T05:15:43.589Z'
-content_hash: 'sha256:766a84f50797902c04dddde2c3c312789c684162fe62155e8dc2612201b2a5ee'
-reviewed_at: '2026-12-26T05:16:17.711Z'
+modified: '2026-12-26T12:02:04.293Z'
+content_hash: 'sha256:6a222ced80419c7ae132d155c5233bb246361f9d631396cb7366aecaf3e22bc2'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-06-24'
 language: zh
 aliases:
@@ -25,7 +25,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -36,32 +36,28 @@ source_ids:
   - src-3e9d5d7dceceebc1
 source_path: wiki/Synthetic_Data_and_Model_Collapse_zh.md
 ---
-乔鑫宝的**合成数据**研究关注生成数据、递归训练和模型坍缩。相关问题包括 [递归合成数据训练](./Recursive_Synthetic_Data_Training_zh.md)、[数据选择](./Data_Selection_zh.md)、[样本选择偏差](./Sample_Selection_Bias_zh.md)、[模型坍缩](./Model_Collapse_zh.md)、[数据孤岛](./Data_Silos_zh.md) 和 [Wasserstein 几何](./Wasserstein_Geometry_zh.md)。
+生成器可能给出一个合理的样本，负责筛选的人或模型却从未见过它。偶尔丢掉一条记录影响有限。如果留下的样本又用来训练下一代生成器，反复筛掉同一类记录就可能让模型越来越难生成它们。
 
-## 引言
+## 一轮筛选怎样影响下一代模型
 
-合成数据既能提供额外训练资源，也可能带来分布退化风险。生成样本可以降低真实数据访问成本、支持隐私友好的工作流，但若被选择后反复用于后续训练，也可能使训练分布逐代变窄。模型坍缩证据针对的是无差别递归复用，而不是所有合成数据用途；所引研究中，保留原始数据可以减轻退化。[^collapse] 这一权衡受到验证资源、本地选择偏差和协作评估方式的影响。
+风险取决于哪些[合成样本](./Synthetic_Data_zh.md)进入训练集，也取决于原始数据保留了多少。在一些[递归训练](./Recursive_Synthetic_Data_Training_zh.md)研究中，保留原始观测能缓解性能退化。[^collapse] 使用合成数据是否会引发[模型坍缩](./Model_Collapse_zh.md)，与具体训练方式有关。
 
-## 研究背景
+## 验证者见过的真实数据有限时
 
-合成样本可能提高覆盖面，也可能在递归使用中放大偏差、抹去模式或扭曲目标分布。当本地验证器把稀有但有效的样本误判为低质量生成结果时，低资源社区尤其容易丢失尾部模式。
+乔鑫宝与合作者在[ICML 2026 论文](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中考察了真实观测有限时的[样本选择偏差](./Sample_Selection_Bias_zh.md)。如果验证者的参考数据缺少某一类罕见样本，它就可能在每轮训练前都把这类样本排除在外。
+
+[协作评估](./Collaborative_Evaluation_zh.md)让验证者可以参考另一处的观测。另一处恰好有这类数据时，双方的经验能够互补。如果所有参与方都没见过同一类样本，仅靠汇集现有经验也补不上这块空白。
 
 ## 论文
 
-| 论文 | 会议/状态 |
+| 论文 | 会议 |
 | --- | --- |
 | [样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) | ICML 2026，2026年7月6日至11日，首尔。 |
 
-## 与乔鑫宝工作的关系
-
-[样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) 研究局部选择偏差如何在低资源、数据孤岛化的递归训练中触发坍缩，并使用协作 Wasserstein 风格信号诊断该问题。这把合成数据可靠性连接到 [AI 与网络](./AI_and_Networks_zh.md)：关键困难不仅是生成质量，也包括各方对目标分布证据的分布式访问。
-
 ## 参见
 
-- [样本选择偏差何以促成模型坍缩](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)
-- [合成数据（概念）](./Synthetic_Data_zh.md)
-- [模型坍缩](./Model_Collapse_zh.md)
+- [数据选择](./Data_Selection_zh.md)
 - [数据孤岛](./Data_Silos_zh.md)
-- [协作评估](./Collaborative_Evaluation_zh.md)
+- [Wasserstein 几何](./Wasserstein_Geometry_zh.md)
 
 [^collapse]: Shumailov 等人的 [“AI models collapse when trained on recursively generated data”](https://www.nature.com/articles/s41586-024-07566-y)（*Nature* 631，755-759，2024）是递归模型坍缩问题的一手参考，并报告了保留部分原始数据时退化减轻的结果。

@@ -8,23 +8,25 @@ tags:
   - model
   - 模型族
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-07T07:07:23.933Z'
-content_hash: 'sha256:e98384a8ad5a5aeb0d2009ccd0bcd9f8af7874eb942245997d6bf60699a8aae3'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.281Z'
+content_hash: 'sha256:5337cde5de5dbbfae8c401c7946c538e7232a023f4ef0581489f23f86458ca6b'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: 随机森林
 language: zh
 summary: 随机化决策树集成模型及其在 DynFrs 中的高效维护。
 occupation: 模型族
+research_parent: Machine_Unlearning_zh
+show_summary: false
 translation_of: Random_Forest
 ---
 **随机森林** 是由多棵决策树组成的集成模型，训练中通常对样本、特征或划分候选引入随机性。它在表格数据上表现强、相对稳健，并且比许多神经模型更容易检查。[^breiman]
 
-## 研究背景
+## 哪些树需要更新？
 
 随机森林对机器遗忘很重要，因为其结构是离散的：删除一个训练点可能影响路径、叶节点统计，甚至多棵树的划分决策。朴素重新训练基线清晰但昂贵；有用的遗忘框架必须在保持森林分布的同时减少不必要重算。
 
-## 与乔鑫宝工作的关系
+## DynFrs 如何推迟更新
 
 DynFrs 研究动态环境下随机森林的机器遗忘。论文核心设计使用 lazy tags 和更新逻辑，避免每次删除或修改请求后重建整个森林。这项工作将模型维护与 [[Machine_Unlearning|机器遗忘]]、[[AI_and_Networks|AI 与网络]] 联系起来：当数据持续变化时，如何以较低延迟更新已部署模型。
 
@@ -33,6 +35,6 @@ DynFrs 研究动态环境下随机森林的机器遗忘。论文核心设计使�
 - [[DynFrs|DynFrs]]
 - [[Machine_Unlearning|机器遗忘]]
 - [[Certified_Data_Removal|认证数据删除]]
-- [[Data_Centric_Machine_Learning|数据中心 ML]]
+- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 
 [^breiman]: Leo Breiman 2001 年发表在 Machine Learning 的 “Random Forests” 是该模型族的标准参考。

@@ -10,9 +10,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T09:17:46.395Z'
-content_hash: 'sha256:62fa49c0bf1c6675785fd771b2ff7c7bdfa5e27652dc2925988c2a663d52f4d0'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.253Z'
+content_hash: 'sha256:032107109e47bbfd4ef93f8984b60f4803871dc1a6deed65a4fcb6c6a94e121b'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false

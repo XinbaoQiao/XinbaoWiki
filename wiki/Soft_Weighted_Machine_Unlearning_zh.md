@@ -10,9 +10,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:53:09.368Z'
-content_hash: 'sha256:aafca22149e1f56d88442dc1d1009e27952c7617efc4f96c4c91d5fb926dd30a'
-reviewed_at: '2026-12-26T09:53:24.742Z'
+modified: '2026-12-26T12:02:04.290Z'
+content_hash: 'sha256:abce66d3558d28e0d5b0f89eb4fe58947c749863d04e8443db1a9463cdb7577e'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 language: zh
@@ -57,6 +57,7 @@ paper_highlight:
       image_alt: 不同数据集上的公平性与鲁棒性表现（图 2）。
       width: 1778
       height: 1400
+research_parent: Machine_Unlearning_zh
 translation_of: Soft_Weighted_Machine_Unlearning
 ---
 一个训练样本应该保留多少影响力？这项研究通过连续调整样本权重，探讨如何在改善公平性或鲁棒性的同时，尽量保留模型原有的效用。

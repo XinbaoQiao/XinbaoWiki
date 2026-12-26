@@ -11,9 +11,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T09:17:46.376Z'
-content_hash: 'sha256:190b3f466efca312a44f035f3585090a8fa6b56ed729cabab5af9a682319e351'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.235Z'
+content_hash: 'sha256:9f016e6f491e7bcc214d636ff86e9ca30319ddce9d8d8a9a39d879b946c78597'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false

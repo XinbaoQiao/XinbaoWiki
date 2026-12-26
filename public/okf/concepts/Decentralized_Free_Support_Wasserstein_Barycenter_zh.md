@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T09:53:09.335Z'
-content_hash: 'sha256:bdd27defd833e1165b879e3141de49f1b2ba168b95da5178898487a4cded0807'
-reviewed_at: '2026-12-26T09:53:24.742Z'
+modified: '2026-12-26T12:02:04.233Z'
+content_hash: 'sha256:2be0badfb992cb8f15fa1a287a20a27c05afcd1b0187c009ac56ff607ae4501e'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T09:53:24.742Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -57,7 +57,7 @@ source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md
 
 ## 研究定位
 
-该工作连接 [AI 与网络](./AI_and_Networks_zh.md)、[分布式 Wasserstein 重心](./Distributed_Wasserstein_Barycenter_zh.md)、[Wasserstein 几何](./Wasserstein_Geometry_zh.md)与[数据中心 ML](./Data_Centric_Machine_Learning_zh.md)。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
+该工作连接 [AI 与网络](./AI_and_Networks_zh.md)、[分布式 Wasserstein 重心](./Distributed_Wasserstein_Barycenter_zh.md)、[Wasserstein 几何](./Wasserstein_Geometry_zh.md)与[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。它把乔鑫宝关于协作分布参考的研究，从使用参考进行评估，延伸到在去中心化访问与通信约束下计算参考本身。
 
 ## 发表信息
 

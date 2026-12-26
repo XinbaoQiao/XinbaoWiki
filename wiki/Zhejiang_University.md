@@ -1,19 +1,27 @@
 ---
 type: Public research university
 title: Zhejiang University
-description: Master's institution of Xinbao Qiao.
+description: >-
+  Xinbao Qiao completed his master’s degree in Artificial Intelligence at
+  Zhejiang University in 2025.
 tags:
   - en
   - institution
   - education
   - public-research-university
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-10-24T12:24:21.673Z'
-content_hash: 'sha256:0f8c7ab6d9887450c4386dc83a0b6c6ecb3c08fd50a755844165443096c8f77b'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-04-22'
+modified: '2026-12-26T12:13:29.240Z'
+content_hash: 'sha256:1f6581dd65af308ce3c46a97720daf689b8fb3f58e4d054e97655a9296cef95f'
+reviewed_at: '2026-12-26T12:13:38.002Z'
+review_due: '2027-06-24'
 name: Zhejiang University
-summary: Master's institution of Xinbao Qiao.
+summary: >-
+  Xinbao Qiao completed his master’s degree in Artificial Intelligence at
+  Zhejiang University in 2025.
+aliases:
+  - ZJU
+  - Master's degree
+  - Graduate education
 person:
   label: Xinbao Qiao
   url: /wiki/Xinbao_Qiao/
@@ -29,12 +37,13 @@ links:
     url: 'https://www.zju.edu.cn/english/'
   - label: About Zhejiang University
     url: 'https://www.zju.edu.cn/english/_t874/about/list.htm'
+show_summary: false
 ---
-**Zhejiang University** (**ZJU**) was [[Xinbao_Qiao|Xinbao Qiao]]'s master's institution from 2022 to 2025. His research during this period focused on [[Machine_Unlearning|machine unlearning]], influence-based data correction, and [[Data_Centric_Machine_Learning|data centric ML]].
+[[Xinbao_Qiao|Xinbao Qiao]] studied at **Zhejiang University** (**ZJU**) from 2022 to 2025. His research concerned [[Machine_Unlearning|machine unlearning]] and how estimates of a training example’s influence can guide corrections to a model.
 
 ## Program
 
-Qiao studied Artificial Intelligence at Zhejiang University and received a Master of Engineering degree in 2025. His master's research was advised by [[Meng_Zhang|Meng Zhang]]. His major GPA was 90/100, with a rank of 3/25. His research focused on data operations that affect model behavior.
+Qiao studied Artificial Intelligence at Zhejiang University and received a Master of Engineering degree in 2025. His master's research was advised by [[Meng_Zhang|Meng Zhang]]. His major GPA was 90/100, with a rank of 3/25.
 
 ## Academic context
 

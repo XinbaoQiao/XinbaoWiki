@@ -21,24 +21,31 @@ export const directorySections: CuratedDirectorySection[] = [
     title: { en: 'Research topics', zh: '研究主题' },
     groups: [
       {
-        label: { en: 'Core research', zh: '核心研究' },
+        label: { en: 'Research areas', zh: '研究方向' },
         links: {
           en: ['Research', 'AI_and_Networks', 'Data_Centric_Machine_Learning'],
           zh: ['Research_zh', 'AI_and_Networks_zh', 'Data_Centric_Machine_Learning_zh']
         }
       },
       {
-        label: { en: 'Methods and geometry', zh: '方法与几何' },
+        label: { en: 'Networked learning', zh: '网络协作' },
         links: {
-          en: ['Machine_Unlearning', 'Distributed_Wasserstein_Barycenter', 'Influence_Functions'],
-          zh: ['Machine_Unlearning_zh', 'Distributed_Wasserstein_Barycenter_zh', 'Influence_Functions_zh']
+          en: ['Distributed_Learning', 'Collaborative_Evaluation', 'Distributed_Wasserstein_Barycenter'],
+          zh: ['Distributed_Learning_zh', 'Collaborative_Evaluation_zh', 'Distributed_Wasserstein_Barycenter_zh']
         }
       },
       {
-        label: { en: 'Reliability and trust', zh: '可靠性与可信' },
+        label: { en: 'Training data', zh: '训练数据' },
         links: {
-          en: ['Synthetic_Data_and_Model_Collapse', 'Fairness_and_Robustness', 'LLM_Reliability'],
-          zh: ['Synthetic_Data_and_Model_Collapse_zh', 'Fairness_and_Robustness_zh', 'LLM_Reliability_zh']
+          en: ['Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
+          zh: ['Synthetic_Data_and_Model_Collapse_zh', 'Data_Selection_zh', 'Machine_Unlearning_zh']
+        }
+      },
+      {
+        label: { en: 'Reliability', zh: '可靠性' },
+        links: {
+          en: ['Trustworthy_AI', 'LLM_Reliability'],
+          zh: ['Trustworthy_AI_zh', 'LLM_Reliability_zh']
         }
       }
     ]
@@ -75,13 +82,6 @@ export const directorySections: CuratedDirectorySection[] = [
             'DynFrs_zh'
           ]
         }
-      },
-      {
-        label: { en: 'Project pages', zh: '项目页面' },
-        links: {
-          en: ['AI_and_Networks', 'Collaborative_Evaluation'],
-          zh: ['AI_and_Networks_zh', 'Collaborative_Evaluation_zh']
-        }
       }
     ]
   },
@@ -91,8 +91,8 @@ export const directorySections: CuratedDirectorySection[] = [
       {
         label: { en: 'Profile', zh: '个人资料' },
         links: {
-          en: ['CV', 'Education', 'Experience'],
-          zh: ['CV_zh', 'Education_zh', 'Experience_zh']
+          en: ['CV', 'Education', 'Experience', 'Skills'],
+          zh: ['CV_zh', 'Education_zh', 'Experience_zh', 'Skills_zh']
         }
       },
       {
@@ -117,7 +117,7 @@ export const sidebarSections = [
   {
     key: 'navigation',
     label: { en: 'Navigation', zh: '导航' },
-    links: ['Xinbao_Qiao', 'Publications', 'CV']
+    links: ['Xinbao_Qiao', 'Research', 'Projects', 'Publications', 'CV', 'index']
   },
   {
     key: 'researchTopics',
@@ -138,12 +138,15 @@ export const sidebarSections = [
 
 export const navigationLabels: Record<string, LocalizedText> = {
   Xinbao_Qiao: { en: 'Main page', zh: '主页' },
+  Research: { en: 'Research', zh: '研究' },
+  Projects: { en: 'Projects', zh: '研究项目' },
+  index: { en: 'Site index', zh: '全站索引' },
   Publications: { en: 'Publications', zh: '论文' },
   CV: { en: 'CV', zh: '简历' },
-  AI_and_Networks: { en: 'AI and Networks', zh: 'AI 与网络' },
+  AI_and_Networks: { en: 'AI and networks', zh: 'AI 与网络' },
   Machine_Unlearning: { en: 'Machine Unlearning', zh: '机器遗忘' },
   Synthetic_Data_and_Model_Collapse: { en: 'Synthetic Data', zh: '合成数据' },
-  Data_Centric_Machine_Learning: { en: 'Data Centric ML', zh: '数据中心 ML' },
+  Data_Centric_Machine_Learning: { en: 'Data-centric ML', zh: '以数据为中心的机器学习' },
   The_Chinese_University_of_Hong_Kong: { en: 'CUHK', zh: '香港中文大学' },
   NUSRI_CQ: { en: 'NUSRI-CQ', zh: 'NUSRI-CQ' },
   Zhejiang_University: { en: 'ZJU', zh: '浙江大学' },

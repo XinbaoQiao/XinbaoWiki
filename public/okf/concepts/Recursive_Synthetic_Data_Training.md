@@ -9,18 +9,18 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-07T07:07:23.947Z'
-content_hash: 'sha256:f3d429be725e3500618765876e4f71cebd81892da5b5ec95711feabef8c4e164'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.283Z'
+content_hash: 'sha256:7e3f5de949db130ed904e79a0386073dac2480ad9db494494c39c22d9105ee68'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-10-07T07:07:51.129Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
@@ -32,11 +32,11 @@ source_path: wiki/Recursive_Synthetic_Data_Training.md
 ---
 **Recursive Synthetic Data Training** is a training process in which generated data from one model generation become part of the training set for a later generation. The process can be intentional, as in self-training or synthetic-data bootstrapping, or incidental, as generated content enters future training corpora.[^recursive]
 
-## Research context
+## How training data change across generations
 
 Recursive reuse can lead to [model collapse](./Model_Collapse.md): a one-time synthetic augmentation may be useful, while repeated reuse can amplify distributional errors. Recursive training is the loop; collapse is one possible degenerative result.
 
-## Connection to Qiao's work
+## Filtering with limited reference data
 
 [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) studies recursive training under local sample-selection bias. The paper's setting is especially relevant to [AI and networks](./AI_and_Networks.md) because the data process is distributed and often low-resource: parties may see different data, select different samples, and only share limited signals. Recursive synthetic-data training therefore becomes a cross-silo reliability problem, not only a generative-model problem.
 

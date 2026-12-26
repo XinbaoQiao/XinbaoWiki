@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:53:09.347Z'
-content_hash: 'sha256:3f95a31bba077930b1abf0b4efdfccbcae7b31ceadefd7350cae0f02954976f1'
-reviewed_at: '2026-12-26T09:53:24.742Z'
+modified: '2026-12-26T12:02:04.250Z'
+content_hash: 'sha256:515320130cb480919d8b3db1404da2f2bcd402aa27e84138fc59a160d715adcc'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T09:53:24.742Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false

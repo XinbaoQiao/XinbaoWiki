@@ -8,18 +8,18 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-19T18:21:53.481Z'
-content_hash: 'sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8'
-reviewed_at: '2026-12-19T18:22:13.714Z'
-review_due: '2027-03-19'
+modified: '2026-12-26T12:02:04.278Z'
+content_hash: 'sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-19T18:22:13.714Z'
-  reviewDue: '2027-03-19'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -65,12 +65,9 @@ source_path: wiki/Publications_zh.md
 
 \* 共同第一作者。
 
-## 专题索引
+## 按研究问题浏览
 
-- [大语言模型可靠性](./LLM_Reliability_zh.md)
-- [合成数据](./Synthetic_Data_and_Model_Collapse_zh.md)
-- [机器遗忘](./Machine_Unlearning_zh.md)
-- [可信 AI](./Trustworthy_AI_zh.md)
-- [数据中心 ML](./Data_Centric_Machine_Learning_zh.md)
-- [AI 与网络](./AI_and_Networks_zh.md)
-- [Wasserstein 几何](./Wasserstein_Geometry_zh.md)
+- **分布式计算**　[各方怎样计算共同的参考分布？](./Distributed_Wasserstein_Barycenter_zh.md)
+- **合成数据**　[哪些样本会在反复筛选中消失？](./Synthetic_Data_and_Model_Collapse_zh.md)
+- **机器遗忘**　[撤回数据后，怎样更新模型？](./Machine_Unlearning_zh.md)
+- **语言模型**　[证据不足时，模型为何仍会改判？](./LLM_Reliability_zh.md)

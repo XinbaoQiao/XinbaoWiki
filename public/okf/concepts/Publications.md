@@ -8,18 +8,18 @@ tags:
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-12-19T18:21:53.493Z'
-content_hash: 'sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614'
-reviewed_at: '2026-12-19T18:22:13.714Z'
-review_due: '2027-03-19'
+modified: '2026-12-26T12:02:04.279Z'
+content_hash: 'sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-19T18:22:13.714Z'
-  reviewDue: '2027-03-19'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -65,12 +65,9 @@ source_path: wiki/Publications.md
 
 \* Co-first authors.
 
-## Topic index
+## By research question
 
-- [LLM Reliability](./LLM_Reliability.md)
-- [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md)
-- [Machine Unlearning](./Machine_Unlearning.md)
-- [Trustworthy AI](./Trustworthy_AI.md)
-- [Data Centric ML](./Data_Centric_Machine_Learning.md)
-- [AI and Networks](./AI_and_Networks.md)
-- [Wasserstein Geometry](./Wasserstein_Geometry.md)
+- **Distributed computation**　[How can sites estimate a shared distribution?](./Distributed_Wasserstein_Barycenter.md)
+- **Synthetic data**　[Which examples disappear after repeated filtering?](./Synthetic_Data_and_Model_Collapse.md)
+- **Machine unlearning**　[How should a model change after a deletion?](./Machine_Unlearning.md)
+- **Language models**　[What evidence makes a model change its answer?](./LLM_Reliability.md)

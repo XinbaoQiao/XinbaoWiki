@@ -12,9 +12,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T09:17:46.451Z'
-content_hash: 'sha256:e6cfefadfb712d5e7fcf3f6244f8d75567f770c546aa5c796947ad2b5f93c4d3'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.292Z'
+content_hash: 'sha256:cf6f213ec6b43e580a98be3b4772a50ddebeeaa75951a666c08cba2caee57afb'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 summary: >-
@@ -65,6 +65,7 @@ paper_highlight:
       image_alt: Fairness and robustness performance across datasets (Figure 2).
       width: 1778
       height: 1400
+research_parent: Machine_Unlearning
 ---
 How much influence should a training sample retain? The paper studies how adjusting that influence continuously can improve fairness or robustness while limiting the loss in model utility.
 

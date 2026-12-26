@@ -1,6 +1,6 @@
 ---
 type: Project overview
-title: Projects
+title: Research projects
 description: >-
   From computing a shared distribution across a network to testing how language
   models respond to peer advice.
@@ -10,18 +10,18 @@ tags:
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.116Z'
-content_hash: 'sha256:328855727b38619eadeac00f931e949a552da7dc6ab006762987fd51f129523d'
-reviewed_at: '2026-12-18T13:25:32.241Z'
-review_due: '2027-03-18'
+modified: '2026-12-26T12:02:04.277Z'
+content_hash: 'sha256:838863f8cfb23caff0b94871e96d645c2a38c9e29e3fce2c1a13899bdbdd2eeb'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.241Z'
-  reviewDue: '2027-03-18'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
 retrieval:
@@ -31,32 +31,28 @@ source_ids:
   - src-9c87e838427e2bfd
 source_path: wiki/Projects.md
 ---
-## Research projects
+Xinbao Qiao’s projects examine how a change in the available evidence alters a model’s predictions. The evidence can be a message from a neighbor, a training record, or an explanation from another model.
 
-### AI and networks
+## Distributed Wasserstein barycenters
 
-[AI and networks](./AI_and_Networks.md) covers both AI for networked systems and networks for AI. Projects include data pruning for decentralized learning, communication-aware evaluation, reliability across data silos, and distributed computation of Wasserstein reference distributions.
+Each site has its own observations. Where should it place a small set of points that also represents the other sites? In [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), neighboring nodes exchange updated point locations. The experiments measure the quality of the network average separately from agreement among the nodes.
 
-### Distributed Wasserstein barycenters
+[How the reference is computed](./Distributed_Wasserstein_Barycenter.md) · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-[Distributed Wasserstein barycenters](./Distributed_Wasserstein_Barycenter.md) give multiple parties a way to compute or approximate a shared reference distribution from local empirical measures. That reference can support collaborative evaluation, sample scoring, and synthetic-data verification.
+## Synthetic data verification
 
-In [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) (ICLR 2027), each node moves a set of representative points toward its local data and averages the updates with its neighbors. The experiments compare these movable points with fixed grids on synthetic distributions, images, and 3D point clouds. [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
+A filter can discard unfamiliar examples even when they are valid. [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) follows the effect over successive generations. The study compares verification based on a single site’s data with [evaluation across sites](./Collaborative_Evaluation.md).
 
-### Machine unlearning
+## Machine unlearning
 
-[Machine Unlearning](./Machine_Unlearning.md) includes both approximate certified unlearning for differentiable models and exact or efficient unlearning for tree ensembles. Related work includes [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md), [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md), and [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md).
+Different training procedures leave different traces of an example. Three projects examine what can be changed after training.
 
-### Collaborative evaluation
+- [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) uses information from the training trajectory to process deletion requests as they arrive.
+- [DynFrs](./DynFrs.md) updates a random forest and postpones some recomputation until a prediction needs it.
+- [Beyond Binary Erasure](./Soft_Weighted_Machine_Unlearning.md) changes sample weights continuously to study trade-offs between utility, fairness and robustness.
 
-A local verifier may reject a valid sample because similar examples are missing from its records. In the ICML 2026 study, [collaborative evaluation](./Collaborative_Evaluation.md) uses a reference distribution built from several parties to assess such samples while keeping raw observations local.
+## Evidence in language model decisions
 
-### Synthetic data
+In [Illusory Pattern Perception](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), the question is whether a model infers a relationship from chance observations. In [EviCon](./EviCon.md), another model offers advice. The authors track when that advice corrects an error and when it overturns a correct answer. Both studies concern [the quality of evidence behind an answer](./LLM_Reliability.md).
 
-[Synthetic Data](./Synthetic_Data_and_Model_Collapse.md) asks when generated data can safely replace or augment real data, and when recursive training amplifies bias or erodes diversity. The current emphasis is low-resource communities, where fragmented real-data coverage makes local filtering more likely to prune valid tail modes. A central paper is [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md).
-
-### Trustworthy LLM systems
-
-[LLM Reliability](./LLM_Reliability.md) examines whether language models infer relations without adequate evidence. The NeurIPS 2026 paper [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) compares LLM and human illusory pattern perception across three psychological tasks.
-
-[EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) (ICLR 2027) tests five models with three versions of a peer message. The peer gives an answer alone, supports it with accurate evidence, or supplies faulty evidence. The authors then examine how often each model revises its initial judgment.
+[Research areas](./Research.md) · [Papers and resources](./Publications.md)

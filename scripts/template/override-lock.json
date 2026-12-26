@@ -6,9 +6,9 @@
   "THIRD_PARTY_NOTICES.md": "c31c905b0045084a0e008f49bdcb6f9450ebed59",
   "docs/chat/README.md": "858596ecfd66de8c8f011a9915c1f7f1d99488bd",
   "docs/chat/env.example": "b113a11b6af768f9604d3fce126baac83aab6269",
-  "docs/content-template.md": "4cb6c28ecc072fde714eaea1267d2f11c2abecce",
+  "docs/content-template.md": "45358dc4cd31144833f3fba6d5e48382363efeef",
   "docs/site-activity/README.md": "ed222d71033152c56b77588613c11d5bc4449ba4",
   "docs/standards-and-conformance.md": "c241cc49540d068e490d8a1024b880312fdb35db",
   "lib/cv-document-data.ts": "9ad012aaad52cff447288e026d9741105e3f06a3",
-  "lib/site-navigation.ts": "b2e52f3a1ce8a9c9d69cbd285afbf3e03735ec3e"
+  "lib/site-navigation.ts": "a59a647c2ab5a6c37e0188a8c0c54d1c18dd390b"
 }

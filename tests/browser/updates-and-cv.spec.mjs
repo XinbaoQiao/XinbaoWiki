@@ -417,10 +417,16 @@ for (const zh of [false, true]) {
             await page.locator('.wiki-tabs-tools-menu a').last().click({ trial: true });
           }
         } else if (index === 1) {
-          const stages = page.locator('.wiki-research-stage');
-          await expect(stages).toHaveCount(3);
-          expect(await stages.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0))).toBeTruthy();
-          await expect(stages.locator('strong a')).toHaveCount(3);
+          const areas = page.locator('.wiki-research-area');
+          await expect(areas).toHaveCount(2);
+          await expect(areas.locator('strong a')).toHaveCount(2);
+          expect(await areas.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0))).toBeTruthy();
+          const boxes = await areas.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
+          if (width <= 720) expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom - 1);
+          if (width > 1100) {
+            const titles = await areas.locator('strong').evaluateAll(nodes => nodes.map(e => e.getBoundingClientRect().top));
+            expect(Math.abs(titles[1] - titles[0])).toBeLessThan(2);
+          }
         } else if (index === 2) {
           const papers = page.locator('.wiki-body tbody tr');
           const filters = page.locator('.publication-years');

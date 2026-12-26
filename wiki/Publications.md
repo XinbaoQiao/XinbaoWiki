@@ -8,10 +8,10 @@ tags:
   - index
   - publication-list
 timestamp: '2026-06-01T22:00:31+08:00'
-modified: '2026-12-19T18:21:53.493Z'
-content_hash: 'sha256:e341e5d1cef04670b9b7f8790588dfd4ab5e6d74d1b3ce8393da86eca3f80614'
-reviewed_at: '2026-12-19T18:22:13.714Z'
-review_due: '2027-03-19'
+modified: '2026-12-26T12:02:04.279Z'
+content_hash: 'sha256:f817f0e9389f967d838f40eb5546f3ce0646f9c1eb72dc799ffd62d48ca35ef5'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 name: Publications
 summary: 'Xinbao Qiao’s papers, with publication details and links to papers and code.'
 occupation: Publication list
@@ -31,12 +31,9 @@ show_summary: false
 
 \* Co-first authors.
 
-## Topic index
+## By research question
 
-- [[LLM_Reliability]]
-- [[Synthetic_Data_and_Model_Collapse|Synthetic Data]]
-- [[Machine_Unlearning]]
-- [[Trustworthy_AI]]
-- [[Data_Centric_Machine_Learning|Data Centric ML]]
-- [[AI_and_Networks]]
-- [[Wasserstein_Geometry]]
+- **Distributed computation**　[[Distributed_Wasserstein_Barycenter|How can sites estimate a shared distribution?]]
+- **Synthetic data**　[[Synthetic_Data_and_Model_Collapse|Which examples disappear after repeated filtering?]]
+- **Machine unlearning**　[[Machine_Unlearning|How should a model change after a deletion?]]
+- **Language models**　[[LLM_Reliability|What evidence makes a model change its answer?]]

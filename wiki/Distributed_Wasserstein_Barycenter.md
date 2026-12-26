@@ -1,6 +1,6 @@
 ---
 type: Research concept
-title: Distributed Wasserstein Barycenter
+title: Distributed Wasserstein barycenters
 description: Computing a shared Wasserstein reference distribution from locally held data.
 tags:
   - en
@@ -9,19 +9,25 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:23:24.033Z'
-content_hash: 'sha256:c1f727dd80754b3b3490ad8b2c76f1650964751124feb91dcf1608f910a1be94'
-reviewed_at: '2026-12-18T13:25:32.244Z'
-review_due: '2027-06-16'
-name: Distributed Wasserstein Barycenter
+modified: '2026-12-26T12:03:16.654Z'
+content_hash: 'sha256:4ac3e80baf609ef6a82a5b2e95952bdb4c89e2397a7829b321796f45421f1207'
+reviewed_at: '2026-12-26T12:03:23.582Z'
+review_due: '2027-06-24'
+name: Distributed Wasserstein barycenters
 summary: Computing a shared Wasserstein reference distribution from locally held data.
 aliases:
   - Distributed Wasserstein barycenters
   - Wasserstein barycenter
   - Distributed OT barycenter
 occupation: Research concept
+image: /topics/transport-reference.webp?v=66691e76f237
+image_alt: 'Green circles, red triangles and blue squares connect to five gold diamonds.'
+image_caption: The gold points represent a common distribution fitted to three local ones.
+research_parent: AI_and_Networks
+short_title: Wasserstein barycenters
+show_summary: false
 ---
-A **distributed Wasserstein barycenter** is a probability measure that summarizes distributions held by different parties under an optimal-transport distance. Computing or approximating this shared reference requires accounting for communication and data-access constraints.[^barycenter] [[Xinbao_Qiao|Xinbao Qiao]] studies this problem within [[AI_and_Networks|AI and networks]] and [[Data_Centric_Machine_Learning|data-centric ML]].
+A **distributed Wasserstein barycenter** summarizes the distributions held by several participants. Each participant has access to its own observations and messages from its neighbors. Together they estimate a reference distribution that is close to the local distributions in transport distance.[^barycenter]
 
 ## Definition
 
@@ -34,15 +40,11 @@ $$
 
 In a centralized mathematical statement, all $\mu_k$ are available to the solver. In a distributed setting, each $\mu_k$ may correspond to a local dataset, client, institution, or device. The research question therefore includes what information needs to move across the network, how much can be compressed, and whether the resulting barycenter is useful as a global distributional proxy.
 
-## Research context
+## Why compute a shared reference?
 
-Distributed barycenters connect [[Wasserstein_Geometry]], [[Distributed_Learning]], and [[Collaborative_Evaluation]]: a barycenter can serve as a shared reference distribution when no party has the complete data distribution. Such a reference can support model evaluation, synthetic-data verification, sample scoring, or comparison across non-identically distributed clients.
+In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|synthetic data verification]], a sample can be rare at one site and common elsewhere. A reference built from several sites can help with [[Collaborative_Evaluation|collaborative evaluation]]. A barycenter averages their distributions in transport geometry. In general it differs from the distribution obtained by pooling samples.
 
-## Connection to Qiao's work
-
-Qiao's ICML 2026 work on [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|sample-selection bias and model collapse]] already uses collaboratively computed Wasserstein-based signals to reason about synthetic-data failure under low-resource siloed access. Distributed Wasserstein barycenters continue that direction at the infrastructure level by asking how a reliable reference distribution can be computed when the evidence is split across the network, rather than assuming that evaluation data can be pooled first.
-
-This connects to [[AI_and_Networks|AI and networks]] because the computational object is shaped by the communication pattern. It connects to [[Synthetic_Data_and_Model_Collapse|Synthetic Data]] because recursive generation needs distributional checks. It also connects to [[Data_Centric_Machine_Learning|Data Centric ML]] because the barycenter can become a tool for deciding which data or samples matter across parties.
+## Agreement under limited communication
 
 [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] (ICLR 2027) fixes the mass of each point and lets its location move. This choice allows a small set of points to follow the geometry of the data. With a fixed number of neighbor exchanges per update, the analysis bounds disagreement but does not guarantee stationarity.
 

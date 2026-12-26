@@ -8,10 +8,10 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-19T18:21:53.481Z'
-content_hash: 'sha256:1ca98656e20eea05568fa47a52bf9dc93e7b5e43424ad6897e9ec251e137e1e8'
-reviewed_at: '2026-12-19T18:22:13.714Z'
-review_due: '2027-03-19'
+modified: '2026-12-26T12:02:04.278Z'
+content_hash: 'sha256:cda8c7382c7204823c87bee906220730646884e03e67bf124873a35f2132f492'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-03-26'
 name: 论文
 language: zh
 summary: 乔鑫宝的论文索引。
@@ -33,12 +33,9 @@ translation_of: Publications
 
 \* 共同第一作者。
 
-## 专题索引
+## 按研究问题浏览
 
-- [[LLM_Reliability|大语言模型可靠性]]
-- [[Synthetic_Data_and_Model_Collapse|合成数据]]
-- [[Machine_Unlearning|机器遗忘]]
-- [[Trustworthy_AI|可信 AI]]
-- [[Data_Centric_Machine_Learning|数据中心 ML]]
-- [[AI_and_Networks|AI 与网络]]
-- [[Wasserstein_Geometry|Wasserstein 几何]]
+- **分布式计算**　[[Distributed_Wasserstein_Barycenter|各方怎样计算共同的参考分布？]]
+- **合成数据**　[[Synthetic_Data_and_Model_Collapse|哪些样本会在反复筛选中消失？]]
+- **机器遗忘**　[[Machine_Unlearning|撤回数据后，怎样更新模型？]]
+- **语言模型**　[[LLM_Reliability|证据不足时，模型为何仍会改判？]]

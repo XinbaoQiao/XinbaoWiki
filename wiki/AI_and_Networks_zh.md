@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: AI 与网络
-description: 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
+description: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
 tags:
   - zh
   - research
@@ -9,51 +9,53 @@ tags:
   - 研究专题
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T05:25:16.599Z'
-content_hash: 'sha256:0440d6571ddb225be8ecc3a31b66324ef52421404780d5462d097d25ed3cb938'
-reviewed_at: '2026-12-26T05:25:33.693Z'
+modified: '2026-12-26T12:06:57.885Z'
+content_hash: 'sha256:96d6693a12326fd548ca09a9c3f9ec00d4ad5d8d437fa8a5112a6b539602f06a'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-06-24'
 name: AI 与网络
 language: zh
-summary: 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
+summary: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
 occupation: 研究专题
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: 三部手机的屏幕分别显示圆点、三角形和方块，箭头将三部手机连成一圈。
 image_caption: 设备间交换更新（金色菱形），训练数据留在各自的设备上。
+research_parent: Research_zh
+short_title: AI 与网络
+show_summary: false
 translation_of: AI_and_Networks
 ---
-**AI 与网络** 是 [[Xinbao_Qiao|乔鑫宝]] 当前的主要研究方向。这里的“网络”并不只指通信网络本身，也包括数据所在位置、信息如何流动、哪些机构可以评估模型，以及学习系统在通信、隐私和数据孤岛约束下如何保持可靠。[^sources]
+**AI 与网络**研究学习和通信之间的双向关系。网络可以借助模型预测流量，按需分配带宽。反过来，带宽也会限制参与训练的设备能多频繁地交换信息。[^sources]
 
-## 引言
+## 用 AI 优化网络（AI for Networks）
 
-AI 与网络研究关注学习过程如何被数据分布、通信成本、边缘设备、去中心化协作和跨机构评估所塑造。相关问题包括 AI for Networks、Networks for AI、分布式计算、去中心化学习中的数据剪枝、低资源或数据孤岛中的协作评估，以及合成数据在有限访问条件下的验证。
+网络需要在未来需求尚不确定时分配资源。对流量或信道质量的预测可以帮助调度。评价这类预测时，还要看它怎样改变资源分配，以及预测出错的代价。
 
-## 研究背景
+## 用网络支持 AI（Networks for AI）
 
-乔鑫宝的本科通信工程背景、硕士阶段的数据中心机器学习工作与博士阶段的信息工程研究相互衔接。若模型性能受数据位置和信息流动方式影响，那么算法设计就不能只看中心化训练精度，也要同时考虑通信延迟、局部偏差、隐私和部署代价。相关问题包括 [[Distributed_Learning|分布式学习]]、[[Data_Silos|数据孤岛]]、[[Collaborative_Evaluation|协作评估]]、[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein barycenter]] 和去中心化训练的数据剪枝。
+[[Xinbao_Qiao|乔鑫宝]]在[[The_Chinese_University_of_Hong_Kong|香港中文大学]]的博士研究关注这样一类场景：通信机会有限，每个参与方掌握的观测又各不相同。
 
-## 当前博士阶段关注点
+1. **[[Distributed_Learning|分布式学习]]** 每次通信都要消耗时间或能量，设备应该把哪些更新发给邻居？
+2. **[[Collaborative_Evaluation|协作评估]]** 某条记录在本地很少见，在别处却很常见。各方怎样判断它是否有效？
+3. **[[Distributed_Wasserstein_Barycenter|共同参考分布]]** 原始观测保留在各自手中时，怎样共同选出一组能代表各地数据的点？
 
-在 CUHK 博士阶段，乔鑫宝近期在该方向下关注[[Data_Centric_Machine_Learning|数据中心 ML]]、AI for Networks 和 Networks for AI。重点是通信、网络基础设施和去中心化访问如何影响学习系统的数据与评估，而不只关注中心化训练中的统计目标。
+## 多一次通信有什么用
+
+在[[Decentralized_Free_Support_Wasserstein_Barycenter|自由支撑重心研究]]中，各节点估计的平均值已经相当准确时，节点之间仍可能有明显分歧。继续通信往往能缩小这种分歧，对平均值质量的改善却有限。如果每台设备都要根据自己的估计做决定，节点间的差异就很重要。
+
+[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成数据研究]]展示了通信的另一种作用。参考分布覆盖更多情形后，本地验证者可能会留下原本打算丢弃的样本。网络的设计由此影响了[[Data_Centric_Machine_Learning|训练数据的选择]]。
 
 ## 论文
 
-| 论文 | 会议/状态 |
+| 论文 | 会议 |
 | --- | --- |
 | [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]] | ICML 2026，2026年7月6日至11日，首尔。 |
 | [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，旧金山。 |
 
-## 与乔鑫宝工作的关系
-
-在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 的研究]]中，本地验证器可能误删自己很少见到的有效样本。利用多方数据构建参考分布，可以扩大验证器的比较范围。ICLR 2027 的工作进一步研究只有相邻节点能够通信时，如何共同计算这样的参考分布。两项研究都关注通信成本如何影响判断所能依据的信息。
-
 ## 参见
 
-- [[Distributed_Learning|分布式学习]]
 - [[Data_Silos|数据孤岛]]
-- [[Collaborative_Evaluation|协作评估]]
-- [[Distributed_Wasserstein_Barycenter|分布式 Wasserstein barycenter]]
-- [[Data_Centric_Machine_Learning|数据中心 ML]]
-- [[The_Chinese_University_of_Hong_Kong|香港中文大学]]
+- [[Wasserstein_Geometry|Wasserstein 几何]]
+- [[Projects|研究项目]]
 
 [^sources]: 该专题名称与 CUHK IE 的[官方系所介绍](https://www.ie.cuhk.edu.hk/about-the-department/)相一致：信息工程同时处理信息的生成、传输、存储、处理与应用；ICML 2026 的会议时间来自[官方会议页面](https://icml.cc/Conferences/2026)。

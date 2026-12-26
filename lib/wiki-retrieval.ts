@@ -157,14 +157,14 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
   en: {
     profile: [
       { slug: 'Xinbao_Qiao', sectionPattern: /^Overview$/iu },
-      { slug: 'Research', sectionPattern: /^Research thesis$/iu },
+      { slug: 'Research', sectionPattern: /^Research areas$/iu },
       { slug: 'Education', sectionPattern: /^Timeline$/iu }
     ],
     'research-overview': [
-      { slug: 'Research', sectionPattern: /^Research thesis$/iu },
+      { slug: 'Research', sectionPattern: /^Research areas$/iu },
       { slug: 'Research', sectionPattern: /^Overview$/iu },
       { slug: 'CV', sectionPattern: /^Research interests$/iu },
-      { slug: 'Research', sectionPattern: /^Machine unlearning$/iu },
+      { slug: 'Research', sectionPattern: /^Reliability across tasks$/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu }
     ],
     publications: [
@@ -175,21 +175,20 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
     projects: [
       { slug: 'Projects', sectionPattern: /^Overview$/iu },
       { slug: 'Projects', sectionPattern: /^Machine unlearning$/iu },
-      { slug: 'Projects', sectionPattern: /^AI and networks$/iu },
-      { slug: 'Projects', sectionPattern: /^Synthetic data$/iu },
+      { slug: 'Projects', sectionPattern: /^Synthetic data verification$/iu },
       { slug: 'Projects', sectionPattern: /Wasserstein/iu },
-      { slug: 'Projects', sectionPattern: /^Trustworthy LLM systems$/iu }
+      { slug: 'Projects', sectionPattern: /^Evidence in language model decisions$/iu }
     ],
     'recent-work': [
       { slug: 'Xinbao_Qiao', sectionPattern: /Chinese University of Hong Kong \(2026-present\)|Academic projects/iu },
-      { slug: 'Projects', sectionPattern: /Research projects/iu },
+      { slug: 'Projects', sectionPattern: /Wasserstein/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu },
       { slug: 'log', sectionPattern: /^2026-/u, newestMatchingSection: true }
     ],
     'doctoral-work': [
       { slug: 'Xinbao_Qiao', sectionPattern: /Chinese University of Hong Kong \(2026-present\)/iu },
       { slug: 'Experience', sectionPattern: /Doctoral research in AI and networks/iu },
-      { slug: 'Research', sectionPattern: /^AI and networks$/iu }
+      { slug: 'Research', sectionPattern: /^Research areas$/iu }
     ],
     'public-contact': [
       { slug: 'CV', sectionPattern: /^Contact$/iu }
@@ -198,14 +197,14 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
   zh: {
     profile: [
       { slug: 'Qiao_Xinbao_zh', sectionPattern: /^概述$/u },
-      { slug: 'Research_zh', sectionPattern: /^研究主线$/u },
+      { slug: 'Research_zh', sectionPattern: /^研究方向$/u },
       { slug: 'Education_zh', sectionPattern: /^时间线$/u }
     ],
     'research-overview': [
-      { slug: 'Research_zh', sectionPattern: /^研究主线$/u },
+      { slug: 'Research_zh', sectionPattern: /^研究方向$/u },
       { slug: 'Research_zh', sectionPattern: /^概述$/u },
       { slug: 'CV_zh', sectionPattern: /^研究兴趣$/u },
-      { slug: 'Research_zh', sectionPattern: /^机器遗忘$/u },
+      { slug: 'Research_zh', sectionPattern: /^如何判断结果是否可信$/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u }
     ],
     publications: [
@@ -216,21 +215,20 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
     projects: [
       { slug: 'Projects_zh', sectionPattern: /^概述$/u },
       { slug: 'Projects_zh', sectionPattern: /^机器遗忘$/u },
-      { slug: 'Projects_zh', sectionPattern: /^AI 与网络$/u },
-      { slug: 'Projects_zh', sectionPattern: /^合成数据$/u },
+      { slug: 'Projects_zh', sectionPattern: /^合成数据验证$/u },
       { slug: 'Projects_zh', sectionPattern: /Wasserstein/u },
-      { slug: 'Projects_zh', sectionPattern: /^可信大语言模型系统$/u }
+      { slug: 'Projects_zh', sectionPattern: /^语言模型判断的依据$/u }
     ],
     'recent-work': [
       { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学博士阶段|学术项目/u },
-      { slug: 'Projects_zh', sectionPattern: /研究项目/u },
+      { slug: 'Projects_zh', sectionPattern: /Wasserstein/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u },
       { slug: 'log_zh', sectionPattern: /^2026-/u, newestMatchingSection: true }
     ],
     'doctoral-work': [
       { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学博士阶段/u },
       { slug: 'Experience_zh', sectionPattern: /AI 与网络博士研究/u },
-      { slug: 'Research_zh', sectionPattern: /^AI 与网络$/u }
+      { slug: 'Research_zh', sectionPattern: /^研究方向$/u }
     ],
     'public-contact': [
       { slug: 'CV_zh', sectionPattern: /^联系方式$/u }

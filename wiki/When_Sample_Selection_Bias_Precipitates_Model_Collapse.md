@@ -12,9 +12,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T09:17:46.459Z'
-content_hash: 'sha256:219260e42cce805ff61437251fdaa213f1b49331f0e2e05d3bf4ecbb8a8579fa'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:06:57.945Z'
+content_hash: 'sha256:274027388b0f8f23baaa9d0b22e151039214b92b23ede4a1f0090887f6407cf3'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-12-26'
 name: When Sample Selection Bias Precipitates Model Collapse
 summary: >-
@@ -79,8 +79,9 @@ paper_highlight:
         (Figure 1).
       width: 840
       height: 658
+research_parent: Synthetic_Data_and_Model_Collapse
 ---
-A verifier with little local data may reject rare but valid synthetic samples. Over successive rounds of training, this filtering can accelerate model collapse. The paper explores how participants can use Wasserstein geometry to broaden the basis for evaluation while keeping raw data local.
+A verifier with little local data may reject rare but valid synthetic samples. Over successive rounds of training, this [[Sample_Selection_Bias|selection bias]] can accelerate [[Model_Collapse|model collapse]]. The paper explores how participants can use [[Wasserstein_Geometry|Wasserstein geometry]] to broaden the basis for evaluation while keeping raw data local.
 
 The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, and Yan Pang was accepted at ICML 2026.
 

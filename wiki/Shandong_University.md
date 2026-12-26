@@ -1,19 +1,27 @@
 ---
 type: Public research university
 title: Shandong University
-description: Undergraduate institution of Xinbao Qiao.
+description: >-
+  Xinbao Qiao completed his bachelor’s degree in Communication Engineering at
+  Shandong University in 2022.
 tags:
   - en
   - institution
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-10-24T12:24:21.664Z'
-content_hash: 'sha256:41d02ba1505714a719cb1dce061af668009dc9c8ebc9e3ff8148cfeb1c5f23cd'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-04-22'
+modified: '2026-12-26T12:11:21.808Z'
+content_hash: 'sha256:fedcf0948e3233c1f528283cb21a763cd0f0df09dc03f90a728f422010b5df94'
+reviewed_at: '2026-12-26T12:11:35.372Z'
+review_due: '2027-06-24'
 name: Shandong University
-summary: Undergraduate institution of Xinbao Qiao.
+summary: >-
+  Xinbao Qiao completed his bachelor’s degree in Communication Engineering at
+  Shandong University in 2022.
+aliases:
+  - SDU
+  - Undergraduate education
+  - Bachelor's degree
 person:
   label: Xinbao Qiao
   url: /wiki/Xinbao_Qiao/
@@ -29,8 +37,9 @@ links:
     url: 'https://www.en.sdu.edu.cn/'
   - label: About Shandong University
     url: 'https://www.en.sdu.edu.cn/About.htm'
+show_summary: false
 ---
-**Shandong University** (**SDU**) was [[Xinbao_Qiao|Xinbao Qiao]]'s undergraduate institution, where he received a Bachelor of Engineering in Communication Engineering in 2022. His undergraduate studies provided an engineering foundation for his later research on [[AI_and_Networks|AI and networks]].[^sdu-about]
+[[Xinbao_Qiao|Xinbao Qiao]] completed his bachelor’s degree at **Shandong University** (**SDU**) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
 
 ## Program
 

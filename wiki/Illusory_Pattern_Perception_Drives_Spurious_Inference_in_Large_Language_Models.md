@@ -12,9 +12,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T09:17:46.396Z'
-content_hash: 'sha256:96fdfb0cda12c7fcbfa4462d6221cc7b6423bf40924ac4e400811341e9fe2101'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.255Z'
+content_hash: 'sha256:50e8bf45f300973c3ff4421073dd9328584c37ec8c5ac40deb9af6a27b86b8c7'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-12-26'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 summary: >-
@@ -70,6 +70,7 @@ paper_highlight:
       image_alt: Pooled activation changes by SAE feature category (Figure 3).
       width: 1723
       height: 617
+research_parent: LLM_Reliability
 ---
 When do language models see a pattern in random or unrelated observations? The study examines how models infer relationships that the available evidence cannot support.[^paper]
 

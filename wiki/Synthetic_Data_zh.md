@@ -1,6 +1,6 @@
 ---
 type: 研究概念
-title: 合成数据（概念）
+title: 合成数据的定义与用途
 description: 用于训练、评估与协作的生成数据。
 tags:
   - zh
@@ -9,23 +9,25 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-07T07:07:23.975Z'
-content_hash: 'sha256:588592e73953a10a6c1634b5c4faa0ac881b88131b22827b1072096d683aef75'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
-name: 合成数据（概念）
+modified: '2026-12-26T12:02:04.296Z'
+content_hash: 'sha256:c2ee0fbc019ae590903739a67d2614e24ed4c17f22eb8f699c22bab3885ec194'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
+name: 合成数据的定义与用途
 language: zh
 summary: 用于训练、评估与协作的生成数据。
 occupation: 研究概念
+research_parent: Synthetic_Data_and_Model_Collapse_zh
+show_summary: false
 translation_of: Synthetic_Data
 ---
 **合成数据** 指被用来替代、补充或代理真实数据的生成样本。在机器学习中，合成数据可以扩大覆盖面、降低标注成本、保护隐私，或在真实数据稀缺时支持评估；但如果缺乏真实数据锚点并被递归复用，也会引入失效模式。
 
-## 研究背景
+## 怎样判断生成样本是否有用？
 
 合成数据可以用于数据增强等应用，而递归复用会引入额外风险。乔鑫宝的 [[Synthetic_Data_and_Model_Collapse|合成数据研究]] 关注这些风险如何受到样本选择与真实数据访问条件的影响。
 
-## 与乔鑫宝工作的关系
+## 跨机构检查数据覆盖范围
 
 乔鑫宝的 ICML 2026 工作研究选择偏差、低资源验证和数据孤岛条件下的合成数据。核心问题并非数据是否由模型生成，而是生成数据是否嵌入了重复训练循环。当每一代都从前一代有偏选择的输出中学习时，合成分布可能偏离原始分布，低资源社区尤其容易遭遇尾部模式损失。该项目连接 [[Data_Selection|数据选择]]、[[Model_Collapse|模型坍缩]] 和 [[Collaborative_Evaluation|协作评估]]。
 

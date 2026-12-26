@@ -10,38 +10,25 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T09:17:46.391Z'
-content_hash: 'sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.248Z'
+content_hash: 'sha256:ab025ec42b17d649732c58f1fe8c63db63bf950c09dba78fb04b1cb39eefe772'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 name: Experience
 summary: >-
   Doctoral research at CUHK, machine unlearning at Zhejiang University, and a
   research internship at NUSRI-CQ.
 occupation: Research experience
+show_summary: false
 ---
-## Current affiliation
-
-Qiao has been a PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]] since 2026-08-01, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]].
-
 ## Doctoral research in AI and networks
 
-Qiao's doctoral work focuses on [[Data_Centric_Machine_Learning|data-centric machine learning]] and [[AI_and_Networks|AI and networks]]. He studies how to design learning systems when data, computation, and evaluation signals are spread across devices or institutions. For example, [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] provide a shared distributional reference without pooling raw data.
+Qiao began his PhD in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]] on 1 August 2026, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]]. He studies how devices can establish a common reference while keeping their observations local. One example is the computation of a [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenter]] through exchanges between neighboring devices.
 
-Related research: [[AI_and_Networks]], [[Distributed_Learning]], [[Wasserstein_Geometry]], [[Distributed_Wasserstein_Barycenter]], and [[Collaborative_Evaluation]].
+## Research internship in model reliability
 
-## Research on data-centric ML systems
+From June to December 2025, Qiao was a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]], advised by Pang Yan, James. He studied how to assess synthetic samples when reference data are split across sites. In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|three psychological tasks]], he and his coauthors also compared how people and language models infer relationships from random observations.
 
-**M.Eng. / master's research student**, 2023-03 to 2025-12. Advisor: [[Meng_Zhang|Meng Zhang]], [[Zhejiang_University]].
+## Machine unlearning at Zhejiang University
 
-His master’s research developed methods for attributing the influence of data, updating models through unlearning, and assessing trade-offs in trustworthy AI. He also explored using video, audio, and sensor signals for real-time healthcare monitoring in systems that combine cloud and edge computing.
-
-Related research: [[Machine_Unlearning]], [[Influence_Functions]], [[Certified_Data_Removal]], [[Trustworthy_AI]], and [[Data_Centric_Machine_Learning|Data Centric ML]].
-
-## Research on trustworthy LLM systems
-
-**Full-time research intern**, 2025-06 to 2025-12. Advisor: Pang Yan, James, [[NUSRI_CQ]].
-
-During the internship, Qiao studied trustworthy model behavior and synthetic-data evaluation, including distributed Wasserstein methods for judging generated data when real data are scarce or fragmented. Related work includes the NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]], which compares illusory pattern perception in LLMs and humans across three psychological tasks.
-
-Related research: [[LLM_Reliability]], [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models]], [[Synthetic_Data_and_Model_Collapse|Synthetic Data]], and [[Wasserstein_Geometry]].
+From March 2023 to December 2025, Qiao worked with [[Meng_Zhang|Meng Zhang]] at [[Zhejiang_University|Zhejiang University]] on attributing predictions to training examples and using [[Machine_Unlearning|machine unlearning]] to remove or adjust their effects. He also worked on real-time health monitoring using video, audio and sensor signals processed across cloud and edge devices.

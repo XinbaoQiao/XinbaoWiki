@@ -10,9 +10,9 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T08:19:29.902Z'
-content_hash: 'sha256:32a7760337ad490f3b47a7c94e46fb15e2372e1ca1a65a23bbacf308da6cafa8'
-reviewed_at: '2026-12-26T08:19:38.378Z'
+modified: '2026-12-26T12:06:57.945Z'
+content_hash: 'sha256:b66d0b569d2985e555c2db64a4b8cfb98e626f68faf807106bb527adf817ae9c'
+reviewed_at: '2026-12-26T12:07:08.287Z'
 review_due: '2027-03-26'
 language: en
 aliases:
@@ -24,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T08:19:38.378Z'
+  reviewedAt: '2026-12-26T12:07:08.287Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -50,7 +50,7 @@ source_path: wiki/Xinbao_Qiao.md
 
 [AI and networks](./AI_and_Networks.md). **AI for Networks** uses learning and optimization to allocate resources as network conditions change. **Networks for AI** asks how devices can train models and run inference together with limited bandwidth, computing power and access to data.
 
-[Data-centric machine learning](./Data_Centric_Machine_Learning.md). He organizes his research around three stages of the data lifecycle. In **data generation**, he examines how synthetic data affect quality, privacy and generalization. In **data use**, he studies how participants can learn together while keeping records local. In **data deletion**, he measures and removes the influence of individual records on a trained model.
+Qiao’s work on [data-centric machine learning](./Data_Centric_Machine_Learning.md) follows individual examples through the data lifecycle, from data generation and selection to data deletion. His work examines which rare cases disappear when generated data are repeatedly filtered and how [machine unlearning](./Machine_Unlearning.md) can remove a record’s influence after training.
 
 ## Education
 

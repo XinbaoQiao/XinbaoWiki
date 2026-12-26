@@ -1,7 +1,9 @@
 ---
 type: Research concept
 title: Wasserstein Geometry
-description: Comparison of probability distributions using optimal-transport geometry.
+description: >-
+  Wasserstein geometry compares distributions by transport cost and helps track
+  the effects of sample selection bias on model collapse.
 tags:
   - en
   - research
@@ -9,17 +11,21 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-10-24T14:59:41.556Z'
-content_hash: 'sha256:5ae13964b06355d703b0972831e085abefe650c86d44050a92a209c73928d06f'
-reviewed_at: '2026-10-24T14:59:43.820Z'
-review_due: '2027-04-22'
+modified: '2026-12-26T12:06:57.943Z'
+content_hash: 'sha256:105f047add85952652e0cf13ee735277d1a48ac110f20cf5c39a3248f0ec0f0a'
+reviewed_at: '2026-12-26T12:07:08.287Z'
+review_due: '2027-06-24'
 name: Wasserstein Geometry
-summary: Comparison of probability distributions using optimal-transport geometry.
+summary: >-
+  Wasserstein geometry compares distributions by transport cost and helps track
+  the effects of sample selection bias on model collapse.
 occupation: Research concept
+research_parent: Distributed_Wasserstein_Barycenter
+show_summary: false
 ---
 **Wasserstein Geometry** refers to the use of optimal-transport distances and related geometric ideas to compare probability distributions. Unlike pointwise metrics, Wasserstein distances account for the cost of moving probability mass from one distribution to another, which makes them useful for reasoning about distribution shift and generated data.
 
-## Research context
+## The cost of moving probability mass
 
 Wasserstein geometry supports [[Synthetic_Data_and_Model_Collapse|synthetic-data analysis]], [[Collaborative_Evaluation|collaborative evaluation]], and [[Distributed_Wasserstein_Barycenter|distributed barycenter computation]]. When data are split across silos, a distributional comparison can be more informative than a single scalar accuracy score. Wasserstein-style measures provide a language for describing how generated data drift across classes, modes, or visual features.
 
@@ -27,7 +33,7 @@ This geometry is not limited to Euclidean domains. Recent work on generative mod
 
 ![McCann interpolant between measures on a Riemannian manifold and its lift in Wasserstein space](/related/rwefm/mccann-interpolant.webp)
 
-## Connection to Qiao's work
+## A common reference for separate datasets
 
 The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] uses collaborative Wasserstein-style signals to reason about model collapse under low-resource selection bias. The later doctoral focus on [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] keeps the same geometry but shifts attention toward computation: how a shared distributional reference can be obtained from several local measures. Wasserstein geometry provides tools for diagnosing distributional change when data are distributed and direct global inspection is unavailable.
 

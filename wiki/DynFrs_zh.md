@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:17:46.386Z'
-content_hash: 'sha256:ff289fabb2493e7babd07b6f51b4c3b0994536f28c40aace611f7fa353ac5561'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.240Z'
+content_hash: 'sha256:60ff2a38e92ef6baeccf02aa1b20b33f46b38fb028c07fde1a02c960ef1f2979'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 language: zh
@@ -62,6 +62,7 @@ paper_highlight:
       image_alt: 不同树子采样比例下的预测精度（图 2）。
       width: 889
       height: 702
+research_parent: Machine_Unlearning_zh
 translation_of: DynFrs
 ---
 **DynFrs** 把随机森林视为随样本增删而变化的数据结构。它力求缩短更新和预测的等待时间，同时保证删除样本后得到的森林与重新训练得到的森林在分布上等价。

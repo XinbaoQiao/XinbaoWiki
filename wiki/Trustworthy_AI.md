@@ -1,40 +1,46 @@
 ---
 type: Research topic
 title: Trustworthy AI
-description: How can people check a model’s decisions and correct its mistakes?
+description: >-
+  How to test the effects of data removal, uneven errors across groups and
+  advice from other models.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T09:17:46.456Z'
-content_hash: 'sha256:b1bad8a91decfec71bcbc7f36f8f0700b3599a7272db5169eb89a91267e6dc7e'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.300Z'
+content_hash: 'sha256:f4d95e4866947d32cc3a0b863312d9c4b2282df5bf14912986241254ac75b4fa'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-06-24'
 name: Trustworthy AI
-summary: How can people check a model’s decisions and correct its mistakes?
+summary: >-
+  How to test the effects of data removal, uneven errors across groups and
+  advice from other models.
 occupation: Research topic
 image: /topics/trustworthy-ai.webp?v=b961b5591406
 image_alt: >-
   A magnifying glass reveals a gold diamond connected to turquoise dots by navy
   lines.
 image_caption: Auditing a model’s decision means tracing the evidence behind it.
+short_title: Trustworthy AI
+show_summary: false
 ---
-**Trustworthy AI** concerns model behavior that can be audited, corrected, updated, or evaluated under realistic constraints.
+A model may keep the same overall accuracy after an update even if it makes more mistakes for one group. Two language models may agree because both are right, or because one copied the other’s error. **Trustworthy AI** asks which observations can distinguish these outcomes.
 
-## Research context
+## Training data and model updates
 
-Trustworthy AI encompasses [[Machine_Unlearning|machine unlearning]], [[Fairness_and_Robustness|fairness and robustness]], [[Interpretability|interpretability]], [[LLM_Reliability|LLM reliability]], and [[Collaborative_Evaluation|collaborative evaluation]]. The unifying idea is that reliability is not only a property of a trained model. It also depends on the data process, who can inspect the data, how changes are requested, and how evidence is shared.
+A change in average performance can hide a shift in who benefits. Qiao’s work on [[Soft_Weighted_Machine_Unlearning|sample reweighting]] examines how a change in individual training weights affects [[Fairness_and_Robustness|fairness and robustness]]. For [[Machine_Unlearning|machine unlearning]], the reference is a model trained without the records in question. [[Certified_Data_Removal|A certificate]] makes the assumptions and tolerance of that comparison explicit.
 
-## Connection to Qiao's work
+## Evidence behind an answer
 
-Qiao's work contributes to trustworthy AI through concrete mechanisms. Unlearning papers give methods for deleting or correcting data influence. Synthetic-data work studies how recursive training can fail and how distributed parties can detect the failure. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] examines a different reliability risk: unsupported relational inference from random, unrelated, or insufficient evidence. AI-and-networks projects study how reliability and efficiency change under communication constraints.
+1. **[[LLM_Reliability|Language model reliability]]** Would the model still infer a pattern if the observations were random? Would it keep a correct answer if a peer offered a convincing but faulty explanation?
 
-## See also
+[[Interpretability]] asks which features or examples help explain a prediction. The explanation provides a hypothesis that can be checked by changing the inputs or the training data.
 
-- [[Machine_Unlearning]]
-- [[Synthetic_Data_and_Model_Collapse|Synthetic Data]]
-- [[AI_and_Networks]]
-- [[Fairness_and_Robustness]]
-- [[Interpretability]]
+## Related research
+
+- [[Research|Research overview]]
+- [[Synthetic_Data_and_Model_Collapse|Synthetic data and model collapse]]
+- [[Collaborative_Evaluation|Collaborative evaluation]]

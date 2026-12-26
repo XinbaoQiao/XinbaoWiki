@@ -10,9 +10,9 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T09:17:46.391Z'
-content_hash: 'sha256:700de7e83205ae33a4c0ec2c287f306529ee1b528167c32113c9e268e71a92d2'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T12:02:04.248Z'
+content_hash: 'sha256:ab025ec42b17d649732c58f1fe8c63db63bf950c09dba78fb04b1cb39eefe772'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T12:02:47.133Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -30,28 +30,14 @@ retrieval:
 source_ids: []
 source_path: wiki/Experience.md
 ---
-## Current affiliation
-
-Qiao has been a PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) since 2026-08-01, advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).
-
 ## Doctoral research in AI and networks
 
-Qiao's doctoral work focuses on [data-centric machine learning](./Data_Centric_Machine_Learning.md) and [AI and networks](./AI_and_Networks.md). He studies how to design learning systems when data, computation, and evaluation signals are spread across devices or institutions. For example, [distributed Wasserstein barycenters](./Distributed_Wasserstein_Barycenter.md) provide a shared distributional reference without pooling raw data.
+Qiao began his PhD in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) on 1 August 2026, advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md). He studies how devices can establish a common reference while keeping their observations local. One example is the computation of a [distributed Wasserstein barycenter](./Distributed_Wasserstein_Barycenter.md) through exchanges between neighboring devices.
 
-Related research: [AI and Networks](./AI_and_Networks.md), [Distributed Learning](./Distributed_Learning.md), [Wasserstein Geometry](./Wasserstein_Geometry.md), [Distributed Wasserstein Barycenter](./Distributed_Wasserstein_Barycenter.md), and [Collaborative Evaluation](./Collaborative_Evaluation.md).
+## Research internship in model reliability
 
-## Research on data-centric ML systems
+From June to December 2025, Qiao was a full-time research intern at [NUSRI-CQ](./NUSRI_CQ.md), advised by Pang Yan, James. He studied how to assess synthetic samples when reference data are split across sites. In [three psychological tasks](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), he and his coauthors also compared how people and language models infer relationships from random observations.
 
-**M.Eng. / master's research student**, 2023-03 to 2025-12. Advisor: [Meng Zhang](./Meng_Zhang.md), [Zhejiang University](./Zhejiang_University.md).
+## Machine unlearning at Zhejiang University
 
-His master’s research developed methods for attributing the influence of data, updating models through unlearning, and assessing trade-offs in trustworthy AI. He also explored using video, audio, and sensor signals for real-time healthcare monitoring in systems that combine cloud and edge computing.
-
-Related research: [Machine Unlearning](./Machine_Unlearning.md), [Influence Functions](./Influence_Functions.md), [Certified Data Removal](./Certified_Data_Removal.md), [Trustworthy AI](./Trustworthy_AI.md), and [Data Centric ML](./Data_Centric_Machine_Learning.md).
-
-## Research on trustworthy LLM systems
-
-**Full-time research intern**, 2025-06 to 2025-12. Advisor: Pang Yan, James, [NUSRI CQ](./NUSRI_CQ.md).
-
-During the internship, Qiao studied trustworthy model behavior and synthetic-data evaluation, including distributed Wasserstein methods for judging generated data when real data are scarce or fragmented. Related work includes the NeurIPS 2026 paper [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), which compares illusory pattern perception in LLMs and humans across three psychological tasks.
-
-Related research: [LLM Reliability](./LLM_Reliability.md), [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md), and [Wasserstein Geometry](./Wasserstein_Geometry.md).
+From March 2023 to December 2025, Qiao worked with [Meng Zhang](./Meng_Zhang.md) at [Zhejiang University](./Zhejiang_University.md) on attributing predictions to training examples and using [machine unlearning](./Machine_Unlearning.md) to remove or adjust their effects. He also worked on real-time health monitoring using video, audio and sensor signals processed across cloud and edge devices.

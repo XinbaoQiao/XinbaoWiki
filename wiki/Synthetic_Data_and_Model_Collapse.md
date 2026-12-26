@@ -1,9 +1,7 @@
 ---
 type: Research topic
-title: Synthetic Data
-description: >-
-  Why filtering generated data can gradually erase rare examples over successive
-  rounds of training.
+title: Synthetic data and model collapse
+description: Why repeated filtering can make rare but valid examples disappear.
 tags:
   - en
   - research
@@ -11,14 +9,12 @@ tags:
   - research-topic
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T05:15:43.589Z'
-content_hash: 'sha256:80f0e6460eb65db82ac119254f4a8a5e42389aca400c8abe7406c42b66a37e47'
-reviewed_at: '2026-12-26T05:16:17.711Z'
+modified: '2026-12-26T12:02:04.294Z'
+content_hash: 'sha256:40cafb45f6034705cc3ecaadf6cd089a012c68e029652fad637bda22305700cb'
+reviewed_at: '2026-12-26T12:02:47.133Z'
 review_due: '2027-06-24'
-name: Synthetic Data
-summary: >-
-  Why filtering generated data can gradually erase rare examples over successive
-  rounds of training.
+name: Synthetic data and model collapse
+summary: Why repeated filtering can make rare but valid examples disappear.
 aliases:
   - Synthetic Data and Model Collapse
 occupation: Research topic
@@ -31,33 +27,32 @@ relations:
   - type: depends-on
     target: Synthetic_Data
     label: concept foundation
+research_parent: Data_Centric_Machine_Learning
+short_title: Synthetic data
+show_summary: false
 ---
-Qiao's research on **synthetic data** examines generated data, recursive training, and model collapse. Related questions include [[Recursive_Synthetic_Data_Training|recursive synthetic-data training]], [[Data_Selection|data selection]], [[Sample_Selection_Bias|sample selection bias]], [[Model_Collapse|model collapse]], [[Data_Silos|data silos]], and [[Wasserstein_Geometry|Wasserstein geometry]].
+A generator can produce a valid example that looks unfamiliar to the person or model checking it. Rejecting it once may have little effect. If the accepted examples train the next generator, repeated rejection can make a whole category harder to generate.
 
-## Introduction
+## How a filter changes the next generation
 
-The topic treats synthetic data as both a resource and a risk. Generated samples can reduce data-access costs and support privacy-preserving workflows, but recursive use of selected synthetic data can also narrow the training distribution. Evidence for model collapse concerns indiscriminate recursive reuse rather than every use of synthetic data; retaining original data reduced degradation in the cited study.[^collapse] Low-resource verification, biased local selection, and collaborative evaluation shape this tradeoff.
+The effect depends on which [[Synthetic_Data|generated examples]] enter the training set and how much original data remains. In studies of [[Recursive_Synthetic_Data_Training|recursive training]], retaining original observations can reduce degradation.[^collapse] The risk of [[Model_Collapse|model collapse]] varies with the training procedure.
 
-## Research context
+## When verification data are scarce
 
-Recursive selection can amplify bias and erase modes from the training distribution. Low-resource communities are particularly exposed to tail loss when local verifiers mistake rare but valid samples for low-quality generations.
+In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|their ICML 2026 study]], Qiao and coauthors examined [[Sample_Selection_Bias|selection bias]] when a verifier has limited access to real observations. If a rare group is missing from its reference data, the verifier may systematically remove that group from future training rounds.
+
+[[Collaborative_Evaluation|Collaborative evaluation]] gives the verifier a second source of evidence. It can help when another site has observations that fill the gap. If all sites miss the same group, pooling their knowledge alone cannot supply it.
 
 ## Publications
 
-| Paper | Venue/status |
+| Paper | Conference |
 | --- | --- |
 | [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | ICML 2026, 6-11 July 2026, Seoul. |
 
-## Connection to Qiao's work
-
-[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] studies how local selection bias can trigger collapse in low-resource, siloed recursive training, then uses collaborative Wasserstein-style signals to diagnose the problem. This connects synthetic-data reliability to [[AI_and_Networks|AI and networks]] because the key difficulty is not only generation quality, but also distributed access to evidence about the data distribution.
-
 ## See also
 
-- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse]]
-- [[Synthetic_Data]]
-- [[Model_Collapse]]
-- [[Data_Silos]]
-- [[Collaborative_Evaluation]]
+- [[Data_Selection|Data selection]]
+- [[Data_Silos|Data silos]]
+- [[Wasserstein_Geometry|Wasserstein geometry]]
 
 [^collapse]: Shumailov et al., ["AI models collapse when trained on recursively generated data"](https://www.nature.com/articles/s41586-024-07566-y), *Nature* 631, 755-759 (2024), is a primary reference for the recursive model-collapse framing and reports reduced degradation when part of the original data is preserved.

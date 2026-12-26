@@ -1,20 +1,23 @@
 ---
 type: 公立研究型大学
 title: 山东大学
-description: 乔鑫宝本科阶段所在机构。
+description: 乔鑫宝于 2022 年获得山东大学通信工程工学学士学位。
 tags:
   - zh
   - institution
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-24T12:24:21.663Z'
-content_hash: 'sha256:032dd723a8a56ec05012ab76faf1b2386d39a45f3f71ca2a5dc3c1e4713daf05'
-reviewed_at: '2026-10-24T12:24:35.447Z'
-review_due: '2027-04-22'
+modified: '2026-12-26T12:11:21.807Z'
+content_hash: 'sha256:2cca3355c4c09f1b173c0c6a9684c7d1da8b9e735d9266a6f7bccce2f640de1b'
+reviewed_at: '2026-12-26T12:11:35.372Z'
+review_due: '2027-06-24'
 name: 山东大学
 language: zh
-summary: 乔鑫宝本科阶段所在机构。
+summary: 乔鑫宝于 2022 年获得山东大学通信工程工学学士学位。
+aliases:
+  - 山大
+  - 本科院校
 person:
   label: 乔鑫宝
   url: /wiki/Qiao_Xinbao_zh/
@@ -30,9 +33,10 @@ links:
     url: 'https://www.en.sdu.edu.cn/'
   - label: About Shandong University
     url: 'https://www.en.sdu.edu.cn/About.htm'
+show_summary: false
 translation_of: Shandong_University
 ---
-**山东大学**（**SDU**）是 [[Xinbao_Qiao|乔鑫宝]] 本科阶段所在机构；他于 2022 年获得通信工程工学学士学位。本科阶段的学习为他后来的 [[AI_and_Networks|AI 与网络]] 研究提供了工程基础。[^sdu-about]
+[[Xinbao_Qiao|乔鑫宝]]于 2022 年在**山东大学**（**SDU**）获得通信工程工学学士学位。[^sdu-about]
 
 ## 项目
 

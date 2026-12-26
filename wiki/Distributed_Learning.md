@@ -10,25 +10,31 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-10-07T07:07:23.857Z'
-content_hash: 'sha256:3ba64e696d88221e84fc7ec15f75ebc4c232a6be088894560d8c27e6a9a663fe'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T12:02:04.237Z'
+content_hash: 'sha256:80878bd0925de8d2fa937de706504ea0ad55db5cc6162b7a6d664816aba79170'
+reviewed_at: '2026-12-26T12:02:47.133Z'
+review_due: '2027-06-24'
 name: Distributed Learning
 summary: >-
   Learning with data, computation, or evaluation distributed across
   participants.
 occupation: Research concept
+image: /topics/distributed-learning.webp?v=7c257b8025a1
+image_alt: Laptops on five islands exchange messages across dashed lines.
+image_caption: Each participant computes locally and sends updates to its neighbors.
+research_parent: AI_and_Networks
+short_title: Distributed learning
+show_summary: false
 ---
-**Distributed Learning** covers learning settings in which data, computation, or optimization steps are spread across multiple clients, devices, institutions, or workers. It includes decentralized and federated learning, which differ in their coordination and data-access arrangements.[^fed]
+In **distributed learning**, several devices or institutions share the work of fitting a model. A hospital, for example, may be able to send an update to a model without sending the patient records used to compute it.
 
-## Research context
+## Who coordinates the updates?
 
-Distributed learning is a foundation of [[AI_and_Networks|AI and networks]]. Networked AI has different constraints from centralized training: communication can be expensive, local data can be non-identically distributed, and privacy or ownership may limit what can be shared. These constraints make data selection and pruning more important, because transmitting or training on all available data may be impractical.
+In a common federated setup a server collects updates and sends an aggregate back to participants.[^fed] In a decentralized network each participant talks to its neighbors. News from a distant site can take several rounds to arrive. The cost of an update therefore depends on which devices can talk and how often they do so.
 
-## Connection to Qiao's work
+## What devices need to agree on
 
-This perspective appears in Qiao's synthetic-data work, where multiple silos must reason about distributional drift without a pooled dataset. Distributed learning therefore provides the infrastructure context for Qiao's current [[AI_and_Networks|AI and networks]] direction.
+In Qiao’s [[Decentralized_Free_Support_Wasserstein_Barycenter|work on decentralized barycenters]], each device estimates a set of points representing data across the network. A good average can conceal disagreement. A device that uses its own estimate for [[Collaborative_Evaluation|evaluation]] needs to know how far that estimate lies from the others.
 
 ## See also
 
