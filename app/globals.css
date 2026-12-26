@@ -2913,7 +2913,6 @@ html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .wiki-mai
    Do NOT demote .site-palette-root to relative/z-index:1 鈥?that trapped the
    fixed switcher under .wiki-home-scroll-intro and blocked the right swatches. */
 html[data-site-character-ocean]:not([data-site-character-ocean="off"]) .site-palette-root {
-  position: fixed !important;
   z-index: 90 !important;
   pointer-events: none;
 }
@@ -7795,6 +7794,103 @@ html[data-site-custom-bg="on"][data-site-custom-bg-ink="light"] a:visited {
   .site-palette-root .site-palette-switcher .site-palette-button {
     visibility: visible !important;
     pointer-events: auto !important;
+  }
+}
+
+/* On narrow and touch screens, reserve space beside the language switch.
+   Both the buttons and their open menus scroll away with the masthead. */
+@media screen and (max-width: 960px), screen and (pointer: coarse), screen and (hover: none) {
+  :root {
+    --appearance-inset: max(24px, env(safe-area-inset-right));
+    --appearance-button: 28px;
+    --appearance-gap: 8px;
+    /* Three buttons, two internal gaps, one outer gap, padding and border. */
+    --appearance-space: calc(3 * (var(--appearance-button) + var(--appearance-gap)) + 10px);
+  }
+
+  .wiki-topbar-inner {
+    padding-right: calc(var(--appearance-inset) + var(--appearance-space));
+  }
+
+  .site-palette-root {
+    position: absolute;
+    inset: 10px var(--appearance-inset) auto auto;
+  }
+
+  .site-palette-root .site-palette-switcher {
+    position: relative;
+    inset: auto;
+    gap: var(--appearance-gap);
+    padding: 4px;
+    box-shadow: none;
+  }
+
+  .site-palette-root .site-palette-button {
+    width: var(--appearance-button);
+    height: var(--appearance-button);
+    flex-basis: var(--appearance-button);
+  }
+
+  .site-palette-color-wrap {
+    position: static;
+  }
+
+  .site-palette-color-menu,
+  .site-palette-color-wrap.is-color-menu-open .site-palette-color-menu {
+    inset: calc(100% + 8px) 0 auto auto;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    transform: none;
+  }
+
+  .site-palette-color-menu::after {
+    top: auto;
+    bottom: 100%;
+  }
+
+  .site-custom-bg-panel,
+  .site-ocean-panel {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto auto;
+    max-width: calc(100vw - 2 * var(--appearance-inset));
+    max-height: min(70dvh, 520px);
+    overflow-y: auto;
+    transform-origin: top right;
+  }
+
+  /* The landing page has no masthead. Leave the first row clear when expanded. */
+  .wiki-shell:has(.wiki-portal) {
+    padding-top: 58px;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  :root {
+    --appearance-inset: max(14px, env(safe-area-inset-right));
+    /* The ocean control is disabled on phones. */
+    --appearance-space: calc(2 * (var(--appearance-button) + var(--appearance-gap)) + 10px);
+  }
+
+  .wiki-topbar-inner {
+    padding-right: var(--appearance-inset);
+  }
+
+  .lang-toggle {
+    margin-right: var(--appearance-space);
+  }
+
+  .site-palette-root {
+    top: 13px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .wiki-logo-word {
+    font-size: 20px;
+  }
+
+  .wiki-logo-subtitle {
+    font-size: 11px;
   }
 }
 

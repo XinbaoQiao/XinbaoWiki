@@ -218,11 +218,16 @@ function sortForHash(value) {
   );
 }
 
+// Git can check out the same Markdown as LF or CRLF. Preserve all other text.
+function normalizeLineEndings(text) {
+  return text.replace(/\r\n?/g, '\n');
+}
+
 function pageContentHash(data, content) {
   const canonicalData = Object.fromEntries(
     Object.entries(data || {}).filter(([key]) => !GENERATED_MAINTENANCE_FIELDS.has(key))
   );
-  const canonicalBody = String(content || '').replace(/\r\n?/g, '\n').trim();
+  const canonicalBody = normalizeLineEndings(String(content || '')).trim();
   return hashString(`${JSON.stringify(sortForHash(canonicalData))}\0${canonicalBody}\n`);
 }
 
@@ -813,7 +818,7 @@ function sourceHash(files) {
   for (const file of files) {
     hash.update(file);
     hash.update('\0');
-    hash.update(fs.readFileSync(path.join(wikiDir, file)));
+    hash.update(normalizeLineEndings(fs.readFileSync(path.join(wikiDir, file), 'utf8')));
     hash.update('\0');
   }
   return hash.digest('hex');
@@ -1486,7 +1491,9 @@ function assertFresh(filePath, expected) {
     return;
   }
   const actual = fs.readFileSync(filePath, 'utf8');
-  if (actual !== expected) fail(`${path.relative(root, filePath)} is stale; run npm run maintain:wiki`);
+  if (normalizeLineEndings(actual) !== normalizeLineEndings(expected)) {
+    fail(`${path.relative(root, filePath)} is stale; run npm run maintain:wiki`);
+  }
 }
 
 function writeOkfBundle(okf) {

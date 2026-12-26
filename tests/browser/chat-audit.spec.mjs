@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-const activityPath = `${(process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '')}/api/site-activity/v2/`;
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+const activityPath = `${basePath}/api/site-activity/v2/`;
+const chatPath = `${basePath}/api/chat-with-owner/`;
+const completionPath = `${chatPath}complete/`;
 
 test.use({ userAgent: 'mywiki-deployment-browser-qa/1' });
 
@@ -24,22 +27,33 @@ for (const scenario of [
         thresholds: { cell: 2, total: 2 }, uniqueBrowsersEstimate: null,
       }),
     }));
-    await page.route('**/api/chat-with-owner/', async route => {
+    await page.route(url => url.pathname === completionPath, route => route.fulfill({ json: { suggestion: '' } }));
+    await page.route(url => url.pathname === chatPath, async route => {
       if (route.request().method() === 'POST') {
         requests.push(route.request().postDataJSON());
-        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: 'Local audit interaction fixture.', remaining: 9, limit: 10, sources: [] }) });
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ reply: 'Local audit interaction fixture. $x^2 + y^2$', remaining: 9, limit: 10, sources: [] }) });
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ remaining: 10, limit: 10, meta: { modelApiConfigured: true } }) });
     });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto(`${basePath}/`, { waitUntil: 'networkidle' });
     if (scenario.language === 'zh') await page.getByRole('group', { name: 'Search language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
     await page.locator('.chat-owner-trigger').click();
     const dialog = page.getByRole('dialog', { name: 'Chat with the owner', exact: true });
     await expect(dialog.locator('.chat-owner-audit-notice')).toHaveCount(0);
     expect(requests).toHaveLength(0);
     await dialog.locator('textarea').fill('First audit browser fixture');
+    // Starting a new chat cancels any outstanding prediction for the previous reply.
+    const prediction = page.waitForResponse(response => new URL(response.url()).pathname === completionPath);
     await dialog.getByRole('button', { name: scenario.language === 'zh' ? '发送' : 'Send', exact: true }).click();
     await expect(dialog).toContainText('Local audit interaction fixture.');
+    expect(await (await prediction).finished()).toBeNull();
+    const math = dialog.locator('.katex');
+    await expect(math.locator('.katex-html')).toBeVisible();
+    await expect(math).toHaveCSS('font-family', /KaTeX_Main/);
+    await expect.poll(() => math.evaluate(async element => {
+      const faces = await document.fonts.load(getComputedStyle(element).font);
+      return faces.some(face => face.family === 'KaTeX_Main' && face.status === 'loaded');
+    })).toBe(true);
     expect(requests).toHaveLength(1);
     expect(requests[0].conversationId).toMatch(/^[a-f0-9-]{36}$/);
     expect(requests[0].history).toBeUndefined();

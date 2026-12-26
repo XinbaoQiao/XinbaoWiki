@@ -7,6 +7,7 @@ import { siteConfig } from '@/lib/site-config';
 import ReactMarkdown from 'react-markdown';
 import { createPortal } from 'react-dom';
 import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import {
