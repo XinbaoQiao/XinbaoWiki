@@ -10,9 +10,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T09:17:46.457Z'
-content_hash: 'sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T09:53:09.373Z'
+content_hash: 'sha256:2365e87ec657f2a4882438cf4f592df530a6003141ad629d63e41f7f7234c686'
+reviewed_at: '2026-12-26T09:53:24.742Z'
 review_due: '2027-12-26'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
@@ -72,7 +72,7 @@ translation_of: When_Sample_Selection_Bias_Precipitates_Model_Collapse
 ---
 本地数据有限时，验证器可能把少见却有效的合成样本当成错误。经过多轮训练，这种筛选可能加速模型坍缩。论文探讨各方如何借助 Wasserstein 几何共同构建更广泛的评估依据，同时把原始数据留在本地。
 
-该论文由**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严合著，获 ICML 2026 录用。
+**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严合著的论文获 ICML 2026 录用。
 
 ![When Sample Selection Bias Precipitates Model Collapse ICML 2026 poster](/papers/model-collapse/poster.webp)
 

@@ -2230,9 +2230,9 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T09:17:46.450Z",
-      "contentHash": "sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67",
-      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "modifiedAt": "2026-12-26T09:53:09.368Z",
+      "contentHash": "sha256:aafca22149e1f56d88442dc1d1009e27952c7617efc4f96c4c91d5fb926dd30a",
+      "reviewedAt": "2026-12-26T09:53:24.742Z",
       "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-0642a11373a83c47",
@@ -2245,7 +2245,7 @@
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67",
+        "contentHash": "sha256:aafca22149e1f56d88442dc1d1009e27952c7617efc4f96c4c91d5fb926dd30a",
         "textFields": [
           "title",
           "aliases",
@@ -2277,9 +2277,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-26T09:17:46.374Z",
-      "contentHash": "sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c",
-      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "modifiedAt": "2026-12-26T09:53:09.335Z",
+      "contentHash": "sha256:bdd27defd833e1165b879e3141de49f1b2ba168b95da5178898487a4cded0807",
+      "reviewedAt": "2026-12-26T09:53:24.742Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
@@ -2294,7 +2294,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c",
+        "contentHash": "sha256:bdd27defd833e1165b879e3141de49f1b2ba168b95da5178898487a4cded0807",
         "textFields": [
           "title",
           "aliases",
@@ -2420,9 +2420,9 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T09:17:46.393Z",
-      "contentHash": "sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900",
-      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "modifiedAt": "2026-12-26T09:53:09.347Z",
+      "contentHash": "sha256:3f95a31bba077930b1abf0b4efdfccbcae7b31ceadefd7350cae0f02954976f1",
+      "reviewedAt": "2026-12-26T09:53:24.742Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -2435,7 +2435,7 @@
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900",
+        "contentHash": "sha256:3f95a31bba077930b1abf0b4efdfccbcae7b31ceadefd7350cae0f02954976f1",
         "textFields": [
           "title",
           "aliases",
@@ -2621,9 +2621,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-26T09:17:46.457Z",
-      "contentHash": "sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9",
-      "reviewedAt": "2026-12-26T09:18:39.002Z",
+      "modifiedAt": "2026-12-26T09:53:09.373Z",
+      "contentHash": "sha256:2365e87ec657f2a4882438cf4f592df530a6003141ad629d63e41f7f7234c686",
+      "reviewedAt": "2026-12-26T09:53:24.742Z",
       "reviewDue": "2027-12-26",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -2636,7 +2636,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:de679d7d26d3df524acc92350c68b18fbb9adf9b96cebd0539244a32769126c9",
+        "contentHash": "sha256:2365e87ec657f2a4882438cf4f592df530a6003141ad629d63e41f7f7234c686",
         "textFields": [
           "title",
           "aliases",

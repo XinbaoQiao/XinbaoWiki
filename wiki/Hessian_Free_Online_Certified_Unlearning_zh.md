@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:17:46.393Z'
-content_hash: 'sha256:b47ab887093b049e4f185cd2f06bf15e5e7bf9c9611fc92cf2ae5c9ae85b5900'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T09:53:09.347Z'
+content_hash: 'sha256:3f95a31bba077930b1abf0b4efdfccbcae7b31ceadefd7350cae0f02954976f1'
+reviewed_at: '2026-12-26T09:53:24.742Z'
 review_due: '2027-03-26'
 name: Hessian-Free Online Certified Unlearning
 language: zh
@@ -66,7 +66,7 @@ translation_of: Hessian_Free_Online_Certified_Unlearning
 ---
 从经过随机更新训练的模型中删除样本，代价可能很高。论文提出的认证遗忘方法先利用训练轨迹进行预计算，再将删除请求转化为在线向量更新，省去显式存储 Hessian 矩阵、求逆和反复训练的开销。
 
-该论文由**[[Xinbao_Qiao|乔鑫宝]]**、张萌、唐茗、魏尔敏合著，获 ICLR 2025 录用。
+**[[Xinbao_Qiao|乔鑫宝]]**、张萌、唐茗、魏尔敏合著的论文获 ICLR 2025 录用。
 
 ![Hessian-Free Online Certified Unlearning ICLR 2025 poster](/papers/hessian-free/poster.webp)
 

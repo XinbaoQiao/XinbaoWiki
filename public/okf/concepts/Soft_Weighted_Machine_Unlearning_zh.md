@@ -10,9 +10,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T09:17:46.450Z'
-content_hash: 'sha256:c3f3bdd041818478f775431a326771f3db828ddc1a77405203fb5256a1c50e67'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T09:53:09.368Z'
+content_hash: 'sha256:aafca22149e1f56d88442dc1d1009e27952c7617efc4f96c4c91d5fb926dd30a'
+reviewed_at: '2026-12-26T09:53:24.742Z'
 review_due: '2027-12-26'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T09:18:39.002Z'
+  reviewedAt: '2026-12-26T09:53:24.742Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_path: wiki/Soft_Weighted_Machine_Unlearning_zh.md
 ---
 一个训练样本应该保留多少影响力？这项研究通过连续调整样本权重，探讨如何在改善公平性或鲁棒性的同时，尽量保留模型原有的效用。
 
-该论文由**[乔鑫宝](./Qiao_Xinbao_zh.md)**、丁宁宁、程雨诗、张萌合著，获 AAAI 2026 录用。
+**[乔鑫宝](./Qiao_Xinbao_zh.md)**、丁宁宁、程雨诗、张萌合著的论文获 AAAI 2026 录用。
 
 ## 概述
 

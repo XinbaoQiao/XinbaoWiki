@@ -142,3 +142,18 @@ for (const width of [721, 768, 820, 960]) {
     }
   });
 }
+
+test('the Chinese byline renders the linked author in bold without Markdown punctuation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const slug of [
+    'Decentralized_Free_Support_Wasserstein_Barycenter_zh',
+    'Hessian_Free_Online_Certified_Unlearning_zh',
+    'Soft_Weighted_Machine_Unlearning_zh',
+    'When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh'
+  ]) {
+    await page.goto(`${basePath}/wiki/${slug}/`);
+    const byline = page.locator('.wiki-body > p').filter({ hasText: '合著' }).first();
+    await expect(byline.locator('strong a')).toHaveText('乔鑫宝');
+    await expect(byline).not.toContainText('**');
+  }
+});

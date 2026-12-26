@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T09:17:46.374Z'
-content_hash: 'sha256:e7d7fbd12a2cead3c2b16abf06e47c274c3221db635cbfd5f57ca7c2eae39a0c'
-reviewed_at: '2026-12-26T09:18:39.002Z'
+modified: '2026-12-26T09:53:09.335Z'
+content_hash: 'sha256:bdd27defd833e1165b879e3141de49f1b2ba168b95da5178898487a4cded0807'
+reviewed_at: '2026-12-26T09:53:24.742Z'
 review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
@@ -63,7 +63,7 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
 各方只能看到本地数据时，如何共同确定一个参考分布？论文研究如何移动代表这一分布的支撑点，让它们反映各方数据的几何结构。[^manuscript]
 
-该论文由**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合著，获 ICLR 2027 录用。
+**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合著的论文获 ICLR 2027 录用。
 
 ## 概览
 
