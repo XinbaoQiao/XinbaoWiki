@@ -1,11 +1,14 @@
 'use client';
 
+import { useChineseArchive } from '@/components/useChineseArchive';
+
 import { WikiLink } from '@/components/WikiLink';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 import { ChatWithOwner } from '@/components/ChatWithOwner';
+import { toEnglishSlug } from '@/lib/wiki-metadata';
 import type { SearchIndexItem } from '@/lib/wiki';
 
 type Props = {
@@ -16,7 +19,7 @@ type Props = {
 };
 
 export type SearchLanguage = 'en' | 'zh';
-type SearchResult = SearchIndexItem & { score: number };
+type SearchResult = PreparedSearchItem & { exact: number; score: number };
 type PreparedSearchItem = SearchIndexItem & {
   normalizedAliases: string[];
   normalizedSummary: string;
@@ -27,6 +30,10 @@ type PreparedSearchItem = SearchIndexItem & {
 const searchCopy = {
   en: {
     empty: 'No matching pages',
+    hint: 'Try a shorter title, a topic or a conference name.',
+    close: 'Close search results',
+    retry: 'Try again',
+    count: (n: number) => n === 1 ? '1 result' : n + ' results',
     loading: 'Loading search index...',
     unavailable: 'Search is temporarily unavailable',
     inputAria: 'Search MyWiki',
@@ -34,7 +41,11 @@ const searchCopy = {
     submit: 'Search'
   },
   zh: {
-    empty: '没有匹配页面',
+    empty: '没有找到相关词条',
+    hint: '试试更短的标题、研究方向或会议名称。',
+    close: '关闭搜索结果',
+    retry: '重试',
+    count: (n: number) => n + ' 条结果',
     loading: '正在加载搜索索引……',
     unavailable: '搜索暂时不可用',
     inputAria: '搜索 MyWiki',
@@ -75,9 +86,9 @@ function normalize(value: string) {
 }
 
 function queryTerms(query: string) {
-  return normalize(query)
+  return normalize(query.slice(0, 180))
     .split(/[\s,.;:!?()[\]{}"'，。；：！？（）【】「」]+/)
-    .filter(Boolean);
+    .filter(Boolean).slice(0, 12);
 }
 
 function prepareItem(item: SearchIndexItem): PreparedSearchItem {
@@ -101,6 +112,7 @@ function scoreItem(item: PreparedSearchItem, normalizedQuery: string, terms: str
   if (item.normalizedAliases.some((alias) => alias === normalizedQuery)) score += 150;
   else if (item.normalizedAliases.some((alias) => alias.includes(normalizedQuery))) score += 85;
 
+  if (item.normalizedTitle.endsWith(' ' + normalizedQuery)) score += 30;
   if (item.normalizedSummary.includes(normalizedQuery)) score += 45;
   if (item.normalizedText.includes(normalizedQuery)) score += 25;
 
@@ -116,14 +128,45 @@ function scoreItem(item: PreparedSearchItem, normalizedQuery: string, terms: str
   return score;
 }
 
-function resultExcerpt(item: SearchIndexItem, terms: string[]) {
-  if (item.summary) return item.summary;
+function resultExcerpt(item: PreparedSearchItem, terms: string[]) {
+  const summaryMatch = terms.some((term) => item.normalizedSummary.includes(term));
+  const titleMatch = terms.some((term) => item.normalizedTitle.includes(term));
+  if (item.summary && (summaryMatch || titleMatch)) return item.summary;
   const text = item.text.replace(/\s+/g, ' ').trim();
-  const normalizedText = normalize(text);
-  const firstHit = terms.map((term) => normalizedText.indexOf(term)).filter((index) => index >= 0).sort((a, b) => a - b)[0] ?? 0;
-  const start = Math.max(0, firstHit - 42);
-  const excerpt = text.slice(start, start + 150).trim();
-  return start > 0 ? `... ${excerpt}` : excerpt;
+  const hit = terms.map((term) => item.normalizedText.indexOf(term)).filter((n) => n >= 0).sort((a, b) => a - b)[0];
+  if (hit == null || (item.summary && hit < item.title.length + item.summary.length + 5)) return item.summary || text.slice(0, 132);
+  const from = Math.max(0, hit - (item.language === 'zh' ? 14 : 32));
+  const start = item.language === 'en' && from ? Math.max(0, text.lastIndexOf(' ', from) + 1) : from;
+  return (start ? '…' : '') + text.slice(start, start + 144).trim() + (text.length > start + 144 ? '…' : '');
+}
+
+// Treat the query literally. Never feed a search string into a regular expression.
+function highlighted(text: string, terms: string[]) {
+  const lower = text.toLowerCase();
+  const spans = [];
+  let start = 0;
+  while (start < text.length) {
+    let hit = text.length;
+    let size = 0;
+    for (const term of terms) {
+      const pos = lower.indexOf(term, start);
+      if (pos >= 0 && (pos < hit || (pos === hit && term.length > size))) {
+        hit = pos;
+        size = term.length;
+      }
+    }
+    spans.push(text.slice(start, hit));
+    if (!size) break;
+    spans.push(<mark key={hit}>{text.slice(hit, hit + size)}</mark>);
+    start = hit + size;
+  }
+  return spans;
+}
+
+function resultType(item: SearchIndexItem) {
+  if (item.type === 'publication') return item.language === 'zh' ? '论文' : 'Paper';
+  if (item.language === 'zh' && item.type === 'Academic advisor') return '导师';
+  return item.type;
 }
 
 export function WikiSearch({
@@ -140,6 +183,7 @@ export function WikiSearch({
   const comboboxId = `${generatedId}-combobox`;
   const listboxId = `${generatedId}-listbox`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -147,23 +191,34 @@ export function WikiSearch({
   const [loadState, setLoadState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [composing, setComposing] = useState(false);
 
-  const preferredLanguage: SearchLanguage = pathname?.includes('_zh') || pathname?.includes('/Your_Name_zh/') ? 'zh' : 'en';
+  const preferredLanguage: SearchLanguage = useChineseArchive() || pathname?.includes('_zh') || pathname?.includes('/Your_Name_zh/') ? 'zh' : 'en';
   const activeLanguage = language ?? preferredLanguage;
   const preparedItems = useMemo(() => items.map(prepareItem), [items]);
   const languageItems = useMemo(
     () => preparedItems.filter((item) => item.language === activeLanguage),
     [activeLanguage, preparedItems]
   );
-  const normalizedQuery = normalize(query);
+  const counterparts = useMemo(() => new Map(preparedItems
+    .filter((item) => item.language !== activeLanguage)
+    .map((item) => [toEnglishSlug(item.slug), item])), [preparedItems, activeLanguage]);
+  const normalizedQuery = normalize(query.slice(0, 180));
   const terms = useMemo(() => queryTerms(query), [query]);
   const results = useMemo<SearchResult[]>(() => {
-    if (!normalizedQuery) return [];
+    if (!normalizedQuery || !terms.length) return [];
     return languageItems
-      .map((item) => ({ ...item, score: scoreItem(item, normalizedQuery, terms) }))
+      .map((item) => {
+        const other = counterparts.get(toEnglishSlug(item.slug));
+        const names = other ? [other.normalizedTitle, ...other.normalizedAliases] : [];
+        // Exact names in either edition outrank partial mentions in a paper or its abstract.
+        const exact = item.normalizedTitle === normalizedQuery ? 3 :
+          other?.normalizedTitle === normalizedQuery ? 2 :
+          item.normalizedAliases.includes(normalizedQuery) || names.includes(normalizedQuery) ? 1 : 0;
+        const bilingual = names.some((name) => name.includes(normalizedQuery)) ? 65 : 0;
+        return { ...item, exact, score: Math.max(bilingual, scoreItem(item, normalizedQuery, terms)) };
+      })
       .filter((item) => item.score > 0)
-      .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
-      .slice(0, 8);
-  }, [languageItems, normalizedQuery, terms]);
+      .sort((a, b) => b.exact - a.exact || b.score - a.score || a.title.localeCompare(b.title));
+  }, [languageItems, counterparts, normalizedQuery, terms]);
   const showResults = open && Boolean(normalizedQuery);
   const activeResult = showResults && results.length ? results[active] : undefined;
   const activeOptionId = activeResult ? `${generatedId}-option-${activeResult.slug}` : undefined;
@@ -190,20 +245,78 @@ export function WikiSearch({
   useEffect(() => {
     setOpen(false);
     setActive(0);
-  }, [activeLanguage]);
+  }, [activeLanguage, pathname]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
+    function onFocus(event: FocusEvent) {
+      if (!rootRef.current?.querySelector('form')?.contains(event.target as Node) &&
+          !rootRef.current?.querySelector('.wiki-search-panel')?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('focusin', onFocus);
     document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('focusin', onFocus);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!showResults) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const viewport = window.visualViewport;
+    function measure(reveal = false) {
+      if (!root) return;
+      const top = viewport?.offsetTop ?? 0;
+      const height = viewport?.height ?? window.innerHeight;
+      const bottom = root.getBoundingClientRect().bottom;
+      // On a phone the keyboard can leave less than one readable result.
+      if (reveal && bottom > top + height - 300 && bottom > top + 100 && root.contains(document.activeElement)) {
+        // A centered landing page may have no scroll range until results open.
+        const distance = bottom - top - 80;
+        if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY < distance) {
+          root.dataset.searchRoom = '';
+        }
+        window.scrollBy({ top: distance, behavior: 'instant' });
+      }
+      const available = top + height - root.getBoundingClientRect().bottom - 18;
+      root.style.setProperty('--search-space', `${Math.max(88, Math.floor(available))}px`);
+    }
+    const resize = () => measure(true);
+    const scroll = () => measure();
+    resize();
+    window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('resize', resize);
+    viewport?.addEventListener('resize', resize);
+    viewport?.addEventListener('scroll', scroll);
+    return () => {
+      delete root.dataset.searchRoom;
+      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('resize', resize);
+      viewport?.removeEventListener('resize', resize);
+      viewport?.removeEventListener('scroll', scroll);
+    };
+  }, [showResults]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !activeOptionId) return;
+    const option = document.getElementById(activeOptionId);
+    if (!option) return;
+    const box = list.getBoundingClientRect();
+    const row = option.getBoundingClientRect();
+    if (row.top < box.top || row.height > box.height) list.scrollTop += row.top - box.top;
+    else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
+  }, [activeOptionId, normalizedQuery]);
 
   const router = useTransitionRouter();
 
   function goTo(item: SearchIndexItem | undefined) {
     if (!item) return;
+    setOpen(false);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const chip = document.querySelector<HTMLElement>(
       `[data-wiki-title-vt][data-vt-slug="${typeof CSS !== 'undefined' && 'escape' in CSS ? CSS.escape(item.slug) : item.slug}"]`
@@ -233,7 +346,8 @@ export function WikiSearch({
         onSubmit={(event) => {
           event.preventDefault();
           if (composing) return;
-          goTo(results[active] || results[0]);
+          if (!showResults && normalizedQuery) setOpen(true);
+          else goTo(results[active] || results[0]);
         }}
       >
         <div className="wiki-search-fields">
@@ -252,6 +366,7 @@ export function WikiSearch({
             }}
             onCompositionEnd={() => setComposing(false)}
             onCompositionStart={() => setComposing(true)}
+            onClick={() => setOpen(true)}
             onFocus={() => {
               setOpen(true);
               void loadItems();
@@ -259,7 +374,8 @@ export function WikiSearch({
             onKeyDown={(event) => {
               const isIme = event.nativeEvent.isComposing || event.key === 'Process' || event.keyCode === 229;
               if (isIme) return;
-              if (event.key === 'Escape') {
+              if (event.key === 'Escape' && showResults) {
+                event.preventDefault();
                 setOpen(false);
                 return;
               }
@@ -288,35 +404,41 @@ export function WikiSearch({
         </div>
       </form>
       {showResults && (
-        <div aria-label={copy.inputAria} className="wiki-search-panel" id={listboxId} role="listbox">
-          {loadState === 'loading' ? (
-            <div className="wiki-search-empty" role="status">{copy.loading}</div>
-          ) : loadState === 'error' ? (
-            <div className="wiki-search-empty" role="status">{copy.unavailable}</div>
-          ) : results.length ? (
-            results.map((item, index) => (
+        <div className="wiki-search-panel">
+          <div className="wiki-search-tools">
+            <span role="status">
+              {loadState === 'loading' ? copy.loading : loadState === 'error' ? copy.unavailable :
+                results.length ? copy.count(results.length) : copy.empty}
+            </span>
+            <button type="button" aria-label={copy.close} onClick={() => {
+              if (window.matchMedia('(pointer: fine)').matches) rootRef.current?.querySelector('input')?.focus({ preventScroll: true });
+              setOpen(false);
+            }}>×</button>
+          </div>
+          {loadState === 'error' && <button className="wiki-search-retry" type="button" onClick={loadItems}>{copy.retry}</button>}
+          {loadState === 'ready' && !results.length && <p className="wiki-search-empty">{copy.hint}</p>}
+          <div aria-label={copy.inputAria} className="wiki-search-list" id={listboxId} ref={listRef} role="listbox">
+            {results.map((item, index) => (
               <WikiLink
                 aria-selected={index === active}
                 className="wiki-search-result"
                 href={item.href}
                 id={`${generatedId}-option-${item.slug}`}
                 key={item.slug}
-                onMouseEnter={() => setActive(index)}
+                onClick={() => setOpen(false)}
                 role="option"
-                titleMorphLabel={<span className="wiki-search-result-title">{item.title}</span>}
+                tabIndex={-1}
+                titleMorphLabel={<span className="wiki-search-result-title">{highlighted(item.title, terms)}</span>}
                 titleMorphSlug={item.slug}
                 titleMorphDestTitle={item.title}
               >
-                <span className="wiki-search-result-meta">
-                  <span>{item.language === 'zh' ? '中文' : 'English'}</span>
-                  <span>{item.type}</span>
+                <span className="wiki-search-result-excerpt">
+                  <span className="wiki-search-result-meta">{resultType(item)} · </span>
+                  {highlighted(resultExcerpt(item, terms), terms)}
                 </span>
-                <span className="wiki-search-result-excerpt">{resultExcerpt(item, terms)}</span>
               </WikiLink>
-            ))
-          ) : (
-            <div className="wiki-search-empty">{copy.empty}</div>
-          )}
+            ))}
+          </div>
         </div>
       )}
     </div>

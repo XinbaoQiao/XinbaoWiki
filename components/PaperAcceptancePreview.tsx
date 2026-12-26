@@ -40,8 +40,8 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   const detailed = view === 'detailed';
   const neutralFirstPages = papers.some((paper) => paper.pageKind === 'first-page');
   const copy = language === 'zh'
-    ? { summary: '查看 Camera-Ready 首页', details: '查看论文与概览', gallery: '论文首页，从左到右排列', showcase: '论文首页、配图与概览', page: 'Camera-Ready 首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
-    : { summary: 'View Camera-Ready first pages', details: 'View paper and overview', gallery: 'Paper first pages, ordered left to right', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
+    ? { summary: '查看 Camera-Ready 首页', details: '查看论文与概览', gallery: '论文首页与标题', showcase: '论文首页、配图与概览', page: 'Camera-Ready 首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
+    : { summary: 'View Camera-Ready first pages', details: 'View paper and overview', gallery: 'Paper first pages and titles', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
 
   const compactSummary = neutralFirstPages
     ? (language === 'zh' ? '查看论文首页' : 'View first pages')

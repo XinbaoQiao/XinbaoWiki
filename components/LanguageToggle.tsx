@@ -1,5 +1,7 @@
 'use client';
 
+import { useChineseArchive } from '@/components/useChineseArchive';
+
 
 
 import { WikiLink } from '@/components/WikiLink';
@@ -139,16 +141,16 @@ export function LanguageToggle() {
 
   const slug = activeSlug(pathname);
 
-  const isChinesePage = isChineseSlug(slug);
+  const isChinesePage = useChineseArchive() || isChineseSlug(slug);
 
 
 
   useEffect(() => {
-    // Wiki pages own document lang from the slug. Homepage / non-wiki chrome
+    // Wiki articles use their slug, archive editions use the fragment. The homepage
     // is owned by HomepagePortal — do not force 'en' here or ZH ocean glyphs never arm.
-    if (!isWikiPage) return;
+    if (!isWikiPage && !pathname.includes('/updates')) return;
     document.documentElement.lang = isChinesePage ? 'zh-CN' : 'en';
-  }, [isChinesePage, isWikiPage]);
+  }, [isChinesePage, isWikiPage, pathname]);
 
 
 

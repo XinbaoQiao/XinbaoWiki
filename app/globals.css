@@ -645,30 +645,74 @@ a.wiki-link-pdf::after {
 
 .wiki-search-panel {
   position: absolute;
-  top: calc(100% + 5px);
-  right: 0;
-  left: 36px;
+  top: calc(100% + 6px);
+  inset-inline: 0;
   z-index: 30;
-  overflow-y: auto;
-  max-height: min(420px, 70vh);
-  border: 1px solid var(--wiki-border);
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--search-space, 60dvh), 32rem);
+  overflow: hidden;
+  border: 1px solid var(--site-theme-chrome-border);
+  border-radius: 6px;
   background: var(--wiki-bg);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
+  box-shadow: 0 6px 20px rgb(25 22 30 / .12);
   font-family: var(--font-sans);
+  text-align: left;
 }
 
-.wiki-search-no-chat .wiki-search-panel {
-  left: 0;
+body:has(.wiki-search[data-search-room])::after {
+  display: block;
+  height: 58dvh;
+  content: '';
+}
+
+body:has(.wiki-search-panel, .chat-owner-shell) .wiki-home-scroll-intro {
+  visibility: hidden;
+}
+
+.wiki-search-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 14px;
+  border-bottom: 1px solid var(--wiki-border-light);
+  font-size: var(--fs-sm);
+  color: var(--wiki-text-soft);
+}
+
+.wiki-search-tools button,
+.wiki-search-retry {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--site-theme-action-ink);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.wiki-search-retry {
+  font-size: 1rem;
+}
+
+.wiki-search-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
 }
 
 .wiki-search-result {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 2px 10px;
-  padding: 8px 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--wiki-border-light);
   color: var(--wiki-text);
   text-decoration: none;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .wiki-search-result:last-child {
@@ -677,53 +721,47 @@ a.wiki-link-pdf::after {
 
 .wiki-search-result:hover,
 .wiki-search-result[aria-selected="true"] {
-  background: color-mix(in srgb, var(--site-theme-accent) 8%, var(--wiki-bg-alt));
+  background: color-mix(in srgb, var(--site-theme-accent) 6%, var(--wiki-bg));
   text-decoration: none;
 }
 
+.wiki-search-result .wiki-vt-title,
 .wiki-search-result-title {
-  overflow: hidden;
+  display: block;
+  white-space: normal;
   color: var(--wiki-link);
-  font-size: var(--fs-ui);
-  font-weight: 700;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.wiki-search-result mark {
+  background: color-mix(in srgb, var(--site-theme-accent) 13%, transparent);
+  color: inherit;
 }
 
 .wiki-search-result-meta {
-  display: inline-flex;
-  gap: 5px;
-  justify-content: flex-end;
-  color: var(--wiki-text-soft);
-  font-size: var(--fs-xs);
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.wiki-search-result-meta span {
-  padding: 1px 4px;
-  border: 1px solid var(--wiki-border-light);
-  background: var(--wiki-bg-alt);
+  color: var(--site-theme-action-ink);
+  font-weight: 600;
 }
 
 .wiki-search-result-excerpt {
-  grid-column: 1 / -1;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   color: color-mix(in srgb, var(--wiki-text) 78%, var(--wiki-text-soft));
-  font-size: var(--fs-xs);
-  line-height: 1.4;
-  white-space: normal;
+  font-size: max(14px, var(--fs-sm));
+  line-height: 1.5;
 }
 
 .wiki-search-empty {
-  padding: 10px;
+  padding: 14px;
+  margin: 0;
   color: var(--wiki-text-soft);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-ui);
 }
 
 .wiki-search-portal {
@@ -824,13 +862,6 @@ a.wiki-link-pdf::after {
   font-size: var(--fs-body);
 }
 
-.wiki-search-portal .wiki-search-panel {
-  left: 0;
-  top: calc(100% + 6px);
-  max-height: min(440px, 58vh);
-  text-align: left;
-}
-
 .chat-owner-trigger {
   display: inline-flex;
   align-items: center;
@@ -862,7 +893,14 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-backdrop {
-  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgb(32 33 34 / .16);
 }
 
 .chat-owner-grab {
@@ -886,27 +924,37 @@ a.wiki-link-pdf::after {
   right: max(24px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom));
   z-index: 80;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  width: min(420px, calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  width: min(476px, calc(100vw - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  height: 620px;
   max-height: min(660px, calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
   border: 1px solid var(--site-theme-chrome-border);
-  border-top: 3px solid var(--site-theme-accent);
   border-radius: 8px;
-  background: var(--site-theme-chrome-surface);
-  box-shadow: 0 18px 48px color-mix(in srgb, var(--site-theme-accent) 18%, rgba(32, 33, 34, .18));
+  background: var(--wiki-bg);
+  box-shadow: 0 18px 48px rgb(32 33 34 / .18);
   color: var(--wiki-text);
   font-family: var(--font-sans);
   animation: chat-owner-open .18s cubic-bezier(.22, 1, .36, 1);
 }
 
+@media (min-width: 721px) and (pointer: coarse) {
+  .chat-owner-shell {
+    bottom: max(8px, var(--chat-keyboard-inset, 0px), env(safe-area-inset-bottom));
+    max-height: min(660px, calc(100dvh - var(--chat-keyboard-inset, 0px) - 22px - env(safe-area-inset-top)));
+  }
+}
+
+.chat-owner-shell > :not(.chat-owner-messages) {
+  flex-shrink: 0;
+}
+
 .chat-owner-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 4px;
   padding: 14px 16px 12px;
   border-bottom: 1px solid var(--site-theme-chrome-border);
   background: var(--site-theme-chrome-surface-strong);
@@ -924,22 +972,6 @@ a.wiki-link-pdf::after {
   line-height: 1.2;
 }
 
-.chat-owner-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--site-theme-action-ink);
-  border-radius: 3px;
-  background: var(--site-theme-action-ink);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: .04em;
-}
-
 .chat-owner-header p {
   margin: 2px 0 0;
   color: var(--wiki-text-soft);
@@ -949,7 +981,7 @@ a.wiki-link-pdf::after {
 
 .chat-owner-actions {
   display: flex;
-  gap: 4px;
+  gap: 0;
 }
 
 .chat-owner-actions button,
@@ -974,10 +1006,12 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-actions button {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  font-size: 16px;
+  background: transparent;
+  border: 0;
+  font-size: 21px;
   line-height: 1;
 }
 
@@ -999,48 +1033,88 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-messages {
+  min-height: 0;
+  flex: 1 1 auto;
   overflow-y: auto;
-  min-height: 230px;
-  max-height: 420px;
-  padding: 14px;
-  background: color-mix(in srgb, var(--site-theme-accent) 5%, var(--wiki-bg-alt));
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 20px 22px;
+  background: var(--wiki-bg);
+}
+
+.chat-owner-messages:focus-visible {
+  outline: 2px solid var(--site-theme-action-ink);
+  outline-offset: -2px;
+}
+
+.chat-owner-welcome {
+  padding-block: clamp(4px, 3vh, 30px) 12px;
+}
+
+.chat-owner-welcome h3 {
+  font: 400 clamp(22px, 5.6vw, 26px)/1.25 var(--font-serif);
+  margin: 0;
+  text-wrap: balance;
+  color: var(--site-theme-heading);
+}
+
+.chat-owner-welcome p {
+  margin: 10px 0 24px;
+  font-size: 15px;
+  color: var(--wiki-text-soft);
+  line-height: 1.6;
 }
 
 .chat-owner-message {
-  width: fit-content;
-  max-width: 88%;
-  margin: 0 0 10px;
-  padding: 9px 11px;
-  border: 1px solid var(--site-theme-chrome-border);
-  border-radius: 8px;
+  font-size: max(16px, var(--fs-body));
+  line-height: 1.65;
   color: var(--wiki-text);
-  font-size: var(--fs-body);
-  line-height: 1.45;
-  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .chat-owner-message.assistant {
-  border-left: 3px solid color-mix(in srgb, var(--site-theme-accent) 68%, var(--wiki-border-light));
-  background: var(--site-theme-chrome-surface);
   white-space: normal;
+  padding-block: 9px 4px;
 }
 
 .chat-owner-message.user {
-  margin-left: auto;
-  border-color: var(--site-theme-accent-border);
-  border-right: 3px solid var(--site-theme-accent);
-  background: color-mix(in srgb, var(--site-theme-accent) 12%, var(--wiki-bg));
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.16rem;
+  line-height: 1.45;
+  color: var(--site-theme-heading);
   white-space: pre-wrap;
 }
 
-.chat-owner-message nav {
-  margin-top: 9px;
-  padding-top: 7px;
+.chat-owner-message + .chat-owner-message.user {
   border-top: 1px solid var(--site-theme-chrome-border);
+  margin-top: 21px;
+  padding-top: 21px;
+}
+
+.chat-owner-message nav {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--wiki-text-soft);
 }
 
 .chat-owner-message nav a {
-  color: var(--site-theme-action-ink);
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--wiki-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chat-owner-message table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.chat-owner-message img {
+  max-width: 100%;
+  height: auto;
 }
 
 .chat-owner-message p,
@@ -1093,70 +1167,48 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-typing {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 7px 9px;
-  border: 1px solid var(--site-theme-chrome-border);
-  border-radius: 8px;
-  background: var(--site-theme-chrome-surface);
+  padding: 14px 0;
+  font-size: var(--fs-ui);
   color: var(--wiki-text-soft);
-  font-size: var(--fs-xs);
 }
-
-.chat-owner-typing i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--site-theme-accent);
-  animation: chat-owner-dot 1s infinite ease-in-out;
-}
-
-.chat-owner-typing i:nth-child(3) {
-  animation-delay: .12s;
-}
-
-.chat-owner-typing i:nth-child(4) {
-  animation-delay: .24s;
-}
-
 
 .chat-owner-quick-replies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 4px 0 10px;
-  max-width: 92%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--wiki-border-light);
 }
 
 .chat-owner-quick-reply {
-  appearance: none;
-  border: 1px solid var(--site-theme-accent-border);
-  background: var(--site-theme-chrome-surface);
-  color: inherit;
-  border-radius: 999px;
-  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--wiki-border-light);
+  color: var(--wiki-link);
   font: inherit;
-  font-size: var(--fs-xs);
-  line-height: 1.3;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
   cursor: pointer;
-  transition: background .12s ease, border-color .12s ease;
+}
+
+.chat-owner-quick-reply span {
+  font-family: var(--font-sans);
+  color: var(--site-theme-action-ink);
 }
 
 .chat-owner-quick-reply:hover,
 .chat-owner-quick-reply:focus-visible {
-  background: color-mix(in srgb, var(--site-theme-chrome-surface) 78%, var(--site-theme-accent) 22%);
-  border-color: var(--site-theme-accent);
-  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .chat-owner-quick-reply:focus-visible {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--site-theme-accent) 35%, transparent);
-}
-
-.chat-owner-quick-reply:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+  outline: 2px solid var(--site-theme-action-ink);
 }
 
 .chat-owner-error {
@@ -1213,10 +1265,11 @@ a.wiki-link-pdf::after {
 .chat-owner-composer-field {
   position: relative;
   display: grid;
-  min-height: max(78px, var(--chat-composer-grow, 0px));
+  height: max(46px, var(--chat-composer-grow, 0px));
+  grid-template-rows: minmax(0, 1fr);
   max-height: 150px;
   overflow: hidden;
-  resize: vertical;
+  resize: none;
   border: 1px solid var(--site-theme-chrome-border);
   border-radius: 6px;
   background: color-mix(in srgb, var(--site-theme-accent) 2%, var(--wiki-bg));
@@ -1256,6 +1309,8 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-composer-sizer {
+  position: absolute;
+  inset: 0 0 auto;
   height: auto;
   overflow: hidden;
   visibility: hidden;
@@ -1374,6 +1429,7 @@ a.wiki-link-pdf::after {
 }
 
 .chat-owner-composer button {
+  min-height: 46px;
   min-width: 62px;
   padding: 6px 12px;
   border-color: var(--site-theme-action-ink);
@@ -1421,29 +1477,11 @@ html[data-site-palette="text"] .chat-owner-shell {
   box-shadow: 0 18px 48px rgba(32, 33, 34, .2);
 }
 
-html[data-site-palette="text"] .chat-owner-mark {
-  border-color: var(--wiki-border);
-  background: #ffffff;
-  color: var(--wiki-text);
-}
-
-html[data-site-palette="text"] .chat-owner-message.assistant,
-html[data-site-palette="text"] .chat-owner-message.user,
-html[data-site-palette="text"] .chat-owner-minimized {
-  border-color: var(--wiki-border-light);
-}
-
-html[data-site-palette="text"] .chat-owner-message.assistant {
-  border-left-color: var(--wiki-border);
-}
-
-html[data-site-palette="text"] .chat-owner-message.user {
-  border-right-color: var(--wiki-border);
-}
-
-html[data-site-palette="text"] .chat-owner-quick-reply {
-  background: transparent;
-  border-color: currentColor;
+@media (max-height: 700px) {
+  .chat-owner-welcome { padding-block: 0; }
+  .chat-owner-welcome h3 { font-size: 19px; text-wrap: pretty; }
+  .chat-owner-welcome p { margin-block: 6px 12px; font-size: 14px; }
+  .chat-owner-quick-reply { min-height: 46px; padding-block: 8px; font-size: 15px; }
 }
 
 @keyframes chat-owner-open {
@@ -1467,20 +1505,6 @@ html[data-site-palette="text"] .chat-owner-quick-reply {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes chat-owner-dot {
-  0%,
-  80%,
-  100% {
-    opacity: .35;
-    transform: translateY(0);
-  }
-
-  40% {
-    opacity: 1;
-    transform: translateY(-2px);
   }
 }
 
@@ -4229,19 +4253,19 @@ details[data-animated-disclosure]::details-content {
 
 .wiki-portal-news-list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
-  padding: 0 12px 4px;
+  padding: 0 0 4px;
   border-top: 1px solid color-mix(in srgb, var(--site-theme-accent) 14%, var(--wiki-border-light));
   list-style: none;
 }
 
 .wiki-portal-news-list li {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-columns: 86px minmax(0, 1fr);
   align-items: start;
   gap: 10px;
-  padding: 7px 0;
+  padding: 14px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--site-theme-accent) 10%, var(--wiki-border-light));
 }
 
@@ -4251,12 +4275,9 @@ details[data-animated-disclosure]::details-content {
 
 .wiki-portal-news-list time {
   padding-top: 2px;
-  color: var(--site-theme-accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.35;
+  color: var(--site-theme-action-ink);
+  font: 500 14px/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .wiki-portal-news-list a {
@@ -4794,6 +4815,56 @@ details[data-animated-disclosure]::details-content {
 @media (max-width: 760px), (pointer: coarse) {
   .wiki-portal-updates-view-switcher button {
     min-height: 44px;
+  }
+}
+
+.wiki-portal-archive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: var(--fs-ui);
+}
+
+.wiki-portal-updates-view-switcher > div {
+  border: none;
+  background: transparent;
+}
+
+.wiki-portal-updates-view-switcher button {
+  border-radius: 0;
+  font-size: var(--fs-ui);
+  font-weight: 500;
+}
+
+.wiki-portal-updates-view-switcher .wiki-sliding-selection::before {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -2px var(--site-theme-action-ink);
+}
+
+.wiki-portal-news-list li > div > a,
+.wiki-portal-news-list [data-paper-announcement] a {
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.wiki-portal-news-list li > div > p {
+  font-size: max(14px, var(--fs-sm));
+  line-height: 1.55;
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .wiki-portal-timeline .wiki-portal-news-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .wiki-portal-updates-view-switcher {
+    padding-inline: 0;
   }
 }
 
@@ -5741,9 +5812,6 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     gap: 8px;
   }
 
-  .wiki-search-panel {
-    left: 56px;
-  }
 
   .wiki-topbar .wiki-search input,
   .wiki-topbar .wiki-search-submit {
@@ -5983,17 +6051,8 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .chat-owner-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 79;
     display: block;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: rgba(32, 33, 34, .38);
-    cursor: pointer;
+    background: rgb(32 33 34 / .34);
   }
 
   .chat-owner-shell {
@@ -6009,11 +6068,11 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
       92dvh,
       calc(100dvh - max(8px, env(safe-area-inset-top)) - var(--chat-keyboard-inset))
     );
-    border-radius: 18px 18px 0 0;
+    border-radius: 12px 12px 0 0;
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     animation-name: chat-owner-sheet-open;
     animation-duration: .22s;
     animation-timing-function: cubic-bezier(.22, 1, .36, 1);
@@ -6024,11 +6083,9 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 28px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
+    height: 24px;
+    touch-action: none;
+    cursor: grab;
   }
 
   .chat-owner-grab span {
@@ -6041,7 +6098,7 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   .chat-owner-messages {
     min-height: 0;
     max-height: none;
-    padding: 8px 16px 16px;
+    padding: 16px 18px 22px;
     scroll-padding-bottom: 12px;
     -webkit-overflow-scrolling: touch;
   }
@@ -6055,11 +6112,11 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .chat-owner-header {
-    padding: 4px 12px 12px;
+    padding: 0 8px 10px 16px;
   }
 
   .chat-owner-header h2 {
-    font-size: var(--fs-section);
+    font-size: clamp(17px, 4.65vw, 20px);
   }
 
   .chat-owner-actions button {
@@ -6067,43 +6124,22 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     height: 44px;
   }
 
-  .chat-owner-quick-replies {
-    flex-wrap: nowrap;
-    max-width: none;
-    margin: 0 0 10px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .chat-owner-quick-replies::-webkit-scrollbar {
-    display: none;
-  }
-
-  .chat-owner-quick-reply {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: var(--fs-ui);
-  }
-
   .chat-owner-composer {
     padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   }
 
   .chat-owner-composer-field {
-    min-height: max(48px, var(--chat-composer-grow, 0px));
-    max-height: 120px;
+    height: max(48px, var(--chat-composer-grow, 0px));
+    max-height: min(120px, 28dvh, max(48px, calc((100dvh - var(--chat-keyboard-inset)) / 4)));
     resize: none;
-    border-radius: 22px;
+    border-radius: 7px;
   }
 
   .chat-owner-composer-sizer,
   .chat-owner-composer-ghost,
   .chat-owner-composer-field textarea {
-    border-radius: 22px;
-    padding: 12px 14px;
+    border-radius: 7px;
+    padding: 11px 12px;
   }
 
   .chat-owner-composer button {
@@ -6111,12 +6147,16 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     min-width: 64px;
     min-height: 48px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: 7px;
     font-size: var(--fs-ui);
   }
 
   .chat-owner-composer-footer {
     margin-top: 4px;
+  }
+
+  .chat-owner-retry {
+    min-height: 44px;
   }
 
   .chat-owner-minimized {
@@ -6390,9 +6430,6 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
     margin-inline: 0;
   }
 
-  .wiki-portal-news-list {
-    grid-template-columns: 1fr;
-  }
 
   .wiki-visitor-atlas-legend {
     gap: 5px;
@@ -6669,7 +6706,6 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .chat-owner-shell,
-  .chat-owner-typing i,
   .wiki-portal-name-logos,
   .wiki-portal-name-text,
   .wiki-portal-collapsed {

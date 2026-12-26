@@ -1,69 +1,61 @@
 .page {
-  max-width: 920px;
-}
-
-.title span {
-  color: var(--wiki-text-soft);
-  font-size: .72em;
-}
-
-.intro {
-  max-width: 720px;
-  margin-top: 14px;
-  color: var(--wiki-text-soft);
+  max-width: 840px;
   font-family: var(--font-sans);
 }
 
-.intro span,
-.subscribe p > span {
-  display: block;
-  margin-top: 4px;
+/* Both editions are in the document. Old fragment links and year jumps work
+   before hydration and the browser owns back/forward scroll restoration. */
+.edition {
+  scroll-margin-top: 100vh;
 }
 
-.languageNav {
+.edition:lang(zh-CN):not(:target):not(:has(:target)),
+.page:has(.edition:lang(zh-CN) :target, .edition:lang(zh-CN):target) .edition:lang(en) {
+  display: none;
+}
+
+.toolbar,
+.toolbar nav {
   display: flex;
-  gap: 8px;
-  margin: 18px 0 22px;
-  font-family: var(--font-sans);
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(14px, 3vw, 26px);
+}
+
+.toolbar {
+  justify-content: space-between;
   font-size: var(--fs-ui);
 }
 
-.languageNav a {
-  padding: 5px 10px;
-  border: 1px solid var(--site-theme-accent-border);
-  background: var(--site-theme-chrome-surface);
+.toolbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
-.languageNav a:focus-visible,
-.list a:focus-visible,
-.subscribe a:focus-visible {
-  outline: 2px solid var(--site-theme-action-ink);
-  outline-offset: 2px;
+.toolbar > a {
+  color: var(--site-theme-action-ink);
+  font-weight: 600;
 }
 
-.columns {
+.year {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 18px;
+  border-top: 1px solid var(--site-theme-chrome-border);
+  padding: 6px 0 18px;
 }
 
-.section {
-  min-width: 0;
+.year > h2 {
+  margin: 12px 0 0;
+  padding: 0;
+  scroll-margin-top: 100px;
+  border: 0;
+  font: 400 1.7rem/1.2 var(--font-serif);
+  color: var(--site-theme-action-ink);
 }
 
-.section > h2 {
-  margin-top: 0;
-  border-bottom-color: var(--site-theme-accent-border);
-}
-
-.sectionSummary {
-  min-height: 3.2em;
-  color: color-mix(in srgb, var(--wiki-text) 78%, var(--wiki-text-soft));
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-}
-
-.list {
+.page .list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -71,67 +63,71 @@
 
 .list li {
   display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--site-theme-chrome-border);
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  padding: 15px 0;
+  margin: 0;
+}
+
+.list li + li {
+  border-top: 1px solid var(--wiki-border-light);
 }
 
 .list time {
-  padding-top: 2px;
+  padding-top: 3px;
   color: var(--wiki-text-soft);
-  font-family: var(--font-sans);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
 }
 
-.list a {
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  font-weight: 700;
+.headline {
+  font-size: 1.04rem;
+  line-height: 1.45;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
-.list p {
-  margin: 3px 0 0;
-  color: color-mix(in srgb, var(--wiki-text) 78%, var(--wiki-text-soft));
-  font-family: var(--font-sans);
-  font-size: var(--fs-sm);
-  line-height: 1.45;
+.toolbar + .year .list li:first-child .headline {
+  font-size: 1.28rem;
+}
+
+.list li p {
+  margin: 5px 0 0;
+  line-height: 1.6;
 }
 
 .subscribe {
-  margin-top: 30px;
-  padding: 2px 14px 10px;
-  border-left: 4px solid var(--site-theme-accent);
-  background: var(--site-theme-chrome-surface);
-  font-family: var(--font-sans);
-}
-
-.subscribe h2 {
-  margin-top: 10px;
-  font-size: var(--fs-h3);
-}
-
-.subscribe p {
-  margin-bottom: 0;
-  color: var(--wiki-text-soft);
+  border-top: 1px solid var(--site-theme-chrome-border);
+  padding-block: 16px;
   font-size: var(--fs-sm);
+  color: var(--wiki-text-soft);
+}
+
+.subscribe a {
+  margin-right: 8px;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--site-theme-action-ink);
+  outline-offset: 2px;
 }
 
 @media (max-width: 760px) {
-  .columns {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .year {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 6px;
   }
 
-  .sectionSummary {
-    min-height: 0;
+  .year > h2 {
+    margin-top: 6px;
+    font-size: 1.38rem;
   }
-}
 
-@media (max-width: 420px) {
   .list li {
-    grid-template-columns: 1fr;
-    gap: 3px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 10px 0 14px;
   }
 }

@@ -17,8 +17,8 @@ function prefetchChatPanelAssets() {
 }
 
 const openLabels: Record<Language, string> = {
-  en: 'Open Chat with the owner',
-  zh: '打开 Chat with the owner'
+  en: 'Ask MyWiki with AI',
+  zh: '打开 AI 站内问答'
 };
 
 export function ChatWithOwner({ language }: Props) {
@@ -45,7 +45,7 @@ export function ChatWithOwner({ language }: Props) {
   function closeChat() {
     setOpen(false);
     requestAnimationFrame(() => {
-      triggerRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     });
   }
 

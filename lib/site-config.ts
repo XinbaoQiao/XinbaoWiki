@@ -50,21 +50,21 @@ export const siteConfig = {
   /** Chat panel opening line and quick-start buttons. */
   chat: {
     en: {
-      greeting: `Hi — welcome! I can walk you through ${ownerName.en}’s public research, papers, projects, or how to get in touch. What would you like to start with?`,
+      greeting: `AI answers draw on public pages about ${ownerName.en}. Check the sources for details.`,
       quickPrompts: [
-        { id: 'research', label: 'Research', message: `What are ${ownerName.en}’s research interests?` },
-        { id: 'papers', label: 'Papers', message: 'Which papers should I start with?' },
-        { id: 'projects', label: 'Projects', message: `What projects has ${ownerName.en} worked on?` },
-        { id: 'contact', label: 'Contact', message: `How can I contact ${ownerName.en}?` }
+        { id: 'research', message: `What are ${ownerName.en}’s research interests?` },
+        { id: 'papers', message: 'Which papers should I start with?' },
+        { id: 'projects', message: `What projects has ${ownerName.en} worked on?` },
+        { id: 'contact', message: `How can I contact ${ownerName.en}?` }
       ]
     },
     zh: {
-      greeting: `你好，欢迎！想了解${ownerName.zh}的研究方向、论文、项目，或怎么联系，点下面的按钮或直接问我；我会依据公开页面回答。`,
+      greeting: `AI 根据本站公开资料回答有关${ownerName.zh}的问题。重要信息请核对原文。`,
       quickPrompts: [
-        { id: 'research', label: '研究', message: `${ownerName.zh}的研究方向是什么？` },
-        { id: 'papers', label: '论文', message: '有哪些代表性论文可以先看？' },
-        { id: 'projects', label: '项目', message: `${ownerName.zh}做过哪些项目？` },
-        { id: 'contact', label: '联系', message: `怎么联系${ownerName.zh}？` }
+        { id: 'research', message: `${ownerName.zh}的研究方向是什么？` },
+        { id: 'papers', message: '有哪些代表性论文可以先看？' },
+        { id: 'projects', message: `${ownerName.zh}做过哪些项目？` },
+        { id: 'contact', message: `怎么联系${ownerName.zh}？` }
       ]
     }
   }
