@@ -120,3 +120,25 @@ test('long linked paper titles inside footnotes wrap on narrow screens', async (
     expect(await note.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   }
 });
+
+for (const width of [721, 768, 820, 960]) {
+  test(`tablet navigation clears the article and sticky contents at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    for (const slug of ['DynFrs', 'Trustworthy_AI_zh']) {
+      await page.goto(`${basePath}/wiki/${slug}/`);
+      const toggle = page.locator('.wiki-mobile-nav-toggle');
+      await expect(toggle).toBeInViewport();
+      await toggle.click();
+      const drawer = page.locator('#wiki-mobile-navigation');
+      await expect(drawer).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(drawer).toBeHidden();
+      for (const section of ['.wiki-body > p', '.wiki-article-contents']) {
+        await page.locator(section).first().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        await expect(toggle).not.toBeInViewport();
+      }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await expect(toggle).toBeInViewport();
+    }
+  });
+}
