@@ -38,6 +38,8 @@ export type WikiFrontmatter = {
   focus?: unknown;
   avatar?: string;
   image?: string;
+  research_parent?: string;
+  short_title?: string;
   image_alt?: string;
   image_caption?: string;
   image_gallery?: WikiImageItem[];

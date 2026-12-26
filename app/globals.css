@@ -8407,46 +8407,161 @@ body:has(.wiki-page) .site-character-ocean {
   line-height: 1.7;
 }
 
-.wiki-page[data-section="research"] .wiki-body > ol:has(.wiki-research-stage) {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  padding: 0;
-  margin: 1.3rem 0 2rem;
+.wiki-body > ol:has(> .wiki-research-area, > .wiki-research-stage) {
   list-style: none;
-  counter-reset: research;
+  padding: 0;
+  margin: .8rem 0 1.2rem;
+  display: grid;
+  gap: 0;
+  clear: none;
 }
 
-.wiki-body .wiki-research-stage {
-  counter-increment: research;
-  font-size: 16px;
-  line-height: 1.65;
+.wiki-body > ol:has(> .wiki-research-area) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+}
+
+.wiki-body :is(.wiki-research-area, .wiki-research-stage) {
+  margin: 0;
+  padding: .9rem 0;
+  font-size: 1rem;
+  line-height: 1.58;
   text-wrap: pretty;
 }
 
-.wiki-body .wiki-research-stage img {
+.wiki-body .wiki-research-stage {
+  display: grid;
+  grid-template-columns: clamp(80px, 9vw, 112px) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.wiki-body .wiki-research-stage + .wiki-research-stage {
+  border-top: 1px solid var(--wiki-border-subtle);
+}
+
+.wiki-body :is(.wiki-research-area, .wiki-research-stage) img {
   display: block;
-  width: min(100%, 206px);
+  width: 100%;
   height: auto;
   aspect-ratio: 1;
+  object-fit: contain;
   border: 0;
-  border-radius: 10px;
-  margin: 0 0 .9rem;
-  object-fit: cover;
+  border-radius: 6px;
+  margin: 0;
 }
 
-.wiki-research-stage strong {
+.wiki-body .wiki-research-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 29%, 144px);
+  align-items: start;
+  column-gap: clamp(.8rem, 1.6vw, 1.35rem);
+}
+
+.wiki-body .wiki-research-area img {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wiki-body .wiki-research-area > div {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.wiki-body .wiki-research-area a {
+  display: inline;
+  white-space: normal;
+}
+
+.wiki-body :is(.wiki-research-area, .wiki-research-stage) strong:first-child {
   display: block;
-  font: 600 1.16rem/1.35 var(--font-academic);
-  margin-bottom: .35em;
+  font: 600 1.23rem/1.3 var(--font-academic);
+  margin-bottom: .32em;
+  text-wrap: balance;
 }
 
-.wiki-research-stage strong::before {
-  content: counter(research) ".";
-  color: var(--site-theme-action-ink);
-  font: 600 .85rem var(--font-sans);
-  font-variant-numeric: tabular-nums;
+.wiki-body .wiki-research-area strong:first-child {
+  font-size: clamp(1.32rem, 1.8vw, 1.55rem);
+}
+
+.entry-context .entry-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-weight: 600;
+  gap: .25em .6em;
+}
+
+.entry-trail a + a::before {
+  content: "›";
+  color: var(--wiki-text-soft);
   padding-right: .6em;
+}
+
+.wiki-page[data-page-slug^="index"] .wiki-body > ul,
+.wiki-page[data-section="publications"] .wiki-body > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .2rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: .6rem 0 1.25rem;
+}
+
+.wiki-page[data-page-slug^="index"] .wiki-body > ul > li,
+.wiki-page[data-section="publications"] .wiki-body > ul > li {
+  margin: 0;
+  padding-block: .32rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .wiki-body > ol:has(> .wiki-research-area) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .wiki-body .wiki-research-area + .wiki-research-area {
+    border-top: 1px solid var(--wiki-border-subtle);
+  }
+
+  .wiki-body .wiki-research-area {
+    grid-template-columns: minmax(0, 1fr) clamp(68px, 23vw, 136px);
+    padding-block: .8rem;
+  }
+
+  .wiki-body .wiki-research-area strong:first-child {
+    font-size: 1.18rem;
+  }
+
+  .entry-trail a:not(:last-child),
+  .entry-context:has(.entry-trail) span:has(time) {
+    display: none;
+  }
+
+  .entry-trail a:last-child::before {
+    content: "‹";
+    padding-right: .4em;
+  }
+
+  .entry-trail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wiki-body .wiki-research-stage {
+    grid-template-columns: clamp(68px, 20vw, 95px) minmax(0, 1fr);
+    gap: .85rem;
+  }
+
+  .wiki-body .wiki-research-stage strong:first-child {
+    font-size: 1.08rem;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -8487,25 +8602,7 @@ body:has(.wiki-page) .site-character-ocean {
     gap: 5px;
   }
 
-  .wiki-page[data-section="research"] .wiki-body > ol:has(.wiki-research-stage) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    margin-top: 0;
-  }
 
-  .wiki-body .wiki-research-stage {
-    display: grid;
-    align-items: center;
-    grid-template-columns: clamp(82px, 24vw, 142px) minmax(0, 1fr);
-    gap: clamp(12px, 3vw, 24px);
-    padding: 1rem 0;
-    border-block-end: 1px solid var(--wiki-border-subtle);
-    margin: 0;
-  }
-
-  .wiki-body .wiki-research-stage img {
-    margin: 0;
-  }
 }
 
 @media (max-width: 720px) {

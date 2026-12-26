@@ -179,16 +179,16 @@ export function WikiMarkdown({ editLabel, markdown, sourceHref, section, highlig
             return <p className={authorshipNote ? 'publication-authorship-note' : undefined}>{children}</p>;
           },
           li({ node, children, ...attributes }) {
-            // Only the research overview's linked stage labels receive illustrations.
+            // Reuse the linked topic’s versioned artwork on area and question lists.
             const first = node?.children[0];
-            const link = section === 'research' && first?.type === 'element' && first.tagName === 'strong'
+            const link = (section === 'research' || section === 'entry') && first?.type === 'element' && first.tagName === 'strong'
               ? first.children[0] : undefined;
             const slug = link?.type === 'element' && link.tagName === 'a'
               ? wikiSlugFromHref(String(link.properties.href)) : null;
             const image = slug ? getWikiPageBySlug(slug)?.data.image : null;
-            if (typeof image !== 'string') return <li {...attributes}>{children}</li>;
+            if (typeof image !== 'string' || !image.startsWith('/topics/')) return <li {...attributes}>{children}</li>;
             return (
-              <li className="wiki-research-stage">
+              <li className={section === 'research' ? 'wiki-research-area' : 'wiki-research-stage'}>
                 <img width="108" height="108" src={pathWithBasePath(image)} alt="" decoding="async" />
                 <div>{children}</div>
               </li>

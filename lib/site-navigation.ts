@@ -57,7 +57,7 @@ export const directorySections: CuratedDirectorySection[] = [
 ].filter((item): item is CuratedDirectorySection => item !== null);
 
 const sidebarCandidates = [
-  { key: 'navigation', label: { en: 'Navigation', zh: '导航' }, links: present(['Your_Name', 'Publications', 'CV']) },
+  { key: 'navigation', label: { en: 'Navigation', zh: '导航' }, links: present(['Your_Name', 'Research', 'Projects', 'Publications', 'CV', 'index']) },
   { key: 'researchTopics', label: { en: 'Research areas', zh: '研究方向' }, links: slugsOf(presentEntries(siteConfig.researchAreas)) },
   { key: 'education', label: { en: 'Education', zh: '教育经历' }, links: slugsOf(presentEntries(siteConfig.education)) },
   { key: 'experience', label: { en: 'Experience', zh: '研究经历' }, links: slugsOf(presentEntries(siteConfig.experience)) }
@@ -67,6 +67,9 @@ export const sidebarSections = sidebarCandidates.filter((item) => item.links.len
 
 export const navigationLabels: Record<string, LocalizedText> = {
   Your_Name: { en: 'Main page', zh: '主页' },
+  Research: { en: 'Research', zh: '研究' },
+  Projects: { en: 'Projects', zh: '项目' },
+  index: { en: 'Site index', zh: '全站索引' },
   Publications: { en: 'Publications', zh: '论文' },
   CV: { en: 'CV', zh: '简历' },
   ...Object.fromEntries(
