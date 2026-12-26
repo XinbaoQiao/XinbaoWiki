@@ -45,10 +45,10 @@
   },
   "dependencies": {
     "@upstash/redis": "^1.38.0",
-    "@vercel/blob": "^2.8.2",
+    "@vercel/blob": "^3.0.1",
     "gray-matter": "^4.0.3",
-    "katex": "^0.16.45",
-    "next": "15.5.27",
+    "katex": "^0.19.2",
+    "next": "15.5.31",
     "next-view-transitions": "^0.3.5",
     "react": "19.2.7",
     "react-dom": "19.2.7",
@@ -66,6 +66,12 @@
   },
   "overrides": {
     "js-yaml": "3.15.2",
+    "micromark-extension-math": {
+      "katex": "$katex"
+    },
+    "rehype-katex": {
+      "katex": "$katex"
+    },
     "postcss": "^8.5.23"
   },
   "license": "MIT",

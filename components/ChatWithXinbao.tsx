@@ -12,16 +12,8 @@ const loadChatWithXinbaoPanel = () =>
 const ChatWithXinbaoPanel = dynamic(loadChatWithXinbaoPanel, { ssr: false });
 
 function prefetchChatPanelAssets() {
+  // The panel imports the renderer's stylesheet and its matching font assets.
   void loadChatWithXinbaoPanel();
-  if (typeof document === 'undefined') return;
-  if (document.querySelector('link[data-katex-css], link[data-katex-css-prefetch]')) return;
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
-  const link = document.createElement('link');
-  link.rel = 'prefetch';
-  link.as = 'style';
-  link.href = `${basePath}/vendor/katex.min.css`;
-  link.dataset.katexCssPrefetch = '';
-  document.head.appendChild(link);
 }
 
 const openLabels: Record<Language, string> = {
@@ -29,26 +21,11 @@ const openLabels: Record<Language, string> = {
   zh: '打开 Chat with Xinbao'
 };
 
-function ensureKatexStylesheet() {
-  if (typeof document === 'undefined') return;
-  if (document.querySelector('link[data-katex-css]')) return;
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = `${basePath}/vendor/katex.min.css`;
-  link.dataset.katexCss = '';
-  document.head.appendChild(link);
-}
-
 export function ChatWithXinbao({ language }: Props) {
   const [hasOpened, setHasOpened] = useState(false);
   const [open, setOpen] = useState(false);
   const [restoreRequest, setRestoreRequest] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (hasOpened) ensureKatexStylesheet();
-  }, [hasOpened]);
 
   useEffect(() => {
     let idleId = 0;

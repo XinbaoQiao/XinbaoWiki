@@ -1100,6 +1100,7 @@ export function SitePalette({ icons, initialSharedBackground = null }: SitePalet
                 aria-label={copy.colorMenu}
                 className="site-palette-color-menu"
                 id={colorMenuId}
+                inert={!colorMenuOpen}
                 role="listbox"
               >
                 {sitePaletteOptions.map((option) => {

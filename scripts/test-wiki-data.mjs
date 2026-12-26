@@ -380,7 +380,8 @@ assert.match(layout, /icons: \{ icon: sitePaletteIcons\.blue \}/, 'site metadata
 assert.match(layout, /import \{ LanguageToggle, SitePalette \} from '@\/components\/LanguageToggle';/, 'layout imports the shared site palette controller');
 assert.match(layout, /<SitePalette icons=\{sitePaletteIcons\}(?: initialSharedBackground=\{initialSharedBackground\})? \/>/, 'layout mounts the site palette controller once for every page');
 assert.doesNotMatch(layout, /import 'katex\/dist\/katex\.min\.css';/, 'layout no longer eagerly imports KaTeX CSS');
-assert.match(chatWithXinbao, /vendor\/katex\.min\.css/, 'chat loads KaTeX CSS from /vendor on demand');
+assert.match(chatWithXinbaoPanel, /import 'katex\/dist\/katex\.min\.css';/, 'the lazy chat panel loads CSS and fonts from the installed KaTeX version');
+assert.doesNotMatch(chatWithXinbao, /vendor\/katex|import 'katex\//, 'the chat launcher keeps KaTeX off the initial route and avoids stale vendor assets');
 assert.doesNotMatch(layout, /wiki-logo-mark|<img className=/, 'topbar uses a text-only wordmark');
 assert.match(layout, /className="wiki-logo"[\s\S]*href=\{pathWithBasePath\('\/'\)\}[\s\S]*wiki-logo-word[\s\S]*Xinbaopedia[\s\S]*wiki-logo-subtitle[\s\S]*The Academic Wiki/, 'topbar wordmark links to the Wikipedia-style portal homepage');
 assert.match(layout, /from 'next-view-transitions'/, 'layout enables next-view-transitions for route animations');
@@ -1434,7 +1435,11 @@ for (const file of fs.readdirSync(wikiDir).filter((file) => file.endsWith('.md')
 assert.doesNotMatch(nextConfig, /output:\s*['"]export['"]/, 'Next config no longer forces static export');
 assert.match(nextConfig, /X-Content-Type-Options'[\s\S]*nosniff[\s\S]*X-Frame-Options'[\s\S]*SAMEORIGIN[\s\S]*Referrer-Policy'[\s\S]*strict-origin-when-cross-origin[\s\S]*Permissions-Policy'/, 'Next config applies baseline browser security headers');
 assert.equal(packageJson.engines?.node, '22.x', 'package.json pins the same Node major used by CI and production');
-assert.equal(packageJson.dependencies?.next, '15.5.27', 'package.json pins the patched Next.js 15 release');
+assert.equal(packageJson.dependencies?.next, '15.5.31', 'package.json pins the patched Next.js 15 release');
+const lockedPackages = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).packages;
+assert.equal(lockedPackages['node_modules/next'].version, packageJson.dependencies.next, 'CI installs the selected Next.js patch');
+assert.deepEqual(Object.keys(lockedPackages).filter(name => name.endsWith('node_modules/katex')), ['node_modules/katex'],
+  'both Markdown plugins use the same KaTeX renderer as the bundled stylesheet');
 assert.equal(packageJson.overrides?.['js-yaml'], '3.15.2', 'package.json overrides the vulnerable transitive js-yaml release');
 assert.match(wikiMarkdownTsx, /import remarkMath from 'remark-math';/, 'Markdown renderer imports remark-math');
 assert.match(wikiMarkdownTsx, /import rehypeKatex from 'rehype-katex';/, 'Markdown renderer imports rehype-katex');

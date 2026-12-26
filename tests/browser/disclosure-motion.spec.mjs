@@ -1,9 +1,18 @@
 import {test,expect} from '@playwright/test';
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+test.beforeEach(async ({ page }) => {
+  await page.route(url => url.pathname === `${basePath}/api/site-activity/v2/`, route => route.fulfill({
+    json: route.request().method() === 'POST' ? {} : {
+      cells: [], enabled: false, schemaVersion: 2, uniqueBrowsersEstimate: null
+    }
+  }));
+});
+
 for(const width of [1440,390]) test(`measured disclosure opening, closing and reversal at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:1000});
  await page.emulateMedia({reducedMotion:'no-preference'});
- await page.goto('/',{waitUntil:'networkidle'});
+ await page.goto(`${basePath}/`,{waitUntil:'networkidle'});
  const news=page.locator('#portal-news');
  const initialWidth=(await news.boundingBox()).width;
  const sample=async()=>news.evaluate(async el=>{
@@ -39,13 +48,9 @@ for(const width of [1440,390]) test(`measured disclosure opening, closing and re
  await expect.poll(async()=>Math.abs((await news.boundingBox()).width-initialWidth)).toBeLessThan(1);
 });
 
-const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 for (const width of [1440, 390]) {
   test(`research topic images load in both languages at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.route(url => url.pathname === `${basePath}/api/site-activity/v2/`, route => route.fulfill({
-      json: { cells: [], enabled: false, schemaVersion: 2, uniqueBrowsersEstimate: null }
-    }));
     for (const slug of ['AI_and_Networks', 'Machine_Unlearning', 'Synthetic_Data_and_Model_Collapse', 'Data_Centric_Machine_Learning']) {
       for (const suffix of ['', '_zh']) {
         await page.goto(`${basePath}/wiki/${slug}${suffix}/`);
