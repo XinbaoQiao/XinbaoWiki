@@ -1,168 +1,204 @@
 ---
 type: 研究概览
 title: 研究
-description: 乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。
+description: >-
+  乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信
+  AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 tags:
   - zh
   - research
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:47:48.088Z'
-content_hash: 'sha256:1db3097419ca6ba2a2c587efbb3f3afb2469f066fab8978cdf0a0e31cff0891d'
-reviewed_at: '2026-12-26T13:47:49.947Z'
+modified: '2026-12-26T20:18:55.570Z'
+content_hash: 'sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: 研究
 language: zh
-summary: 乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。
+summary: >-
+  乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信
+  AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 occupation: 研究概览
 research_guide:
   areas:
     - slug: AI_and_Networks
       label: AI 与网络
-      question: 设备之间应该交换什么？
-      overview: 网络决定了哪些设备能够交换信息、多久交换一次，以及每次通信的代价。反过来，利用流量变化预测需求，也能帮助网络分配有限的带宽。
-      topics:
-        - Distributed_Learning
-        - Collaborative_Evaluation
-        - Distributed_Wasserstein_Barycenter
-      initial: Collaborative_Evaluation
+      subareas:
+        - id: ai-for-networks
+          label: 用 AI 优化网络
+          overview: 机器学习与优化方法可以改进路由选择、任务调度和资源分配。网络运营者可以根据流量预测提前调整传输路径，减少链路拥塞。
+          image: /topics/network-routing.webp?v=15a126d74784
+          problems: []
+          alt: 两条线路连接相同的端点，数据包沿负载较低的下方线路传输。
+          example: 流量变化下的路由与资源分配
+        - id: networks-for-ai
+          label: 用网络支撑 AI
+          overview: 网络拓扑与通信协议影响分布式训练和推理。算力和带宽有限的设备可以有选择地与相邻节点交换信息，共同完成学习任务。
+          image: Distributed_Learning
+          problems:
+            - Distributed_Learning
+            - Distributed_Wasserstein_Barycenter
     - slug: Data_Centric_Machine_Learning
       label: 以数据为中心的机器学习
-      question: 哪些样本会改变模型？
-      overview: 一条记录可能因为少见而有价值，也可能因此被筛掉，或在训练后被撤回。数据的生成、筛选和删除，决定了模型能学到哪些特征，又会保留多久。
-      topics:
-        - Synthetic_Data_and_Model_Collapse
-        - Data_Selection
-        - Machine_Unlearning
-      initial: Synthetic_Data_and_Model_Collapse
+      subareas:
+        - id: data-acquisition
+          label: 数据获取
+          overview: 数据来源和验证方法影响训练集的质量与覆盖范围。合成数据可以补充实测样本，但多轮筛选也可能误删罕见而有效的样本。
+          image: Data_Centric_Machine_Learning
+          problems:
+            - Collaborative_Evaluation
+            - Synthetic_Data_and_Model_Collapse
+        - id: data-use
+          label: 数据使用
+          overview: 数据建模、样本选择与协同优化决定每条记录对训练的贡献。改变样本权重可能同时影响总体准确率和不同群体的预测误差。
+          image: Data_Selection
+          problems:
+            - Data_Selection
+        - id: data-deletion
+          label: 数据删除
+          overview: 删除原始记录后，训练样本仍可能影响模型的预测。机器遗忘研究消除这种影响的方法，兼顾删除保证、模型效用与更新成本。
+          image: Machine_Unlearning
+          problems:
+            - Machine_Unlearning
     - slug: Trustworthy_AI
       label: 可信 AI
-      question: 什么样的判断值得信赖？
-      overview: >-
-        平均准确率可能掩盖某个群体承担的错误，一段貌似合理的解释也可能让模型放弃正确答案。改变证据或测试人群，观察判断如何随之变化，才能看清模型在哪些条件下可靠。
-      topics:
-        - LLM_Reliability
-        - Fairness_and_Robustness
-      initial: LLM_Reliability
-  initial: Collaborative_Evaluation
-  topics:
+      subareas:
+        - id: reliability
+          label: 可靠性
+          overview: 可靠性研究考察模型在证据不足、数据分布变化或用户群体不同时的判断表现。比较模型在不同条件下的错误，有助于发现平均准确率掩盖的风险。
+          image: LLM_Reliability
+          problems:
+            - LLM_Reliability
+            - Fairness_and_Robustness
+        - id: interpretability
+          label: 可解释性
+          overview: 可解释性研究追溯影响模型判断的输入特征和训练样本。改变其中一项因素，再观察预测的变化，可以检验模型是否依赖这项信息。
+          image: Trustworthy_AI
+          problems: []
+          example: 训练数据归因与解释验证
+        - id: controllability
+          label: 可控性
+          overview: 可控性研究考察模型能否按预期改变特定行为。调整样本权重可以缩小群体间的误差差距，评估时还需检查其他群体和任务受到的影响。
+          image: Fairness_and_Robustness
+          problems: []
+          example: 模型行为的定向调整与效果评估
+  problems:
     Distributed_Learning:
       label: 分布式学习
-      question: 设备只能和邻居通信，如何利用远处的信息？
+      heading: 通信开销与模型收敛
       steps:
         - image: Distributed_Learning
-          title: 各自观察
-          text: 每个节点只掌握一部分数据。
+          title: 局部观测
+          text: 每台设备只能观测到部分训练数据。
         - image: AI_and_Networks
-          title: 交换估计
-          text: 把局部更新发给相邻节点。
+          title: 网络拓扑
+          text: 相邻节点逐轮交换更新，信息由此传到更远的节点。
         - image: Distributed_Wasserstein_Barycenter
-          title: 核对分歧
-          text: 平均值准确，单个节点仍可能有偏差。
+          title: 节点一致性
+          text: 全网平均值趋于稳定时，各节点的估计仍可能相差很大。
       papers:
         - Decentralized_Free_Support_Wasserstein_Barycenter
     Collaborative_Evaluation:
       label: 协作评估
-      question: 本地没见过的鱼，应该筛掉吗？
+      heading: 局部数据覆盖不足时的样本验证
       steps:
         - image: Collaborative_Evaluation
-          title: 同一条鱼，不同海域
-          text: 假设模型生成了一条鱼，它在本地少见，在别处却很常见。
+          title: 本地记录的覆盖范围
+          text: 一种鱼在本地海域很少出现，在另一片海域却很常见。
         - image: Data_Selection
-          title: 只凭本地经验筛选
-          text: 只看本地记录，筛选器可能把陌生的鱼误判为生成错误。
+          title: 有效样本的误删
+          text: 只参考本地记录的筛选器可能把这种鱼的真实特征当成生成错误。
         - image: Synthetic_Data_and_Model_Collapse
-          title: 反复筛选的后果
-          text: 如果每轮都把它筛掉，模型就越来越难生成这类鱼。
+          title: 多轮筛选的累积影响
+          text: 这类图片反复被剔除，后续模型能学到的样本就越来越少。
       comparison:
         labels:
-          - 只看本地记录
-          - 参考多方记录
+          - 本地记录
+          - 多方记录
         steps:
           - image: Distributed_Wasserstein_Barycenter
-            title: 参考其他海域
-            text: 其他海域有这类鱼的记录，汇总后的分布能反映这一点。
+            title: 共同参考分布
+            text: 两地的调查记录合在一起，为识别这种鱼提供了依据。
           - image: Data_Selection
-            title: 重新评估样本
-            text: 多方参照能降低误删风险，单条样本是否真实仍需核查。
-      related: Data_Selection
+            title: 样本核验
+            text: 扩大参考范围有助于减少误删。单张图片中的细节仍需核验。
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Distributed_Wasserstein_Barycenter:
       label: 分布式重心计算
-      question: 原始数据留在各地，怎样得到共同参照？
+      heading: 分散观测下的共同分布估计
       steps:
         - image: Distributed_Learning
-          title: 分散的数据
-          text: 各地观测的分布形状不同。
+          title: 局部分布
+          text: 不同站点观测到的数据分布各有特点。
         - image: AI_and_Networks
-          title: 邻居之间通信
-          text: 各节点交换一组代表点的位置。
+          title: 代表点
+          text: 各站点与邻居交换代表点的位置。
         - image: Distributed_Wasserstein_Barycenter
-          title: 共同估计重心
-          text: 点的位置随各地分布调整，权重保持不变。
+          title: 重心估计
+          text: 各站点逐步调整代表点的位置，逼近共同的参考分布。
       papers:
         - Decentralized_Free_Support_Wasserstein_Barycenter
+        - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Synthetic_Data_and_Model_Collapse:
       label: 合成数据
-      question: 生成的数据再用于训练，哪些特征容易消失？
+      heading: 代际训练中的多样性流失
       steps:
         - image: Data_Centric_Machine_Learning
-          title: 初始数据
-          text: 有些特征原本就很少出现。
+          title: 初始分布
+          text: 某些特征只在少数训练样本中出现。
         - image: Data_Selection
-          title: 挑选下一代样本
-          text: 筛选器更偏爱常见特征。
+          title: 选择偏差
+          text: 筛选器偏好常见样本，使罕见特征所占的比例进一步下降。
         - image: Synthetic_Data_and_Model_Collapse
-          title: 训练下一代模型
-          text: 少见特征被再次生成的机会随之减少。
+          title: 分布偏移
+          text: 后续模型越来越难生成带有这些特征的样本。
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Data_Selection:
       label: 样本选择与加权
-      question: 除了保留或删除，还能怎样处理一条记录？
+      heading: 样本权重与模型效用
       steps:
         - image: Data_Selection
-          title: 选择样本
-          text: 剔除异常样本时，容易误删少见的有效记录。
+          title: 样本选择
+          text: 剔除异常值时，少见的有效观测也可能被误删。
         - image: Data_Centric_Machine_Learning
-          title: 调整权重
-          text: 样本可以保留，训练时的影响可以减弱。
+          title: 相对权重
+          text: 降低权重可以减小一条记录对训练的影响。
         - image: Trustworthy_AI
-          title: 检验影响
-          text: 不同群体的误差和整体表现各有什么变化？
-      related: Collaborative_Evaluation
+          title: 群体误差与总体误差
+          text: 重新加权可能缩小群体间的误差差距，同时提高总体错误率。
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
         - Soft_Weighted_Machine_Unlearning
     Machine_Unlearning:
       label: 机器遗忘
-      question: 删除训练记录后，模型还记得它吗？
+      heading: 删除保证与模型更新成本
       steps:
         - image: Data_Centric_Machine_Learning
-          title: 识别影响
-          text: 一条记录可能已改变模型参数。
+          title: 训练样本的影响
+          text: 删除原始记录后，它对模型参数的影响可能仍然存在。
         - image: Machine_Unlearning
-          title: 更新模型
-          text: 删除原始记录后，还要处理它留下的影响。
+          title: 模型更新
+          text: 遗忘算法通过更新模型消除这条记录的影响。
         - image: Trustworthy_AI
-          title: 验证遗忘效果
-          text: 与从未使用这条记录训练的模型比较。
+          title: 重训练基准
+          text: 去掉该记录后重新训练的模型是检验遗忘效果的参照。
       papers:
         - DynFrs
         - Hessian_Free_Online_Certified_Unlearning
         - Soft_Weighted_Machine_Unlearning
     LLM_Reliability:
       label: 语言模型可靠性
-      question: 什么证据足以让语言模型改变判断？
+      heading: 语言模型的判断依据与推理偏差
       steps:
         - image: LLM_Reliability
-          title: 噪声中有规律吗？
-          text: 随机散落的星点看起来像一只鸟。模型会据此推断出并不存在的联系吗？
+          title: 虚假关联
+          text: 随机散落的星点看起来像一只鸟。模型也可能把偶然出现的图案当成真实的联系。
         - image: Trustworthy_AI
-          title: 该听取同伴的建议吗？
-          text: 听取建议后，模型改正了多少错误，又放弃了多少原本正确的答案？
+          title: 同伴建议的影响
+          text: 同伴建议可能帮模型纠错，也可能让它把对题改错。只看答案的一致率无法区分这两种变化。
       parallel: true
       papers:
         - >-
@@ -170,48 +206,46 @@ research_guide:
         - EviCon
     Fairness_and_Robustness:
       label: 公平性与鲁棒性
-      question: 平均准确率相同，风险也相同吗？
+      heading: 群体误差差异与分布偏移
       parallel: true
       steps:
         - image: Fairness_and_Robustness
-          title: 按群体比较
-          text: 哪些群体更容易被误拒？既要比较出错的频率，也要区分错误的类型。
+          title: 群体间的误差差异
+          text: 总体准确率相近的模型，对特定群体的误拒率可能相差很大。
         - image: Data_Selection
-          title: 改变测试条件
-          text: 当部分标签出错，或新样本的分布发生变化时，哪些预测仍然稳定？
+          title: 数据变化下的鲁棒性
+          text: 标签错误和输入分布的变化都可能影响预测准确率。
       papers:
         - Soft_Weighted_Machine_Unlearning
   papers:
     When_Sample_Selection_Bias_Precipitates_Model_Collapse:
-      label: 局部筛选如何加剧模型坍缩
+      label: 选择偏差与模型坍缩
       text: 当真实参考样本有限时，筛选器可能反复拒绝有效的少数样本。论文比较了仅依赖本地数据和引入多方参考分布时的训练结果。
     Decentralized_Free_Support_Wasserstein_Barycenter:
-      label: 相邻设备怎样估计共同分布
-      text: 各节点通过邻居交换位置估计。网络平均值已接近目标时，单个节点仍可能存在偏差。固定通信轮数下的分歧上界不能保证达到驻点。
+      label: 分布式重心估计
+      text: 即使全网的平均估计已接近目标，各节点的结果仍可能相差很大。论文分别考察了估计质量和节点间的分歧。
     DynFrs:
       label: 随机森林中的延迟更新
       text: DynFrs 标记受删除影响的部分，把一些重新计算推迟到预测真正需要这些结果时。
     Hessian_Free_Online_Certified_Unlearning:
       label: 连续删除请求的认证
-      text: 研究复用训练过程中保留的统计信息，处理陆续到来的删除请求，避免显式求逆完整的 Hessian 矩阵。
+      text: 训练后预先计算每条记录的修正量。收到请求时，合并相应的修正量，再按误差界加入噪声。
     Soft_Weighted_Machine_Unlearning:
-      label: 样本权重与公平性、鲁棒性
+      label: 样本权重、公平性与鲁棒性
       text: 降低权重可以减弱某些样本的作用。论文衡量这种调整对公平性、鲁棒性和模型效用的影响。降低权重本身不构成删除证明。
     Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models:
-      label: 从噪声中推断关系
-      text: 研究通过三项心理学任务，比较人类与大语言模型在随机、无关或证据不足的条件下推断关联的倾向。
+      label: 信息数量与判断偏差
+      text: 两家公司的正面报道比例相同，多数受测模型仍偏好报道较多的一家。
     EviCon:
-      label: 同伴建议何时会误导模型
+      label: 证据质量与从众行为
       text: 模型听取建议后可能改对，也可能把正确答案改错。两组模型即使最终一致率相同，这两类变化的比例也可能不同。
 show_summary: false
 translation_of: Research
 ---
-乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。
+乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 
 ## 研究方向
 
-1. **[[AI_and_Networks|AI 与网络]]** 通信受限时，设备如何[[Distributed_Learning|协同学习]]、[[Collaborative_Evaluation|共同评估证据]]、[[Distributed_Wasserstein_Barycenter|估计共享分布]]？
-2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 从[[Synthetic_Data_and_Model_Collapse|生成数据]]、[[Data_Selection|选择样本与调整权重]]到[[Machine_Unlearning|消除指定记录的影响]]，哪些决策会改变训练结果？
-3. **[[Trustworthy_AI|可信 AI]]** 哪些证据足以支持[[LLM_Reliability|语言模型的回答]]？模型在[[Fairness_and_Robustness|不同群体和环境]]下的表现是否稳定？
-
-[[Projects|研究项目]] · [[Publications|按年份浏览论文]]
+1. **[[AI_and_Networks|AI 与网络]]** 用 AI 优化网络的资源分配与调度，用网络支持分布式学习与推理。
+2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究数据获取、数据使用与数据删除，关注合成数据的质量、协同优化和训练样本对模型的影响。
+3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、可解释性与可控性，关注证据变化、决策依据和行为干预的效果。

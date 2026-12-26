@@ -1,7 +1,9 @@
 ---
 type: publication
 title: Hessian-Free Online Certified Unlearning
-description: ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
+description: >-
+  An online deletion method that uses the training trajectory to estimate how
+  the model would change if selected records were omitted.
 tags:
   - en
   - publication
@@ -9,12 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T13:34:25.240Z'
-content_hash: 'sha256:d303127c5c5d8228e84c92c0ab2f12dfdf3110a0683367a5fa180e94f0ad2706'
-reviewed_at: '2026-12-26T13:35:40.370Z'
+modified: '2026-12-26T20:19:54.122Z'
+content_hash: 'sha256:0cad62f33071964a31c98194acef48b092985c69254dd019b2041be6d83047b3'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: Hessian-Free Online Certified Unlearning
-summary: ICLR 2025 paper on efficient Hessian-free certified machine unlearning.
+summary: >-
+  An online deletion method that uses the training trajectory to estimate how
+  the model would change if selected records were omitted.
 dates: 24-28 April 2025
 authors:
   - Xinbao Qiao
@@ -37,15 +41,15 @@ links:
     url: 'https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning'
 paper_highlight:
   tldr: >-
-    Planning for deletion during training can make later unlearning a
-    lightweight vector update. The method stores per-sample trajectory
-    statistics and uses Hessian-vector products, avoiding explicit Hessian
-    construction or inversion while providing certified approximation guarantees
-    under its assumptions.
+    After training, the method estimates how each record affected the final
+    model. When a deletion request arrives, it combines the stored corrections
+    and adds noise calibrated to the error bound. This shifts computation out of
+    the request path at the cost of storing a vector for each record.
   image: /papers/hessian-free/overview.webp
   image_alt: >-
-    Poster comparison of empirical-risk-minimizer reweighting and
-    model-update-trajectory reweighting.
+    The left side estimates the effect of a record at the end of training. The
+    right side follows how its effect propagates through successive model
+    updates.
   width: 1441
   height: 494
   poster:
@@ -72,36 +76,33 @@ paper_highlight:
       height: 449
 research_parent: Machine_Unlearning
 ---
-How would a model have changed if one training example had never appeared? The authors estimate that difference as stochastic training proceeds. When a deletion request arrives, the system uses the stored estimate to update the model. The authors bound the approximation error under the paper’s assumptions.
+Retraining a model every time someone withdraws a record can cost far more than the original training run. The authors use the history of model updates to prepare a correction for each record in advance. Later deletion requests can be processed without reading the training set again.
 
-The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Meng Zhang, Ming Tang, and Ermin Wei was accepted at ICLR 2025.
+*Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Meng Zhang, Ming Tang, Ermin Wei.
 
 ![ICLR 2025 poster for Hessian-Free Online Certified Unlearning](/papers/hessian-free/poster.webp)
 
 ## Overview
 
-In [[Certified_Data_Removal|certified data removal]], the benchmark is a model retrained without the requested records. Earlier methods often approximate that model with a Newton correction. Storing and inverting the Hessian can be prohibitive when the number of parameters is large.
-
-The authors follow the sequence of stochastic updates. They can estimate how a sample changes the path of training without requiring the final model to minimize a strictly convex empirical risk.
+A record can change an early update and, through it, every subsequent update. To estimate the effect of leaving the record out, the method follows this chain of changes. This approach applies even when training stops before reaching a minimum of the loss.
 
 ## Method
 
-The method accumulates an approximate influence vector for each training point through affine stochastic recursion. The recursion tracks the discrepancy between the model trained on the full dataset and the counterfactual model retrained without a requested sample. Because the update can be computed through Hessian-vector products, the algorithm avoids materializing the full Hessian matrix while retaining a certificate-style approximation guarantee.
+Training produces a sequence of model parameters. After training, the authors use that sequence to estimate a correction vector for each record. They compute the effect of curvature through Hessian–vector products, avoiding the cost of constructing or inverting the full Hessian matrix.
 
-Once those vectors are available, the system can add the vectors for a batch of requests and apply the sum in one update.
-
-## Key takeaways
-
-- **Deletion begins during training.** Recording each sample’s influence in advance reduces the work needed when deletion requests arrive.
-- **Measure cost over the model lifecycle.** Fast responses depend on earlier computation and on space for the per-sample vectors. Both count toward the cost of the system.
-- **Accuracy and certification answer different questions.** Similar test accuracy indicates retained predictive utility. The formal guarantee concerns the approximation to retraining under the assumptions of the analysis.
+When a request arrives, the system adds the corrections for the records to be removed. It then adds random noise calibrated to the bound on the approximation error. Under the paper’s assumptions, this step limits how well the released model can be distinguished from its retrained counterpart.[^certificate]
 
 ## Results
 
-The paper reports millisecond-level unlearning execution and orders-of-magnitude lower time and storage costs than Hessian-based certified-unlearning baselines. In large-scale application experiments, the method removes a sample through vector additions while preserving test accuracy close to retraining.
+The authors compared predicted and actual parameter changes after retraining logistic regression models and convolutional networks. They also measured the accuracy and cost of processing a sequence of requests. Once the corrections were available, the method reduced request-time computation relative to the Hessian-based baselines in these tests.
 
-The experiments also use membership-inference analysis to examine privacy leakage under repeated model releases.
+## Key takeaways
 
-## Placement
+- **Computation and storage costs** Fast responses to deletion requests require advance computation. Each record needs a correction vector the size of the model’s parameter vector.
+- **Accuracy and certification** Similar test accuracy can hide differences between models. The certificate concerns the distributions of the released models and depends on the error bound and the added noise.
 
-This approach to [[Machine_Unlearning|machine unlearning]] estimates how training would have changed in a differentiable model. [[DynFrs]] handles the same removal request in a forest by repairing tree structures. For [[Trustworthy_AI|trustworthy AI]], the distinction lies in what each method guarantees about the model that remains.
+## Related research
+
+[[Certified_Data_Removal|Certified data removal]] compares the updated model with retraining on the remaining records. [[DynFrs]] addresses the same deletion request in a random forest, where the method can repair individual branches.
+
+[^certificate]: [Full paper](https://arxiv.org/abs/2404.01712), Algorithm 1, Theorem 4 and Section 5.

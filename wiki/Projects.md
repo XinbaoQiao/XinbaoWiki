@@ -2,81 +2,87 @@
 type: Project overview
 title: Research projects
 description: >-
-  Research on distributed estimation, verification of generated data, model
-  updates and evidence in language models.
+  Projects on distributed estimation, synthetic data verification, training data
+  removal and reweighting, and language model judgments.
 tags:
   - en
   - project
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:47:48.084Z'
-content_hash: 'sha256:3798c4873e0b0991c186977da4e87a85e8a8a113fada6cbe6a9210670f35a551'
-reviewed_at: '2026-12-26T13:47:49.947Z'
+modified: '2026-12-26T20:18:55.566Z'
+content_hash: 'sha256:a31ee60a2cd8febbfbd19a26716e93fc9f9ec605ed5c6793f3a9c0d6bc52e582'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: Research projects
 summary: >-
-  Research on distributed estimation, verification of generated data, model
-  updates and evidence in language models.
+  Projects on distributed estimation, synthetic data verification, training data
+  removal and reweighting, and language model judgments.
 occupation: Project overview
 research_projects:
   - id: shared-distribution
-    topic: Distributed_Wasserstein_Barycenter
+    problem: Distributed_Wasserstein_Barycenter
     papers:
       - Decentralized_Free_Support_Wasserstein_Barycenter
-    label: Estimating a common distribution
-    heading: Estimating a Wasserstein barycenter across a network
+    label: Distributed estimation
+    heading: Decentralized Wasserstein barycenter estimation
   - id: synthetic-verification
-    topic: Synthetic_Data_and_Model_Collapse
+    problem: Synthetic_Data_and_Model_Collapse
     papers:
       - When_Sample_Selection_Bias_Precipitates_Model_Collapse
-    label: Verifying generated examples
-    heading: Verifying synthetic data over successive generations
+    label: Synthetic data verification
+    heading: Synthetic data verification in recursive training
   - id: training-records
-    topic: Machine_Unlearning
+    problem: Machine_Unlearning
     papers:
       - Hessian_Free_Online_Certified_Unlearning
       - DynFrs
       - Soft_Weighted_Machine_Unlearning
-    label: Updating models after training
-    heading: Updating a trained model after a deletion request
+    label: Removal and reweighting
+    heading: Training data removal and reweighting
   - id: model-evidence
-    topic: LLM_Reliability
+    problem: LLM_Reliability
     papers:
       - >-
         Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models
       - EviCon
-    label: Evidence and answer revisions
-    heading: Testing language models with noise and peer advice
+    label: Language model judgments
+    heading: Evidence and judgment in language models
 show_summary: false
 ---
-Xinbao Qiao and his collaborators study what changes when a device receives new information, a training record is withdrawn or a model hears a second opinion.
+Xinbao Qiao and his collaborators study distributed estimation over networks, the verification of synthetic data, the removal and reweighting of training examples, and the reliability of language model judgments.
 
-## Estimating a Wasserstein barycenter across a network
+## Decentralized Wasserstein barycenter estimation
 
-How can sites agree on a [[Distributed_Wasserstein_Barycenter|reference distribution]] without pooling their observations? Each site maintains representative points and exchanges their locations with its neighbors. The project tracks two outcomes separately, the quality of the network average and the disagreement between individual estimates.
+Since 2024, Qiao has studied the role of communication in networked learning. Sites estimate a [[Distributed_Wasserstein_Barycenter|reference distribution]] by exchanging the positions of representative points with their neighbors. Each site keeps its observations local. The study measures the accuracy of the network average separately from the agreement among sites. [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
-- [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] · [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
+| Paper | Conference |
+| --- | --- |
+| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
 
-## Verifying synthetic data over successive generations
+## Synthetic data verification in recursive training
 
-When [[Synthetic_Data_and_Model_Collapse|generated examples]] return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [[Collaborative_Evaluation|verification across sites]] and traces which rare cases survive.
+In 2025 and 2026, Qiao and his collaborators studied the verification of synthetic data across sites. When [[Synthetic_Data_and_Model_Collapse|generated examples]] return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [[Collaborative_Evaluation|verification across sites]] and traces which rare cases survive.
 
-- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]
+| Paper | Conference |
+| --- | --- |
+| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | [ICML 2026](https://icml.cc/Conferences/2026), 6-11 July 2026, Seoul, South Korea. |
 
-## Updating a trained model after a deletion request
+## Training data removal and reweighting
 
-A model may receive many [[Machine_Unlearning|deletion requests]] over its lifetime. The first two studies ask which parts of the training process a model needs to revisit and how to compare the update with retraining. The third examines partial changes in influence and their consequences for [[Fairness_and_Robustness|fairness and robustness]].
+From 2023 to 2026, Qiao studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [[Machine_Unlearning|deletion requests]]. Soft-weighted unlearning retains part of a sample’s influence to improve [[Fairness_and_Robustness|fairness or robustness]] subject to a limit on the loss of predictive utility.
 
-- [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]
-- [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]
-- [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]
+| Paper | Conference |
+| --- | --- |
+| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/), 20-27 January 2026, Singapore. |
+| [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
+| [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
 
-## Testing language models with noise and peer advice
+## Evidence and judgment in language models
 
-Two studies of [[LLM_Reliability|language model reliability]] isolate different sources of error. One tests whether a model sees structure in random observations. The other varies the quality of a peer’s advice and counts corrections and losses of correct answers separately.
+The [[LLM_Reliability|language model reliability]] project separates initial judgments from later revisions. One study varied how often a group was mentioned while keeping the proportion of favorable reports constant. Another varied the evidence behind a peer’s advice and tracked both corrections and losses of correct answers.
 
-- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]
-- [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]
-
-[[Research|Research areas]] · [[Publications|Papers and resources]]
+| Paper | Conference |
+| --- | --- |
+| [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
+| [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] | [NeurIPS 2026](https://neurips.cc/Conferences/2026), 6-12 December 2026, Sydney, Australia (main site). |

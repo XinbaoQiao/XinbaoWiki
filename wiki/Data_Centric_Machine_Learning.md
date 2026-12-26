@@ -1,19 +1,19 @@
 ---
 type: Research area
-title: Data-centric machine learning
-description: 'How generating, selecting and removing examples changes what a model learns.'
+title: Data-Centric Machine Learning
+description: 'The effects of data acquisition, use and deletion on model behavior.'
 tags:
   - en
   - research
   - area
   - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T13:35:38.586Z'
-content_hash: 'sha256:f338a6836e18aefb8d90e8dc82dab58bb4ae0af1a20efc878f81bb3fd1e42483'
-reviewed_at: '2026-12-26T13:35:40.365Z'
+modified: '2026-12-26T18:35:33.644Z'
+content_hash: 'sha256:aaafb2609111e601e5e6e4909cf935bb750fe78b7d9d2defb15d8bb39b5c1b44'
+reviewed_at: '2026-12-26T18:35:35.098Z'
 review_due: '2027-06-24'
-name: Data-centric machine learning
-summary: 'How generating, selecting and removing examples changes what a model learns.'
+name: Data-Centric Machine Learning
+summary: 'The effects of data acquisition, use and deletion on model behavior.'
 aliases:
   - Data-Centric Machine Learning
   - Data lifecycle
@@ -27,36 +27,33 @@ image_caption: >-
   Inside the lens, larger marks mean higher sample weights. Hollow marks have
   zero weight.
 research_parent: Research
-short_title: Data-centric ML
+short_title: Data-Centric Machine Learning
 show_summary: false
 ---
-**Data-centric machine learning** studies how the choice of training examples affects a model. The same record may be valuable because it is rare, receive little weight because it looks unusual, and later need to be removed at its owner’s request.
+**Data-Centric Machine Learning** studies how decisions about training data affect a model’s behavior. Xinbao Qiao studies data acquisition, data use and data deletion across the lifecycle of a model.
 
-## The data lifecycle
+## Data Acquisition
 
-1. **[[Synthetic_Data_and_Model_Collapse|Synthetic data]]** If each new model trains on examples produced by its predecessor, which patterns survive repeated rounds of filtering?
-2. **[[Data_Selection|Selection and weighting]]** How can a learner keep informative observations when it has a limited budget for training or communication?
-3. **[[Machine_Unlearning|Machine unlearning]]** After a deletion request, which parts of the trained model need to change? How can the result be checked against retraining?
+Qiao studies how [[Synthetic_Data|synthetic data generation]] affects data quality, privacy and generalization. A local filter can measure the similarity of an example to familiar cases, but may have seen very few valid examples of a rare event. [[Collaborative_Evaluation|Collaborative evaluation]] draws on observations from other participants to distinguish an unfamiliar example from an error. Repeated rejection of rare cases can narrow the coverage of later training sets and contribute to [[Synthetic_Data_and_Model_Collapse|model collapse]].
 
-## When a rare example looks like an error
+## Data Use
 
-A local filter has a blind spot. It can tell how closely a new example resembles the records it has seen, but it may have seen very few examples of a perfectly valid case. [[Collaborative_Evaluation|Comparing evidence across sites]] can help distinguish an unfamiliar observation from an error. The cost of gathering that evidence links this problem to [[AI_and_Networks|AI and networks]].
+Qiao studies data modeling, collaborative optimization and learning system design. [[Data_Selection|Selection and weighting]] determine which records enter training and their relative contributions. When data reside on different devices, [[AI_and_Networks|network conditions]] also affect which information the devices can share and how often they can exchange updates.
 
-## Changing a trained model
+## Data Deletion
 
-Removing a record from storage leaves the model’s parameters unchanged. Qiao’s work on [[Hessian_Free_Online_Certified_Unlearning|certified removal]] and [[DynFrs|random forests]] studies how to update the model itself. [[Soft_Weighted_Machine_Unlearning|Soft-weighted unlearning]] addresses a related decision, how far to reduce an example’s influence when the goal is to improve fairness or robustness.
+Qiao studies the costs and guarantees of [[Machine_Unlearning|machine unlearning]]. Removing a record from storage leaves the model’s parameters unchanged. His studies of certified removal and random forests examine the updates needed to remove the record’s influence. Soft-weighted unlearning studies the effects of retaining part of a sample’s influence on fairness or robustness.
 
 ## Publications
 
 | Paper | Conference |
 | --- | --- |
-| [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] | ICLR 2025, 24-28 April 2025, Singapore. |
-| [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]] | ICLR 2025, 24-28 April 2025, Singapore. |
-| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | AAAI 2026, 20-27 January 2026, Singapore. |
-| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | ICML 2026, 6-11 July 2026, Seoul. |
+| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | [ICML 2026](https://icml.cc/Conferences/2026), 6-11 July 2026, Seoul, South Korea. |
+| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/), 20-27 January 2026, Singapore. |
+| [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
+| [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
 
 ## See also
 
 - [[Sample_Selection_Bias|Sample selection bias]]
 - [[Influence_Functions|Influence functions]]
-- [[Fairness_and_Robustness|Fairness and robustness]]

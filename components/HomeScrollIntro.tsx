@@ -69,8 +69,6 @@ const BOTTOM_SLACK_PX = 16;
 const BOTTOM_SLACK_PX_MOBILE = 36;
 /** Name-only leftover height below this is treated as already at bottom. */
 const COLLAPSED_SCROLL_IGNORE_PX = 120;
-/** Show the scroll hint this far from bottom on touch UIs (discoverability). */
-const HINT_NEAR_BOTTOM_PX_MOBILE = 160;
 /** Soft leave: one paint beat so leave chrome/ripple can mount - never wait for ripple end. */
 const SOFT_NAV_PAINT_MS = 64;
 const BODY_LEAVE_CLASS = 'is-home-leaving-intro';
@@ -174,11 +172,11 @@ function bottomSlackPx() {
 }
 
 /** True when the document is at (or effectively at) the bottom. */
-function isAtPageBottom() {
+function isAtPageBottom(slack = bottomSlackPx()) {
   const { maxScroll, scrollTop } = pageScrollMetrics();
   if (maxScroll <= 4) return true;
   if (document.querySelector('.wiki-portal-name-only') && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
-  return scrollTop >= maxScroll - bottomSlackPx();
+  return scrollTop >= maxScroll - slack;
 }
 
 /**
@@ -203,17 +201,6 @@ function shouldBlockIntroGesture() {
   // Tiny name-only leftover (<= COLLAPSED_SCROLL_IGNORE_PX) is already "at bottom".
   if (!hasOpenPortalSection() && pageCanScroll() && !isAtPageBottom()) return true;
   return false;
-}
-
-/** Reveal the cue near the end of the page, in the space below the disclosures. */
-function shouldShowScrollHint() {
-  if (!pageCanScroll()) return true;
-  const { maxScroll, scrollTop } = pageScrollMetrics();
-  if (document.querySelector('.wiki-portal-name-only') && maxScroll <= COLLAPSED_SCROLL_IGNORE_PX) return true;
-  if (!prefersTouchScrollUi()) return isAtPageBottom();
-  // Short mobile layouts: keep the cue visible so users know swipe-up exists.
-  if (maxScroll < 96) return true;
-  return scrollTop >= maxScroll - HINT_NEAR_BOTTOM_PX_MOBILE;
 }
 
 export function HomeScrollIntro({ language, withBasePath }: Props) {
@@ -601,7 +588,8 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
     const sync = () => {
       window.cancelAnimationFrame(raf);
       raf = window.requestAnimationFrame(() => {
-        setHintVisible(shouldShowScrollHint());
+        // Gesture tolerance alone can place the fixed link over the last disclosure.
+        setHintVisible(isAtPageBottom(4));
       });
     };
     sync();

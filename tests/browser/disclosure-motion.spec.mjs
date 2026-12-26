@@ -88,7 +88,7 @@ for (const width of [320, 390, 1440]) {
       const visual = gallery.locator('.entry-visual');
       await expect(thumbs).toHaveCount(4);
       await expect(thumbs.first()).toHaveAttribute('aria-pressed', 'true');
-      await expect(page.locator('.wiki-section-links a')).toHaveCount(4);
+      await expect(page.locator('.wiki-sidebar-desktop a[href*="/wiki/"]:visible')).toHaveCount(width > 960 ? 11 : 4);
       await expect(page.locator('.entry-resources a[href*="openreview.net"]')).toBeVisible();
       await expect(visual.locator('img')).toHaveAttribute('srcset', /-720\.webp 720w/);
       await expect(visual.locator('img')).toHaveCSS('object-fit', 'contain');
@@ -126,13 +126,10 @@ for (const width of [320, 390, 721, 768, 820, 960]) {
     await page.setViewportSize({ width, height: 840 });
     for (const slug of ['DynFrs', 'Trustworthy_AI_zh']) {
       await page.goto(`${basePath}/wiki/${slug}/`);
-      const toggle = page.locator('.wiki-mobile-nav-toggle');
+      const toggle = page.locator('.wiki-sidebar-desktop');
       await expect(toggle).toBeInViewport();
-      await toggle.click();
-      const drawer = page.locator('#wiki-mobile-navigation');
-      await expect(drawer).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(drawer).toBeHidden();
+      await expect(toggle.locator('a:visible')).toHaveCount(5);
+      expect(await toggle.locator('a:visible').evaluateAll(items => items.every(a => a.offsetHeight >= 44))).toBeTruthy();
       for (const section of ['.wiki-body > p', '.wiki-article-contents']) {
         await page.locator(section).first().evaluate(el => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
         await expect(toggle).not.toBeInViewport();
@@ -147,12 +144,19 @@ test('the Chinese byline renders the linked author in bold without Markdown punc
   await page.setViewportSize({ width: 390, height: 844 });
   for (const slug of [
     'Decentralized_Free_Support_Wasserstein_Barycenter_zh',
+    'DynFrs_zh',
+    'EviCon_zh',
+    'Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh',
     'Hessian_Free_Online_Certified_Unlearning_zh',
     'Soft_Weighted_Machine_Unlearning_zh',
     'When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh'
   ]) {
     await page.goto(`${basePath}/wiki/${slug}/`);
-    const byline = page.locator('.wiki-body > p').filter({ hasText: '合著' }).first();
+    const byline = page.locator('.paper-byline');
+    await expect(byline).toHaveCount(1);
+    await expect(page.locator('.wiki-infobox th').filter({ hasText: /^(职业|作者)$/ })).toHaveCount(0);
+    await expect(byline.locator('.publication-author')).not.toHaveCount(0);
+    await expect(byline.locator('strong a')).toHaveAttribute('href', /\/wiki\/Qiao_Xinbao_zh\/$/);
     await expect(byline.locator('strong a')).toHaveText('乔鑫宝');
     await expect(byline).not.toContainText('**');
   }

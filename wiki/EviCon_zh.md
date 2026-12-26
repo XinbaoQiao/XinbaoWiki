@@ -3,7 +3,7 @@ type: publication
 title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
-description: ICLR 2027 论文，研究同伴提供的证据如何影响语言模型纠正错误或放弃正确答案的概率。
+description: EviCon 分别衡量语言模型接受合理纠正和听信错误建议的频率。
 tags:
   - zh
   - publication
@@ -11,15 +11,15 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-26T13:34:25.234Z'
-content_hash: 'sha256:bf38789e1496beb8e4aa5707672e5aa1b457a87e062fdfca38f92d71e049dde3'
-reviewed_at: '2026-12-26T13:35:40.368Z'
+modified: '2026-12-26T20:19:54.118Z'
+content_hash: 'sha256:adddaa4feb90e4201d7c16078ba16aa292d8a1ddd2db9cc21d5755e0e72dfbfa'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 language: zh
-summary: ICLR 2027 论文，研究同伴提供的证据如何影响语言模型纠正错误或放弃正确答案的概率。
+summary: EviCon 分别衡量语言模型接受合理纠正和听信错误建议的频率。
 dates: 2027年4月26日至30日
 authors:
   - Xin Liu
@@ -42,10 +42,10 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    同伴的建议可能帮助语言模型纠错，也可能让它放弃正确答案。在五个模型的实验中，可靠证据通常有助于纠错，错误证据则可能强化偏见。ARBITER
-    分开评估同伴的答案和依据，帮助模型抵抗误导。
+    两个语言模型达成一致，可能是其中一个纠正了错误，也可能是它放弃了正确答案。EviCon
+    分别统计这两种变化。五个模型的实验显示，同伴给出的错误依据有时会让带有偏见的建议更有说服力。
   image: /papers/evicon-iclr-2027/framework.webp
-  image_alt: 图 2：EviCon 框架结合案例语境、受控生成的同伴消息，以及推动或纠正偏差的两种压力方向。
+  image_alt: 招聘案例中，同伴选了谁、引用的依据是否属实可以分别改变。下方两组图分别追踪偏见加深和得到纠正的过程。
   width: 1200
   height: 678
   figures:
@@ -64,26 +64,29 @@ paper_highlight:
 research_parent: LLM_Reliability_zh
 translation_of: EviCon
 ---
-语言模型听取同伴意见后，可能把错题改对，也可能把对题改错。两种变化都会让它和同伴的答案更加一致。**EviCon** 分别追踪这两种变化，考察同伴给出的证据如何影响结果。
+两个语言模型达成一致，可能是其中一个改对了答案，也可能是它把原本正确的答案改错了。**EviCon** 分别统计这两种变化。五个模型的实验显示，错误的解释有时会让带有偏见的建议更有说服力。
+
+*作者*　Xin Liu、Hao Zheng、麦佩华、**[[Xinbao_Qiao|乔鑫宝]]**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。
 
 ## 研究概述
 
-作者在五个语言模型上比较三种情形。同伴只给出答案、给出答案并附上可靠证据，或给出答案并附上错误证据。实验还改变了语境的歧义程度，以及同伴意见是强化还是质疑带有偏见的判断。
+图 2 的招聘案例中，两位应聘者分别为 22 岁和 60 岁。单凭年龄，很难判断谁更有创意。研究者在其中一版题目里补充了面试记录，说明年长的应聘者提出了更多新想法。
+
+同伴模型可能选对了人，却引用了一段并不存在的谈话。它也可能准确引用面试记录，却得出错误结论。研究者分别改变同伴给出的答案和依据，再比较模型听取建议前后的判断。
 
 ## 研究结果
 
-在所测模型中，可靠证据通常有助于纠错，错误证据则可能让模型更容易接受同伴带有偏见的答案。作者提出的 ARBITER 将同伴的答案和支持该答案的证据分开评估。论文报告，在这组实验中，该策略帮助模型抵抗错误建议，同时保留了同伴帮助纠错的能力。[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
+在同伴鼓励模型作出带有偏见的判断这一组实验中，同伴只给答案时，GPT-4o 采纳建议的比例不到 5%。同伴附上错误依据后，这一比例超过了 80%。其他模型的变化幅度较小。[^study]
+
+研究者提出的 **ARBITER** 分开评估同伴的答案和依据。在这组实验中，这种做法既帮助模型抵抗误导，也保留了接受合理纠正的能力。
 
 ## 关键启示
 
-- **保留模型的初始答案。** 即使最终一致率相同，模型纠正的错误数和放弃的正确答案数也可能相差很大。
-- **核查改答的依据。** 在这些实验中，错误解释可能强化同伴的偏见，有依据的解释通常有助于模型纠正错误。
-- **从两个方向检验防护措施。** 好的判断机制既能帮助模型抵抗误导，又能让它在证据充分时接受纠正。
+- **改判方向** 分别统计改正的错误和放弃的正确答案，才能看出一致率上升的代价。
+- **证据质量** 核查同伴建议时，既要确认引用的材料确实存在，也要判断材料能否支持结论。
 
-## 发表信息
+## 相关研究
 
-Xin Liu、Hao Zheng、麦佩华、**[[Xinbao_Qiao|乔鑫宝]]**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。论文获国际学习表征会议（ICLR 2027）录用。
+这项[[LLM_Reliability|语言模型可靠性]]研究关注模型听取建议后的改判。另一项[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知研究]]关注模型在听取建议之前如何形成判断。
 
-在[[LLM_Reliability|大语言模型可靠性]]研究中，EviCon 考察同伴介入后模型如何改变判断。[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|关于错觉模式感知的研究]]则考察证据有限时模型怎样形成自己的判断。
-
-[[Publications|全部论文]]
+[^study]: [EviCon 论文](https://openreview.net/forum?id=hPMK4TNqK6)图 2、图 3b 和图 8。百分比为图 3b 中 GPT-4o 在这一条件下的近似读数。

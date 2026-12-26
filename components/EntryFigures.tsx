@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PaperImageLightbox } from '@/components/PaperImageLightbox';
 import { gallerySrcSet, type PaperHighlightImage } from '@/lib/paper-highlights';
 import type { SiteLanguage } from '@/lib/site-navigation';
@@ -20,17 +20,32 @@ export function EntryFigures({ images, language, caption, kind }: {
   const multiple = images.length > 1;
   const label = zh ? '放大查看' : 'Enlarge';
   const title = caption || active.image_alt;
+  const direction = useRef(0);
+  function show(next: number, delta = next - index) {
+    if (next === index) return;
+    direction.current = Math.sign(delta);
+    setIndex(next);
+  }
   function step(delta: number) {
-    setIndex(current => (current + delta + images.length) % images.length);
+    show((index + delta + images.length) % images.length, delta);
   }
   return (
     <figure className={`entry-figure entry-figure-${kind}`}>
       <button className="entry-visual" type="button" onClick={() => setOpen(true)}
         aria-label={`${label} · ${active.image_alt}`} aria-haspopup="dialog">
-        <img key={active.image} src={active.image} alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
+        <img src={active.image} alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
           decoding="async" loading={kind === 'inline' ? 'lazy' : 'eager'}
           srcSet={kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
-          sizes="(max-width: 720px) 92vw, 780px" />
+          sizes="(max-width: 720px) 92vw, 780px"
+          onLoad={({ currentTarget }) => {
+            const from = direction.current;
+            direction.current = 0;
+            if (!from || !currentTarget.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            currentTarget.animate([
+              { opacity: .35, transform: 'translateX(' + from * 12 + 'px)' },
+              { opacity: 1, transform: 'translateX(0)' }
+            ], { duration: 220, easing: 'ease-out' });
+          }} />
         <span aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -45,12 +60,12 @@ export function EntryFigures({ images, language, caption, kind }: {
             {images.map((item, i) => (
               <button key={item.image} type="button" aria-pressed={index === i}
                 aria-label={`${i + 1} / ${images.length} · ${item.image_alt}`}
-                onClick={() => setIndex(i)}
+                onClick={() => show(i)}
                 onKeyDown={event => {
                   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
                   event.preventDefault();
                   const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + images.length) % images.length;
-                  setIndex(next);
+                  show(next, event.key === 'ArrowRight' ? 1 : -1);
                   event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
                 }}>
                 <img src={item.image} srcSet={gallerySrcSet(item.image, item.width)} sizes="112px"

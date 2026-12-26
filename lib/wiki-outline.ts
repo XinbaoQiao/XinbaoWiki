@@ -6,6 +6,11 @@ export function textContent(node: RootContent): string {
   return '';
 }
 
+export function wikiSectionId(text: string) {
+  const slug = text.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'heading';
+  return `section-${slug}`;
+}
+
 /** Build links from the same rendered heading tree, including Markdown formatting and footnotes. */
 export function rehypeWikiOutline({ label, gallery }: { label: string; gallery?: boolean }) {
   return (tree: Root) => {
@@ -22,8 +27,7 @@ export function rehypeWikiOutline({ label, gallery }: { label: string; gallery?:
     collect(tree.children);
     for (const heading of headings) {
       if (heading.properties.id) continue;
-      const slug = textContent(heading).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'heading';
-      const base = `section-${slug}`;
+      const base = wikiSectionId(textContent(heading));
       let id = base;
       let suffix = 2;
       while (used.has(id)) id = `${base}-${suffix++}`;

@@ -8,9 +8,9 @@ tags:
   - profile
   - 技术技能
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.289Z'
-content_hash: 'sha256:0c7dd9389528a2a1168cc586f36e90b4e5a97b0e086d4126ac5bae047dfa323b'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T15:56:41.503Z'
+content_hash: 'sha256:51db0d9614ac8962e2e8c3ced8759cd8397555836e985baf6662bd22d788069a'
+reviewed_at: '2026-12-26T15:57:34.900Z'
 review_due: '2027-06-24'
 name: 技能
 language: zh
@@ -32,6 +32,4 @@ translation_of: Skills
 
 ## 参见
 
-- [[CV|简历]]
-- [[Research|研究]]
-- [[Xinbao_Qiao|乔鑫宝]]
+- [[CV_zh|简历]]

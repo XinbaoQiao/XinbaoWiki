@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import matter from 'gray-matter';
+
+function synopsis(slug) {
+  const source = fs.readFileSync(path.join('wiki', slug + '.md'), 'utf8');
+  const text = matter(source).data.paper_highlight.tldr;
+  expect(text).toBeTruthy();
+  return text;
+}
 
 const qaDirectory = path.resolve('.cache/updates-qa');
 fs.mkdirSync(qaDirectory, { recursive: true });
@@ -39,11 +47,13 @@ test.describe('Research guide touch navigation', () => {
       const project = wiki('Projects') + '#project-training-records';
       const tap = async (container, href) => {
         await page.locator(container + ' a[href="' + href + '"]').first().tap({ timeout: 9000 });
-        await expect(page).toHaveURL(new URL(href, page.url()).href);
+        const destination = new URL(href, page.url());
+        await expect(page).toHaveURL(destination.href);
+        await expect(page.locator('article.wiki-page')).toHaveAttribute('data-page-slug', destination.pathname.split('/').at(-2));
         await expectNoPageOverflow(page);
       };
       await page.goto(wiki('Data_Centric_Machine_Learning'));
-      await tap('.wiki-research-stage strong', wiki('Data_Selection'));
+      await tap('.wiki-body', wiki('Data_Selection'));
       await tap('.topic-path', project);
       await expect(page.locator('#project-training-records')).toBeInViewport();
       await tap('.wiki-body', wiki('DynFrs'));
@@ -88,7 +98,13 @@ function captureErrors(page) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-  page.on('requestfailed', request => errors.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
+  page.on('requestfailed', request => {
+    const failure = request.failure()?.errorText;
+    // Rapid back navigation can cancel the mocked visit while leaving a page.
+    if (request.method() === 'POST' && failure === 'net::ERR_ABORTED' &&
+        request.url() === new URL(activityPath, page.url()).href) return;
+    errors.push(`${request.method()} ${request.url()}: ${failure}`);
+  });
   return errors;
 }
 
@@ -105,6 +121,7 @@ for (const width of [1440, 390, 320]) {
     await page.goto('/', { waitUntil: 'networkidle' });
     const news = page.locator('#portal-news');
     const newsSummary = page.locator('#portal-news > summary');
+    await expect(newsSummary.locator('em')).toHaveText('9 updates');
     await expect(newsSummary.locator('time')).toHaveText(updateDates.en[0]);
     await expect(newsSummary.locator('time')).toHaveAttribute('datetime', '2026-12-17');
     await newsSummary.click();
@@ -131,11 +148,17 @@ for (const width of [1440, 390, 320]) {
     await expect(currentPreview).toHaveAttribute('open', '');
     await expect(currentPreview.locator('summary')).toContainText('View first pages (2)');
     await expect(currentPreview.locator('summary')).not.toContainText('Camera-Ready');
-    await expect(currentPreview.locator('img')).toHaveCount(2);
+    await expect(currentPreview.locator('img')).toHaveCount(1);
     await expect(currentPreview.locator('img').first()).toHaveAttribute('src', /\/papers\/dwb-iclr-2027\/camera-ready-first-page\.webp$/);
-    await expect(currentPreview.locator('img').last()).toHaveAttribute('src', /\/papers\/evicon-iclr-2027\/first-page\.webp$/);
+    const compactPager = currentAcceptance.locator('[data-paper-navigation]');
+    await expect(compactPager.locator('output')).toHaveText('1 / 2');
+    await compactPager.getByRole('button', { name: 'Next paper' }).click();
+    await expect(currentPreview.locator('img')).toHaveCount(1);
+    await expect(currentPreview.locator('img')).toHaveAttribute('src', /\/papers\/evicon-iclr-2027\/first-page\.webp$/);
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon\/$/);
     await expect(currentPreview.locator('[data-paper-slug="EviCon"] figcaption')).not.toContainText('Camera-Ready');
+    await expect(compactPager.locator('output')).toHaveText('2 / 2');
+    await compactPager.getByRole('button', { name: 'Previous paper' }).click();
     await expect(currentPreview.locator('a[href$=".pdf"]')).toHaveCount(0);
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     // srcset may serve a 720px thumbnail; check that it decodes and that the full source retains its declared resolution.
@@ -157,15 +180,16 @@ for (const width of [1440, 390, 320]) {
     await toggle.focus();
     await page.keyboard.press('Enter');
     await expect(iclr.locator('[data-paper-acceptance]')).toHaveAttribute('open', '');
-    const figures = iclr.locator('figure');
-    await expect(figures).toHaveCount(2);
-    const geometry = await figures.evaluateAll(elements => elements.map(element => {
-      const rect = element.getBoundingClientRect();
-      return { slug: element.dataset.paperSlug, left: rect.left, top: rect.top, width: rect.width };
-    }));
-    expect(geometry.map(item => item.slug)).toEqual(['Hessian_Free_Online_Certified_Unlearning', 'DynFrs']);
-    expect(geometry[0].top).toBeLessThan(geometry[1].top);
-    expect(Math.abs(geometry[0].left - geometry[1].left)).toBeLessThanOrEqual(1);
+    const active = iclr.locator('figure:visible');
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveAttribute('data-paper-slug', 'Hessian_Free_Online_Certified_Unlearning');
+    const reader = iclr.getByRole('region');
+    await reader.focus();
+    await reader.press('ArrowRight');
+    await expect(active).toHaveAttribute('data-paper-slug', 'DynFrs');
+    await expect(iclr.locator('img')).toHaveCount(1);
+    await reader.press('ArrowLeft');
+    await expect(active).toHaveAttribute('data-paper-slug', 'Hessian_Free_Online_Certified_Unlearning');
     expect(await iclr.locator('[role="region"]').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     for (const image of await iclr.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
@@ -239,15 +263,18 @@ for (const width of [1440, 390, 320]) {
     }
     const title = currentAcceptance.locator('[data-paper-announcement] a');
     await expect(title).toHaveText(/accepted at ICLR 2027/i);
-    const [titleRect, firstControl, carouselRect] = await Promise.all([
-      title.boundingBox(), carousel.getByRole('button').first().boundingBox(), carousel.boundingBox()
-    ]);
+    // Measure the row in one animation frame. The entire announcement can
+    // move while the expanded gallery changes the height of the page.
+    const [titleRect, firstControl, carouselRect, overview] = await currentAcceptance.evaluate(row => {
+      const box = selector => row.querySelector(selector).getBoundingClientRect().toJSON();
+      return [box('[data-paper-announcement] a'), box('[data-paper-navigation] button'),
+        box('[data-paper-navigation]'), box('[data-paper-acceptance] summary')];
+    });
     if (width === 1440) {
       expect(carouselRect.x).toBeGreaterThan(titleRect.x + titleRect.width);
       expect(Math.abs(titleRect.y + titleRect.height / 2 - carouselRect.y - carouselRect.height / 2)).toBeLessThan(1);
     } else {
       expect(firstControl.height).toBeGreaterThanOrEqual(43.9);
-      const overview = await currentPreview.locator('summary').boundingBox();
       expect(overview.x + overview.width).toBeLessThanOrEqual(carouselRect.x);
       expect(Math.abs(overview.y - carouselRect.y)).toBeLessThan(1);
       expect(carouselRect.x + carouselRect.width).toBeLessThanOrEqual(width + 1);
@@ -255,12 +282,12 @@ for (const width of [1440, 390, 320]) {
     }
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCSS('object-fit', 'contain');
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
-    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(/gossip/i);
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('Decentralized_Free_Support_Wasserstein_Barycenter'));
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
     await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
     await currentAcceptance.getByRole('button', { name: 'Next paper', exact: true }).click();
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'EviCon');
-    await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('EviCon'));
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
     await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
     await expect(currentActive.locator('[data-paper-image="first-page"] img')).not.toHaveAttribute('alt', /Camera-Ready/i);
@@ -269,8 +296,8 @@ for (const width of [1440, 390, 320]) {
     const latestFirstPage = latestAcceptance.locator('[data-paper-image="first-page"] img');
     const detailedImageWidth = (await latestFirstPage.boundingBox()).width;
     if (width === 1440) {
-      const profileWidth = (await page.locator('.wiki-portal-hero').boundingBox()).width;
-      expect(compactWidth).toBeCloseTo(profileWidth, 0);
+      const track = (await page.locator('.wiki-search-portal .wiki-search-fields').boundingBox()).width - (await page.locator('.wiki-search-portal .wiki-search-submit').boundingBox()).width;
+      expect(compactWidth).toBeCloseTo(track, 0);
       const availableWidth = (await page.locator('.wiki-main').boundingBox()).width;
       expect(detailedWidth).toBeCloseTo(Math.min(1084, availableWidth), 0);
       expect(detailedWidth).toBeGreaterThan(compactWidth);
@@ -278,7 +305,7 @@ for (const width of [1440, 390, 320]) {
     expect(detailedImageWidth).toBeGreaterThan(compactImageWidth * (width >= 1024 ? 1 : 1.1));
     expect((await detailedButton.boundingBox()).height).toBeGreaterThanOrEqual((width <= 760 ? 44 : 30) - .1);
     const latestHighlight = latestAcceptance.locator('[data-paper-highlight]');
-    await expect(latestHighlight).toContainText('random or insufficient evidence');
+    await expect(latestHighlight).toContainText(synopsis('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models'));
     await latestHighlight.locator('[data-paper-image="framework"]').scrollIntoViewIfNeeded();
     await latestHighlight.locator('[data-paper-supporting-images]').scrollIntoViewIfNeeded();
     await expect(latestHighlight.locator('img')).toHaveCount(4);
@@ -308,7 +335,7 @@ for (const width of [1440, 390, 320]) {
     const activeFigure = iclr.locator('figure:not([hidden])');
     await expect(activeFigure).toHaveCount(1);
     await expect(activeFigure).toHaveAttribute('data-paper-slug', 'Hessian_Free_Online_Certified_Unlearning');
-    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText('trajectory statistics');
+    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText(synopsis('Hessian_Free_Online_Certified_Unlearning'));
     const previousPaper = iclr.getByRole('button', { name: 'Previous paper', exact: true });
     const nextPaper = iclr.getByRole('button', { name: 'Next paper', exact: true });
     await expect(previousPaper).toBeDisabled();
@@ -320,7 +347,7 @@ for (const width of [1440, 390, 320]) {
     await expect(nextPaper).toBeDisabled();
     await expect(previousPaper).toBeEnabled();
     await expect(activeFigure.locator('[data-paper-image="first-page"] img')).toHaveAttribute('src', /\/papers\/dynfrs\/camera-ready-first-page\.webp$/);
-    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText('lazy tags');
+    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText(synopsis('DynFrs'));
     await expect(activeFigure.locator('[data-paper-image="poster"] img')).toHaveAttribute('src', /\/papers\/dynfrs\/poster-preview\.webp$/);
     await expect(activeFigure.locator('[data-paper-supporting-images] img')).toHaveCount(3);
     await expect.poll(() => iclr.locator('[data-paper-acceptance]').evaluate(el => el.getAnimations().length)).toBe(0);
@@ -358,7 +385,7 @@ for (const width of [1440, 390, 320]) {
     await viewControls.getByRole('button', { name: 'Compact', exact: true }).click();
     expect(Math.abs((await news.boundingBox()).width - compactWidth)).toBeLessThanOrEqual(1);
     await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
-    await expect(newsSummary).toContainText('9 条动态');
+    await expect(newsSummary.locator('em')).toHaveText('9 条动态');
     await expect(newsSummary).not.toContainText('近四年');
     await expect(newsSummary.locator('time')).toHaveText(updateDates.zh[0]);
     await expect(rows.locator('time')).toHaveText(updateDates.zh.slice(0, 9));
@@ -376,14 +403,14 @@ for (const width of [1440, 390, 320]) {
     await expect(currentPreview.locator('summary')).toContainText('查看论文与概览');
     await currentAcceptance.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
-    await expect(currentActive.locator('[data-paper-highlight]')).toContainText('ARBITER');
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('EviCon_zh'));
     await currentAcceptance.getByRole('button', { name: '上一篇论文', exact: true }).click();
     await latestAcceptance.locator('summary').click();
-    await expect(latestHighlight).toContainText('大语言模型可能');
+    await expect(latestHighlight).toContainText(synopsis('Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh'));
     await iclr.locator('summary').click();
     await iclr.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(activeFigure).toHaveAttribute('data-paper-slug', 'DynFrs');
-    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText('惰性标记');
+    await expect(activeFigure.locator('[data-paper-highlight]')).toContainText(synopsis('DynFrs_zh'));
     await iclr.getByRole('button', { name: '上一篇论文', exact: true }).click();
     await expect(activeFigure).toHaveAttribute('data-paper-slug', 'Hessian_Free_Online_Certified_Unlearning');
     await expectNoPageOverflow(page);
@@ -404,16 +431,70 @@ for (const zh of [false, true]) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       for (const [index, slug] of slugs.entries()) {
         const path = basePath + '/wiki/' + slug + '/';
-        await page.goto(path, { waitUntil: 'networkidle' });
-        const links = page.locator('.wiki-section-links');
+        const links = page.locator('.wiki-sidebar-desktop [data-sidebar-section="navigation"]');
+        if (index === 0) {
+          await page.goto(path, { waitUntil: 'networkidle' });
+        } else {
+          // Navigate as a reader would, without cancelling in-flight route prefetches.
+          await links.locator('a[href="' + path + '"]').click();
+          await expect(page).toHaveURL(url => url.pathname === path);
+          await expect(page.locator('article.wiki-page')).toHaveAttribute('data-page-slug', slug);
+          await page.evaluate(() => document.fonts.ready);
+        }
         await expect(links.locator('a[aria-current="page"]')).toHaveAttribute('href', path);
         expect(await links.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))))
           .toEqual(slugs.map(s => basePath + '/wiki/' + s + '/'));
         await expectNoPageOverflow(page);
-        expect(await page.locator('.wiki-tabs-inner').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        await expect(page.locator('.wiki-tabs, .wiki-page .edit-link')).toHaveCount(0);
+        const tools = page.locator('.wiki-page-tools');
+        await expect(tools).toHaveCount(1);
+        await expect(tools.locator('a:visible')).toHaveCount(4);
+        const actions = await tools.locator('a').evaluateAll(links => links.map(link => {
+          const box = link.getBoundingClientRect();
+          return { y: box.y + box.height / 2, x: box.x, end: box.right, height: box.height };
+        }));
+        expect(actions.every((item, i) => item.height >= 44 && Math.abs(item.y - actions[0].y) < 1 &&
+          (!i || item.x - actions[i-1].end <= 20))).toBe(true);
+        await expect(tools.locator('a').first()).toBeInViewport();
         if (index === 0) {
           await expect(page.locator('.wiki-title-sub')).toHaveCount(0);
           await page.evaluate(() => document.fonts.ready);
+          const rail = page.locator('.wiki-sidebar-desktop');
+          const groups = ['researchAreas', 'education', 'experience'];
+          const names = zh
+            ? [['AI 与网络', '以数据为中心的机器学习', '可信 AI'], ['香港中文大学', '浙江大学', '山东大学'], ['NUSRI-CQ']]
+            : [['AI and Networks', 'Data-Centric ML', 'Trustworthy AI'], ['CUHK', 'ZJU', 'SDU'], ['NUSRI-CQ']];
+          for (const [i, group] of groups.entries()) {
+            const part = rail.locator('[data-sidebar-section="' + group + '"]');
+            await expect(part.locator('a')).toHaveText(names[i]);
+            if (width > 960) await expect(part).toBeInViewport({ ratio: 1 });
+            else await expect(part).toBeHidden();
+          }
+          await expect(rail.locator('a:visible')).toHaveCount(width > 960 ? 12 : 5);
+          const areaLinks = page.locator('.wiki-body > p:has(~ .wiki-article-contents) > a:first-child');
+          await expect(areaLinks).toHaveText(zh ? names[0] : ['AI and Networks', 'Data-Centric Machine Learning', 'Trustworthy AI']);
+          if (!zh && width > 960) {
+            const research = rail.locator('[data-sidebar-section="researchAreas"] a');
+            const heights = await research.evaluateAll(links => links.map(a => a.offsetHeight));
+            expect(new Set(heights).size).toBe(1);
+          }
+          const formats = await areaLinks.evaluateAll(links => links.map(link => {
+            const style = getComputedStyle(link);
+            const block = link.parentElement;
+            return [block.firstChild === link, Math.round(link.getBoundingClientRect().x),
+              style.color, style.fontFamily, style.fontSize, style.fontWeight, getComputedStyle(block).paddingTop];
+          }));
+          expect(formats[0][0]).toBe(true);
+          for (const format of formats.slice(1)) expect(format).toEqual(formats[0]);
+          const labels = page.locator('.wiki-body > p:has(~ .wiki-article-contents) > a:first-child ~ strong');
+          await expect(labels).toHaveCount(8);
+          const splitLabels = await labels.evaluateAll(items => items.filter(item => {
+            const range = document.createRange();
+            range.selectNodeContents(item);
+            const lines = Array.from(range.getClientRects()).filter(rect => rect.width > 0);
+            return new Set(lines.map(rect => Math.round(rect.top))).size > 1;
+          }).map(item => item.textContent));
+          expect(splitLabels).toEqual([]);
           const detached = await page.locator('.wiki-body > p a.wiki-link-page').evaluateAll(links => links.flatMap(link => {
             const next = link.nextSibling;
             if (next?.nodeType !== Node.TEXT_NODE || !/^[.,;:!?。，；：！？]/u.test(next.textContent)) return [];
@@ -434,22 +515,26 @@ for (const zh of [false, true]) {
             await expect(facts.locator('img').first()).toBeVisible();
             await expectNoPageOverflow(page);
           }
-          if (width <= 720) {
-            await page.locator('.wiki-tabs-mobile-tools summary').click();
-            await expect(page.locator('.wiki-tabs-tools-menu a')).toHaveCount(4);
-            await page.locator('.wiki-tabs-tools-menu a').last().click({ trial: true });
+          if (width <= 1100) {
+            await expect(page.locator('.profile-contact a[href^="mailto:"]')).toBeVisible();
+            const links = page.locator('.profile-contact a');
+            await expect(links).toHaveCount(3);
+            expect(await links.evaluateAll(items => new Set(items.map(el => el.getBoundingClientRect().y)).size)).toBe(1);
           }
+          await expect(tools.locator('a')).toHaveCount(4);
+          await expect(tools.locator('a').nth(2)).toHaveAttribute('href', 'https://github.com/XinbaoQiao/XinbaoWiki/blob/main/wiki/' + slug + '.md');
+          await tools.locator('a').last().click({ trial: true });
+          await expectNoPageOverflow(page);
         } else if (index === 1) {
           const areas = page.locator('[data-guide-area]');
           await expect(areas).toHaveCount(3);
-          await expect(areas.locator('strong')).toHaveCount(3);
-          expect(await areas.locator('img').evaluateAll(nodes => nodes.every(img => img.naturalWidth > 0))).toBeTruthy();
-          const boxes = await areas.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
-          expect(Math.abs(boxes[1].top - boxes[0].top)).toBeLessThan(2);
-          expect(boxes[1].left).toBeGreaterThanOrEqual(boxes[0].right);
-          const titles = await areas.locator('strong').evaluateAll(nodes => nodes.map(e => e.getBoundingClientRect().top));
-          expect(Math.abs(titles[1] - titles[0])).toBeLessThan(2);
-          await expect(page.locator('[data-topic]')).toHaveCount(3);
+          await expect(areas.locator('h3 a')).toHaveCount(3);
+          await expect(areas.locator('[data-subarea]')).toHaveCount(8);
+          const illustrations = areas.locator('[data-subarea] img');
+          await expect(illustrations).toHaveCount(8);
+          // Client navigation can finish before the subarea artwork has decoded.
+          await illustrations.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+          expect(await illustrations.evaluateAll(images => images.every(image => image.naturalWidth > 0))).toBeTruthy();
         } else if (index === 2) {
           const papers = page.locator('.wiki-body tbody tr');
           const filters = page.locator('.publication-years');
@@ -517,11 +602,14 @@ for (const slug of ['CV', 'CV_zh']) {
         const icons = await row.locator('a.publication-resource-link svg').evaluateAll(elements => elements.map(element => element.dataset.linkIcon));
         expect(icons).toEqual(['openreview', 'arxiv', index === 4 ? 'publisher' : 'code']);
       }
+      const destinations = await cv.locator('[data-cv-paper] a[href*="/wiki/"]').evaluateAll(links => links.map(a => a.pathname));
+      expect(new Set(destinations).size).toBe(7);
+      expect(destinations.every(href => href.endsWith('_zh/') === (slug === 'CV_zh'))).toBe(true);
       const manuscript = cv.locator('[data-cv-paper="8"]');
       await expect(manuscript).toContainText('DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification');
       await expect(manuscript).toContainText(slug === 'CV_zh' ? '仅与邻居通信' : 'communicate only with neighbors');
       await expect(manuscript).toContainText(slug === 'CV_zh' ? '在审。' : 'Under review.');
-      await expect(manuscript.locator('a.publication-resource-link')).toHaveCount(0);
+      await expect(manuscript.locator('a')).toHaveCount(0);
       for (const [number, id] of [[1, 'F6JfzMBdJT'], [2, 'hPMK4TNqK6']]) {
         const row = cv.locator('[data-cv-paper="' + number + '"]');
         await expect(row).toContainText('ICLR 2027');
@@ -567,79 +655,192 @@ test('Updates archive retains the older bilingual events and all seven first-pag
     const edition = page.locator('#updates-' + language);
     await expect(edition).toBeVisible();
     await expect(page.locator('article h1:visible')).toHaveCount(1);
-    await expect(page.locator('.wiki-search input')).toHaveAttribute('placeholder', language === 'zh' ? '搜索词条' : 'Search the wiki');
-    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(2);
+    await expect(page.locator('.wiki-search input')).toHaveAttribute('placeholder', language === 'zh' ? '搜索词条' : 'Title or topic');
+    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(1);
     for (const disclosure of await edition.locator('[data-paper-acceptance]').all()) {
       if (await disclosure.getAttribute('open') === null) await disclosure.locator('summary').click();
     }
-    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(7);
+    await expect(edition.locator('[data-paper-acceptance] img')).toHaveCount(5);
+    const visited = new Set();
+    for (const item of await edition.locator('[data-paper-acceptance]').all()) {
+      const active = item.locator('figure:visible');
+      await expect(active).toHaveCount(1);
+      visited.add(await active.getAttribute('data-paper-slug'));
+      const pager = item.locator('[data-paper-navigation]');
+      if (await pager.count()) {
+        await pager.getByRole('button').last().click();
+        await expect(item.locator('img')).toHaveCount(1);
+        visited.add(await active.getAttribute('data-paper-slug'));
+      }
+    }
+    expect(visited.size).toBe(7);
     await expectNoPageOverflow(page);
   }
-  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(14);
+  await expect(page.locator('[data-paper-acceptance] img')).toHaveCount(10);
   expect(errors).toEqual([]);
 });
 
 
 for (const width of [320, 390, 768, 1440]) {
-  test('Research guide at ' + width + 'px keeps the scenario and links in both languages', async ({ page }) => {
+  test('Research areas and problems are directly readable at ' + width + 'px in both languages', async ({ page }) => {
     const errors = captureErrors(page);
     await page.setViewportSize({ width, height: 844 });
-    await page.goto(basePath + '/wiki/Research_zh/', { waitUntil: 'networkidle' });
-    const guide = page.locator('[data-research-guide]');
-    const steps = guide.locator('#guide-steps');
-    const initial = await steps.locator('img').first().getAttribute('src');
-    const options = guide.locator('[data-topic]');
     for (const suffix of ['_zh', '']) {
-      await expect(options).toHaveCount(3);
-      expect(await options.evaluateAll(buttons => buttons.every(button => {
-        const label = button.querySelector('span').getBoundingClientRect();
-        const box = button.getBoundingClientRect();
-        return label.left - box.left >= 10 && Math.abs((box.top + box.bottom - label.top - label.bottom) / 2) < 2;
-      }))).toBeTruthy();
-      const scenarios = guide.locator('[data-comparison] button');
-      if (suffix) await scenarios.last().click();
-      await expect(scenarios.last()).toHaveAttribute('aria-pressed', 'true');
-      await expect(steps.locator('img').first()).toHaveAttribute('src', initial);
+      const wiki = key => basePath + '/wiki/' + key + suffix + '/';
+      await page.goto(wiki('Research'), { waitUntil: 'networkidle' });
+      const guide = page.locator('[data-research-guide]');
+      await expect(guide.locator('[data-guide-area]')).toHaveCount(3);
+      await expect(guide.locator('[data-subarea]')).toHaveCount(8);
+      await expect(guide.locator('select, details, [data-comparison]')).toHaveCount(0);
+      await expect(guide.locator('[data-subarea="data-acquisition"] a[href="' + wiki('Collaborative_Evaluation') + '"]')).toBeVisible();
+      await expect(guide.locator('[data-subarea="networks-for-ai"] a[href="' + wiki('Distributed_Wasserstein_Barycenter') + '"]')).toBeVisible();
+      await expect(guide.locator('[data-subarea] img')).toHaveCount(8);
+      await expect(guide.locator('[data-guide-area]').last().locator('h3 a')).toHaveAttribute('href', wiki('Trustworthy_AI'));
+      await expect(guide.locator('#reliability a[href="' + wiki('LLM_Reliability') + '"]')).toBeVisible();
+      await expect(guide.locator('#interpretability a, #controllability a')).toHaveCount(2);
+      await expectNoPageOverflow(page);
+      await guide.locator('#ai-for-networks a').click();
+      await expect(page).toHaveURL(url => url.pathname === wiki('AI_and_Networks') && !!url.hash);
+      const heading = page.locator('.wiki-body > h2').first();
+      await expect(heading).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => heading.evaluate(h => {
+        const nav = document.querySelector('.wiki-article-contents');
+        const bottom = getComputedStyle(nav).position === 'sticky' ? nav.getBoundingClientRect().bottom : 0;
+        return h.getBoundingClientRect().top >= bottom - 1 && h.id === decodeURIComponent(location.hash.slice(1));
+      })).toBe(true);
+      const returnToGuide = async () => {
+        await page.goBack();
+        await expect(guide).toBeVisible();
+        // Back navigation remounts the overview. Confirm the images loaded
+        // before following another link or switching languages.
+        const images = guide.locator('[data-subarea] img');
+        await expect(images).toHaveCount(8);
+        await images.evaluateAll(items => Promise.all(items.map(img => img.decode())));
+      };
+      await returnToGuide();
       const papers = new Set();
-      const scopes = new Set();
-      const topics = new Set();
-      for (const area of await guide.locator('[data-guide-area]').all()) {
-        await area.click();
-        await expect(area).toHaveAttribute('aria-pressed', 'true');
-        scopes.add(await guide.locator('#guide-area > div').first().innerText());
-        await expect(page.getByText(/When local evidence is incomplete|当本地经验不足时/)).toHaveCount(0);
-        for (const option of await options.all()) {
-          await option.click();
-          await expect(option).toHaveAttribute('aria-pressed', 'true');
-          const key = await option.getAttribute('data-topic');
-          topics.add(key);
-          const link = guide.locator('#guide-reading a').first();
-          await expect(link).toHaveAttribute('href', basePath + '/wiki/' + key + suffix + '/');
-          await expect(steps.locator('img')).toHaveCount(['LLM_Reliability', 'Fairness_and_Robustness'].includes(key) ? 2 : 3);
-          await expect(steps.locator('svg')).toHaveCount(['LLM_Reliability', 'Fairness_and_Robustness'].includes(key) ? 0 : 2);
-          for (const detail of await guide.locator('details').all()) {
-            await detail.locator('summary').click();
-            const paper = detail.locator('a');
-            await expect(paper).toBeVisible();
-            const href = await paper.getAttribute('href');
+      const problems = ['Distributed_Learning','Distributed_Wasserstein_Barycenter','Collaborative_Evaluation','Synthetic_Data_and_Model_Collapse','Data_Selection','Machine_Unlearning','LLM_Reliability','Fairness_and_Robustness'];
+      for (const key of problems) {
+        const target = wiki(key);
+        await page.locator('.wiki-body a[href="' + target + '"]').first().click();
+        await expect(page.locator('[data-problem="' + key + '"]')).toBeVisible();
+        const steps = page.locator('#guide-steps');
+        const parallel = ['LLM_Reliability', 'Fairness_and_Robustness'].includes(key);
+        await expect(steps.locator('img')).toHaveCount(parallel ? 2 : 3);
+        await expect(steps.locator('svg')).toHaveCount(parallel ? 0 : 2);
+        await expect(page.locator('.topic-path a[href*="#project-"]').first()).toBeVisible();
+        for (const item of await page.locator('.wiki-body a[href*="/wiki/"]').all()) {
+          const href = await item.getAttribute('href');
+          if (/\/(DynFrs|Decentralized_Free|EviCon|Hessian_Free|Soft_Weighted|Illusory_Pattern|When_Sample)/.test(href)) {
             expect(href.endsWith('_zh/')).toBe(Boolean(suffix));
             papers.add(href);
-            await expectNoPageOverflow(page);
           }
         }
+        await expectNoPageOverflow(page);
+        await returnToGuide();
       }
-      expect(scopes.size).toBe(3);
-      expect(topics.size).toBe(8);
       expect(papers.size).toBe(7);
-      if (suffix) {
-        await guide.locator('[data-guide-area="AI_and_Networks"]').click();
-        await scenarios.last().click();
-        const toggle = page.locator('a.lang-toggle:visible').first();
-        await expect(toggle).toHaveAttribute('href', basePath + '/wiki/Research/?guide=Collaborative_Evaluation.alternate');
-        await toggle.click();
-        await expect(page).toHaveURL(/Research\/\?guide=Collaborative_Evaluation.alternate$/);
-      }
     }
+    await page.goto(basePath + '/wiki/Research_zh/?guide=Collaborative_Evaluation', { waitUntil: 'commit' });
+    await expect(page).toHaveURL(url => url.pathname === basePath + '/wiki/Collaborative_Evaluation_zh/' &&
+      url.searchParams.get('guide') === 'Collaborative_Evaluation' && url.hash === '#problem-heading', { timeout: 12000 });
+    await expect(page.locator('#problem-heading')).toBeInViewport();
+    const switcher = page.locator('[data-comparison] button');
+    const first = await page.locator('#guide-steps img').first().getAttribute('src');
+    await switcher.last().click();
+    await expect(switcher.last()).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#guide-steps img').first()).toHaveAttribute('src', first);
+    const toggle = page.locator('a.lang-toggle:visible').first();
+    await expect(toggle).toHaveAttribute('href', basePath + '/wiki/Collaborative_Evaluation/?guide=Collaborative_Evaluation.alternate');
+    await toggle.click();
+    await expect(switcher.last()).toHaveAttribute('aria-pressed', 'true');
+    await switcher.first().click();
+    await expect(switcher.first()).toHaveAttribute('aria-pressed', 'true');
     expect(errors).toEqual([]);
+  });
+}
+
+for (const [width, suffix] of [[390, '_zh'], [1440, '']]) {
+  test('Publication filters animate locally, preserve focus and settle on the last year at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(basePath + '/wiki/Publications' + suffix + '/', { waitUntil: 'networkidle' });
+    const filters = page.locator('.publication-years');
+    const note = page.locator('.publication-authorship-note');
+    await expect(note).toBeVisible();
+    const year = value => filters.getByRole('button', { name: value, exact: true });
+    const rows = page.locator('.publication-results tbody tr');
+    const start = await filters.boundingBox();
+    const sample = async button => button.evaluate(async control => {
+      const filters = control.parentElement;
+      const list = document.querySelector('.publication-results');
+      const frame = () => new Promise(requestAnimationFrame);
+      const read = () => {
+        const body = list.querySelector('tbody');
+        const style = getComputedStyle(body);
+        return { x: new DOMMatrixReadOnly(style.transform).m41, opacity: Number(style.opacity),
+          rows: body.rows.length, top: list.getBoundingClientRect().top };
+      };
+      const phase = async () => {
+        const animations = list.getAnimations({ subtree: true });
+        const movement = animations.find(a => a.effect.target.tagName === 'TBODY');
+        if (!movement) throw Error('Expected an active list transition');
+        movement.pause();
+        movement.currentTime = movement.effect.getTiming().duration * .4;
+        const position = read();
+        movement.play();
+        await movement.finished;
+        return position;
+      };
+      control.focus();
+      control.click();
+      await frame();
+      const marker = getComputedStyle(filters, '::before');
+      const shadow = marker.boxShadow;
+      const tapHighlight = getComputedStyle(control).webkitTapHighlightColor;
+      const exit = await phase();
+      for (let i = 0; i < 30 && list.getAttribute('aria-busy') === 'true'; i++) await frame();
+      const enter = await phase();
+      await frame();
+      return { exit, enter, shadow, tapHighlight, end: read() };
+    });
+    const forward = await sample(year('2027'));
+    expect(forward.shadow).toBe('none');
+    if (forward.tapHighlight) expect(forward.tapHighlight).toBe('rgba(0, 0, 0, 0)');
+    expect(forward.exit.rows).toBe(7);
+    expect(forward.exit.x).toBeLessThan(-1);
+    expect(forward.enter.rows).toBe(2);
+    expect(forward.enter.x).toBeGreaterThan(1);
+    expect(forward.enter.opacity).toBeGreaterThan(0);
+    expect(forward.enter.opacity).toBeLessThan(1);
+    expect(forward.end.x).toBe(0);
+    expect(forward.end.top).toBeCloseTo(forward.exit.top, 0);
+    await expect(year('2027')).toBeFocused();
+    await expect(note).toBeHidden();
+    await expect(rows).toHaveCount(2);
+    const back = await sample(filters.getByRole('button').first());
+    expect(back.exit.x).toBeGreaterThan(1);
+    expect(back.enter.x).toBeLessThan(-1);
+    expect(back.end.rows).toBe(7);
+    await filters.evaluate(root => {
+      const options = root.querySelectorAll('button');
+      for (const i of [0, 3, 1, 0, 2]) options[i].click();
+    });
+    await expect(year('2026')).toHaveAttribute('aria-pressed', 'true');
+    await expect(note).toBeVisible();
+    await expect(rows).toHaveCount(3);
+    await expect.poll(() => page.locator('.publication-results').evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    expect(Math.abs((await filters.boundingBox()).y - start.y)).toBeLessThan(1);
+    await year('2027').click();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(rows).toHaveCount(2);
+    await expect(page.locator('.publication-results')).toHaveAttribute('aria-busy', 'false');
+    await year('2025').click();
+    await expect(note).toBeHidden();
+    expect(await page.locator('.publication-results').evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+    await filters.getByRole('button').first().click();
+    await expect(rows).toHaveCount(7);
+    await expect(note).toBeVisible();
+    await expectNoPageOverflow(page);
   });
 }

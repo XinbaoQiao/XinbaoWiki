@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - llm
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.262Z'
-content_hash: 'sha256:cb5d30d7f8f955c345de5ba8bf34fa59a86b9395fb2ef44cb818ef79c28df465'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.558Z'
+content_hash: 'sha256:7cb9d05395b1f29cc8598ab4f409f8989128a7881d4c7febbb5f39ae3f4ad635'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: 可解释性
 language: zh
@@ -23,18 +23,12 @@ translation_of: Interpretability
 ---
 **可解释性** 指帮助人理解模型为何产生某种行为的方法。乔鑫宝的相关研究主要关注数据影响、错误诊断，以及支持可信决策的解释。
 
-## 哪些样本影响了预测？
+## 训练数据归因
 
-可解释性是 [[Trustworthy_AI|可信 AI]] 和 [[Data_Centric_Machine_Learning|以数据为中心的机器学习]] 的支撑主题。模型可以准确但难以审计；如果研究者能说明哪些样本、群体或合成数据过程导致了某种行为，下一步就可以是数据选择、遗忘、修正或协作评估。可解释性因此把解释连接到干预。
+训练数据归因把一次预测与影响它的训练样本关联起来。研究者可以据此在评估[[Trustworthy_AI|模型可靠性]]时追查反复出错的原因，也可以在[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]中调整训练集。
 
-## 通过改变训练数据检验归因
+## 训练数据变动与归因验证
 
-乔鑫宝通过 [[Influence_Functions|影响函数]] 和机器遗忘研究数据变化对模型行为的影响。[[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]] 与 [[Soft_Weighted_Machine_Unlearning|超越二元擦除]] 都依赖对数据变化如何影响模型参数或预测的理解。合成数据研究也需要更广义的可解释性：当模型坍缩发生时，研究问题是退化由何种数据过程引起、分布式参与方如何发现它。获 NeurIPS 2026 录用的[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|《Illusory Pattern Perception Drives Spurious Inference in Large Language Models》]]通过稀疏自编码器分析与错觉模式感知和无依据关系推断相关的内部特征。
+改变一条训练记录的权重，再比较预测的实际变化与[[Influence_Functions|影响函数]]的估计值，可以检验归因结果。乔鑫宝参与的[[Hessian_Free_Online_Certified_Unlearning|认证删除]]和[[Soft_Weighted_Machine_Unlearning|样本重加权]]研究分别考察了这类干预对模型参数或预测结果的影响。
 
-## 参见
-
-- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知论文]]
-- [[Influence_Functions|影响函数]]
-- [[Trustworthy_AI|可信 AI]]
-- [[Machine_Unlearning|机器遗忘]]
-- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
+在另一项关于[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知]]的研究中，作者使用稀疏自编码器识别了与错误推断相关的模型内部特征。研究者在三个模型中干预了一组特征。干预后，三个模型都更常选择描述次数较少的社群。这个实验检验了整组特征的作用，尚不能区分每个特征的贡献。

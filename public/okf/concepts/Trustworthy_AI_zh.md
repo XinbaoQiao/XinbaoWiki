@@ -1,16 +1,17 @@
 ---
 type: 研究方向
 title: 可信 AI
-description: 模型判断的证据、不同群体的误差差异，以及条件变化下的稳定性。
+description: 研究模型判断的可靠性、可解释性与可控性。
 tags:
   - zh
   - research
+  - trustworthy-ai
   - area
   - 研究方向
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T13:35:38.637Z'
-content_hash: 'sha256:c2e4f419d81673db38bdbe1d7f65ed8e13831749a148cb4c6c79961c71db23c0'
-reviewed_at: '2026-12-26T13:35:40.380Z'
+modified: '2026-12-26T20:18:55.579Z'
+content_hash: 'sha256:91533f0a725ecd0796ad071e5ebbf639262c2a6cd1644b0949bd2e0176994416'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 language: zh
 lifecycle:
@@ -18,33 +19,45 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.380Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
   document_id: 'wiki:Trustworthy_AI_zh'
   chunking: markdown-heading-v1
-source_ids: []
+source_ids:
+  - src-998b6c4324199ad3
+  - src-b005562340a1c871
+  - src-ea6243f5808c707b
 source_path: wiki/Trustworthy_AI_zh.md
 ---
-**可信 AI** 研究模型的判断在什么条件下经得起检验。系统的平均表现很好，某个群体仍可能频繁遇到错误。模型也可能碰巧答对，一旦换个情境，原有的推断就不再成立。
+**可信 AI** 研究模型判断的可靠性、可解释性和可控性。乔鑫宝关注模型在证据变化时的表现、影响判断的关键因素，以及干预能否改善目标行为并保留其他能力。
 
-## 研究问题
+## 可靠性
 
-1. **[语言模型可靠性](./LLM_Reliability_zh.md)** 新证据何时足以改变答案？怎样区分有观测依据的推断和偶然看出的规律？
-2. **[公平性与鲁棒性](./Fairness_and_Robustness_zh.md)** 谁承担了更多错误？数据、标签或使用环境改变后，原有表现能否维持？
+1. **[语言模型可靠性](./LLM_Reliability_zh.md)** 模型可能把噪声误判为规律，也可能因接受错误建议而放弃正确答案。
+2. **[公平性与鲁棒性](./Fairness_and_Robustness_zh.md)** 比较各群体的错误类型和发生频率，可以识别群体间的差异。改变测试条件则有助于评估模型对数据变化的敏感程度。
 
-## 怎样检验一种解释
+## 可解释性
 
-[可解释性](./Interpretability_zh.md)研究可以提出模型依赖哪些信息的假设。检验时，可以有针对性地改变这些信息，尽量保持其他条件相同。如果要判断一条数据的影响是否已被消除，参照对象是从未使用该记录的模型。[认证数据删除](./Certified_Data_Removal_zh.md)进一步明确了比较的条件和允许的偏差。
+[可解释性](./Interpretability_zh.md)研究追溯影响预测的证据。训练数据归因可以指出可能影响某次预测的样本。研究者可以调整这些样本的权重，再比较模型的预测与解释所预期的变化。
 
-## 代表性研究
+## 可控性
 
-乔鑫宝与合作者比较了人与语言模型如何解读[随机观测](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)。另一项研究 [EviCon](./EviCon_zh.md) 分别统计了同伴建议让模型改对和改错的次数。关于[样本重加权](./Soft_Weighted_Machine_Unlearning_zh.md)的工作则考察训练干预如何影响群体间的差异和模型的鲁棒性。
+研究者可以调整训练样本的权重，缩小群体间的误差差距，同时检验其他群体的预测准确率是否受到影响。检验删除效果时，参照对象是从未使用该记录的模型。[认证数据删除](./Certified_Data_Removal_zh.md)进一步明确了比较的条件和允许的偏差。
+
+## 论文
+
+乔鑫宝的语言模型研究考察模型初次判断的依据，以及同伴建议对改判的影响。他在训练数据方面的工作则考察调整样本权重能否在保持准确率的同时，缩小群体差距或提高鲁棒性。
+
+| 论文 | 会议 |
+| --- | --- |
+| [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md) | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，美国加州旧金山。 |
+| [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md) | [NeurIPS 2026](https://neurips.cc/Conferences/2026)，2026年12月6日至12日，澳大利亚悉尼（主会场）。 |
+| [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/)，2026年1月20日至27日，新加坡。 |
 
 ## 参见
 
 - [机器遗忘](./Machine_Unlearning_zh.md)
 - [数据选择](./Data_Selection_zh.md)
-- [研究项目](./Projects_zh.md)

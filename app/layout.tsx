@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { ArticleTabs } from '@/components/ArticleTabs';
 import { LanguageToggle, SitePalette } from '@/components/LanguageToggle';
 import { SiteCharacterOceanHost } from '@/components/SiteCharacterOceanHost';
 import { Sidebar } from '@/components/Sidebar';
@@ -97,7 +96,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               </div>
             </div>
           </header>
-          <ArticleTabs />
           <div className="wiki-shell">
             <Sidebar />
             <main className="wiki-main" id="main-content">{children}</main>

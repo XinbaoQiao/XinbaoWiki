@@ -8,9 +8,9 @@ tags:
   - profile
   - education-timeline
 timestamp: '2026-05-06T23:05:52+08:00'
-modified: '2026-12-26T12:02:04.243Z'
-content_hash: 'sha256:69b4cc5de3fca73334b56f99a8a2ab0f0d566f76cce52e70e49ab37772185efb'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T17:49:23.252Z'
+content_hash: 'sha256:72975d002688e495e8248e8e8b8d34d961c4e1caf529df198b487c0e15835cc8'
+reviewed_at: '2026-12-26T17:49:25.391Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T17:49:25.391Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -30,9 +30,9 @@ source_path: wiki/Education.md
 ---
 ## Timeline
 
-- **August 2026–present**: PhD student in Information Engineering, [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).
-- **2022–2025**: M.Eng. in Artificial Intelligence, [Zhejiang University](./Zhejiang_University.md), advised by [Meng Zhang](./Meng_Zhang.md). Major GPA: 90/100; rank 3/25.
-- **2018–2022**: B.Eng. in Communication Engineering, [Shandong University](./Shandong_University.md). Major GPA: 82.47/100. Third-class Academic Award, 2018-2019.
+- **PhD student in Information Engineering** (August 2026–present), [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).
+- **M.Eng. in Artificial Intelligence** (September 2022–December 2025), [Zhejiang University](./Zhejiang_University.md), advised by [Meng Zhang](./Meng_Zhang.md). Major GPA: 90/100; rank 3/25.
+- **B.Eng. in Communication Engineering** (September 2018–July 2022), [Shandong University](./Shandong_University.md). Major GPA: 82.47/100. Third-class Academic Award, 2018–2019.
 
 ## Selected coursework
 

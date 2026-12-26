@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.296Z'
-content_hash: 'sha256:c2ee0fbc019ae590903739a67d2614e24ed4c17f22eb8f699c22bab3885ec194'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T18:29:47.286Z'
+content_hash: 'sha256:e4275dc5e428888b1971004e2ad445d5ad4934ba64ab3cf364657064bd8f8de7'
+reviewed_at: '2026-12-26T18:29:48.851Z'
 review_due: '2027-06-24'
 name: 合成数据的定义与用途
 language: zh
@@ -21,19 +21,16 @@ research_parent: Synthetic_Data_and_Model_Collapse_zh
 show_summary: false
 translation_of: Synthetic_Data
 ---
-**合成数据** 指被用来替代、补充或代理真实数据的生成样本。在机器学习中，合成数据可以扩大覆盖面、降低标注成本、保护隐私，或在真实数据稀缺时支持评估；但如果缺乏真实数据锚点并被递归复用，也会引入失效模式。
+**合成数据**是通过模型或模拟过程生成、用于训练或评测的样本。它们可以替代部分实测记录，也可以与实测记录结合使用。
 
-## 怎样判断生成样本是否有用？
+## 合成样本的用途
 
-合成数据可以用于数据增强等应用，而递归复用会引入额外风险。乔鑫宝的 [[Synthetic_Data_and_Model_Collapse|合成数据研究]] 关注这些风险如何受到样本选择与真实数据访问条件的影响。
+生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。乔鑫宝参与的[[Synthetic_Data_and_Model_Collapse|合成数据研究]]还考察了[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本的取舍]]对后续模型所学分布的影响。
 
-## 跨机构检查数据覆盖范围
+## 跨机构的数据覆盖
 
-乔鑫宝的 ICML 2026 工作研究选择偏差、低资源验证和数据孤岛条件下的合成数据。核心问题并非数据是否由模型生成，而是生成数据是否嵌入了重复训练循环。当每一代都从前一代有偏选择的输出中学习时，合成分布可能偏离原始分布，低资源社区尤其容易遭遇尾部模式损失。该项目连接 [[Data_Selection|数据选择]]、[[Model_Collapse|模型坍缩]] 和 [[Collaborative_Evaluation|协作评估]]。
+在递归训练中，依据少量本地记录进行[[Data_Selection|样本选择]]，可能反复排除当地少见的有效样本。覆盖范围逐渐缩小，可能加剧[[Model_Collapse|模型坍缩]]。[[Collaborative_Evaluation|协作评估]]利用多个站点的记录，为筛选器提供更广的参照。
 
 ## 参见
 
-- [[Synthetic_Data_and_Model_Collapse|合成数据]]
 - [[Recursive_Synthetic_Data_Training|递归合成数据训练]]
-- [[Sample_Selection_Bias|样本选择偏差]]
-- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]]

@@ -2,17 +2,18 @@
 type: Research overview
 title: Research
 description: >-
-  Xinbao Qiao studies how networks connect learners, how training examples shape
-  models and when their predictions can be trusted.
+  Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning
+  and Trustworthy AI. His goal is to make advanced AI accessible to people and
+  institutions with limited resources while maintaining reliability at scale.
 tags:
   - en
   - research
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:34:25.264Z'
-content_hash: 'sha256:70b9e3a1de999eab9927a015913f574943229caf824783ab5960fedb207f2924'
-reviewed_at: '2026-12-26T13:35:40.378Z'
+modified: '2026-12-26T20:18:55.572Z'
+content_hash: 'sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -20,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.378Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -30,12 +31,10 @@ retrieval:
 source_ids: []
 source_path: wiki/Research.md
 ---
-Xinbao Qiao studies how networks connect learners, how training examples shape models and when their predictions can be trusted.
+Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning and Trustworthy AI. His goal is to make advanced AI accessible to people and institutions with limited resources while maintaining reliability at scale.
 
 ## Research areas
 
-1. **[AI and networks](./AI_and_Networks.md)** How do devices [learn together](./Distributed_Learning.md), [evaluate evidence](./Collaborative_Evaluation.md) and [estimate a shared distribution](./Distributed_Wasserstein_Barycenter.md) when communication is limited?
-2. **[Data-centric machine learning](./Data_Centric_Machine_Learning.md)** What happens when examples are [generated](./Synthetic_Data_and_Model_Collapse.md), [selected and reweighted](./Data_Selection.md) or [removed after training](./Machine_Unlearning.md)?
-3. **[Trustworthy AI](./Trustworthy_AI.md)** Which evidence supports a [language model’s answer](./LLM_Reliability.md)? How do errors vary [across groups and changing conditions](./Fairness_and_Robustness.md)?
-
-[Research projects](./Projects.md) · [Publications by year](./Publications.md)
+1. **[AI and Networks](./AI_and_Networks.md)** Network control uses learning and optimization to allocate resources. Distributed learning and inference depend on the design of the network.
+2. **[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md)** Data acquisition, use and deletion shape what a model learns and retains. The research covers synthetic data quality, collaborative optimization and machine unlearning.
+3. **[Trustworthy AI](./Trustworthy_AI.md)** Reliability, interpretability and controllability guide the evaluation of model decisions, the evidence behind them and the effects of interventions.

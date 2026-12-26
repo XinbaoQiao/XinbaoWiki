@@ -28,7 +28,7 @@ type ChatSource = {
 };
 type Message = { role: MessageRole; content: string; sources?: ChatSource[] };
 type RetryRequest = { message: string; language: Language };
-type QuickPrompt = { id: string; message: string };
+type QuickPrompt = { id: string; label: string; message: string };
 
 type Props = {
   language: Language;
@@ -47,14 +47,14 @@ const copy = {
     restore: 'Restore Ask Xinbaopedia',
     newChat: 'New chat',
     title: 'Ask Xinbaopedia',
-    intro: 'What would you like to know?',
+    intro: 'Suggested topics',
     privacy: 'Keep personal details private.',
     greeting: 'AI answers draw on public pages about Xinbao Qiao. Check the sources for details.',
     quickPrompts: [
-      { id: 'research', message: 'What are Xinbao’s research interests?' },
-      { id: 'papers', message: 'Which papers should I start with?' },
-      { id: 'projects', message: 'What projects has Xinbao worked on?' },
-      { id: 'contact', message: 'How can I contact Xinbao?' }
+      { id: 'research', label: 'Research', message: 'What are Xinbao’s research interests?' },
+      { id: 'papers', label: 'Papers', message: 'Which papers should I start with?' },
+      { id: 'projects', label: 'Projects', message: 'What projects has Xinbao worked on?' },
+      { id: 'contact', label: 'Contact', message: 'How can I contact Xinbao?' }
     ] as QuickPrompt[],
     quickPromptsLabel: 'Quick starts',
     inputLabel: 'Ask a question',
@@ -83,14 +83,14 @@ const copy = {
     restore: '恢复站内问答',
     newChat: '新对话',
     title: '站内问答',
-    intro: '想了解什么？',
+    intro: '常用主题',
     privacy: '请勿输入敏感个人信息。',
     greeting: 'AI 根据本站公开资料回答有关乔鑫宝的问题。重要信息请核对原文。',
     quickPrompts: [
-      { id: 'research', message: '乔鑫宝的研究方向是什么？' },
-      { id: 'papers', message: '有哪些代表性论文可以先看？' },
-      { id: 'projects', message: '乔鑫宝做过哪些项目？' },
-      { id: 'contact', message: '怎么联系乔鑫宝？' }
+      { id: 'research', label: '研究方向', message: '乔鑫宝的研究方向是什么？' },
+      { id: 'papers', label: '代表性论文', message: '有哪些代表性论文可以先看？' },
+      { id: 'projects', label: '研究项目', message: '乔鑫宝做过哪些项目？' },
+      { id: 'contact', label: '联系方式', message: '怎么联系乔鑫宝？' }
     ] as QuickPrompt[],
     quickPromptsLabel: '快捷提问',
     inputLabel: '输入问题',
@@ -856,10 +856,11 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
                         className="chat-xinbao-quick-reply"
                         disabled={composerDisabled}
                         key={prompt.id}
+                        title={prompt.message}
                         onClick={() => sendQuickPrompt(prompt.message)}
                         type="button"
                       >
-                        {prompt.message}<span aria-hidden="true">↗</span>
+                        {prompt.label}<span aria-hidden="true">↗</span>
                       </button>
                     ))}
                   </div>

@@ -28,24 +28,24 @@ export const directorySections: CuratedDirectorySection[] = [
         }
       },
       {
-        label: { en: 'AI and networks', zh: 'AI 与网络' },
+        label: { en: 'AI and Networks', zh: 'AI 与网络' },
         links: {
-          en: ['Distributed_Learning', 'Collaborative_Evaluation', 'Distributed_Wasserstein_Barycenter'],
-          zh: ['Distributed_Learning_zh', 'Collaborative_Evaluation_zh', 'Distributed_Wasserstein_Barycenter_zh']
+          en: ['Distributed_Learning', 'Distributed_Wasserstein_Barycenter'],
+          zh: ['Distributed_Learning_zh', 'Distributed_Wasserstein_Barycenter_zh']
         }
       },
       {
-        label: { en: 'Data-centric ML', zh: '以数据为中心的机器学习' },
+        label: { en: 'Data-Centric Machine Learning', zh: '以数据为中心的机器学习' },
         links: {
-          en: ['Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
-          zh: ['Synthetic_Data_and_Model_Collapse_zh', 'Data_Selection_zh', 'Machine_Unlearning_zh']
+          en: ['Collaborative_Evaluation', 'Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
+          zh: ['Collaborative_Evaluation_zh', 'Synthetic_Data_and_Model_Collapse_zh', 'Data_Selection_zh', 'Machine_Unlearning_zh']
         }
       },
       {
         label: { en: 'Trustworthy AI', zh: '可信 AI' },
         links: {
-          en: ['LLM_Reliability', 'Fairness_and_Robustness'],
-          zh: ['LLM_Reliability_zh', 'Fairness_and_Robustness_zh']
+          en: ['LLM_Reliability', 'Fairness_and_Robustness', 'Interpretability'],
+          zh: ['LLM_Reliability_zh', 'Fairness_and_Robustness_zh', 'Interpretability_zh']
         }
       }
     ]
@@ -143,10 +143,10 @@ export const navigationLabels: Record<string, LocalizedText> = {
   index: { en: 'Site index', zh: '全站索引' },
   Publications: { en: 'Publications', zh: '论文' },
   CV: { en: 'CV', zh: '简历' },
-  AI_and_Networks: { en: 'AI and networks', zh: 'AI 与网络' },
+  AI_and_Networks: { en: 'AI and Networks', zh: 'AI 与网络' },
   Machine_Unlearning: { en: 'Machine Unlearning', zh: '机器遗忘' },
   Synthetic_Data_and_Model_Collapse: { en: 'Synthetic Data', zh: '合成数据' },
-  Data_Centric_Machine_Learning: { en: 'Data-centric ML', zh: '以数据为中心的机器学习' },
+  Data_Centric_Machine_Learning: { en: 'Data-Centric ML', zh: '以数据为中心的机器学习' },
   Trustworthy_AI: { en: 'Trustworthy AI', zh: '可信 AI' },
   The_Chinese_University_of_Hong_Kong: { en: 'CUHK', zh: '香港中文大学' },
   NUSRI_CQ: { en: 'NUSRI-CQ', zh: 'NUSRI-CQ' },

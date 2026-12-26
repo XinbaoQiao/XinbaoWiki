@@ -92,6 +92,7 @@ type BoundedTarget = {
   slug: string;
   sectionPattern?: RegExp;
   newestMatchingSection?: boolean;
+  allSections?: boolean;
 };
 
 export const WIKI_RETRIEVAL_INDEX_VERSION = 'wiki-heading-lexical-v2';
@@ -164,7 +165,6 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Research', sectionPattern: /^Research areas$/iu },
       { slug: 'Research', sectionPattern: /^Overview$/iu },
       { slug: 'CV', sectionPattern: /^Research interests$/iu },
-      { slug: 'Trustworthy_AI', sectionPattern: /^Research questions$/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu }
     ],
     publications: [
@@ -172,22 +172,16 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Publications', sectionPattern: /^Overview$/iu },
       { slug: 'CV', sectionPattern: /^Publications$/iu }
     ],
-    projects: [
-      { slug: 'Projects', sectionPattern: /^Overview$/iu },
-      { slug: 'Projects', sectionPattern: /^Updating a trained model after a deletion request$/iu },
-      { slug: 'Projects', sectionPattern: /^Verifying synthetic data over successive generations$/iu },
-      { slug: 'Projects', sectionPattern: /Wasserstein/iu },
-      { slug: 'Projects', sectionPattern: /^Testing language models with noise and peer advice$/iu }
-    ],
+    projects: [{ slug: 'Projects', allSections: true }],
     'recent-work': [
-      { slug: 'Xinbao_Qiao', sectionPattern: /Chinese University of Hong Kong \(2026-present\)|Academic projects/iu },
+      { slug: 'Xinbao_Qiao', sectionPattern: /Doctoral research at CUHK/iu },
       { slug: 'Projects', sectionPattern: /Wasserstein/iu },
       { slug: 'Publications', sectionPattern: /Peer-reviewed and accepted papers/iu },
       { slug: 'log', sectionPattern: /^2026-/u, newestMatchingSection: true }
     ],
     'doctoral-work': [
-      { slug: 'Xinbao_Qiao', sectionPattern: /Chinese University of Hong Kong \(2026-present\)/iu },
-      { slug: 'Experience', sectionPattern: /Doctoral research in AI and networks/iu },
+      { slug: 'Xinbao_Qiao', sectionPattern: /Doctoral research at CUHK/iu },
+      { slug: 'Experience', sectionPattern: /Doctoral research at CUHK/iu },
       { slug: 'Research', sectionPattern: /^Research areas$/iu }
     ],
     'public-contact': [
@@ -204,7 +198,6 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Research_zh', sectionPattern: /^研究方向$/u },
       { slug: 'Research_zh', sectionPattern: /^概述$/u },
       { slug: 'CV_zh', sectionPattern: /^研究兴趣$/u },
-      { slug: 'Trustworthy_AI_zh', sectionPattern: /^研究问题$/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u }
     ],
     publications: [
@@ -212,22 +205,16 @@ const HOME_INTENT_TARGETS: Record<WikiRetrievalLanguage, Record<BoundedIntentKin
       { slug: 'Publications_zh', sectionPattern: /^概述$/u },
       { slug: 'CV_zh', sectionPattern: /^论文$/u }
     ],
-    projects: [
-      { slug: 'Projects_zh', sectionPattern: /^概述$/u },
-      { slug: 'Projects_zh', sectionPattern: /^在删除请求到达后更新模型$/u },
-      { slug: 'Projects_zh', sectionPattern: /^逐代验证合成数据$/u },
-      { slug: 'Projects_zh', sectionPattern: /Wasserstein/u },
-      { slug: 'Projects_zh', sectionPattern: /^用噪声和同伴建议检验语言模型$/u }
-    ],
+    projects: [{ slug: 'Projects_zh', allSections: true }],
     'recent-work': [
-      { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学博士阶段|学术项目/u },
+      { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学的博士研究/u },
       { slug: 'Projects_zh', sectionPattern: /Wasserstein/u },
       { slug: 'Publications_zh', sectionPattern: /已录用论文/u },
       { slug: 'log_zh', sectionPattern: /^2026-/u, newestMatchingSection: true }
     ],
     'doctoral-work': [
-      { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学博士阶段/u },
-      { slug: 'Experience_zh', sectionPattern: /AI 与网络博士研究/u },
+      { slug: 'Qiao_Xinbao_zh', sectionPattern: /香港中文大学的博士研究/u },
+      { slug: 'Experience_zh', sectionPattern: /香港中文大学的博士研究/u },
       { slug: 'Research_zh', sectionPattern: /^研究方向$/u }
     ],
     'public-contact': [
@@ -681,18 +668,23 @@ function selectBoundedTargets(
   const selected: ScoredChunk[] = [];
   const seen = new Set<string>();
   for (const target of targets) {
-    const candidate = prepared
-      .filter((item) => item.chunk.language === language && item.chunk.slug === target.slug)
-      .sort((left, right) =>
-        boundedChunkPriority(left, target.sectionPattern) - boundedChunkPriority(right, target.sectionPattern)
-        || (target.newestMatchingSection
-          ? right.chunk.section.localeCompare(left.chunk.section)
-          : left.chunk.chunkId.localeCompare(right.chunk.chunkId))
-      )[0];
-    if (!candidate || seen.has(candidate.chunk.chunkId)) continue;
-    seen.add(candidate.chunk.chunkId);
-    selected.push({ prepared: candidate, score: 32 - selected.length, matchedTerms: [intentLabel] });
-    if (selected.length >= limit) break;
+    const matches = prepared.filter(item => item.chunk.language === language && item.chunk.slug === target.slug);
+    // Project sections follow the public article order. The first chunk from
+    // each section gives every project a place before any long continuation.
+    const candidates = target.allSections
+      ? matches.filter(item => !/--part-\d+$/.test(item.chunk.chunkId))
+      : matches.sort((left, right) =>
+          boundedChunkPriority(left, target.sectionPattern) - boundedChunkPriority(right, target.sectionPattern)
+          || (target.newestMatchingSection
+            ? right.chunk.section.localeCompare(left.chunk.section)
+            : left.chunk.chunkId.localeCompare(right.chunk.chunkId))
+        ).slice(0, 1);
+    for (const candidate of candidates) {
+      if (seen.has(candidate.chunk.chunkId)) continue;
+      seen.add(candidate.chunk.chunkId);
+      selected.push({ prepared: candidate, score: 32 - selected.length, matchedTerms: [intentLabel] });
+      if (selected.length >= limit) return selected;
+    }
   }
   return selected;
 }

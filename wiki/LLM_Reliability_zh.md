@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 大语言模型可靠性
-description: 如何评估语言模型回答的证据、改判的依据和评测分数的适用范围。
+description: 语言模型的回答依据、改答行为与基准评测的有效性。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T13:35:38.615Z'
-content_hash: 'sha256:8ed52e9527821b63719c4bfe35520bbac467ad59d665593e1a5226cd1c9a2966'
-reviewed_at: '2026-12-26T13:35:40.371Z'
+modified: '2026-12-26T20:19:54.129Z'
+content_hash: 'sha256:fde939117f21740c46da00491482dfb2c8872ac44e7350bec2f9e29dded9293d'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: 大语言模型可靠性
 language: zh
-summary: 如何评估语言模型回答的证据、改判的依据和评测分数的适用范围。
+summary: 语言模型的回答依据、改答行为与基准评测的有效性。
 aliases:
   - LLM 可靠性
   - 大语言模型可靠性评估
@@ -30,11 +30,11 @@ translation_of: LLM_Reliability
 ---
 **大语言模型可靠性**关注模型的回答在什么条件下值得信任。正确答案可能来自猜测，听起来有说服力的解释也可能缺少依据。遇到陌生问题或相互冲突的建议时，尤其需要分清答案背后的证据。
 
-## 模型在什么情况下应该改判？
+## 证据与答案修正
 
 同一组观测可能支持几种不同的解释，这时模型可以表达不确定性或暂缓作答。新证据出现后，评估者可以对照模型前后的答案。听取建议可能让模型改正错误，也可能让它放弃正确答案。只看最终的一致率，很难分辨这两种变化。
 
-## 评测分数能说明什么？
+## 基准评测的有效性
 
 TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出，只按准确率评价会在证据不足时奖励猜测。[^truthfulness] 如果预训练数据包含测试题，得分还可能偏高。衡量这种数据集泄漏，有助于判断模型是见过题目，还是能够处理新问题。[^leakage]
 
@@ -42,16 +42,17 @@ TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出
 
 在[[NUSRI_CQ|新加坡国立大学重庆研究院]]实习期间，乔鑫宝研究了语言模型可靠性和[[Synthetic_Data_and_Model_Collapse|合成数据评估]]。其中两项研究分别考察了不同的错误来源。
 
-- 在[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|三项心理学任务]]中，乔鑫宝与合作者比较了人类和语言模型如何从随机、互不相关或数量不足的观测中推断关联。
-- [[EviCon]] 考察同伴模型提供的证据质量如何影响改判的方向。
+- **初次判断** 研究者保持各群体的正面报道比例相同，改变报道数量，观察模型对各群体的偏好。
+- **后续改判** 研究者改变同伴建议所附的依据，分别统计模型改正的错误和新增的错误。
+
+| 论文 | 会议 |
+| --- | --- |
+| [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，美国加州旧金山。 |
+| [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] | [NeurIPS 2026](https://neurips.cc/Conferences/2026)，2026年12月6日至12日，澳大利亚悉尼（主会场）。 |
 
 ## 参见
 
-- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知驱动大语言模型的虚假推理]]
-- [[NUSRI_CQ|NUSRI-CQ]]
-- [[Synthetic_Data_and_Model_Collapse|合成数据]]
-- [[Collaborative_Evaluation|协作评估]]
-- [[Trustworthy_AI|可信 AI]]
+- [[Interpretability|可解释性]]
 
 [^truthfulness]: Lin、Hilton 与 Evans 提出的 [TruthfulQA](https://aclanthology.org/2022.acl-long.229/) 用于衡量模型是否会模仿常见错误信念。Kalai 等人随后在 [Nature 2026 论文](https://www.nature.com/articles/s41586-026-10549-w)中说明，下一词预测和只看准确率的评估可能奖励缺乏依据的猜测，并提出把弃答激励写入评估规则。
 

@@ -2,6 +2,7 @@
 
 import { useChineseArchive } from '@/components/useChineseArchive';
 
+import { SlidingSelection } from '@/components/SlidingSelection';
 import { WikiLink } from '@/components/WikiLink';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
@@ -14,6 +15,7 @@ import type { SearchIndexItem } from '@/lib/wiki';
 type Props = {
   hideOnPortal?: boolean;
   language?: SearchLanguage;
+  onLanguageChange?: (language: SearchLanguage) => void;
   showChat?: boolean;
   variant?: 'topbar' | 'portal';
 };
@@ -37,7 +39,8 @@ const searchCopy = {
     loading: 'Loading search index...',
     unavailable: 'Search is temporarily unavailable',
     inputAria: 'Search Xinbaopedia',
-    placeholder: 'Search the wiki',
+    languageAria: 'Page language',
+    placeholder: 'Title or topic',
     submit: 'Search'
   },
   zh: {
@@ -49,6 +52,7 @@ const searchCopy = {
     loading: '正在加载搜索索引……',
     unavailable: '搜索暂时不可用',
     inputAria: '搜索 Xinbaopedia',
+    languageAria: '页面语言',
     placeholder: '搜索词条',
     submit: '搜索'
   }
@@ -172,6 +176,7 @@ function resultType(item: SearchIndexItem) {
 export function WikiSearch({
   hideOnPortal = false,
   language,
+  onLanguageChange,
   showChat = true,
   variant = 'topbar'
 }: Props) {
@@ -400,6 +405,27 @@ export function WikiSearch({
             type="search"
             value={query}
           />
+          {onLanguageChange && variant === 'portal' ? (
+            <SlidingSelection aria-label={copy.languageAria} className="wiki-search-language-seg" role="group">
+              {([
+                ['en', 'EN'],
+                ['zh', '中文']
+              ] as const).map(([code, label]) => (
+                <button
+                  aria-pressed={activeLanguage === code}
+                  className={['wiki-search-language-seg-button', activeLanguage === code ? 'is-active' : ''].filter(Boolean).join(' ')}
+                  key={code}
+                  onClick={() => {
+                    onLanguageChange(code);
+                    setOpen(false);
+                  }}
+                  type="button"
+                >
+                  {label}
+                </button>
+              ))}
+            </SlidingSelection>
+          ) : null}
           <button className="wiki-search-submit" type="submit">{copy.submit}</button>
         </div>
       </form>

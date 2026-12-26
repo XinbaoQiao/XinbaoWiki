@@ -28,6 +28,7 @@ export type CvService = {
 };
 
 export type CvPublication = {
+  slug?: string;
   number: number;
   titleParts: Array<{ text: string; emph?: boolean }>;
   authors: string;
@@ -79,7 +80,7 @@ const en: CvDocumentModel = {
       when: 'Aug 2026∼present',
       researchAreas: {
         label: 'Research Areas',
-        text: 'Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.'
+        text: 'AI and Networks focuses on network optimization, distributed learning and inference. Data-Centric Machine Learning focuses on data acquisition, use and deletion. Trustworthy AI focuses on reliability, interpretability and controllability.'
       }
     },
     {
@@ -132,6 +133,7 @@ const en: CvDocumentModel = {
   publications: [
     {
       number: 1,
+      slug: 'Decentralized_Free_Support_Wasserstein_Barycenter',
       titleParts: [
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
@@ -145,6 +147,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 2,
+      slug: 'EviCon',
       titleParts: [
         { text: 'EviCon', emph: true },
         { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
@@ -156,6 +159,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 3,
+      slug: 'Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models',
       titleParts: [
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
@@ -170,6 +174,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 4,
+      slug: 'When_Sample_Selection_Bias_Precipitates_Model_Collapse',
       titleParts: [
         { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
       ],
@@ -184,6 +189,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 5,
+      slug: 'Soft_Weighted_Machine_Unlearning',
       titleParts: [
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
@@ -198,6 +204,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 6,
+      slug: 'Hessian_Free_Online_Certified_Unlearning',
       titleParts: [
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
@@ -212,6 +219,7 @@ const en: CvDocumentModel = {
     },
     {
       number: 7,
+      slug: 'DynFrs',
       titleParts: [
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
@@ -262,7 +270,7 @@ const zh: CvDocumentModel = {
       when: '2026年8月∼至今',
       researchAreas: {
         label: '研究方向',
-        text: '乔鑫宝研究 AI 系统如何获取、使用和删除数据，关注各设备数据分布不同、算力或带宽有限时，如何提高模型的可靠性、可解释性与可控性。'
+        text: 'AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。'
       }
     },
     {
@@ -315,6 +323,7 @@ const zh: CvDocumentModel = {
   publications: [
     {
       number: 1,
+      slug: 'Decentralized_Free_Support_Wasserstein_Barycenter',
       titleParts: [
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
@@ -328,6 +337,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 2,
+      slug: 'EviCon',
       titleParts: [
         { text: 'EviCon', emph: true },
         { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
@@ -339,6 +349,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 3,
+      slug: 'Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models',
       titleParts: [
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
@@ -353,6 +364,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 4,
+      slug: 'When_Sample_Selection_Bias_Precipitates_Model_Collapse',
       titleParts: [
         { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
       ],
@@ -367,6 +379,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 5,
+      slug: 'Soft_Weighted_Machine_Unlearning',
       titleParts: [
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
@@ -381,6 +394,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 6,
+      slug: 'Hessian_Free_Online_Certified_Unlearning',
       titleParts: [
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
@@ -395,6 +409,7 @@ const zh: CvDocumentModel = {
     },
     {
       number: 7,
+      slug: 'DynFrs',
       titleParts: [
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],

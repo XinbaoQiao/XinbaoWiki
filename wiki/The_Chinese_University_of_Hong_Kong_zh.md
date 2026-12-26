@@ -8,9 +8,9 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T12:02:04.297Z'
-content_hash: 'sha256:77f94173ad829c7e4af3e49bf95bde181f7221f21bf086761b790499c089dbcf'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T18:13:49.563Z'
+content_hash: 'sha256:f1ec99a7a49d43459606c84e52165b5b72df36b9dc7742f6aece13ce6bb689b1'
+reviewed_at: '2026-12-26T18:13:51.952Z'
 review_due: '2027-06-24'
 name: 香港中文大学
 language: zh
@@ -23,7 +23,7 @@ school: 工程学院
 department: 信息工程系
 dates: 2026年至今
 place: 香港沙田
-focus: 数据中心 ML；AI for Networks；Networks for AI；可信 AI
+focus: AI 与网络、以数据为中心的机器学习和可信 AI
 image: /institutions/cuhk-emblem.svg
 image_caption: 香港中文大学校徽
 links:
@@ -33,11 +33,11 @@ links:
     url: 'https://www.gs.cuhk.edu.hk/admissions/programme/engineering'
 translation_of: The_Chinese_University_of_Hong_Kong
 ---
-**香港中文大学**（**CUHK**）是 [[Xinbao_Qiao|乔鑫宝]] 当前博士阶段所在机构；乔鑫宝隶属于其信息工程系。[^cuhk-intro]
+**香港中文大学**（CUHK）是 [[Xinbao_Qiao|乔鑫宝]] 当前博士阶段所在机构；乔鑫宝隶属于其信息工程系。[^cuhk-intro]
 
-## 项目
+## 学位项目
 
-乔鑫宝当前项目为 CUHK 工程学院的信息工程博士，导师为 [[Angela_Yingjun_Zhang|张颖珺]]。CUHK 信息工程 MPhil-PhD 项目面向通信、网络、信息处理与安全等基础和应用研究。[^cuhk-grad] 该项目背景与乔鑫宝当前[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和 [[AI_and_Networks|AI 与网络]]方向一致：学习算法与通信约束、去中心化数据访问、分布式计算和跨孤岛评估被放在一起研究。
+乔鑫宝在香港中文大学工程学院攻读信息工程博士学位，导师为[[Angela_Yingjun_Zhang|张颖珺]]。信息工程硕博项目涵盖通信、网络、信息处理与安全等领域的基础和应用研究。[^cuhk-grad]
 
 ## 学术背景
 
@@ -45,16 +45,13 @@ CUHK 信息工程系成立于 1989 年，并在官方介绍中称其为香港首
 
 ## 与乔鑫宝的关系
 
-乔鑫宝的 CUHK 阶段开始于其硕士阶段的 [[Data_Centric_Machine_Learning|以数据为中心的机器学习]] 与 [[Machine_Unlearning|机器遗忘]] 工作之后。在 [[Angela_Yingjun_Zhang|张颖珺]] 指导下，博士阶段强调以数据为中心的机器学习、AI for Networks 与 Networks for AI：高效去中心化学习、跨 [[Data_Silos|数据孤岛]] 协作评估、通信感知可靠性，以及[[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]]计算等分布式方法。
+乔鑫宝的博士研究涵盖 [[AI_and_Networks|AI 与网络]]、[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和[[Trustworthy_AI|可信 AI]]。硕士期间，他在[[Machine_Unlearning|机器遗忘]]研究中考察单条训练记录对模型的影响。博士期间，他进一步研究通信条件对跨[[Data_Silos|数据孤岛]]训练和评估模型的影响。
+
+以分布式计算 [[Distributed_Wasserstein_Barycenter|Wasserstein 重心]]为例，相邻设备通过交换代表点估计共同分布，原始观测数据保留在本地。通信成本和设备之间的估计差异都会影响这一分布在协作评估中的实际用途。
 
 ## 参见
 
-- [[Xinbao_Qiao|乔鑫宝]]
-- [[Angela_Yingjun_Zhang|张颖珺]]
-- [[AI_and_Networks|AI 与网络]]
 - [[Education|教育经历]]
-- [[Experience|研究经历]]
-- [[Zhejiang_University|浙江大学]]
 
 [^cuhk-intro]: CUHK [官方大学介绍](https://www.cuhk.edu.hk/english/aboutus/university-intro.html)记录该校成立于 1963 年，并以书院制、双语与多元文化为特色。
 

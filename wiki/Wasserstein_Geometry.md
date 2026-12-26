@@ -2,8 +2,8 @@
 type: Research concept
 title: Wasserstein Geometry
 description: >-
-  Wasserstein geometry compares distributions by transport cost and helps track
-  the effects of sample selection bias on model collapse.
+  Comparison of probability distributions through transport costs, with
+  applications to distribution drift and barycenter estimation.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:06:57.943Z'
-content_hash: 'sha256:105f047add85952652e0cf13ee735277d1a48ac110f20cf5c39a3248f0ec0f0a'
-reviewed_at: '2026-12-26T12:07:08.287Z'
+modified: '2026-12-26T16:39:00.919Z'
+content_hash: 'sha256:acb2a2c1f3e1776352d7c9919504ce957e9225bc111e360dd1e0ed7b776661c6'
+reviewed_at: '2026-12-26T16:39:03.907Z'
 review_due: '2027-06-24'
 name: Wasserstein Geometry
 summary: >-
-  Wasserstein geometry compares distributions by transport cost and helps track
-  the effects of sample selection bias on model collapse.
+  Comparison of probability distributions through transport costs, with
+  applications to distribution drift and barycenter estimation.
 occupation: Research concept
 research_parent: Distributed_Wasserstein_Barycenter
 show_summary: false
@@ -35,14 +35,10 @@ This geometry is not limited to Euclidean domains. Recent work on generative mod
 
 ## A common reference for separate datasets
 
-The ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] uses collaborative Wasserstein-style signals to reason about model collapse under low-resource selection bias. The later doctoral focus on [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] keeps the same geometry but shifts attention toward computation: how a shared distributional reference can be obtained from several local measures. Wasserstein geometry provides tools for diagnosing distributional change when data are distributed and direct global inspection is unavailable.
+The ICML 2026 study [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] uses information from several sites to evaluate generated examples. Research on [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenters]] studies the computation of a shared reference distribution when each site holds only its own observations.
 
 ## See also
 
-- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse]]
-- [[Collaborative_Evaluation]]
-- [[Distributed_Wasserstein_Barycenter]]
-- [[Model_Collapse]]
 - [[Data_Silos]]
 
 [^rwefm]: Figure from Haviv et al., "[When Riemann flows with Wasserstein: Generative Modeling of Probability Distributions on Manifolds](https://arxiv.org/abs/2609.25659)", arXiv:2609.25659.

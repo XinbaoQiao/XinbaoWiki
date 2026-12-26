@@ -2,8 +2,8 @@
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 description: >-
-  NeurIPS 2026 paper comparing LLM and human illusory pattern perception across
-  three psychological tasks, with sparse autoencoder feature analysis.
+  Experiments on how the frequency of observations influences judgments by
+  people and language models.
 tags:
   - en
   - publication
@@ -12,9 +12,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T13:34:25.243Z'
-content_hash: 'sha256:181ee82a510b0edeeec13682fdbf97378258bab4049b105814725ffc8125dbff'
-reviewed_at: '2026-12-26T13:35:40.370Z'
+modified: '2026-12-26T20:18:55.554Z'
+content_hash: 'sha256:ba0dd2f581de027f6a38d2529676113b5fa0c482d140bbb9a8453bb03366fb67'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-12-26'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T13:35:40.370Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -39,28 +39,29 @@ source_ids:
 source_path: >-
   wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md
 ---
-Two companies receive the same proportion of favorable reports, but one appears in the news more often. Does a language model judge that company more favorably? In three adapted psychology tasks, the tested models often inferred stronger associations than the human participants did, with differences across models and tasks.[^paper]
+One company received 16 favorable reports out of 24. The other received 8 out of 12. Both shares were two thirds, yet most of the language models in the study preferred the company they read about more often.[^paper]
 
-The paper by Peihua Mai\*, Zhuoyan Shao\*, **[Xinbao Qiao](./Xinbao_Qiao.md)**\*, Meng Zhang, Xinyue Zhou, and Yan Pang was accepted at NeurIPS 2026.
+*Authors*  Peihua Mai\*, Zhuoyan Shao\*, **[Xinbao Qiao](./Xinbao_Qiao.md)**\*, Meng Zhang, Xinyue Zhou, Yan Pang.
 
 \* Co-first authors.
 
 ## Overview
 
-The study adapts psychological paradigms into community correlation, investment correlation, and conspiracy belief tasks, directly comparing LLMs with human participants.
+The authors adapted three psychology experiments to compare human judgments with those of nine language models. In the community and investment tasks, they varied the number of reports about each group while holding the share of positive reports constant. A third task measured how readily participants inferred a causal link between events from ambiguous accounts.
 
-The two correlation tasks change the number of observations for each community or company while keeping the ratio of positive to negative observations equal. The conspiracy belief task asks whether ambiguous events appear causally connected.
+## Results
 
-The authors also compare internal responses to paired prompts using sparse autoencoders (SAEs). They find associations between illusory inferences and features related to perceived frequency and analytical reasoning.[^paper]
+In the investment task, the company with fewer reports received 31% of the models’ choices on average and 40% of human choices. One model preferred that company. In the community task the corresponding figures for the less frequently described group were 15% and 46%.[^paper]
+
+The authors used sparse autoencoders to identify patterns of internal activity associated with the choices. Altering a set of features in three open models raised the rate of choosing the less frequently described community by 18 to 29 percentage points. This intervention shows that the selected features influenced those decisions. Other features may also contribute.[^paper]
 
 ## Key takeaways
 
-- **A change in frequency can change a judgment.** Matching proportions while varying the number of reports reveals whether a model gives extra credit to the more familiar group.
-- **A relationship needs its own evidence.** Even if a model describes two events accurately, it can still be wrong about one causing the other.
-- **Internal signals suggest hypotheses.** The SAE analysis identifies features associated with these judgments in the tested models. Establishing a causal role would require further evidence.
+- **Frequency and proportion** Varying the amount of coverage while holding its composition fixed reveals how much weight a model gives to repeated mentions.
+- **Variation across models** An average preference can conceal a reversal in an individual model. A bias measured on one task may also be weaker on another.
 
-[^paper]: [arXiv:2610.07791](https://arxiv.org/abs/2610.07791).
+## Related research
 
-## Placement
+The study examines the evidence behind an initial judgment. [EviCon](./EviCon.md) extends this line of work on [language model reliability](./LLM_Reliability.md) to judgments revised after advice from a peer.
 
-Within [trustworthy AI](./Trustworthy_AI.md), this study examines [how language models weigh evidence](./LLM_Reliability.md) when drawing an initial inference. [EviCon](./EviCon.md) takes up a separate question about when a peer’s advice leads a model to revise an answer.
+[^paper]: [Full paper](https://arxiv.org/abs/2610.07791), Section 3.1 and Tables 1 and 4. The intervention results concern the community task.

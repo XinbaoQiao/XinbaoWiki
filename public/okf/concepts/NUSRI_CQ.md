@@ -8,9 +8,9 @@ tags:
   - research
   - research-institute
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.274Z'
-content_hash: 'sha256:213c9f46757a9aa01fbc3a93c1942241ef4b582f2fb925af0e118d1c5721cc67'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.564Z'
+content_hash: 'sha256:a1661d8f3a87de5e461f6944e3ae0d98dee45c1b4b31a61622793861bdd74ca1'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -32,9 +32,9 @@ source_ids:
   - src-fbead0c8f06eb7bc
 source_path: wiki/NUSRI_CQ.md
 ---
-**NUSRI-CQ** refers to the NUS (Chongqing) Research Institute, where [Xinbao Qiao](./Xinbao_Qiao.md) worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [Zhejiang University](./Zhejiang_University.md).
+NUSRI-CQ refers to the NUS (Chongqing) Research Institute, where [Xinbao Qiao](./Xinbao_Qiao.md) worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [Zhejiang University](./Zhejiang_University.md).
 
-## Program
+## Research internship
 
 Qiao's internship work focused on trustworthy LLM systems and synthetic-data evaluation. NUSRI-CQ presents itself as a platform for research, technology transfer, education, and innovation in Chongqing.[^nusri-intro]
 
@@ -44,16 +44,11 @@ Public NUS material describes NUSRI-CQ as a joint effort between the National Un
 
 ## Connection to Qiao
 
-The NUSRI-CQ period involved research on [synthetic data](./Synthetic_Data_and_Model_Collapse.md), [collaborative evaluation](./Collaborative_Evaluation.md), [Wasserstein geometry](./Wasserstein_Geometry.md), and [LLM reliability](./LLM_Reliability.md). Related work includes the ICML 2026 paper [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md), which examines how repeated local filtering can remove valid but rare examples from later generations of training data. The NeurIPS 2026 paper [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) compares how LLMs and humans infer relations from random, unrelated, or insufficient evidence.
+Qiao and his collaborators studied [synthetic data](./Synthetic_Data_and_Model_Collapse.md) and [language model reliability](./LLM_Reliability.md). Their [ICML 2026 study](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) used [Wasserstein geometry](./Wasserstein_Geometry.md) to combine evidence from several sites for [sample verification](./Collaborative_Evaluation.md). Their [NeurIPS 2026 study](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) compared how people and language models weigh evidence when one group receives more coverage than another.
 
 ## See also
 
-- [Xinbao Qiao](./Xinbao_Qiao.md)
 - [Experience](./Experience.md)
-- [Synthetic Data and Model Collapse](./Synthetic_Data_and_Model_Collapse.md)
-- [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md)
-- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md)
-- [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md)
 
 [^nusri-intro]: The NUSRI-CQ English [institute introduction](https://en.nusricq.cn/about/yjyjj) describes the institute as a research, incubation, education, and training platform focused on industry-academia-research integration.
 

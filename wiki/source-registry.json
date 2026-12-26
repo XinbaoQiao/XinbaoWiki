@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:1f30986f770e86915f35af6d618107894c6682c8a485bb702535983809e3de9b",
+  "contentHash": "sha256:bd57458ffdf43754d415dc8a7044e889348e14f28856d8de87cb6da443ea4705",
   "sources": [
     {
       "id": "src-03b02edf8ea59d6e",
@@ -134,18 +134,20 @@
         {
           "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
           "locations": [
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
           "locations": [
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         }
       ]
     },
@@ -248,18 +250,20 @@
         {
           "slug": "Soft_Weighted_Machine_Unlearning",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "Soft_Weighted_Machine_Unlearning_zh",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         }
       ]
     },
@@ -887,18 +891,20 @@
         {
           "slug": "DynFrs",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "DynFrs_zh",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "Publications",
@@ -1001,20 +1007,20 @@
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
           "locations": [
-            "body",
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
           "citation": true,
-          "footnote": false
+          "footnote": true
         },
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
           "locations": [
-            "body",
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
           "citation": true,
-          "footnote": false
+          "footnote": true
         },
         {
           "slug": "Publications",
@@ -1318,14 +1324,36 @@
         "maxAgeDays": 30
       },
       "pages": [
+        "Data_Centric_Machine_Learning",
+        "Data_Centric_Machine_Learning_zh",
         "DynFrs",
         "DynFrs_zh",
         "Hessian_Free_Online_Certified_Unlearning",
         "Hessian_Free_Online_Certified_Unlearning_zh",
+        "Machine_Unlearning",
+        "Machine_Unlearning_zh",
+        "Projects",
+        "Projects_zh",
         "Publications",
         "Publications_zh"
       ],
       "evidence": [
+        {
+          "slug": "Data_Centric_Machine_Learning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Centric_Machine_Learning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
         {
           "slug": "DynFrs",
           "locations": [
@@ -1356,6 +1384,38 @@
             "frontmatter.links[0].url"
           ],
           "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Machine_Unlearning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Machine_Unlearning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
           "footnote": false
         },
         {
@@ -1933,8 +1993,20 @@
       "pages": [
         "AI_and_Networks",
         "AI_and_Networks_zh",
+        "Collaborative_Evaluation",
+        "Collaborative_Evaluation_zh",
+        "Data_Centric_Machine_Learning",
+        "Data_Centric_Machine_Learning_zh",
+        "Data_Selection",
+        "Data_Selection_zh",
+        "Distributed_Wasserstein_Barycenter",
+        "Distributed_Wasserstein_Barycenter_zh",
+        "Projects",
+        "Projects_zh",
         "Publications",
         "Publications_zh",
+        "Synthetic_Data_and_Model_Collapse",
+        "Synthetic_Data_and_Model_Collapse_zh",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ],
@@ -1942,6 +2014,7 @@
         {
           "slug": "AI_and_Networks",
           "locations": [
+            "body",
             "body.footnote"
           ],
           "citation": true,
@@ -1950,10 +2023,91 @@
         {
           "slug": "AI_and_Networks_zh",
           "locations": [
+            "body",
             "body.footnote"
           ],
           "citation": true,
           "footnote": true
+        },
+        {
+          "slug": "Collaborative_Evaluation",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Collaborative_Evaluation_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Centric_Machine_Learning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Centric_Machine_Learning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Selection",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Selection_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Distributed_Wasserstein_Barycenter",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Distributed_Wasserstein_Barycenter_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
         },
         {
           "slug": "Publications",
@@ -1965,6 +2119,22 @@
         },
         {
           "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Synthetic_Data_and_Model_Collapse",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Synthetic_Data_and_Model_Collapse_zh",
           "locations": [
             "body"
           ],
@@ -2239,12 +2409,104 @@
         "maxAgeDays": 30
       },
       "pages": [
+        "Data_Centric_Machine_Learning",
+        "Data_Centric_Machine_Learning_zh",
+        "Data_Selection",
+        "Data_Selection_zh",
+        "Fairness_and_Robustness",
+        "Fairness_and_Robustness_zh",
+        "Machine_Unlearning",
+        "Machine_Unlearning_zh",
+        "Projects",
+        "Projects_zh",
         "Publications",
         "Publications_zh",
         "Soft_Weighted_Machine_Unlearning",
-        "Soft_Weighted_Machine_Unlearning_zh"
+        "Soft_Weighted_Machine_Unlearning_zh",
+        "Trustworthy_AI",
+        "Trustworthy_AI_zh"
       ],
       "evidence": [
+        {
+          "slug": "Data_Centric_Machine_Learning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Centric_Machine_Learning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Selection",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Data_Selection_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Fairness_and_Robustness",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Fairness_and_Robustness_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Machine_Unlearning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Machine_Unlearning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
         {
           "slug": "Publications",
           "locations": [
@@ -2275,6 +2537,22 @@
             "frontmatter.links[0].url"
           ],
           "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
           "footnote": false
         }
       ]
@@ -2323,20 +2601,20 @@
         {
           "slug": "EviCon",
           "locations": [
-            "body",
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
           "citation": true,
-          "footnote": false
+          "footnote": true
         },
         {
           "slug": "EviCon_zh",
           "locations": [
-            "body",
+            "body.footnote",
             "frontmatter.links[1].url"
           ],
           "citation": true,
-          "footnote": false
+          "footnote": true
         },
         {
           "slug": "Publications",
@@ -2461,19 +2739,17 @@
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
           "locations": [
-            "body",
             "frontmatter.links[2].url"
           ],
-          "citation": true,
+          "citation": false,
           "footnote": false
         },
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
           "locations": [
-            "body",
             "frontmatter.links[2].url"
           ],
-          "citation": true,
+          "citation": false,
           "footnote": false
         },
         {
@@ -2632,18 +2908,20 @@
         {
           "slug": "Hessian_Free_Online_Certified_Unlearning",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
           "locations": [
+            "body.footnote",
             "frontmatter.links[2].url"
           ],
-          "citation": false,
-          "footnote": false
+          "citation": true,
+          "footnote": true
         },
         {
           "slug": "Publications",
@@ -2873,8 +3151,14 @@
       "pages": [
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
+        "LLM_Reliability",
+        "LLM_Reliability_zh",
+        "Projects",
+        "Projects_zh",
         "Publications",
-        "Publications_zh"
+        "Publications_zh",
+        "Trustworthy_AI",
+        "Trustworthy_AI_zh"
       ],
       "evidence": [
         {
@@ -2894,6 +3178,38 @@
           "footnote": false
         },
         {
+          "slug": "LLM_Reliability",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "LLM_Reliability_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
           "slug": "Publications",
           "locations": [
             "body"
@@ -2903,6 +3219,22 @@
         },
         {
           "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI_zh",
           "locations": [
             "body"
           ],
@@ -3531,10 +3863,20 @@
         "AI_and_Networks_zh",
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Distributed_Learning",
+        "Distributed_Learning_zh",
+        "Distributed_Wasserstein_Barycenter",
+        "Distributed_Wasserstein_Barycenter_zh",
         "EviCon",
         "EviCon_zh",
+        "LLM_Reliability",
+        "LLM_Reliability_zh",
+        "Projects",
+        "Projects_zh",
         "Publications",
-        "Publications_zh"
+        "Publications_zh",
+        "Trustworthy_AI",
+        "Trustworthy_AI_zh"
       ],
       "evidence": [
         {
@@ -3570,6 +3912,38 @@
           "footnote": false
         },
         {
+          "slug": "Distributed_Learning",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Distributed_Learning_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Distributed_Wasserstein_Barycenter",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Distributed_Wasserstein_Barycenter_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
           "slug": "EviCon",
           "locations": [
             "frontmatter.links[0].url"
@@ -3586,6 +3960,38 @@
           "footnote": false
         },
         {
+          "slug": "LLM_Reliability",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "LLM_Reliability_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Projects_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
           "slug": "Publications",
           "locations": [
             "body"
@@ -3595,6 +4001,22 @@
         },
         {
           "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Trustworthy_AI_zh",
           "locations": [
             "body"
           ],

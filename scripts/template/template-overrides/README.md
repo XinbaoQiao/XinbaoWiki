@@ -116,7 +116,7 @@ npm run lint:wiki && npm run lint:content && npm run lint:okf
 | What | Where |
 | --- | --- |
 | Avatar, icons, paper figures | `public/images/`, `public/site-icons/`, `public/mywiki-icon.png`, `public/papers/<id>/` |
-| “Edit on GitHub” | `components/ArticleTabs.tsx`, `app/wiki/[slug]/page.tsx` (`your-username/your-wiki`) |
+| “Edit on GitHub” | `components/ArticleTools.tsx`, `app/wiki/[slug]/page.tsx` (`your-username/your-wiki`) |
 | Site name “MyWiki” | search the repo for `MyWiki` |
 | News / paper cards | `lib/site-updates.ts` (papers need a complete `paper_highlight`) |
 | License holder | `LICENSE`, `LICENSING.md` |
@@ -254,7 +254,7 @@ npm run lint:wiki && npm run lint:content && npm run lint:okf
 | 内容 | 位置 |
 | --- | --- |
 | 头像、图标、论文插图 | `public/images/`、`public/site-icons/`、`public/mywiki-icon.png`、`public/papers/<id>/` |
-| 「在 GitHub 上编辑」 | `components/ArticleTabs.tsx`、`app/wiki/[slug]/page.tsx`（改为 `your-username/your-wiki`） |
+| 「在 GitHub 上编辑」 | `components/ArticleTools.tsx`、`app/wiki/[slug]/page.tsx`（改为 `your-username/your-wiki`） |
 | 站点名「MyWiki」 | 在仓库中搜索 `MyWiki` |
 | 动态 / 论文卡片 | `lib/site-updates.ts`（论文需完整的 `paper_highlight`） |
 | 许可权利人 | `LICENSE`、`LICENSING.md` |

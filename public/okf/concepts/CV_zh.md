@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-26T08:12:27.542Z'
-content_hash: 'sha256:59bd922c3c77fdc79f5448405ee14a021cfc1d1925c3e0b7267444399f581822'
-reviewed_at: '2026-12-26T08:12:43.629Z'
+modified: '2026-12-26T18:35:33.642Z'
+content_hash: 'sha256:eb73382c31f6647f1009b814354ba89c0e7e8aa0e8600e82ab743336323e2115'
+reviewed_at: '2026-12-26T18:35:35.097Z'
 review_due: '2027-03-26'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T08:12:43.629Z'
+  reviewedAt: '2026-12-26T18:35:35.097Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -54,7 +54,7 @@ source_path: wiki/CV_zh.md
 ---
 乔鑫宝的学术简历摘要，亦可下载 PDF [résumé](/files/XinbaoQiao_CV.pdf)。
 
-相关 wiki 页面：[浙江大学](./Zhejiang_University_zh.md)、[新加坡国立大学重庆研究院（NUSRI-CQ）](./NUSRI_CQ_zh.md)、[论文](./Publications_zh.md)，以及 [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)、[EviCon](./EviCon_zh.md)。
+相关条目包括[浙江大学](./Zhejiang_University_zh.md)、[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)和[论文](./Publications_zh.md)。
 
 ## 联系方式
 
@@ -68,13 +68,13 @@ source_path: wiki/CV_zh.md
 ## 教育经历
 
 - **香港中文大学** 信息工程博士。导师：[张颖珺](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/)。2026年8月∼至今。
-  - **研究方向** 乔鑫宝研究 AI 系统如何获取、使用和删除数据，关注各设备数据分布不同、算力或带宽有限时，如何提高模型的可靠性、可解释性与可控性。
+  - **研究方向** AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。
 - **浙江大学** 人工智能工学硕士。导师：[张萌](https://person.zju.edu.cn/mengzhang)。浙江。2022年9月 ∼ 2025年12月。
 - **山东大学** 通信工程工学学士。山东。2018年9月 ∼ 2022年7月。
 
 ## 研究兴趣
 
-- 乔鑫宝研究 AI 系统如何获取、使用和删除数据，关注各设备数据分布不同、算力或带宽有限时，如何提高模型的可靠性、可解释性与可控性。
+- AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。
 
 ## 研究经历
 
@@ -111,27 +111,27 @@ source_path: wiki/CV_zh.md
   研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。\
   ICLR 2027。\
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
-- **Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**。\
+- **Paper #3: [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
   比较 LLM 与人类的错觉模式感知，并用 SAE 分析相关特征。\
   NeurIPS 2026，已录用。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
-- **Paper #4: When Sample Selection Bias Precipitates Model Collapse**。\
+- **Paper #4: [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)**。\
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
   说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。\
   ICML 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
-- **Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**。\
+- **Paper #5: [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
   将二元删除推广为连续影响控制，以支持针对性的公平性与鲁棒性干预。\
   AAAI 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
-- **Paper #6: Hessian-Free Online Certified Unlearning**。\
+- **Paper #6: [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning_zh.md)**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
   用 recollected trajectory statistics 替代显式 Hessian 求逆，实现可扩展的认证删除。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
-- **Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**。\
+- **Paper #7: [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs_zh.md)**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
   通过更新受影响树统计量，在动态环境中实现精确的随机森林遗忘。\
   ICLR 2025。\

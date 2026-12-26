@@ -8,9 +8,9 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.258Z'
-content_hash: 'sha256:0555c00b5fd8d870067ec0139d4d8528caa0d33988f7023a618867eeeb45f337'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.555Z'
+content_hash: 'sha256:6b1df86826fed023dc82fb12081a959d19853ef385b850179c822326915fa629'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: 影响函数
 language: zh
@@ -22,19 +22,16 @@ translation_of: Influence_Functions
 ---
 **影响函数** 是估计某个训练样本如何影响拟合模型或下游预测的分析工具。在现代机器学习中，它经常作为近似方法使用：与其在每次改变样本后重新训练，不如通过梯度和曲率信息估计影响。[^influence]
 
-## 如何估计一条记录的作用
+## 训练样本对预测的影响
 
-如果研究者能够估计一个点、一组样本或一个加权子集的影响，就可以判断哪些数据应删除、下调权重、保留或检查。影响函数因此连接 [[Data_Selection|数据选择]]、[[Machine_Unlearning|机器遗忘]]、公平性修正和鲁棒性分析。
+同一条记录的权重略有变化，对不同预测结果的影响可能相差很大。在[[Data_Selection|数据选择]]中，这种敏感性估计有助于找出需要复核的记录。在[[Machine_Unlearning|机器遗忘]]中，它可以用于近似计算删除记录的影响。
 
-## 从影响估计到数据删除
+## 数据删除中的影响估计
 
-乔鑫宝的机器遗忘工作通过分析数据对模型的影响来设计更新方法。[[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]] 依赖避免显式 Hessian 求逆的高效更新；[[Soft_Weighted_Machine_Unlearning|超越二元擦除]] 用加权影响把删除问题转化为公平性和鲁棒性修正问题。影响函数为这些数据操作提供局部敏感性分析工具。
+在[[Hessian_Free_Online_Certified_Unlearning|在线认证遗忘]]中，研究者在训练结束后利用参数更新轨迹，为每条记录预先估计删除它所需的修正量。[[Soft_Weighted_Machine_Unlearning|软加权遗忘]]则估计样本权重的变化对预测效用以及公平性或鲁棒性指标的影响。
 
 ## 参见
 
-- [[Machine_Unlearning|机器遗忘]]
-- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
 - [[Fairness_and_Robustness|公平性与鲁棒性]]
-- [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]
 
 [^influence]: Koh 和 Liang 的 “Understanding Black-box Predictions via Influence Functions”（ICML 2017）把经典影响函数思想重新引入现代机器学习预测解释。

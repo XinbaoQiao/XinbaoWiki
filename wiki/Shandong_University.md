@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T12:11:21.808Z'
-content_hash: 'sha256:fedcf0948e3233c1f528283cb21a763cd0f0df09dc03f90a728f422010b5df94'
-reviewed_at: '2026-12-26T12:11:35.372Z'
+modified: '2026-12-26T17:57:21.043Z'
+content_hash: 'sha256:2393f48dd98234857aafc272ddd3935b53ed9d073a7b93946733a25b3e7772de'
+reviewed_at: '2026-12-26T17:57:22.552Z'
 review_due: '2027-06-24'
 name: Shandong University
 summary: >-
@@ -39,9 +39,9 @@ links:
     url: 'https://www.en.sdu.edu.cn/About.htm'
 show_summary: false
 ---
-[[Xinbao_Qiao|Xinbao Qiao]] completed his bachelor’s degree at **Shandong University** (**SDU**) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
+[[Xinbao_Qiao|Xinbao Qiao]] completed his bachelor’s degree at **Shandong University** (SDU) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
 
-## Program
+## Degree program
 
 Qiao studied Communication Engineering, providing a foundation for his later work on [[Distributed_Learning|distributed learning]], [[Data_Silos|data silos]], and data pruning for decentralized learning.
 
@@ -51,14 +51,12 @@ Shandong University identifies its main body, Shandong Imperial College, as esta
 
 ## Connection to Qiao
 
-Qiao's later [[AI_and_Networks|AI and networks]] research studies model behavior alongside communication constraints, decentralization, and infrastructure. His [[Machine_Unlearning|machine unlearning]] work also considers latency, update cost, and deployment constraints.
+[[AI_and_Networks|AI and Networks]]. Qiao studies how network topology and communication constraints affect learning across devices.
+
+[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]. Qiao studies the latency and update costs of [[Machine_Unlearning|machine unlearning]] when a deployed model must respond to a request to delete training data.
 
 ## See also
 
-- [[Xinbao_Qiao]]
 - [[Education]]
-- [[AI_and_Networks]]
-- [[Distributed_Learning]]
-- [[Zhejiang_University]]
 
 [^sdu-about]: Shandong University's English [About page](https://en.sdu.edu.cn/About.htm) describes the university as a key comprehensive university with a long history and broad disciplines, and its history section traces the main body to Shandong Imperial College in 1901.

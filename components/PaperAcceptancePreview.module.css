@@ -45,32 +45,14 @@
 }
 
 .gallery {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  overflow-x: auto;
   max-width: 100%;
   padding: 0 3px 2px;
-  overscroll-behavior: auto;
-  scroll-snap-type: x proximity;
+  touch-action: pan-y pinch-zoom;
 }
 
 .paper {
-  flex: 0 0 clamp(160px, calc((100% - 12px) / 2), 260px);
   min-width: 0;
   margin: 0;
-  scroll-snap-align: start;
-  content-visibility: auto;
-  contain-intrinsic-size: 220px 320px;
-}
-
-.paper:only-child {
-  flex-basis: min(100%, 300px);
-}
-
-.detailedGallery {
-  display: block;
-  overflow-x: visible;
 }
 
 .detailedGallery .paper {
@@ -81,7 +63,7 @@
   align-items: stretch;
 }
 
-.detailedGallery .paper[hidden] {
+.gallery .paper[hidden] {
   display: none;
 }
 
@@ -269,6 +251,19 @@
   cursor: default;
 }
 
+.navigation select {
+  min-height: 44px;
+  padding: 0;
+  color: var(--site-theme-action-ink);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.navigation option { color: CanvasText; background: Canvas; }
+
 .navigation output {
   min-width: 40px;
   color: var(--wiki-text-soft);
@@ -382,12 +377,10 @@
 
   .announcement + .disclosure > summary {
     margin-bottom: 4px;
-    max-width: calc(100% - 144px);
+    max-width: calc(100% - 166px);
   }
 
-  .announcement + .disclosure > summary span {
-    display: none;
-  }
+
 }
 
 @media (max-width: 1023px) {
@@ -420,16 +413,14 @@
   }
 }
 
+.announcement + .disclosure > summary span { display: none; }
+
 /* In the compact feed the page is a thumbnail beside its citation. */
 .gallery:not(.detailedGallery) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
   padding: 4px 0 8px;
-  overflow: visible;
 }
 
-.gallery:not(.detailedGallery) .paper {
+.gallery:not(.detailedGallery) .paper:not([hidden]) {
   display: grid;
   grid-template-columns: clamp(68px, 21%, 98px) minmax(0, 1fr);
   align-items: start;
@@ -438,7 +429,6 @@
   margin: 0;
   border: 0;
   background: transparent;
-  content-visibility: visible;
 }
 
 .gallery:not(.detailedGallery) figcaption {

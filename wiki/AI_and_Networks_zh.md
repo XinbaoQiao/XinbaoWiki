@@ -1,7 +1,7 @@
 ---
 type: 研究方向
 title: AI 与网络
-description: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
+description: 利用学习与优化方法调度网络资源，利用网络设计支撑分布式学习与推理。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:35:38.571Z'
-content_hash: 'sha256:cbc7bfbf2bd425d6f928eed2f8de523c0225cd036c8bdffc83206bdaa82d291a'
-reviewed_at: '2026-12-26T13:35:40.362Z'
+modified: '2026-12-26T18:35:33.636Z'
+content_hash: 'sha256:6396aa17592fdcc114fecb5a32cc44b92b2cbf92ddf30be9edef24d64db8df48'
+reviewed_at: '2026-12-26T18:35:35.096Z'
 review_due: '2027-06-24'
 name: AI 与网络
 language: zh
-summary: 网络条件如何影响训练与评估，模型预测又如何帮助网络分配资源。
+summary: 利用学习与优化方法调度网络资源，利用网络设计支撑分布式学习与推理。
 occupation: 研究方向
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: 三部手机的屏幕分别显示圆点、三角形和方块，箭头将三部手机连成一圈。
@@ -25,37 +25,34 @@ short_title: AI 与网络
 show_summary: false
 translation_of: AI_and_Networks
 ---
-**AI 与网络**研究学习和通信之间的双向关系。网络可以借助模型预测流量，按需分配带宽。反过来，带宽也会限制参与训练的设备能多频繁地交换信息。[^sources]
+**AI 与网络**是[[Xinbao_Qiao|乔鑫宝]]的研究方向之一。网络连接着设备、算力和分散在不同机构的数据。机器学习可以帮助网络适应需求变化，网络的设计也影响各方能够共同完成的学习与推理任务。[^sources]
 
 ## 用 AI 优化网络（AI for Networks）
 
 网络需要在未来需求尚不确定时分配资源。对流量或信道质量的预测可以帮助调度。评价这类预测时，还要看它怎样改变资源分配，以及预测出错的代价。
 
-## 用网络支持 AI（Networks for AI）
+## 用网络支撑 AI（Networks for AI）
 
-[[Xinbao_Qiao|乔鑫宝]]在[[The_Chinese_University_of_Hong_Kong|香港中文大学]]的博士研究关注这样一类场景：通信机会有限，每个参与方掌握的观测又各不相同。
+乔鑫宝在[[The_Chinese_University_of_Hong_Kong|香港中文大学]]的博士研究涉及去中心化学习、数据剪枝和协作评估。在[[Distributed_Learning|分布式学习]]中，数据的位置、网络拓扑和消息传递方式共同决定了各节点能利用的信息。设计学习系统时，需要同时考虑模型表现、通信开销和部署成本。
 
-1. **[[Distributed_Learning|分布式学习]]** 每次通信都要消耗时间或能量，设备应该把哪些更新发给邻居？
-2. **[[Collaborative_Evaluation|协作评估]]** 某条记录在本地很少见，在别处却很常见。各方怎样判断它是否有效？
-3. **[[Distributed_Wasserstein_Barycenter|分布式重心计算]]** 原始观测保留在各自手中时，怎样共同选出一组能代表各地数据的点？
+例如，各方可以通过计算[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]，在本地保留原始记录的同时，共同建立一个用于比较样本的参考分布。跨机构的[[Collaborative_Evaluation|协作评估]]则利用不同来源的观测，补充单个站点缺失的证据。
 
-## 多一次通信有什么用
+### 通信、节点一致性与数据覆盖
 
-在[[Decentralized_Free_Support_Wasserstein_Barycenter|自由支撑重心研究]]中，各节点估计的平均值已经相当准确时，节点之间仍可能有明显分歧。继续通信往往能缩小这种分歧，对平均值质量的改善却有限。如果每台设备都要根据自己的估计做决定，节点间的差异就很重要。
+在自由支撑重心研究中，各节点估计的平均值已经相当准确时，节点之间仍可能有明显分歧。继续通信往往能缩小这种分歧，对平均值质量的改善却有限。如果每台设备都要根据自己的估计做决定，节点间的差异就很重要。
 
-[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成数据研究]]展示了通信的另一种作用。参考分布覆盖更多情形后，本地验证者可能会留下原本打算丢弃的样本。网络的设计由此影响了[[Data_Centric_Machine_Learning|训练数据的选择]]。
+合成数据研究展示了通信的另一种作用。参考分布覆盖更多情形后，本地验证者可能会留下原本打算丢弃的样本。网络的设计由此影响了[[Data_Centric_Machine_Learning|训练数据的选择]]。
 
 ## 论文
 
 | 论文 | 会议 |
 | --- | --- |
-| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差何以促成模型坍缩]] | ICML 2026，2026年7月6日至11日，首尔。 |
-| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，旧金山。 |
+| [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]] | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，美国加州旧金山。 |
+| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | [ICML 2026](https://icml.cc/Conferences/2026)，2026年7月6日至11日，韩国首尔。 |
 
 ## 参见
 
 - [[Data_Silos|数据孤岛]]
 - [[Wasserstein_Geometry|Wasserstein 几何]]
-- [[Projects|研究项目]]
 
 [^sources]: 该专题名称与 CUHK IE 的[官方系所介绍](https://www.ie.cuhk.edu.hk/about-the-department/)相一致：信息工程同时处理信息的生成、传输、存储、处理与应用；ICML 2026 的会议时间来自[官方会议页面](https://icml.cc/Conferences/2026)。

@@ -1,7 +1,7 @@
 ---
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
-description: ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
+description: 当模型反复用上一代的输出训练时，偏向本地常见样本的筛选规则可能加速模型坍缩。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T13:34:25.275Z'
-content_hash: 'sha256:96a2131a0c95f3f98fa0df40afb2c984703c7df029ced9b7d45ffd5389b7be31'
-reviewed_at: '2026-12-26T13:35:40.380Z'
+modified: '2026-12-26T20:19:54.148Z'
+content_hash: 'sha256:a62b23c23200de4e0730c7e5fefbf5d5b444cf54212c0206a780b9c01f6825a4'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-12-26'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
-summary: ICML 2026 论文，研究本地数据有限时，验证器为何会在多轮训练中持续误删罕见但有效的样本。
+summary: 当模型反复用上一代的输出训练时，偏向本地常见样本的筛选规则可能加速模型坍缩。
 aliases:
   - 样本选择偏差何以促成模型坍缩
 occupation: ICML 2026 paper
@@ -46,10 +46,9 @@ links:
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:
   tldr: >-
-    当验证器只能看到少量且有偏的参考数据时，筛选合成样本反而可能加速模型崩塌。论文通过跨数据孤岛的 Wasserstein
-    代理分布扩展验证依据，在不共享原始样本的条件下缓解递归训练中的多样性退化。
+    筛选器只见过少量真实样本时，可能把本地少见但有效的样本当作错误剔除。每一代模型都用筛选后的数据训练，某些类别就可能逐渐消失。图像实验中，综合多个站点的信息有助于保留这些类别。
   image: /papers/model-collapse/overview.webp
-  image_alt: 在分布式参考分布之间迭代构造 Wasserstein 重心的示意图。
+  image_alt: 各站点分别提供有关本地分布的信息。共同的参考分布扩大了筛选器判断新样本时可以参照的范围。
   width: 1800
   height: 1626
   poster:
@@ -73,44 +72,38 @@ paper_highlight:
 research_parent: Synthetic_Data_and_Model_Collapse_zh
 translation_of: When_Sample_Selection_Bias_Precipitates_Model_Collapse
 ---
-筛选过的合成样本看起来可能更一致，下一代模型能生成的样本却可能更单一。真实参照有限时，筛选器容易反复排除少见却有效的样本。作者研究这种[[Sample_Selection_Bias|选择偏差]]如何加速[[Model_Collapse|模型坍缩]]，并检验多方共同提供参照能否缓解这一问题。
+一张合成图像可能完全合理，却因为筛选器从未见过类似图像而被丢弃。如果每一代模型都用筛选后留下的图像训练，原本少见的类别就可能逐渐消失。实验发现，参考数据有偏时，筛选本身可能加速[[Model_Collapse|模型坍缩]]。
 
-**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严合著的论文获 ICML 2026 录用。
+*作者*　**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。
 
 ![When Sample Selection Bias Precipitates Model Collapse ICML 2026 poster](/papers/model-collapse/poster.webp)
 
 ## 概述
 
-在递归训练中，每一代模型都为下一代生成训练样本。偶尔筛掉一条记录只改变当前批次。每一轮都偏爱熟悉的样本，就可能改变后续模型能学到哪些特征。
-
-以医院为例，一家医院用自己的病历评估合成图像，在当地少见的病症可能在别处很常见。各家医院无法汇集原始记录时，低分可能只说明本地经验有限。原本就缺少样本的人群更容易在多轮筛选中逐渐消失。
+假设一家医院用本院的影像记录筛选合成图像。一种疾病在本院很少见，在另一家医院却很常见。剔除这类图像后，下一代模型能学到的相关例子更少，生成这类图像的机会也随之减少。[[Sample_Selection_Bias|样本选择偏差]]就这样逐代累积。
 
 ![局部选择偏差会收窄递归合成数据；协作 Wasserstein 验证有助于保持多样性](/papers/model-collapse/teaser.webp)
 
 ## 方法
 
-作者在高斯模型下分析了反复保留得分最高的 $\alpha$ 比例样本如何导致生成分布的方差收缩。随后，研究借助 [[Wasserstein_Geometry|Wasserstein 几何]]，在各方保留原始观测的条件下构建覆盖面更广的参照。
+研究者在高斯分布模型中分析了反复保留高分样本的过程，发现生成分布的方差会在一定条件下逐渐缩小。为了扩大参考数据的覆盖范围，他们利用 [[Wasserstein_Geometry|Wasserstein 几何]]汇集多个站点的信息。
 
-两种方案的差别在于如何汇集各地的信息。
-
-- **方案一采用协作测地插值。** 沿合成分布与各地真实分布之间的 Wasserstein 测地线构造中间分布。
-- **方案二采用协作重心估计。** 各方共同计算 Wasserstein 重心，供多轮评估使用。
-
-两种方法都用 Wasserstein 梯度为样本评分。共同参照能在多大程度上反映目标人群，取决于参与各方的数据覆盖范围。
-
-## 关键启示
-
-- **筛选也可能加快多样性流失。** 实验中，依赖局部偏斜数据的筛选器有时表现得比随机选择更差。
-- **后一代模型会继承上一轮筛选的盲点。** 某类有效样本一旦从训练集中消失，下一代模型就更难生成这类样本。
-- **样本质量与尾部覆盖需要分别检验。** 即使每张图片看起来都很合理，整批图片仍可能缺少某些类别。
-- **谁参与评估会影响结果。** 本地少见的样本在其他机构有记录时，多方参照有助于降低误删风险。
+第一种做法在生成分布与各站点的真实分布之间取中间分布。第二种做法计算各站点可以重复使用的共同[[Distributed_Wasserstein_Barycenter|重心]]。两种方法都能给单个样本打分，各站点无需汇集原始记录。
 
 ## 结果
 
-作者在 CIFAR-10、STL-10 和 CelebA 上用 DDPM 类模型开展递归图像生成实验，并与随机选择、K-means、CenterMatch 和 CovMatch 比较。当各地数据分布不同或本地参照有偏时，局部筛选的效果可能不及随机选择。两种协作方案在这些实验中更好地保留了样本质量和模式覆盖。
+在 CIFAR-10 和 STL-10 图像实验中，当参考数据具有代表性时，筛选能减缓多样性流失。当各站点看到的样本构成不同时，部分筛选方法的表现反而落后于随机抽样。此时，协作方法能保留更多样的图像。研究者还在 CelebA 上做了比较，发现效果随数据集而异。[^selection]
 
-在附录的文本实验中，大语言模型只参考少数主题来筛选文本。未纳入参照的主题在筛选后覆盖率下降，说明文本生成也可能面临类似风险。
+在一项补充文本实验中，参考材料只涉及科技主题。模型反复用与这些材料相似的文本训练后，对其他主题的覆盖也随之下降。
 
-## 定位
+## 关键启示
 
-这项研究聚焦[[Synthetic_Data_and_Model_Collapse|合成数据与模型坍缩]]。在[[Recursive_Synthetic_Data_Training|递归训练]]中，[[Data_Selection|样本选择]]决定下一代模型能从哪些[[Synthetic_Data|合成数据]]中学习。面对[[Data_Silos|数据孤岛]]，[[Collaborative_Evaluation|协作评估]]可以检验某一机构的判断在其他机构是否同样成立。流失的样本可能恰好代表原本就很少出现的语言、文化或机构。
+- **选择偏差与多样性流失** 把筛选结果与随机抽样作比较，有助于识别筛选本身是否加快了罕见样本的流失。
+- **样本质量与分布覆盖** 每张图像都可能看起来合理，整批数据仍可能缺少某些类别。
+- **共同参照的覆盖范围** 只有当其他站点见过本地欠缺的样本时，汇集多方信息才有助于补足这部分经验。
+
+## 相关研究
+
+在[[Recursive_Synthetic_Data_Training|递归训练]]中，上一代模型的输出成为下一代的训练数据。[[Collaborative_Evaluation|协作评估]]综合多个站点的分布信息，帮助筛选进入下一轮训练的样本。
+
+[^selection]: [论文原文](https://arxiv.org/abs/2606.13732)图 4、表 2 和图 9。

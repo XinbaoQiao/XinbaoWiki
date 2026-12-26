@@ -142,8 +142,15 @@ assert.deepEqual(zhBioData.education.map((item) => item.label), ['香港中文�
 assert.deepEqual(zhBioData.education.at(-1), { label: '山东大学', url: '/wiki/Shandong_University/', detail: '（工学学士，2022）' }, 'Chinese education links only school name and keeps degree detail separate');
 assert.ok(zhBioData.education.some((item) => item.label === '浙江大学' && item.detail === '（工学硕士，2025）'), 'Chinese biography records the ZJU degree as 工学硕士');
 
-assert.match(home, /\[\[Publications\]\]/, 'home article links to Publications');
-assert.match(home, /\[\[Research\]\]/, 'home article links to Research');
+for (const file of fs.readdirSync(wikiDir).filter(f => f.endsWith('.md') && !frontmatterData(f).hidden)) {
+  const [body, tail] = read(file).split(/^## (?:See also|参见)\s*$/m);
+  if (!tail) continue;
+  const related = tail.trim().split(/\n(?!- )/)[0];
+  const targets = [...related.matchAll(/^- \[\[([^|\]]+)/gm)].map(m => m[1].replace(/_zh$/, ''));
+  assert.ok(targets.length && new Set(targets).size === targets.length, file + ' has distinct reading suggestions');
+  const cited = [...body.matchAll(/\[\[([^|\]]+)/g)].map(m => m[1].replace(/_zh$/, ''));
+  assert.deepEqual(targets.filter(key => cited.includes(key)), [], file + ' avoids repeated in-text links in related reading');
+}
 assert.match(home, /\[\[Angela_Yingjun_Zhang\|Angela Yingjun Zhang\]\]/, 'home article links to the PhD advisor page');
 assert.match(home, /\[\[Meng_Zhang\|Meng Zhang\]\]/, 'home article links to the master advisor page');
 assert.match(home, /born September 2000 in Xishuangbanna, Yunnan/, 'home article uses month-level birth date');
@@ -155,8 +162,7 @@ assert.match(zhHome, /人工智能工学硕士/, 'Chinese homepage describes the
 assert.doesNotMatch(zhHome, /理学硕士/, 'Chinese homepage avoids the incorrect ZJU 理学硕士 wording');
 assert.match(zhHome, /\[\[Angela_Yingjun_Zhang\|张颖珺\]\]/, 'Chinese home article uses the advisor\'s Chinese name');
 assert.match(zhHome, /\[\[Meng_Zhang\|张萌\]\]/, 'Chinese home article uses the master advisor\'s Chinese name');
-assert.match(home, /## See also[\s\S]*\[\[CV\|Résumé\]\]/, 'English homepage See also labels the CV link as Résumé');
-assert.match(zhHome, /## 参见[\s\S]*\[\[CV_zh\|Résumé\]\]/, 'Chinese homepage uses 参见 and labels the CV link as Résumé');
+assert.doesNotMatch(home + zhHome, /^## (See also|参见)$/m, 'the biography does not repeat the site menu');
 const cvDocumentData = fs.readFileSync(path.join(root, 'lib/cv-document-data.ts'), 'utf8');
 for (const file of ['CV.md', 'CV_zh.md']) {
   const overview = read(file).match(/\*\*(?:Research Areas|研究方向)\*\* (.+)/)?.[1];
@@ -189,7 +195,7 @@ assert.match(nextConfig, /async redirects\(\)[\s\S]*source: '\/publications\/'[\
 assert.match(nextConfig, /source: '\/zh\/publications\/'[\s\S]*destination: '\/wiki\/Publications_zh\/'/, 'zh publications soft-404 path permanently redirects to wiki Publications_zh');
 const indexNowScript = fs.readFileSync(path.join(root, 'scripts/submit-indexnow.mjs'), 'utf8');
 assertFile('components/LanguageToggle.tsx');
-assertFile('components/ArticleTabs.tsx');
+assertFile('components/ArticleTools.tsx');
 assertFile('components/WikiSearch.tsx');
 assertFile('components/ArticleContents.tsx');
 assertFile('components/ChatWithXinbao.tsx');
@@ -321,8 +327,7 @@ for (const logoPath of themedSiteWordmarks) {
 }
 const languageToggle = fs.readFileSync(path.join(root, 'components/LanguageToggle.tsx'), 'utf8');
 const sitePaletteLib = fs.readFileSync(path.join(root, 'lib/site-palette.ts'), 'utf8');
-const profileNavigation = fs.readFileSync(path.join(root, 'components/ProfileNavigation.tsx'), 'utf8');
-const articleTabs = fs.readFileSync(path.join(root, 'components/ArticleTabs.tsx'), 'utf8');
+const articleTools = fs.readFileSync(path.join(root, 'components/ArticleTools.tsx'), 'utf8');
 const wikiSearch = fs.readFileSync(path.join(root, 'components/WikiSearch.tsx'), 'utf8');
 const chatWithXinbao = fs.readFileSync(path.join(root, 'components/ChatWithXinbao.tsx'), 'utf8');
 const chatWithXinbaoPanel = fs.readFileSync(path.join(root, 'components/ChatWithXinbaoPanel.tsx'), 'utf8');
@@ -397,7 +402,7 @@ assertFile('lib/wiki-view-transition.ts');
 assert.match(wikiPageTsx, /<WikiTitleText slug=\{page\.slug\}>/, 'article H1 wraps title text in WikiTitleText for morph');
 assert.match(fs.readFileSync(path.join(root, 'components/WikiTitleText.tsx'), 'utf8'), /wikiTitleViewTransitionName\(slug\)/, 'WikiTitleText assigns the shared title morph name for matching navigations');
 
-assert.match(layout, /<ArticleTabs \/>/, 'article tools stay isolated in the top-level layout');
+assert.doesNotMatch(layout, /<ArticleTabs|<ProfileNavigation/, 'only the sidebar provides the main links');
 assert.match(layout, /import \{ WikiSearch \} from '@\/components\/WikiSearch';/, 'layout imports the interactive wiki search component');
 assert.match(layout, /import \{ pathWithBasePath \} from '@\/lib\/wiki';/, 'layout imports only the base-path helper from the wiki library');
 assert.doesNotMatch(layout, /getSearchIndex|searchIndex/, 'layout does not serialize the full search index into every page');
@@ -682,6 +687,13 @@ const { getWikiRetrievalIndex, retrieveWikiContext } = await import('../lib/wiki
   const enProjects = retrieveWikiContext('What projects has Xinbao worked on?', { language: 'en', limit: 6 });
   assert.equal(enProjects.shouldAbstain, false, 'English Projects chip stays grounded');
   assert.ok(enProjects.sources.some((source) => source.slug === 'Projects'), 'English Projects chip hits Projects');
+
+  const zhProjects = retrieveWikiContext('乔鑫宝做过哪些项目？', { language: 'zh', limit: 6 });
+  for (const [result, suffix] of [[enProjects, ''], [zhProjects, '_zh']]) {
+    const projects = frontmatterData('Projects' + suffix + '.md').research_projects;
+    assert.deepEqual(result.sources.slice(1).map(source => source.section), projects.slice(0, 5).map(project => project.heading),
+      'Project queries return the canonical project sections in reading order');
+  }
 
   // Near-synonym research/publication queries must ground instead of conversational invention.
   const enRecentPubs = retrieveWikiContext('Recent publications', { language: 'en', limit: 6 });
@@ -1260,7 +1272,6 @@ assert.ok(okfSyntheticTopic.data.relations.some((relation) => relation.type === 
 assert.match(okfConceptLog, /\[Qiao Xinbao zh\]\(\.\/Qiao_Xinbao_zh\.md\)/, 'English OKF log preserves explicit Chinese homepage links');
 assert.doesNotMatch(okfConceptLog, /\[Qiao Xinbao zh\]\(\.\/Xinbao_Qiao\.md\)/, 'English OKF log does not collapse explicit Chinese links back to English');
 assert.match(okfConceptLogZh, /\[英文人物主页\]\(\.\/Xinbao_Qiao\.md\)/, 'Chinese OKF log preserves explicit English homepage links when the label says English');
-assert.match(okfConceptHomeZh, /\[English version\]\(\.\/Xinbao_Qiao\.md\)/, 'Chinese OKF biography preserves its explicit English-version link');
 assert.doesNotMatch(okfConceptHomeZh, /\[English version\]\(\.\/Qiao_Xinbao_zh\.md\)/, 'Chinese OKF biography does not self-link the English-version entry');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/okf/index.md'), 'utf8'), /^---/m, 'public OKF reserved index has no frontmatter');
 assert.doesNotMatch(fs.readFileSync(path.join(root, 'public/okf/log.md'), 'utf8'), /^---/m, 'public OKF reserved log has no frontmatter');
@@ -1508,8 +1519,8 @@ assert.match(wikiPageTsx, /getPublicWikiSlugs\(\)\.map/, 'wiki route statically 
 assert.doesNotMatch(wikiPageTsx, /getAllWikiSlugs\(\)\.map/, 'wiki route does not statically generate hidden source pages');
 assert.match(wikiPageTsx, /dynamicParams = true/, 'wiki route lets non-generated slugs reach explicit notFound handling');
 assert.match(wikiPageTsx, /isChineseSlug\(page\.slug\)/, 'wiki page detects Chinese article slugs');
-assert.match(wikiPageTsx, /const editLabel = language === 'zh' \? '编辑' : 'edit';/, 'wiki page localizes edit controls for Chinese routes');
-assert.match(wikiPageTsx, /<WikiMarkdown editLabel=\{editLabel\}/, 'wiki page passes the localized edit label to section headings');
+assert.match(wikiPageTsx, /<ArticleTools language=\{language\} slug=\{page.slug\} fileName=\{page.fileName\}/, 'tools use the current localized source');
+assert.match(wikiPageTsx, /<WikiMarkdown language=\{language\}/);
 assert.match(wikiPageTsx, /preprocessWikiLinks\(page\.content, \{ language \}\)/, 'wiki page passes language into wikilink preprocessing');
 assert.match(wikiPageTsx, /data-page-type=\{pageType\}/, 'wiki page exposes the OKF concept type for page-specific styling');
 assert.match(wikiPageTsx, /alternates: \{[\s\S]*canonical,[\s\S]*languages[\s\S]*\}/, 'wiki metadata emits canonical and hreflang alternates');
@@ -1532,7 +1543,7 @@ assert.match(wikiSearch, /language\?: SearchLanguage;/, 'wiki search accepts an 
 assert.match(wikiSearch, /setOpen\(false\);\s*setActive\(0\);\s*\}, \[activeLanguage, pathname\]\);/, 'a language or route change closes stale suggestions and resets the selection');
 assert.match(wikiSearch, /const activeLanguage = language \?\? preferredLanguage;/, 'the portal controls the search language while articles use their route');
 assert.match(wikiSearch, /<ChatWithXinbao language=\{activeLanguage\} \/>[\s\S]*<form/, 'chat icon renders before the search form and follows the active language');
-assert.doesNotMatch(wikiSearch, /wiki-search-language-select/, 'the language picker is outside the search form');
+assert.match(wikiSearch, /onLanguageChange && variant === 'portal'/, 'the portal alone offers a language switch inside search');
 assert.match(wikiSearch, /useMemo/, 'wiki search memoizes query scoring');
 assert.match(wikiSearch, /scoreItem/, 'wiki search has a ranking function');
 assert.match(wikiSearch, /usePathname/, 'wiki search can detect the current page language');
@@ -1556,19 +1567,16 @@ assert.match(chatWithXinbaoPanel, /import \{ createPortal \} from 'react-dom';/,
 assert.match(chatWithXinbaoPanel, /const \[mounted, setMounted\] = useState\(false\);[\s\S]*useEffect\(\(\) => \{[\s\S]*setMounted\(true\);[\s\S]*\}, \[\]\);/, 'Chat with Xinbao waits for the client before accessing document.body');
 assert.match(chatWithXinbaoPanel, /if \(open\) setMinimized\(false\);[\s\S]*\}, \[open, restoreRequest\]\);/, 'chat panel restores from minimized state when either chat entry point requests it');
 assert.match(chatWithXinbaoPanel, /return createPortal\([\s\S]*chat-xinbao-minimized[\s\S]*chat-xinbao-shell[\s\S]*document\.body/, 'Chat with Xinbao keeps the minimized and expanded panels in one shared portal layer');
-assert.match(articleTabs, /usePathname/, 'article tools derive the active page from the current route');
-assert.doesNotMatch(articleTabs, /href="#"/, 'every article has working academic navigation');
-assert.match(articleTabs, /className="wiki-tabs" data-profile="" aria-label=\{copy.aria\}/, 'all wiki routes retain localized tools and compact article navigation');
-assert.match(articleTabs, /source: 'View source'[\s\S]*source: '查看源代码'/, 'article tools localize the source label');
-assert.match(articleTabs, /history: 'History'[\s\S]*history: '历史'/, 'article tools localize the history label');
-assert.match(articleTabs, /issues\/new\?title=/, 'Talk links directly to GitHub new issue creation');
-assert.match(articleTabs, /Talk: \$\{slug\}/, 'Talk issue title is page-specific');
-assert.match(articleTabs, /const source = GITHUB_BASE;/, 'View source opens the repository root');
-assert.doesNotMatch(articleTabs, /const source = `\$\{GITHUB_BASE\}\/edit\/main\/wiki\//, 'View source no longer opens a page-specific edit URL');
-assert.match(articleTabs, /commits\/main\/wiki\/\$\{encodeURIComponent\(fileName\)\}/, 'History opens the current markdown page commits');
-assert.match(articleTabs, /<ProfileNavigation language=\{language\} current=\{slug\}/, 'academic pages share the portal destinations and identify the current section');
-assert.match(articleTabs, /className="wiki-tabs-primary"[\s\S]*className="wiki-tabs-actions"/, 'article and discussion tabs stay separate from source and history actions');
-assert.match(wikiMarkdownTsx, /editLink\(sourceHref, editLabel\)/, 'Markdown section edit links use the route-localized label');
+assert.match(articleTools, /encodeURIComponent\(fileName\)/, 'file paths are encoded');
+assert.doesNotMatch(articleTools, /href="#"/, 'every article has working academic navigation');
+assert.match(articleTools, /<nav className="wiki-page-tools"/, 'article actions are directly available at the top');
+assert.doesNotMatch(articleTools, /<details|<summary/);
+assert.match(articleTools, /source: 'View source'[\s\S]*source: '查看源代码'/, 'article tools localize the source label');
+assert.match(articleTools, /history: 'History'[\s\S]*history: '历史'/, 'article tools localize the history label');
+assert.match(articleTools, /issues\/new\?title=/, 'Talk links directly to GitHub new issue creation');
+assert.match(articleTools, /Talk: \$\{slug\}/, 'Talk issue title is page-specific');
+for (const action of ['blob', 'commits', 'edit']) assert.ok(articleTools.includes('/' + action + '/main/wiki/$' + '{file}'));
+assert.doesNotMatch(wikiPageTsx + wikiMarkdownTsx, /edit-link|editLink\(/, 'section headings stay free of editing links');
 
 assert.match(chatWithXinbao, /'use client';/, 'Chat with Xinbao is a client component');
 assert.match(chatWithXinbaoPanel, /import ReactMarkdown from 'react-markdown';/, 'chat panel renders assistant replies with ReactMarkdown');
@@ -1582,7 +1590,7 @@ assert.match(chatWithXinbaoPanel, /remarkPlugins=\{\[remarkGfm, remarkMath\]\}/,
 assert.match(chatWithXinbaoPanel, /rehypePlugins=\{\[rehypeKatex\]\}/, 'chat panel enables KaTeX output for assistant replies');
 assert.match(chatWithXinbaoPanel, /title: 'Ask Xinbaopedia'[\s\S]*title: '站内问答'[\s\S]*aria-labelledby="chat-xinbao-heading"/, 'the dialog has a localized visible name');
 assert.match(chatWithXinbaoPanel, /quickPrompts:[\s\S]*id: 'research'[\s\S]*id: 'papers'[\s\S]*id: 'projects'[\s\S]*id: 'contact'/, 'chat suggestions cover research, papers, projects and contact');
-assert.match(chatWithXinbaoPanel, /chat-xinbao-messages[\s\S]*chat-xinbao-quick-replies[\s\S]*\{prompt.message\}[\s\S]*chat-xinbao-composer-row/, 'full questions appear in the reading area above the composer');
+assert.match(chatWithXinbaoPanel, /chat-xinbao-messages[\s\S]*chat-xinbao-quick-replies[\s\S]*\{prompt\.label\}[\s\S]*chat-xinbao-composer-row/, 'concise topic labels appear above the composer');
 assert.match(chatWithXinbaoPanel, /showQuickPrompts[\s\S]*chat-xinbao-quick-replies[\s\S]*sendQuickPrompt\(prompt\.message\)/, 'chat panel renders quick-start chips on the greeting turn and reuses sendMessage');
 assert.match(chatWithXinbaoPanel, /What are Xinbao.s research interests\?[\s\S]*Which papers should I start with\?[\s\S]*What projects has Xinbao worked on\?[\s\S]*How can I contact Xinbao\?/, 'chat panel English quick prompts send concrete starter questions');
 assert.match(chatWithXinbaoPanel, /乔鑫宝的研究方向是什么？[\s\S]*有哪些代表性论文可以先看？[\s\S]*乔鑫宝做过哪些项目？[\s\S]*怎么联系乔鑫宝？/, 'chat panel Chinese quick prompts send concrete starter questions');
@@ -1792,12 +1800,9 @@ assert.match(sidebar, /import \{ SidebarClient, type SidebarNavSection \} from '
 assert.match(sidebar, /getWikiManifestEntry[\s\S]*sidebarManifest\(\): SidebarNavSection\[\][\s\S]*return <SidebarClient sections=\{sidebarManifest\(\)\} \/>/, 'server sidebar builds a public manifest-backed navigation payload');
 assert.match(sidebarClient, /'use client';/, 'SidebarClient owns route-aware navigation state');
 assert.match(sidebarClient, /usePathname/, 'SidebarClient derives language from the current route');
-assert.match(sidebarClient, /<aside className="wiki-sidebar wiki-sidebar-desktop" aria-label=\{sectionLabels\.navigation\[language\]\}>/, 'desktop sidebar localizes the navigation aria label');
-assert.match(sidebarClient, /className="wiki-mobile-nav-toggle"[\s\S]*aria-controls="wiki-mobile-navigation"|aria-controls="wiki-mobile-navigation"[\s\S]*className="wiki-mobile-nav-toggle"/, 'article pages expose a controlled mobile navigation trigger');
-assert.match(sidebarClient, /<dialog[\s\S]*id="wiki-mobile-navigation"[\s\S]*onCancel=\{\(\) => setMobileOpen\(false\)\}[\s\S]*onClose=\{\(\) => setMobileOpen\(false\)\}/, 'mobile navigation uses a native modal dialog with Escape and close-state handling');
-assert.match(sidebarClient, /function SidebarSections[\s\S]*sections: SidebarNavSection\[\];[\s\S]*<SidebarSections currentSlug=\{currentSlug\} language=\{language\} sections=\{sections\} \/>[\s\S]*<SidebarSections currentSlug=\{currentSlug\} language=\{language\} onNavigate=\{\(\) => setMobileOpen\(false\)\} sections=\{sections\} \/>/, 'desktop and mobile navigation reuse one localized section tree with the active slug');
+assert.match(sidebarClient, /<nav className="wiki-sidebar wiki-sidebar-desktop" aria-label=\{sectionLabels\.navigation\[language\]\}>/, 'desktop sidebar localizes the navigation aria label');
+assert.doesNotMatch(sidebarClient, /<dialog|wiki-mobile-nav-toggle/, 'navigation links stay available without a dialog');
 assert.match(sidebarClient, /const currentPage = \(item: SidebarNavItem\) => item\.localizedSlug\[language\] === currentSlug \? 'page' : undefined;[\s\S]*aria-current=\{currentPage\(item\)\}/, 'localized sidebar links expose aria-current on the active English or Chinese page');
-assert.match(sidebarClient, /document\.body\.style\.overflow = 'hidden'[\s\S]*document\.body\.style\.overflow = previousOverflow/, 'mobile navigation prevents background scrolling and restores it after closing');
 assert.match(languageToggle, /if \(!isWikiPage && !pathname\.includes\('\/updates'\)\) return;[\s\S]*document\.documentElement\.lang = isChinesePage \? 'zh-CN' : 'en'/, 'article routes synchronize the document language with the localized page');
 assert.doesNotMatch(sidebarClient, /function NavSection|className="nav-section"|<section className="nav-section">/, 'sidebar uses flat Colarpedia h4 plus ul blocks');
 assert.match(sidebar, /localizedSlug: \{ en: enSlug, zh: zhSlug \}/, 'server sidebar builds localized article links');
@@ -1807,16 +1812,16 @@ assert.match(siteUpdates, /CV: \{ en: 'CV', zh: '简历' \}/, 'sidebar gives the
 assert.match(sidebarClient, /feed: { en: 'Latest updates', zh: '最新动态' }/, 'SidebarClient links ordinary visitors to readable localized updates');
 assert.doesNotMatch(siteUpdates + sidebarClient, /Research Atlas|研究图谱|\/atlas/, 'sidebar removes the retired Research Atlas entry');
 assert.doesNotMatch(sidebarClient, /Source repository|OpenReview profile/, 'sidebar contribute avoids non-Colarpedia sidebar labels');
-assert.match(sidebarClient, /updates: \{ en: 'Updates', zh: '更新' \}[\s\S]*<h4>\{sectionLabels\.updates\[language\]\}<\/h4>[\s\S]*sectionLabels\.feed\[language\]/, 'sidebar gives the remaining updates link an accurate localized section heading');
+const desktopSections = siteUpdates.split('export const sidebarSections =')[1].split('] as const;')[0];
+assert.match(desktopSections, /key: 'researchAreas'[\s\S]*?\['AI_and_Networks', 'Data_Centric_Machine_Learning', 'Trustworthy_AI'\][\s\S]*?key: 'education'[\s\S]*?\['The_Chinese_University_of_Hong_Kong', 'Zhejiang_University', 'Shandong_University'\][\s\S]*?key: 'experience'[\s\S]*?\['NUSRI_CQ'\]/, 'desktop navigation restores the research, university and experience groups');
+assert.doesNotMatch(desktopSections, /'Projects'|'index'/);
 assert.doesNotMatch(sidebarClient, /Contribute|LinkedIn|Email the author|mailto:/, 'sidebar omits redundant contribution, LinkedIn, and email chrome');
 for (const shortLabel of ['CUHK', 'NUSRI-CQ', 'ZJU', 'SDU']) {
   assert.match(siteUpdates, new RegExp(`en: '${shortLabel}'`), `sidebar uses short label ${shortLabel}`);
 }
-assert.match(siteUpdates, /AI_and_Networks: \{ en: 'AI and networks', zh: 'AI 与网络' \}/, 'sidebar labels AI and Networks as a short topic');
+assert.match(siteUpdates, /AI_and_Networks: \{ en: 'AI and Networks', zh: 'AI 与网络' \}/, 'sidebar labels AI and Networks as a short topic');
 assert.match(siteUpdates, /Synthetic_Data_and_Model_Collapse: \{ en: 'Synthetic Data', zh: '合成数据' \}/, 'sidebar shortens synthetic-data topic');
-assert.match(siteUpdates, /Data_Centric_Machine_Learning: \{ en: 'Data-centric ML', zh: '以数据为中心的机器学习' \}/, 'sidebar localizes data-centric topic');
-assert.match(siteUpdates, /links: \['The_Chinese_University_of_Hong_Kong', 'Zhejiang_University', 'Shandong_University'\]/, 'sidebar education is reverse chronological');
-assert.match(siteUpdates, /links: \['NUSRI_CQ'\]/, 'sidebar experience keeps only NUSRI-CQ');
+assert.match(siteUpdates, /Data_Centric_Machine_Learning: \{ en: 'Data-Centric ML', zh: '以数据为中心的机器学习' \}/, 'sidebar localizes data-centric topic');
 assert.doesNotMatch(siteUpdates, /Synthetic Data and Model Collapse/, 'sidebar avoids long research-topic labels');
 assert.doesNotMatch(siteUpdates, /Data Centric Machine Learning/, 'sidebar avoids long research-topic labels');
 
@@ -1890,6 +1895,25 @@ const acceptedPublicationChinesePages = [
   'DynFrs_zh.md'
 ];
 
+// The localized publication index and the one byline on each detail page agree.
+for (const zh of [false, true]) {
+  const suffix = zh ? '_zh.md' : '.md';
+  const rows = read('Publications' + suffix).split('\n').filter(row => row.startsWith('| **[['));
+  for (const row of rows) {
+    const key = row.match(/^\| \*\*\[\[([^\]|]+)/)[1].replace(/_zh$/, '');
+    const paper = read(key + suffix);
+    const authors = row.split('<br />')[1].trim();
+    const bylines = paper.match(/^\*(?:Authors|作者)\*.+$/gm) || [];
+    assert.equal(bylines.length, 1, key + ' has a single author line');
+    assert.equal(bylines[0].replace(/^\*[^*]+\*\s+/, '').replace(/\[\[Xinbao_Qiao\|([^\]]+)\]\]/, '$1'), authors);
+    const sections = [...paper.matchAll(/^## (.+)$/gm)].map(m => m[1]);
+    const finding = sections.findIndex(h => /^(?:Results|Evidence and boundaries|研究结果|证据与适用边界|结果)$/.test(h));
+    const insights = sections.indexOf(zh ? '关键启示' : 'Key takeaways');
+    const related = sections.indexOf(zh ? '相关研究' : 'Related research');
+    assert.ok(finding > 0 && insights > finding && related > insights, key + ' supports conclusions with evidence before showing related work');
+  }
+}
+
 for (const page of acceptedPublicationPages) {
   const fm = frontmatter(page);
   const body = read(page);
@@ -1897,7 +1921,7 @@ for (const page of acceptedPublicationPages) {
   assert.doesNotMatch(fm, /^categories:/m, `${page} publication infobox omits categories`);
   assert.match(fm, /^location:/m, `${page} publication infobox includes conference location`);
   assert.doesNotMatch(fm, /owner-provided|author notification|published on OpenReview|presentation listed|arXiv submitted/i, `${page} publication status row stays concise`);
-  for (const section of ['## Overview', '## Method', '## Key takeaways', '## Results', '## Placement']) {
+  for (const section of ['## Overview', '## Method', '## Key takeaways', '## Results', '## Related research']) {
     assert.match(body, new RegExp(`^${section}$`, 'm'), `${page} has ${section}`);
   }
   assert.doesNotMatch(body, /^## Key formula$/m, `${page} replaces formula exposition with insight-oriented takeaways`);
@@ -1912,7 +1936,7 @@ for (const page of acceptedPublicationChinesePages) {
   assert.doesNotMatch(fm, /^categories:/m, `${page} publication infobox omits categories`);
   assert.match(fm, /^location:/m, `${page} publication infobox includes conference location`);
   assert.doesNotMatch(fm, /owner-provided|author notification|published on OpenReview|presentation listed|arXiv submitted/i, `${page} publication status row stays concise`);
-  for (const section of ['## 概述', '## 方法', '## 关键启示', '## 结果', '## 定位']) {
+  for (const section of ['## 概述', '## 方法', '## 关键启示', '## 结果', '## 相关研究']) {
     assert.match(body, new RegExp(`^${section}$`, 'm'), `${page} has ${section}`);
   }
   assert.doesNotMatch(body, /^## 关键公式$/m, `${page} replaces formula exposition with insight-oriented takeaways`);
@@ -2145,27 +2169,7 @@ assertCssRule(styles, '.lang-toggle:focus-visible', [
   /outline: 2px solid var\(--site-theme-action-ink\);/,
   /outline-offset: 2px;/
 ], 'language control retains a visible accessible theme focus ring');
-assert.match(styles, /\.wiki-tabs-inner \{[\s\S]*grid-template-columns: var\(--sidebar-width\) minmax\(0, var\(--content-width\)\);[\s\S]*gap: var\(--article-gap\);[\s\S]*padding: 0 24px;[\s\S]*\}/, 'article tabs share the sidebar and article grid instead of relying on padding arithmetic');
-assert.match(styles, /\.wiki-tabs-content \{[\s\S]*grid-column: 2;[\s\S]*min-width: 0;[\s\S]*\}[\s\S]*\.wiki-tabs-actions \{[\s\S]*margin-left: auto;/, 'article actions align to the right edge of the article column');
-assertCssRule(styles, '.wiki-tabs', [
-  /border-bottom: 1px solid var\(--site-theme-chrome-border\);/,
-  /background: var\(--site-theme-chrome-surface\);/
-], 'article tool strip uses shallow resolved theme chrome');
-assertCssRule(styles, '.wiki-tabs a', [
-  /border: 0;/,
-  /border-bottom: 2px solid transparent;/,
-  /background: transparent;/,
-  /color: var\(--wiki-link\);/
-], 'article tool links retain their flat Wikipedia-blue baseline');
-assertCssRule(styles, '.wiki-tabs a.active,\n.wiki-tabs a[aria-current="page"]', [
-  /border-bottom-color: var\(--site-theme-action-ink\);/,
-  /background: var\(--site-theme-chrome-surface-strong\);/,
-  /color: var\(--site-theme-heading\);/
-], 'current article tool uses a flat theme underline and shallow surface');
-assertCssRule(styles, '.wiki-tabs a:focus-visible', [
-  /outline: 2px solid var\(--site-theme-action-ink\);/,
-  /outline-offset: -2px;/
-], 'article tools retain an inset visible theme focus ring');
+assert.match(styles, /\.wiki-page-tools a \{[^}]*min-height: 44px;/, 'article actions remain touch accessible');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-topbar-inner \{[\s\S]*display: grid;[\s\S]*grid-template-columns: minmax\(0, 1fr\) auto;[\s\S]*\.wiki-logo \{[\s\S]*grid-row: 1;[\s\S]*\.lang-toggle \{[\s\S]*grid-row: 1;[\s\S]*\.wiki-search \{[\s\S]*grid-column: 1 \/ -1;[\s\S]*grid-row: 2;/, 'mobile article masthead keeps logo and language together above the full-width search');
 assert.match(styles, /\.wiki-shell \{[\s\S]*grid-template-columns: var\(--sidebar-width\) minmax\(0, var\(--content-width\)\);[\s\S]*gap: var\(--article-gap\);[\s\S]*\}/, 'article shell uses the same fixed navigation column and shared gap as the article tools');
 assertCssRule(styles, '.wiki-sidebar', [
@@ -2188,23 +2192,7 @@ assertCssRule(styles, '.wiki-sidebar a[aria-current="page"],\n.wiki-sidebar-cont
 assertCssRule(styles, '.wiki-sidebar a:focus-visible,\n.wiki-sidebar-content a:focus-visible', [
   /outline: 2px solid var\(--site-theme-action-ink\);/
 ], 'desktop and drawer navigation links retain a visible theme focus ring');
-assert.match(styles, /@media \(max-width: 960px\) \{[\s\S]*\.wiki-sidebar-desktop \{[\s\S]*display: none;[\s\S]*\.wiki-mobile-nav-toggle \{[\s\S]*display: inline-flex;[\s\S]*\.wiki-mobile-nav-dialog\[open\] \{[\s\S]*width: min\(82vw, 320px\);[\s\S]*height: 100dvh;/, 'article navigation becomes a compact full-height left-side modal drawer on tablet and mobile widths');
-assert.match(styles, /\.wiki-mobile-nav-dialog::backdrop \{[\s\S]*background: rgba\(32, 33, 34, \.42\);/, 'mobile navigation drawer separates itself from article content with a restrained modal backdrop');
-assertCssRule(styles, '.wiki-mobile-nav-dialog[open]', [
-  /border-right: 1px solid var\(--site-theme-chrome-border\);/
-], 'mobile navigation drawer uses the resolved article chrome');
-assertCssRule(styles, '.wiki-mobile-nav-header', [
-  /border-bottom: 1px solid var\(--site-theme-chrome-border\);/,
-  /background: var\(--site-theme-chrome-surface\);/,
-  /color: var\(--site-theme-heading\);/
-], 'mobile navigation header uses the resolved article chrome');
-assertCssRule(styles, '.wiki-mobile-nav-toggle:focus-visible', [
-  /outline: 2px solid var\(--site-theme-action-ink\);/
-], 'mobile navigation trigger uses an accessible resolved-theme focus ring');
-assertCssRule(styles, '.wiki-mobile-nav-header button:focus-visible', [
-  /border-color: var\(--site-theme-action-ink\);/,
-  /outline: 2px solid var\(--site-theme-action-ink\);/
-], 'mobile navigation close control uses an accessible resolved-theme focus ring');
+assertCssRule(styles, '.wiki-sidebar .wiki-sidebar-content li a', [/min-height: 44px/], 'direct mobile navigation uses touch-sized links');
 assert.match(styles, /\.wiki-page \{[\s\S]*overflow-wrap: break-word;[\s\S]*\}/, 'article pages protect long labels and links from breaking the layout');
 assertCssRule(styles, '.wiki-infobox', [
   /width: var\(--infobox-width\);/,
@@ -2261,7 +2249,7 @@ assertCssRule(styles, '.wiki-footer', [
 ], 'footer closes the article with restrained theme structure');
 assert.match(styles, /\.wiki-main table \{[\s\S]*max-width: 100%;[\s\S]*\}/, 'article tables stay constrained inside the article column');
 assert.match(styles, /\.wiki-body p:has\(> img:only-child\) \{[\s\S]*display: flow-root;[\s\S]*text-align: center;[\s\S]*\}/, 'article image paragraphs avoid floated infobox overlap without adding a large clear gap');
-assert.doesNotMatch(styles, /\.wiki-body p:has\(> img:only-child\) \{[\s\S]*clear: both;[\s\S]*\}/, 'article image paragraphs do not force images below floated infoboxes');
+assert.doesNotMatch(styles, /\.wiki-body p:has\(> img:only-child\) \{[^}]*clear: both;[^}]*\}/, 'article image paragraphs do not force images below floated infoboxes');
 assert.match(styles, /\.wiki-body img \{[\s\S]*max-width: min\(100%, 520px\);[\s\S]*max-height: 380px;[\s\S]*object-fit: contain;[\s\S]*\}/, 'article images use a medium paper-figure size');
 assert.match(styles, /\.wiki-body img\[src\$="poster.webp"\] \{[\s\S]*max-width: min\(100%, 720px\);[\s\S]*max-height: 640px;[\s\S]*\}/, 'poster images use a larger article display size');
 assert.match(styles, /\.wiki-body img\[src\$="\.svg"\] \{[\s\S]*max-height: 440px;[\s\S]*\}/, 'SVG article diagrams keep a readable height');
@@ -2283,7 +2271,7 @@ assert.match(styles, /\.wiki-logo:hover \{[\s\S]*text-decoration: none;[\s\S]*\}
 assert.match(styles, /\.wiki-logo-word \{[\s\S]*font-family: var\(--font-serif\);[\s\S]*font-size: 23px;[\s\S]*\}/, 'topbar wordmark uses the wiki serif face');
 assert.match(styles, /\.wiki-logo-subtitle \{[\s\S]*font-family: var\(--font-sans\);[\s\S]*text-transform: uppercase;[\s\S]*\}/, 'topbar subtitle uses a small uppercase sans style');
 assert.match(styles, /body:has\(\.wiki-portal\) \.wiki-footer,[\s\S]*body:has\(\.wiki-portal\) \.wiki-topbar \{[\s\S]*display: none;[\s\S]*\}/, 'homepage hides the global topbar and footer chrome');
-assert.match(styles, /\.wiki-portal-hero \{[^}]*max-width: var\(--portal-column\);[^}]*text-align: left;/, 'the homepage profile and search share one left-aligned column');
+assert.match(styles, /\.wiki-portal-hero \{[\s\S]*max-width: 760px;[\s\S]*text-align: center;[\s\S]*\}/, 'homepage has a centered compact Wikipedia-style portal hero');
 assert.doesNotMatch(styles, /wiki-portal-tagline/, 'homepage no longer styles a decorative portal tagline');
 assert.doesNotMatch(homepagePortal, /portalTaglines|wiki-portal-tagline/, 'homepage portal omits decorative tagline markup and copy');
 assert.match(styles, /--font-signature: "Alex Brush"/, 'homepage signature typography uses Alex Brush');
@@ -2327,7 +2315,6 @@ assert.match(signatureInteractionStyle[1], /border: 0;[\s\S]*outline: 0;[\s\S]*b
 assert.match(styles, /\.wiki-portal-name-button::-moz-focus-inner \{[\s\S]*padding: 0;[\s\S]*border: 0;[\s\S]*\}/, 'homepage signature button removes Firefox inner focus border');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: clamp\(64px, 18vw, 78px\);[\s\S]*\}/, 'homepage keeps the pure text signature compact on mobile');
 assert.match(styles, /\.chat-xinbao-shell \{[\s\S]*bottom: max\(24px, env\(safe-area-inset-bottom\)\);[\s\S]*max-height: min\(660px, calc\(100dvh - 48px - env\(safe-area-inset-top\) - env\(safe-area-inset-bottom\)\)\);/, 'Chat with Xinbao respects iOS safe-area and dynamic viewport height');
-assert.match(styles, /\.wiki-mobile-nav-dialog\[open\] \{[\s\S]*padding: env\(safe-area-inset-top\) max\(18px, env\(safe-area-inset-right\)\) max\(28px, env\(safe-area-inset-bottom\)\) max\(18px, env\(safe-area-inset-left\)\);/, 'mobile navigation drawer clears notch and home-indicator safe areas');
 assert.match(styles, /padding: 16px 16px calc\(52px \+ env\(safe-area-inset-bottom\)\)/, 'mobile wiki shell leaves compact bottom room now that the palette is a quiet corner control');
 assert.match(layout, /export const viewport[\s\S]*viewportFit: 'cover'[\s\S]*interactiveWidget: 'resizes-content'/, 'root layout enables viewport-fit=cover and keyboard-aware interactive-widget resizing');
 assert.match(styles, /@media \(max-width: 420px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: 72px;[\s\S]*\}[\s\S]*\}[\s\S]*@media \(max-width: 360px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: 64px;[\s\S]*\}/, 'homepage pure text signature has fixed small-screen sizes to avoid overflow');
@@ -2341,16 +2328,16 @@ assert.doesNotMatch(styles, /@keyframes wiki-logo-arrive|\.wiki-portal-name-logo
 assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.wiki-portal-name-logos,[\s\S]*\.wiki-portal-name-text,[\s\S]*\.wiki-portal-collapsed \{[\s\S]*animation: none;[\s\S]*\}/, 'homepage text and image name reveals honor reduced-motion settings');
 assert.doesNotMatch(styles, /\.wiki-portal-emblem/, 'homepage no longer styles an in-page portal icon');
 assert.match(styles, /\.wiki-search-portal input \{[\s\S]*height: 44px;[\s\S]*font-size: 16px;[\s\S]*\}/, 'homepage search input is larger than the topbar search');
-assert.match(homepagePortal, /wiki-portal-header[\s\S]*wiki-search-language-seg[\s\S]*wiki-portal-masthead/, 'page language is available before the profile');
-assert.match(homepagePortal, /wiki-search-language-seg[\s\S]*\['en', 'EN'\][\s\S]*\['zh', '中文'\]/, 'homepage header uses an EN/中文 segment control instead of a crowded select');
+assert.match(homepagePortal, /onLanguageChange=\{setLanguage\}/, 'language is shared between the homepage, search and chat');
+assert.match(wikiSearch, /wiki-search-language-seg[\s\S]*\['en', 'EN'\][\s\S]*\['zh', '中文'\]/, 'portal search uses an EN/中文 segment control instead of a crowded select');
 assert.match(wikiSearch, /event\.nativeEvent\.isComposing \|\| event\.key === 'Process' \|\| event\.keyCode === 229/, 'wiki search does not submit or move through results while IME composition is active');
 assert.match(styles, /\.wiki-search-language-seg \{[\s\S]*grid-template-columns: 1fr 1fr;/, 'homepage language segment is a two-equal control');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*--fs-body: 16px;[\s\S]*--wiki-search-control-size: 48px;/, 'phone layouts bump body type and search touch targets to 48px');
-assert.match(styles, /@media \(max-width: 720px\)[\s\S]*\.wiki-search-portal input \{[^}]*height: 48px;[^}]*font-size: 16px;/, 'mobile homepage search stays touch sized without zoom');
-assert.match(styles, /grid-template-areas: "signature portrait" "bio bio" "links links";/, 'phone profile text and links use the full reading width');
+assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-search \{[\s\S]*border-radius: 18px;[\s\S]*box-shadow: 0 10px 28px/, 'homepage search becomes a distinct elevated card on phones');
+assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-search-portal \.wiki-search-fields \{[\s\S]*grid-template-areas:[\s\S]*"input submit"[\s\S]*"lang lang"/, 'homepage search stacks language onto a second row at phone widths');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.chat-xinbao-backdrop \{[\s\S]*display: block;[\s\S]*\.chat-xinbao-shell \{[^}]*bottom: var\(--chat-keyboard-inset\);[^}]*92dvh/, 'the phone dialog respects the dynamic viewport and keyboard');
 assert.match(styles, /\.chat-xinbao-composer-row \{[\s\S]*display: flex;[\s\S]*align-items: flex-end;/, 'chat composer keeps send beside the growing textarea');
-assert.match(styles, /\.chat-xinbao-quick-replies \{[^}]*grid-template-columns: minmax\(0, 1fr\);[\s\S]*\.chat-xinbao-quick-reply \{[^}]*min-height: 52px;/, 'questions share a single column with touch-friendly targets');
+assert.match(styles, /\.chat-xinbao-quick-replies \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[\s\S]*\.chat-xinbao-quick-reply \{[^}]*min-height: 48px;/, 'topics occupy two columns with touch-friendly targets');
 assert.match(chatWithXinbaoPanel, /visualViewport[\s\S]*chat-xinbao-backdrop[\s\S]*chat-xinbao-grab[\s\S]*chat-xinbao-composer-row/, 'chat panel wires backdrop dismiss, grab handle, visualViewport inset, and composer row');
 assert.doesNotMatch(articleContents, /wiki-toc-return|returnToContents|IntersectionObserver/, 'articles keep inline navigation without a floating Contents button');
 assert.match(styles, /@media \(min-width: 721px\) \{[\s\S]*\.wiki-article-contents \{[\s\S]*position: sticky;/, 'desktop Contents contents stay sticky while reading');
@@ -2374,7 +2361,7 @@ assert.match(styles, /\.chat-xinbao-shell \{[\s\S]*border-radius: 8px;[\s\S]*box
 assert.match(styles, /\.chat-xinbao-message \{[^}]*line-height: 1.65;[^}]*overflow-wrap: anywhere;/, 'answers wrap within the reading column');
 assert.match(styles, /\.chat-xinbao-trigger \{[\s\S]*border: 1px solid var\(--site-theme-accent-border\);[\s\S]*background: color-mix\(in srgb, var\(--site-theme-accent\) 5%, var\(--wiki-bg\)\);[\s\S]*color: var\(--site-theme-action-ink\);/, 'Chat with Xinbao entry follows the resolved theme without becoming a promotional button');
 assert.match(styles, /\.chat-xinbao-message\.user \{[^}]*font-family: var\(--font-serif\);[^}]*white-space: pre-wrap;/, 'questions use heading typography and preserve line breaks');
-assert.match(styles, /\.wiki-page-meta \{[\s\S]*color: var\(--wiki-text-soft\);[\s\S]*font-size: 11\.5px;[\s\S]*\}/, 'wiki last-updated provenance is visually restrained');
+assert.match(styles, /\.wiki-page > \.wiki-page-meta \{[^}]*border-top: 1px solid[^}]*color: var\(--wiki-text-soft\)/, 'provenance follows the article');
 assert.match(styles, /\.chat-xinbao-error \{[\s\S]*display: flex;[\s\S]*justify-content: space-between;[\s\S]*gap: 10px;[\s\S]*\}/, 'Chat with Xinbao error row is readable as a flexible alert with action spacing');
 assert.match(styles, /\.chat-xinbao-retry,[\s\S]*\.chat-xinbao-cancel \{[\s\S]*min-height: 30px;[\s\S]*border: 1px solid var\(--site-theme-accent-border\);[\s\S]*font-weight: 700;[\s\S]*\}/, 'Chat with Xinbao retry and cancel controls have accessible button styling');
 assert.match(styles, /\.chat-xinbao-composer button \{[\s\S]*background: var\(--site-theme-action-ink\);[\s\S]*color: #ffffff;[\s\S]*\}/, 'Chat with Xinbao send button uses the accessible resolved theme action ink');
@@ -2382,15 +2369,11 @@ assert.match(styles, /\.chat-xinbao-shell \{[^}]*background: var\(--wiki-bg\);/,
 assert.match(styles, /\.chat-xinbao-header \{[^}]*background: var\(--site-theme-chrome-surface-strong\);/, 'panel navigation retains the selected theme');
 assert.match(styles, /\.chat-xinbao-message table \{[^}]*overflow-x: auto;/, 'wide answer tables scroll locally');
 assert.match(styles, /html\[data-site-palette="text"\] \.chat-xinbao-trigger,[\s\S]*html\[data-site-palette="text"\] \.chat-xinbao-minimized \{[\s\S]*background: #ffffff;[\s\S]*\}/, 'pure text mode keeps every Chat with Xinbao surface white');
-assert.match(homePage, /getManifestWikiPage\(slug\)[\s\S]*pathWithBasePath\(page\.data\.image\)/, 'the portrait follows the public profile and base path');
-assert.match(homepagePortal, /wiki-portal-portrait[\s\S]*alt=\{profile\.portraitAlt\}[\s\S]*wiki-portal-bio[\s\S]*<ProfileNavigation language=\{language\}/, 'the hero includes the localized portrait, biography and navigation');
-assert.doesNotMatch(homepagePortal, /wiki-portal-editions|wiki-portal-edition|languageEntries/, 'homepage no longer renders dual English/Chinese entry cards; intro language follows the language selector');
-assert.match(profileNavigation, /HOME_SCROLL_INTRO_BY_LANG\[language\]\.slug[\s\S]*<WikiLink href=\{withBasePath/, 'profile navigation uses the same biography as the scroll cue');
-assert.match(styles, /\.wiki-portal-profile-links a:focus-visible \{[^}]*outline: 2px solid var\(--site-theme-action-ink\);/, 'the profile links keep a visible focus outline');
+assert.doesNotMatch(homepagePortal + homePage, /wiki-portal-(editions|portrait|profile|bio)|homepageProfile|ProfileNavigation/, 'the portal leads with the wordmark and search, leaving biography and portrait on the profile');
 assert.doesNotMatch(homepagePortal + styles, /quickLinkLabels|wiki-portal-quicklinks|feedHref/, 'homepage removes the redundant Latest, All updates, and Topics shortcut row without leaving dead styles or data');
 assert.doesNotMatch(homepagePortal, /const latestHref|href=\{latestHref\}|const topicsHref|href=\{topicsHref\}/, 'homepage quick links do not link Latest or Topics to arbitrary article pages');
 assert.match(styles, /\.wiki-portal-directory summary \{[\s\S]*display: flex;[\s\S]*cursor: pointer;[\s\S]*\}/, 'homepage browse directory is collapsible');
-assert.match(styles, /\.wiki-portal-directory summary span::after \{[\s\S]*content: "▸";[\s\S]*margin-left: 8px;[\s\S]*color: var\(--site-theme-action-ink\);[\s\S]*font-size: 17px;[\s\S]*font-weight: 700;[\s\S]*\}/, 'homepage browse disclosure uses a theme-aware right-pointing triangle when collapsed');
+assert.match(styles, /\.wiki-portal-directory summary span::after \{[\s\S]*content: "▸";[\s\S]*margin-left: 8px;[\s\S]*color: var\(--site-theme-action-ink\);[\s\S]*font-size: 19px;[\s\S]*font-weight: 700;[\s\S]*\}/, 'homepage browse disclosure uses a theme-aware right-pointing triangle when collapsed');
 assert.match(styles, /\.wiki-portal-directory\[open\] summary span::after \{[\s\S]*rotate\(90deg\);[\s\S]*\}/, 'homepage browse disclosure smoothly rotates its triangle downward when expanded');
 assert.doesNotMatch(styles, /\.wiki-portal-directory summary::before|\.wiki-portal-directory summary::after/, 'homepage browse heading avoids decorative horizontal rules');
 assert.match(styles, /\.wiki-shell:has\(\.wiki-portal\) \{[\s\S]*min-height: 100svh;[\s\S]*transition: padding \.42s cubic-bezier\(\.22, 1, \.36, 1\);[\s\S]*\}/, 'homepage portal shell has a viewport-aware animated layout container');
@@ -2430,7 +2413,7 @@ assert.doesNotMatch(homePage, /wiki-portal-emblem|\/xinbaopedia-icon\.png/, 'hom
 assert.match(homepagePortal, /className="wiki-portal-name"[\s\S]*Xinbao Qiao/, 'homepage uses Xinbao Qiao as the central portal name');
 assert.match(homepagePortal, /wiki-portal-name-text[\s\S]*Xinbao Qiao/, 'homepage keeps the pure text signature as the central name');
 assert.match(siteUpdates, /Academic biography and research overview[\s\S]*个人学术条目与研究概览/, 'shared homepage metadata keeps primary English and Chinese profile labels');
-assert.match(homepagePortal, /aria-pressed=\{language === code\}[\s\S]*setLanguage\(code\)[\s\S]*<WikiSearch language=\{language\} variant="portal"/, 'the segmented selector controls the page and its single search field');
+assert.match(homepagePortal, /<WikiSearch\s+language=\{language\}\s+onLanguageChange=\{setLanguage\}/, 'the segmented selector controls the page and its single search field');
 assert.match(homepagePortal, /<HomeScrollIntro language=\{language\} withBasePath=\{withBasePath\} \/>/, 'homepage scroll-down intro destination language follows the portal search language toggle');
 assert.match(homeScrollIntro + siteHomeIntro, /HOME_SCROLL_INTRO_BY_LANG/, 'scroll intro resolves EN/ZH wiki paths from the shared bilingual destination map');
 
@@ -2529,21 +2512,22 @@ assert.ok(updatesPage.includes('siteUpdates[language].map') && updatesPage.inclu
 assert.ok(updatesStyles.includes('.edition:lang(zh-CN):not(:target)') && updatesStyles.includes('@media (max-width: 760px)') && updatesPage.includes('years.map'), 'the archive selects an edition by fragment and groups events by year');
 assert.ok(sitemapRoute.includes("SITE_URL + '/updates/'"), 'sitemap includes the readable updates archive');
 assert.match(homepagePortal, /className="wiki-portal-disclosures"[\s\S]*className="wiki-portal-news wiki-portal-timeline"[\s\S]*className="wiki-portal-directory"[\s\S]*<VisitorAtlasDisclosure/, 'homepage places Updates, Browse, and Site activity as sibling disclosure sections in that order');
-assert.match(styles, /\.wiki-portal-disclosures \{[^}]*--portal-updates-track-width: min\(100%, var\(--portal-column\)\);[^}]*max-width: 920px;/, 'expanded Browse keeps its wider layout while the reading track follows the profile');
+assert.match(styles, /\.wiki-portal-disclosures \{[\s\S]*--portal-search-width: 690px;[\s\S]*--portal-search-leading-width: 50px;[\s\S]*--portal-search-submit-width: 96px;[\s\S]*max-width: 920px;/, 'homepage restores the original 920px expanded Browse container while retaining search measurements');
 assert.match(styles, /\.wiki-portal-disclosures > details \{[\s\S]*interpolate-size: allow-keywords;[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details::details-content \{[\s\S]*block-size: 0;[\s\S]*opacity: 0;[\s\S]*transition:[\s\S]*block-size \.42s[\s\S]*opacity \.34s[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details\[open\]::details-content \{[\s\S]*block-size: auto;[\s\S]*opacity: 1;/, 'homepage disclosures animate their content smoothly in both directions');
 assert.doesNotMatch(styles, /\.wiki-portal-disclosures > details::details-content \{[^}]*content-visibility/s, 'homepage disclosure animation avoids the Chromium details-content visibility deadlock');
 assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.wiki-portal-disclosures > details::details-content,[\s\S]*\.wiki-portal-directory summary span::after,[\s\S]*\.wiki-portal-timeline-heading::after,[\s\S]*\.wiki-portrait-gallery-frame \.wiki-portrait-gallery-arrow,[\s\S]*\.wiki-portrait-gallery-frame \.wiki-portrait-gallery-count \{[\s\S]*transition: none;/, 'homepage disclosure, indicator, and portrait-control animations honor reduced-motion settings');
 assert.match(styles, /prefers-reduced-motion: reduce[\s\S]*wiki-portal-name-logos[\s\S]*animation: none/, 'homepage name motion honors reduced-motion settings');
-assert.match(styles, /\.wiki-portal-timeline \{[^}]*width: var\(--portal-updates-track-width\);[^}]*margin-left: var\(--portal-updates-track-offset\);[^}]*border-top: 1px solid var\(--portal-line\);/, 'updates and activity use the shared ruled track');
+assert.match(styles, /\.wiki-portal-timeline \{[\s\S]*width: var\(--portal-updates-track-width\);[\s\S]*margin-left: var\(--portal-updates-track-offset\);[\s\S]*border-left: 4px solid var\(--site-theme-accent\);[\s\S]*border-radius: 2px;[\s\S]*background: color-mix/, 'homepage Updates consumes the shared track that keeps it and fixed cube faces aligned to the white search field');
 assert.doesNotMatch(styles, /\.wiki-portal-timeline \{[^}]*radial-gradient|\.wiki-portal-timeline \{[^}]*box-shadow:/, 'homepage timelines avoid wide promotional-card effects');
-assert.match(homepagePortal, /latestUpdate\.headline \?\? latestUpdate\.title[\s\S]*latestUpdate\.detail[\s\S]*item\.title/, 'only the preview can use a short headline and the list retains the full title');
+assert.match(styles, /\.wiki-portal-news-preview \{[\s\S]*grid-template-columns: 80px minmax\(0, 1fr\);[\s\S]*margin-top: 8px;[\s\S]*padding-top: 8px;/, 'collapsed Latest Updates previews the newest dated item');
+assert.match(homepagePortal, /latestUpdate\.date[\s\S]*latestUpdate\.title[\s\S]*latestUpdate\.detail/, 'the collapsed list offers one dated preview');
 assert.match(styles, /\.wiki-portal-news\[open\] \.wiki-portal-news-preview \{[\s\S]*display: none;/, 'expanded Latest Updates replaces the preview with the full feed');
 assert.match(styles, /\.wiki-portal-updates-window \{[\s\S]*height: auto;[\s\S]*max-height: none;[\s\S]*overflow: visible;/, 'expanded Latest Updates grows with content and uses page scroll only');
 assert.doesNotMatch(styles, /\.wiki-portal-updates-window \{[^}]*(?:overflow-y:\s*auto|--portal-updates-window-height|scrollbar-gutter:\s*stable)/s, 'expanded Latest Updates no longer nests a fixed-height scroll window');
 assert.match(styles, /\.wiki-portal-news-list \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*padding: 0 0 4px;/, 'the compact list uses the full reading width');
 assert.match(styles, /\.wiki-portal-news-list li \{[^}]*grid-template-columns: 86px minmax\(0, 1fr\);[^}]*padding: 14px 0;/, 'desktop timeline has a separate date column');
 assert.match(styles, /\.wiki-portal-timeline \.wiki-portal-news-list li \{[^}]*grid-template-columns: minmax\(0, 1fr\);/, 'phone dates move above the headline');
-assert.match(styles, /\.wiki-portal-directory summary \{[^}]*width: var\(--portal-updates-track-width\);[^}]*margin-inline: auto;/, 'the directory summary aligns with the other disclosures');
+assert.match(styles, /\.wiki-portal-directory \{[\s\S]*width: 100%;[\s\S]*\}[\s\S]*\.wiki-portal-directory summary \{[\s\S]*width: min\(100%, 620px\);[\s\S]*margin-inline: auto;/, 'homepage Browse restores a 920px expanded directory while retaining its original centered 620px summary');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-timeline \{[\s\S]*width: 100%;[\s\S]*margin-inline: 0;/, 'homepage timelines use the available width on small screens instead of inheriting narrow desktop search controls');
 assert.match(styles, /\.wiki-visitor-atlas-map \{[\s\S]*width: 100%;[\s\S]*height: auto;[\s\S]*aspect-ratio: 672 \/ 276;[\s\S]*overflow: hidden;/, 'visitor atlas uses one responsive, overflow-safe static map surface');
 assert.match(styles, /\.wiki-visitor-atlas-cluster\.level-1[\s\S]*opacity: \.42;[\s\S]*\.wiki-visitor-atlas-cluster\.level-2[\s\S]*opacity: \.68;[\s\S]*\.wiki-visitor-atlas-cluster\.level-3[\s\S]*opacity: \.92;/, 'visitor atlas encodes only three restrained theme-native public intensity levels');
@@ -2585,7 +2569,7 @@ assert.match(visitorAtlas, /summaryFallback: 'All history'[\s\S]*summaryFallback
 assert.doesNotMatch(visitorAtlas, /Cells appear|Approximate IP|No map cell|wiki-visitor-atlas-note|至少 5|近 30 个完整日/, 'visitor atlas removes visible threshold, IP approximation, empty-state, and rolling-window explanations');
 assert.match(visitorAtlas, /<figcaption>[\s\S]*wiki-visitor-atlas-legend[\s\S]*<\/figcaption>[\s\S]*<dialog[\s\S]*visitor-atlas-owner-dialog/, 'visitor atlas keeps the one-row legend and hidden owner dialog in the same disclosure');
 assert.match(homepagePortal, /newsDisclosure\.toggle\(\)/, 'measured Updates disclosure handles summary activation through its reversible animation');
-assert.match(siteUpdates, /Research areas[\s\S]*AI and networks[\s\S]*Data-centric ML[\s\S]*Trustworthy AI/, 'homepage research topics are organized into a readable taxonomy');
+assert.match(siteUpdates, /Research areas[\s\S]*AI and Networks[\s\S]*Data-Centric Machine Learning[\s\S]*Trustworthy AI/, 'homepage research topics are organized into a readable taxonomy');
 assert.match(siteUpdates, /研究方向[\s\S]*AI 与网络[\s\S]*以数据为中心的机器学习[\s\S]*可信 AI/, 'homepage research taxonomy has Chinese labels');
 assert.match(siteUpdates, /Indexes[\s\S]*'Publications', 'Projects', 'index'[\s\S]*Selected publications/, 'homepage publication and project links are organized into a readable taxonomy');
 assert.doesNotMatch(sectionBetween(siteUpdates, "title: { en: 'Publications and projects'", "title: { en: 'Affiliations'"), /Project pages|AI_and_Networks|Collaborative_Evaluation/, 'research areas and concepts do not duplicate project records');
@@ -2630,7 +2614,7 @@ for (const page of [
   assert.match(fm, /^image:/m, `${page} institution page has an infobox image`);
   assert.match(fm, /^place:/m, `${page} uses institution place rather than conference location`);
   assert.doesNotMatch(fm, /^location:/m, `${page} does not reuse conference location field`);
-  for (const section of ['## Program', '## Academic context', '## Connection to Qiao', '## See also']) {
+  for (const section of [page === 'NUSRI_CQ.md' ? '## Research internship' : '## Degree program', '## Academic context', '## Connection to Qiao', '## See also']) {
     assert.match(body, new RegExp(`^${section}$`, 'm'), `${page} follows the Colarpedia-style institution structure`);
   }
   assert.ok(footnoteRefs(body).length <= 3, `${page} uses footnotes sparingly`);
@@ -2667,7 +2651,7 @@ for (const page of [
   'Wasserstein_Geometry.md'
 ]) {
   const body = read(page);
-  assert.ok(new Set(body.match(/^## .+$/gm)).size >= 3, page + ' has two distinct sections and related reading');
+  assert.ok(new Set(body.match(/^## (?!See also).+$/gm)).size >= 2, page + ' has two distinct content sections');
   assert.doesNotMatch(body, /^## (Research context|Connection to Qiao's work)$/m, page + ' uses subject-specific headings');
   const maxSourceNotes = page === 'LLM_Reliability.md' ? 2 : 1;
   assert.ok(footnoteRefs(body).length <= maxSourceNotes, `${page} avoids over-footnoting background`);
@@ -2695,7 +2679,7 @@ assert.match(read('LLM_Reliability.md'), /accuracy-only evaluation can reward gu
 assert.match(read('LLM_Reliability_zh.md'), /只按准确率评价会在证据不足时奖励猜测[\s\S]*s41586-026-10549-w[\s\S]*choi25b/, 'Chinese LLM reliability page mirrors the sourced reliability update');
 assert.match(read('Model_Collapse.md'), /s41586-024-07566-y/, 'English model-collapse concept cites the primary Nature study');
 assert.match(read('Model_Collapse_zh.md'), /s41586-024-07566-y/, 'Chinese model-collapse concept cites the primary Nature study');
-assert.match(read('index_zh.md'), /### \[\[Trustworthy_AI\|可信 AI\]\][\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|可解释性\]\]/, 'Chinese index links topics and related concepts under trustworthy AI');
+assert.match(read('index_zh.md'), /### \[\[Trustworthy_AI\|可信 AI\]\][\s\S]*\[\[LLM_Reliability\|大语言模型可靠性\]\][\s\S]*\[\[Interpretability\|训练数据归因与解释验证\]\]/, 'Chinese index links topics and related concepts under trustworthy AI');
 
 function assertSectionOrder(page, sections) {
   const body = read(page);
@@ -2707,68 +2691,133 @@ function assertSectionOrder(page, sections) {
   }
 }
 
-const illustratedLists = {
-  Research: ['AI_and_Networks', 'Data_Centric_Machine_Learning', 'Trustworthy_AI'],
-  AI_and_Networks: ['Distributed_Learning', 'Collaborative_Evaluation', 'Distributed_Wasserstein_Barycenter'],
-  Data_Centric_Machine_Learning: ['Synthetic_Data_and_Model_Collapse', 'Data_Selection', 'Machine_Unlearning'],
-  Trustworthy_AI: ['LLM_Reliability', 'Fairness_and_Robustness']
-};
 const publicEnglish = fs.readdirSync(wikiDir).filter(file => file.endsWith('.md') && !file.endsWith('_zh.md') && !frontmatterData(file).hidden)
   .map(file => file.slice(0, -3));
 for (const suffix of ['', '_zh']) {
+  // Check authored prose and emphasis separately from source titles, URLs and citation notes.
+  for (const file of fs.readdirSync(wikiDir).filter(name => name.endsWith('.md') && name.endsWith('_zh.md') === Boolean(suffix) && !frontmatterData(name).hidden)) {
+    const body = read(file).split(/\r?\n---\r?\n/).slice(1).join('\n');
+    const prose = body.replace(/^\[\^.+?\]:.*$/gm, '').replace(/https?:\/\/\S+/g, '').replace(/\[\[.+?\]\]|\[.+?\]\(.+?\)/g, '');
+    assert.doesNotMatch(prose, /[?？]/, file + ' uses declarative editorial prose');
+    for (const [, title, emphasis] of prose.matchAll(/^#{2,6}\s+(.+)$|^\s*- \*\*(.+?)\*\*/gm)) {
+      assert.doesNotMatch(title || emphasis, /^(?:how|why|which|when|what|who|whose)\b|如何|怎样|为何|何时|哪些|什么|为什么/i, file + ' names the section concept');
+    }
+  }
   const indexLinks = [...read('index' + suffix + '.md').matchAll(/\[\[([^|\]]+)/g)].map(match => match[1]);
   assert.deepEqual(indexLinks.sort(), publicEnglish.filter(slug => slug !== 'index').sort(), 'Each index links every other public page exactly once');
   const guide = frontmatterData('Research' + suffix + '.md').research_guide;
-  assert.deepEqual(guide.areas.map(area => area.slug), illustratedLists.Research);
-  for (const area of guide.areas) assert.deepEqual(area.topics, illustratedLists[area.slug]);
+  const original = frontmatterData('Research.md').research_guide;
+  assert.deepEqual(guide.areas.map(area => area.slug), ['AI_and_Networks', 'Data_Centric_Machine_Learning', 'Trustworthy_AI']);
+  assert.ok(!Object.hasOwn(guide, 'goals'), 'all research areas use the same structure');
+  // The profile introduces the areas in the same order and at the same
+  // level as Research. Projects belong under the later work section.
+  const profileFile = suffix ? 'Qiao_Xinbao_zh.md' : 'Xinbao_Qiao.md';
+  const biography = read(profileFile).split(/\r?\n---\r?\n/).at(-1);
+  const lead = biography.split(/^## /m)[0].trim().split(/\r?\n\s*\r?\n/);
+  for (const area of guide.areas) assert.ok(!lead[0].includes('[[' + area.slug + '|'), 'areas each have a separate lead');
+  assert.equal(lead.length, guide.areas.length + 1, profileFile + ' gives one paragraph to each area');
+  assert.deepEqual(guide.areas.map(a => a.label), suffix
+    ? ['AI 与网络', '以数据为中心的机器学习', '可信 AI']
+    : ['AI and Networks', 'Data-Centric Machine Learning', 'Trustworthy AI']);
+  for (const [i, area] of guide.areas.entries()) {
+    const name = '[[' + area.slug + '|' + area.label + ']]';
+    const block = lead[i + 1];
+    assert.ok(block.startsWith(name + (suffix ? '。' : '. ')), profileFile + ' starts the paragraph with ' + name);
+    const page = area.slug + suffix + '.md';
+    assert.equal(frontmatterData(page).type, suffix ? '研究方向' : 'Research area');
+    assert.equal(frontmatterData(page).title, area.label, page + ' uses the full area name');
+    const labels = area.subareas.map(row => row.label);
+    assert.deepEqual([...block.matchAll(/\*\*([^*]+)\*\*/g)].map(m => m[1]), labels, profileFile + ' emphasizes peer subareas');
+    const headings = [...read(page).matchAll(/^## (.+)$/gm)].map(m => m[1].split('（')[0]);
+    assert.deepEqual(headings.slice(0, labels.length), labels, page + ' follows the profile order');
+    assert.ok(read('index' + suffix + '.md').includes('### ' + name), 'index groups entries under ' + area.label);
+  }
+  assert.doesNotMatch(biography, /^## (?:Academic projects|学术项目)$/m, 'profile introduces the areas and leaves projects to the research pages');
+  const catalogRows = read('Publications' + suffix + '.md').split(/\r?\n/).filter(line => line.startsWith('| **[['));
+  const catalog = catalogRows.map(line => {
+    const slug = line.split('[[')[1].split('|')[0];
+    const title = frontmatterData(slug + suffix + '.md').title;
+    const venue = line.split(' | ').at(-1).replaceAll('<br /> ', suffix ? '' : ' ').trim();
+    return { slug, row: '| [[' + slug + '|' + title + ']] | ' + venue };
+  });
+  assert.deepEqual(catalog.map(x => x.slug).sort(), Object.keys(guide.papers).sort());
+  function checkPaperList(body, ids, section) {
+    const expected = catalog.filter(item => ids.includes(item.slug)).map(item => item.row);
+    assert.ok(expected.length && expected.length === new Set(ids).size, section + ' references published records');
+    assert.deepEqual(body.split(/\r?\n/).filter(line => line.startsWith('| [[')), expected, section + ' shows each paper in publication order with its full title and venue');
+  }
   for (const area of guide.areas) {
-    assert.ok(area.topics.includes(area.initial) && area.overview && area.question);
+    const ids = area.subareas.flatMap(group => group.problems.flatMap(key => guide.problems[key].papers));
+    checkPaperList(read(area.slug + suffix + '.md'), ids, area.slug);
+  }
+  for (const [name, problem] of Object.entries(guide.problems)) {
+    checkPaperList(read(name + suffix + '.md'), problem.papers, name);
+  }
+  for (const project of frontmatterData('Projects' + suffix + '.md').research_projects) {
+    const entry = read('Projects' + suffix + '.md').split('## ' + project.heading)[1].split('\n## ')[0];
+    checkPaperList(entry, project.papers, project.id);
+  }
+  const cvEntries = read('CV' + suffix + '.md').split(/\r?\n/).filter(l => l.startsWith('- **Paper #'));
+  assert.deepEqual(cvEntries.filter(l => l.includes('[[')).map(l => l.split('[[')[1].split('|')[0]).sort(), catalog.map(item => item.slug).sort());
+  const groups = guide.areas.flatMap(area => area.subareas);
+  assert.deepEqual(groups.map(s => s.id), ['ai-for-networks', 'networks-for-ai', 'data-acquisition', 'data-use', 'data-deletion', 'reliability', 'interpretability', 'controllability']);
+  const owners = new Map();
+  for (const area of guide.areas) {
     assert.equal(frontmatterData(area.slug + suffix + '.md').research_parent, 'Research' + suffix);
-    for (const slug of area.topics) {
-      const data = frontmatterData(slug + suffix + '.md');
-      assert.equal(data.research_parent, area.slug + suffix);
-      assert.equal(data.type, suffix ? '研究专题' : 'Research topic');
-      const article = read(slug + suffix + '.md');
-      const example = article.indexOf(suffix ? '## 代表性研究' : '## Representative research');
-      assert.ok(example > 0 && article.slice(0, example).match(/^## /gm)?.length >= 2);
+    for (const row of area.subareas) {
+      assert.ok(row.label && row.overview && !/[?？]/.test(row.label + row.overview));
+      const source = original.areas.flatMap(item => item.subareas).find(s => s.id === row.id);
+      assert.deepEqual(row.problems, source.problems);
+      assert.equal(row.image, source.image);
+      if (row.image.startsWith('/topics/')) {
+        const [file, hash] = row.image.split('?v=');
+        assert.equal(hash, createHash('sha256').update(fs.readFileSync(path.join(root, 'public', file))).digest('hex').slice(0, 12));
+        assert.ok(row.alt);
+      } else assert.ok(frontmatterData(row.image + suffix + '.md').image);
+      for (const key of row.problems) {
+        assert.ok(!owners.has(key));
+        owners.set(key, area.slug);
+      }
+    }
+  }
+  assert.ok(groups.find(row => row.id === 'data-acquisition').problems.includes('Collaborative_Evaluation'));
+  assert.ok(groups.find(row => row.id === 'networks-for-ai').problems.includes('Distributed_Wasserstein_Barycenter'));
+  assert.deepEqual(groups.find(row => row.id === 'reliability').problems, ['LLM_Reliability', 'Fairness_and_Robustness']);
+  assert.deepEqual([...owners.keys()].sort(), Object.keys(guide.problems).sort());
+  for (const [slug, parent] of owners) {
+    const data = frontmatterData(slug + suffix + '.md');
+    assert.equal(data.research_parent, parent + suffix);
+    const problem = guide.problems[slug];
+    const en = original.problems[slug];
+    assert.ok(problem.heading && !/[?？]/.test(problem.heading));
+    const article = read(slug + suffix + '.md');
+    const example = article.indexOf(suffix ? '## 代表性研究' : '## Representative research');
+    assert.ok(example > 0 && article.slice(0, example).match(/^## /gm)?.length >= 2);
+    const steps = p => [...p.steps, ...(p.comparison?.steps || [])];
+    assert.deepEqual(problem.papers, en.papers);
+    assert.equal(problem.parallel, en.parallel);
+    assert.deepEqual(steps(problem).map(item => item.image), steps(en).map(item => item.image));
+    for (const step of steps(problem)) {
+      assert.ok(frontmatterData(step.image + suffix + '.md').image);
+      assert.doesNotMatch(step.title + ' ' + step.text, /[?？]/, slug + ' uses explanatory captions');
+    }
+    for (const paper of problem.papers) {
+      assert.ok(guide.papers[paper].label && guide.papers[paper].text);
+      assert.ok(frontmatterData(paper + suffix + '.md').venue);
     }
   }
   const projects = frontmatterData('Projects' + suffix + '.md').research_projects;
-  assert.deepEqual(projects.map(p => p.id), frontmatterData('Projects.md').research_projects.map(p => p.id));
-  const assigned = projects.flatMap(project => project.papers);
-  assert.deepEqual(assigned.sort(), Object.keys(guide.papers).sort(), 'Guide papers belong to exactly one project');
+  assert.deepEqual(projects.map(p => [p.id,p.problem,p.papers]), frontmatterData('Projects.md').research_projects.map(p => [p.id,p.problem,p.papers]));
+  assert.deepEqual(projects.flatMap(p => p.papers).sort(), Object.keys(guide.papers).sort(), 'Each paper has one primary project');
   for (const project of projects) {
     assert.ok(read('Projects' + suffix + '.md').includes('## ' + project.heading));
     for (const paper of project.papers) {
-      assert.equal(frontmatterData(paper + suffix + '.md').research_parent, project.topic + suffix);
+      assert.ok(guide.problems[project.problem].papers.includes(paper));
+      assert.equal(frontmatterData(paper + suffix + '.md').research_parent, project.problem + suffix);
     }
   }
-  const allTopics = guide.areas.flatMap(area => area.topics);
-  assert.deepEqual(Object.keys(guide.topics).sort(), allTopics.sort());
-  assert.ok(allTopics.includes(guide.initial));
-  const original = frontmatterData('Research.md').research_guide;
-  for (const [slug, topic] of Object.entries(guide.topics)) {
-    const en = original.topics[slug];
-    assert.deepEqual(topic.papers, en.papers);
-    assert.equal(topic.related, en.related);
-    assert.equal(topic.parallel, en.parallel);
-    const images = t => [...t.steps, ...(t.comparison?.steps ?? [])].map(step => step.image);
-    assert.deepEqual(images(topic), images(en));
-    for (const id of images(topic)) assert.ok(frontmatterData(id + suffix + '.md').image);
-    for (const id of topic.papers) {
-      assert.ok(guide.papers[id].text && guide.papers[id].label);
-      assert.ok(frontmatterData(id + suffix + '.md').venue);
-    }
-  }
-  for (const [section, expected] of Object.entries(illustratedLists)) {
-    const rows = [...read(section + suffix + '.md').matchAll(/^\d+\. \*\*\[\[([^|\]]+)/gm)].map(match => match[1]);
-    assert.deepEqual(rows, expected, section + suffix + ' preserves the illustrated hierarchy');
-    for (const slug of rows) {
-      const data = frontmatterData(slug + suffix + '.md');
-      assert.equal(data.research_parent, section + suffix);
-      assert.match(data.image, /^\/topics\//);
-    }
-  }
+  const rows = [...read('Research' + suffix + '.md').matchAll(/^\d+\. \*\*\[\[([^|\]]+)/gm)].map(match => match[1]);
+  assert.deepEqual(rows, guide.areas.map(area => area.slug));
   for (const slug of publicEnglish) {
     const visited = new Set();
     const localized = slug === 'Xinbao_Qiao' && suffix ? 'Qiao_Xinbao' : slug;
@@ -2788,12 +2837,12 @@ for (const suffix of ['', '_zh']) {
 
 const topicsWithPublications = new Map([
   ['AI_and_Networks.md', '/topics/ai-and-networks.webp'],
-  ['Machine_Unlearning.md', '/topics/machine-unlearning.webp'],
-  ['Synthetic_Data_and_Model_Collapse.md', '/topics/synthetic-data.webp'],
   ['Data_Centric_Machine_Learning.md', '/topics/data-centric-ml.webp']
 ]);
 const researchTopicImages = new Map([
   ...topicsWithPublications,
+  ['Machine_Unlearning.md', '/topics/machine-unlearning.webp'],
+  ['Synthetic_Data_and_Model_Collapse.md', '/topics/synthetic-data.webp'],
   ['Distributed_Learning.md', '/topics/distributed-learning.webp'],
   ['Distributed_Wasserstein_Barycenter.md', '/topics/transport-reference.webp'],
   ['Collaborative_Evaluation.md', '/topics/collaborative-evaluation.webp'],
@@ -2818,12 +2867,12 @@ for (const [page, image] of researchTopicImages) {
     }
     assert.notEqual(data.image_alt, data.image_caption, `${file} distinguishes visual description from explanation`);
   }
-  if (!topicsWithPublications.has(page)) {
-    if (page === 'Trustworthy_AI.md') assertSectionOrder(page, ['## Research questions', '## Testing an explanation', '## Representative research', '## See also']);
-    else assert.ok(body.indexOf('## See also') > body.indexOf('## '), page + ' closes with related reading');
-    continue;
+  if (page === 'Trustworthy_AI.md') {
+    assertSectionOrder(page, ['## Reliability', '## Interpretability', '## Controllability', '## Publications', '## See also']);
+    assertSectionOrder('Trustworthy_AI_zh.md', ['## 可靠性', '## 可解释性', '## 可控性', '## 论文', '## 参见']);
+  } else {
+    assertSectionOrder(page, [body.match(/^## .+$/m)[0], topicsWithPublications.has(page) ? '## Publications' : '## Representative research', '## See also']);
   }
-  assertSectionOrder(page, [body.match(/^## .+$/m)[0], '## Publications', '## See also']);
   assert.match(body, /\| Paper \| Conference \|/, page + ' uses the shared conference heading');
   assert.doesNotMatch(body, /Central paper|Central publication/i, `${page} avoids inconsistent central-paper phrasing`);
 }
@@ -2841,10 +2890,10 @@ for (const file of generatedConceptImages) {
 }
 
 assert.doesNotMatch(read('AI_and_Networks.md'), /Learn_What_Matters_Data_Pruning_for_Efficient_Decentralized_Learning|Learn What Matters/, 'AI and Networks does not surface the hidden under-review manuscript');
-assert.match(read('AI_and_Networks.md'), /\| \[\[When_Sample_Selection_Bias_Precipitates_Model_Collapse\|When Sample Selection Bias Precipitates Model Collapse\]\] \| ICML 2026, 6-11 July 2026, Seoul\. \|/, 'AI and Networks lists only conference, date, and place');
-assert.match(read('Machine_Unlearning.md'), /ICLR 2025, 24-28 April 2025, Singapore\./, 'Machine Unlearning lists only ICLR conference timing');
-assert.match(read('Machine_Unlearning.md'), /AAAI 2026, 20-27 January 2026, Singapore\./, 'Machine Unlearning lists only AAAI conference timing');
-assert.match(read('Synthetic_Data_and_Model_Collapse.md'), /ICML 2026, 6-11 July 2026, Seoul\./, 'Synthetic Data lists only ICML conference timing');
+assert.match(read('AI_and_Networks.md'), /\[ICML 2026\].+6-11 July 2026, Seoul, South Korea\./);
+assert.match(read('Machine_Unlearning.md'), /\[ICLR 2025\].+24-28 April 2025, Singapore\./);
+assert.match(read('Machine_Unlearning.md'), /\[AAAI 2026\].+20-27 January 2026, Singapore\./);
+assert.match(read('Synthetic_Data_and_Model_Collapse.md'), /\[ICML 2026\].+6-11 July 2026, Seoul, South Korea\./);
 assert.doesNotMatch(read('Data_Centric_Machine_Learning.md'), /Learn_What_Matters_Data_Pruning_for_Efficient_Decentralized_Learning|Learn What Matters/, 'Data Centric ML does not surface the hidden under-review manuscript');
 
 function sectionBetween(body, start, end) {
@@ -2856,11 +2905,12 @@ function sectionBetween(body, start, end) {
 }
 
 const verboseStatusPattern = /owner-provided|author-notification|OpenReview published|accepted main track|presentation listed|ongoing journal manuscript|according to|listed in the CV|arXiv v1/i;
-for (const page of topicsWithPublications.keys()) {
-  const publicationsBlock = sectionBetween(read(page), '## Publications', '## See also');
+for (const page of researchTopicImages.keys()) {
+  const text = read(page);
+  const publicationsBlock = text.slice(text.indexOf('| Paper | Conference |'), text.indexOf('## See also'));
   assert.doesNotMatch(publicationsBlock, verboseStatusPattern, `${page} keeps Venue/status cells concise`);
 }
-const publicationIndexBlock = sectionBetween(read('Publications.md'), '## Peer-reviewed and accepted papers', '## By research question');
+const publicationIndexBlock = read('Publications.md').split('## Peer-reviewed and accepted papers')[1];
 assert.doesNotMatch(publicationIndexBlock, verboseStatusPattern, 'publication index keeps venue/status cells concise');
 
 for (const page of ['AI_and_Networks.md', 'Xinbao_Qiao.md', 'Qiao_Xinbao_zh.md', 'The_Chinese_University_of_Hong_Kong.md']) {
@@ -2882,14 +2932,14 @@ assert.match(read('Xinbao_Qiao.md'), /## Academic service[\s\S]*- \*\*2026\*\*: 
 assert.match(read('Qiao_Xinbao_zh.md'), /## 学术服务[\s\S]*- \*\*2026 年\*\*：担任 ICML、NeurIPS 和 AAAI 审稿人。[\s\S]*- \*\*2025 年\*\*：担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。/, 'Chinese homepage lists academic service by year');
 assert.doesNotMatch(allPublicText, /reviewer for ICML 2026, NeurIPS 2025 and 2026|担任 ICML 2026、NeurIPS 2025 和 2026/, 'public content no longer compresses academic service into one mixed-year sentence');
 assert.doesNotMatch(allChineseMarkdown, /ZXQ|XQ0|当_ 抽样|软件_ Weightd|学习什么 内容|首尔首尔|大赦国际|高山模型|秋奥|\[\[\[/, 'Chinese markdown pages avoid broken machine-translation artifacts');
-assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse.md'), /Data filtering is not automatically protective/, 'model-collapse page presents a high-level filtering takeaway');
-assert.match(read('Hessian_Free_Online_Certified_Unlearning.md'), /## Key takeaways[\s\S]*deletion requests[\s\S]*model lifecycle/, 'Hessian-free takeaways connect deletion requests to the model lifecycle');
-assert.match(read('DynFrs.md'), /Exact unlearning can be a data-structure problem/, 'DynFrs page presents a high-level data-structure takeaway');
-assert.match(read('Soft_Weighted_Machine_Unlearning.md'), /## Key takeaways[\s\S]*Continuous weights[\s\S]*utility loss/, 'soft-weighted takeaways explain continuous control and utility loss');
-assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md'), /尾部覆盖/, 'Chinese model-collapse page presents a high-level tail-coverage takeaway');
-assert.match(read('Hessian_Free_Online_Certified_Unlearning_zh.md'), /## 关键启示[\s\S]*模型生命周期[\s\S]*删除请求/, 'Chinese Hessian-free takeaways connect lifecycle design to deletion requests');
-assert.match(read('DynFrs_zh.md'), /数据结构问题/, 'Chinese DynFrs page presents a high-level data-structure takeaway');
-assert.match(read('Soft_Weighted_Machine_Unlearning_zh.md'), /## 关键启示[\s\S]*连续权重[\s\S]*效用损失/, 'Chinese soft-weighted takeaways explain continuous control and utility loss');
+assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse.md'), /Selection bias and diversity loss[\s\S]*random selection/, 'model-collapse page presents a high-level filtering takeaway');
+assert.match(read('Hessian_Free_Online_Certified_Unlearning.md'), /After training[\s\S]*noise calibrated[\s\S]*## Key takeaways[\s\S]*Computation and storage costs[\s\S]*deletion requests/, 'Hessian-free takeaways connect deletion requests to the model lifecycle');
+assert.match(read('DynFrs.md'), /same probability distribution as a forest trained from scratch[\s\S]*Scope of local updates/, 'DynFrs page presents a high-level data-structure takeaway');
+assert.match(read('Soft_Weighted_Machine_Unlearning.md'), /## Key takeaways[\s\S]*Utility constraints on reweighting[\s\S]*utility loss/, 'soft-weighted takeaways explain continuous control and utility loss');
+assert.match(read('When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md'), /样本质量与分布覆盖[\s\S]*缺少某些类别/, 'Chinese model-collapse page presents a high-level tail-coverage takeaway');
+assert.match(read('Hessian_Free_Online_Certified_Unlearning_zh.md'), /训练结束后[\s\S]*加入随机噪声[\s\S]*## 关键启示[\s\S]*计算与存储开销/, 'Chinese Hessian-free takeaways connect lifecycle design to deletion requests');
+assert.match(read('DynFrs_zh.md'), /服从相同的概率分布[\s\S]*局部更新范围/, 'Chinese DynFrs page presents a high-level data-structure takeaway');
+assert.match(read('Soft_Weighted_Machine_Unlearning_zh.md'), /## 关键启示[\s\S]*重加权的效用约束[\s\S]*效用损失/, 'Chinese soft-weighted takeaways explain continuous control and utility loss');
 assert.doesNotMatch(allMarkdown, /backup\/old-homepage/, 'wiki no longer depends on backup-branch image URLs');
 assert.doesNotMatch(allMarkdown, /withheld\s+LLM\s+manuscript/i, 'withheld manuscript notes are not public content');
 
@@ -2966,7 +3016,7 @@ for (const zh of [false, true]) {
   const page = barycenterSlug + suffix + '.md';
   assert.ok(read(page).includes(zh ? '## 关键启示' : '## Key takeaways'), page + ' gives portable takeaways');
   const map = frontmatterData('Research' + suffix + '.md').research_guide;
-  assert.ok(map.topics.Distributed_Wasserstein_Barycenter.papers.includes(barycenterSlug));
+  assert.ok(map.problems.Distributed_Wasserstein_Barycenter.papers.includes(barycenterSlug));
   for (const hub of ['Projects', 'AI_and_Networks', 'Distributed_Wasserstein_Barycenter']) {
     assert.ok(read(`${hub}${suffix}.md`).includes(`[[${barycenterSlug}|`), `${hub}${suffix} connects the manuscript to its research context`);
   }
@@ -2990,16 +3040,16 @@ assert.match(read('CV_zh.md'), /\*\*乔鑫宝\*\*†、杜相龙、刘巍、张�
 assert.ok(read('CV_zh.md').includes('麦佩华\\*、邵卓妍\\*、**乔鑫宝**\\*'), 'Chinese wiki CV marks all three co-first authors of Paper #3');
 assert.match(read('CV_zh.md'), /周欣悅†、庞严†/, 'Chinese wiki CV marks Paper #3 corresponding authors');
 assert.match(read('CV_zh.md'), /闫文静†、张颖珺/, 'Chinese wiki CV marks Paper #8 corresponding author');
-assert.match(read('CV.md'), /Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026, accepted\./, 'English wiki CV records Paper #3 acceptance');
-assert.match(read('CV_zh.md'), /Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026，已录用。/, 'Chinese wiki CV records Paper #3 acceptance');
+assert.match(read('CV.md'), /Paper #3: \[\[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models\|Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026, accepted\./, 'English wiki CV records Paper #3 acceptance');
+assert.match(read('CV_zh.md'), /Paper #3: \[\[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models\|Illusory Pattern Perception Drives Spurious Inference in Large Language Models[\s\S]*NeurIPS 2026，已录用。/, 'Chinese wiki CV records Paper #3 acceptance');
 const cvWikiPublicationOrder = [
   'Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]',
   'Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]',
-  'Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models',
-  'Paper #4: When Sample Selection Bias Precipitates Model Collapse',
-  'Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness',
-  'Paper #6: Hessian-Free Online Certified Unlearning',
-  'Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest',
+  'Paper #3: [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]',
+  'Paper #4: [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]',
+  'Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]',
+  'Paper #6: [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]',
+  'Paper #7: [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]',
   'Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification',
 ];
 for (const page of ['CV.md', 'CV_zh.md']) {
@@ -3064,7 +3114,7 @@ assert.doesNotMatch(read('CV.md'), /citations\?user=nhC_OfEAAAAJ/, 'English CV p
 assert.doesNotMatch(read('CV_zh.md'), /citations\?user=nhC_OfEAAAAJ/, 'Chinese CV page avoids exposing the Google Scholar author ID');
 for (const file of ['CV.md', 'CV_zh.md']) {
   const cv = read(file);
-  const start = cv.indexOf('Paper #3: Illusory Pattern Perception');
+  const start = cv.indexOf('Paper #3: [[Illusory_Pattern_Perception');
   const paper = cv.slice(start, cv.indexOf('Paper #4:', start));
   for (const url of ['https://arxiv.org/abs/2610.07791', 'https://openreview.net/forum?id=VLcmdFfRQc']) {
     assert.ok(paper.includes(url), file + ' includes both Paper #3 source links');

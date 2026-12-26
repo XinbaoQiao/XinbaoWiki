@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  ICML 2026 paper on how limited local data can lead a verifier to reject rare
-  but valid examples across generations of training.
+  Biased filters can reduce the variety of data a model can generate over
+  successive rounds of training.
 tags:
   - en
   - publication
@@ -12,9 +12,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T13:34:25.276Z'
-content_hash: 'sha256:23603d14ee70d593631256ad30fa31328ea243667a8824e66ad7987a10d75c0e'
-reviewed_at: '2026-12-26T13:35:40.381Z'
+modified: '2026-12-26T20:18:55.582Z'
+content_hash: 'sha256:7a9be3f441995f1678990d5ae74137ef77d0caebe5e4ce7fa6eeb0eb1f4c8c42'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-12-26'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T13:35:40.381Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-12-26'
   pendingReview: false
   overdue: false
@@ -36,44 +36,38 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md
 ---
-A filter can make today’s synthetic dataset look more consistent while making tomorrow’s model less diverse. When the filter has seen few real examples, it may repeatedly reject rare but valid samples. The authors study how this [selection bias](./Sample_Selection_Bias.md) can accelerate [model collapse](./Model_Collapse.md) and test whether a shared reference helps.
+A filter may reject an accurate image simply because it looks unfamiliar. If each generation of a model learns from the images that pass the filter, a group that was rare to begin with can disappear. In the authors’ experiments, filtering against a biased reference set sometimes accelerated [model collapse](./Model_Collapse.md).
 
-The paper by **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, and Yan Pang was accepted at ICML 2026.
+*Authors*  **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.
 
 ![ICML 2026 poster for When Sample Selection Bias Precipitates Model Collapse](/papers/model-collapse/poster.webp)
 
 ## Overview
 
-In recursive training, each model generates examples for its successor. A single rejection changes one batch. A recurring preference for familiar examples can change what every subsequent model learns to generate.
-
-Consider a hospital that evaluates generated images against its own records. A condition rarely seen there may be common elsewhere. If the hospital cannot pool records with other sites, a low score may reflect a gap in local experience. The loss of coverage can be particularly severe for populations already underrepresented in the data.
+Consider a hospital screening synthetic images against its own records. A condition seldom seen there may be common at another hospital. Rejecting those images reduces the number of examples available to the next model, which may then generate even fewer of them. This is one way [selection bias](./Sample_Selection_Bias.md) can accumulate across generations.
 
 ![Teaser: local selection bias narrows recursive synthetic data, while collaborative Wasserstein verification preserves diversity](/papers/model-collapse/teaser.webp)
 
 ## Method
 
-In a Gaussian model, the authors show how repeatedly keeping the highest-scoring fraction of samples can shrink the variance of the generated distribution. They then use [Wasserstein geometry](./Wasserstein_Geometry.md) to construct a broader reference without exchanging raw observations.
+In a Gaussian model, repeatedly keeping the highest-scoring fraction of samples can shrink the variance of the generated distribution. To broaden the reference data, the authors combine evidence from several sites using [Wasserstein geometry](./Wasserstein_Geometry.md).
 
-The two methods differ in how they combine local information.
-
-- **Scheme I, collaborative geodesic interpolation,** constructs intermediate distributions along Wasserstein geodesics between the synthetic distribution and local real distributions.
-- **Scheme II, collaborative barycenter estimation,** computes a shared Wasserstein barycenter that sites can reuse across evaluations.
-
-Both methods score individual examples using Wasserstein gradients. The reference approximates the target population to the extent that the participating sites cover it.
-
-## Key takeaways
-
-- **Data filtering is not automatically protective.** In the experiments, a locally biased filter could lose more diversity than random selection.
-- **A generation can inherit the previous filter’s blind spots.** If a valid group disappears from training, the next generator has fewer chances to reproduce it.
-- **Quality and coverage need separate checks.** A collection of plausible images may still omit entire groups.
-- **The sites contributing evidence matter.** A shared reference can help recover examples that are rare locally but represented elsewhere.
+One strategy interpolates between the generated distribution and each site’s reference. The other constructs a shared [barycenter](./Distributed_Wasserstein_Barycenter.md) that the sites can reuse. Both score individual samples without pooling the original records.
 
 ## Results
 
-The manuscript reports DDPM-style recursive image-generation experiments on CIFAR-10, STL-10, and CelebA. Baselines include Random selection, K-means, CenterMatch, and CovMatch. Under non-IID or locally skewed references, local-selection baselines can fall behind random selection, while the collaborative schemes better preserve both sample quality and mode coverage.
+In the CIFAR-10 and STL-10 experiments, filters that helped when the reference data were representative could perform worse than random selection when each site saw a different mix of examples. The collaborative methods retained more of the variety in the data under these conditions. The size of the effect varied across datasets, including CelebA.[^selection]
 
-In an appendix experiment, a language model filtered text using a narrow set of topics as its reference. Coverage fell on topics held out from that set, illustrating a similar risk for text.
+An additional text experiment used a reference set restricted to technology. A filter based on similarity to that set reduced coverage of topics outside it.
 
-## Placement
+## Key takeaways
 
-The study concerns [synthetic data and model collapse](./Synthetic_Data_and_Model_Collapse.md). During [recursive training](./Recursive_Synthetic_Data_Training.md), [selection](./Data_Selection.md) determines which [generated examples](./Synthetic_Data.md) teach the next model. With [isolated datasets](./Data_Silos.md), [collaborative evaluation](./Collaborative_Evaluation.md) offers a way to check whether a local judgment holds across sites. The stakes are especially high when missing examples represent a language, culture, or institution that is already poorly covered.
+- **Selection bias and diversity loss** Comparing a filter with random selection can reveal whether the filter itself is speeding up the loss of rare examples.
+- **Sample quality and distribution coverage** Every retained image can look plausible even when an entire category is missing.
+- **Limits of a shared reference** Pooling evidence helps only to the extent that participating sites cover the missing cases.
+
+## Related research
+
+In [recursive training](./Recursive_Synthetic_Data_Training.md), the output of one model supplies data for the next. [Collaborative evaluation](./Collaborative_Evaluation.md) addresses examines how the choice of reference affects which examples enter the next round of training.
+
+[^selection]: [Paper](https://arxiv.org/abs/2606.13732), Figure 4, Table 2 and Figure 9.

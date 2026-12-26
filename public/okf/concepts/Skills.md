@@ -10,9 +10,9 @@ tags:
   - profile
   - technical-skills
 timestamp: '2026-05-05T00:55:59+08:00'
-modified: '2026-12-26T12:02:04.289Z'
-content_hash: 'sha256:7cb75987c539f56cd05862d0f1ca217d0b5ac95b8aa78a9205573d1b542ac189'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T15:56:41.503Z'
+content_hash: 'sha256:24503cc0d3454d3f6242f1b9fac900e130c5b1deca4d7fe0841518dafa5f0e17'
+reviewed_at: '2026-12-26T15:57:34.897Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T15:57:34.897Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -43,6 +43,4 @@ source_path: wiki/Skills.md
 
 ## See also
 
-- [CV](./CV.md)
-- [Research](./Research.md)
-- [Xinbao Qiao](./Xinbao_Qiao.md)
+- [Curriculum vitae](./CV.md)

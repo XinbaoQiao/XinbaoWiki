@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
+description: 各站点保留原始数据，通过相邻节点之间的通信估计共同的分布。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T13:34:25.223Z'
-content_hash: 'sha256:ddbcc260a3b43230f2f4e3764679a2ab4d6bb9097d71136b51a550286ffca4cd'
-reviewed_at: '2026-12-26T13:35:40.366Z'
+modified: '2026-12-26T20:18:55.539Z'
+content_hash: 'sha256:0a3b5aebb9c266fb7cae2cef005bea8f8558910ce15e285c22e6b67b3cc48bf2'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
-summary: ICLR 2027 论文，研究各节点如何通过与邻居通信，共同学习 Wasserstein 重心的支撑点位置。
+summary: 各站点保留原始数据，通过相邻节点之间的通信估计共同的分布。
 occupation: 会议论文
 dates: 2027年4月26日至30日
 authors:
@@ -39,11 +39,9 @@ links:
     url: >-
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
-  tldr: >-
-    各节点用本地最优传输计算支撑点的更新，再通过邻居间的 gossip
-    通信汇总更新。支撑点可随输入数据的几何结构移动，无需集中汇总原始数据。论文区分了构建有效共享重心与让各节点达成一致所需的通信。
+  tldr: 多个站点各自保存数据，通过移动少量代表点来估计共同的分布。手写数字实验中，各站点的平均估计已经勾勒出数字轮廓时，单个站点对点的位置仍有分歧。
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
-  image_alt: 图 1：固定支撑重心在预设网格上优化权重，自由支撑重心则根据数据几何结构学习原子位置。
+  image_alt: 左图只能在固定网格上调整各点的权重，右图中的点可以移动，沿着数据的轮廓重新排列。
   width: 1440
   height: 815
   figures:
@@ -62,35 +60,34 @@ paper_highlight:
 research_parent: Distributed_Wasserstein_Barycenter_zh
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
-几家机构都需要一份共同的参考分布，却只能访问自己的数据。研究让相邻节点交换少量代表点的位置。实验中，网络平均估计已经相当准确时，单个节点的估计仍可能相差很远。[^manuscript]
+描述一个手写数字，可以记录每个像素的深浅，也可以用一组点勾勒笔画。研究者采用后一种方式，让各站点根据本地数据移动代表点，再与邻居交换位置，共同估计一个分布。[^manuscript]
 
-**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺合著的论文获 ICLR 2027 录用。
+*作者*　**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。
 
 ## 概览
 
-Wasserstein 重心用一个分布概括多个分布，使它与各输入分布之间的总传输代价尽可能小。许多去中心化算法先划定网格，再为各个位置分配质量。网格太粗会丢失形状细节，太细又会增加每次通信要传递的数值。
+[[Distributed_Wasserstein_Barycenter|Wasserstein 重心]]用一个分布概括多个分布，目标是让它与各输入分布之间的平均运输成本尽可能低。以手写数字为例，把墨迹移到相邻像素，成本比移到图像另一端低。
 
-在这项研究中，各支撑点的质量相等，位置可以自由移动。每个节点先根据本地最优传输计划计算目标位置，再与邻居交换估计值。这样的邻居通信（gossip）承担了上界最小化（majorization–minimization）算法中的聚合步骤。原始观测和传输计划留在本地，方法本身没有提供形式化的隐私保证。
+固定网格的方法把每个像素的位置定下来，调整各处的墨量。网格越细，站点之间要交换的权重就越多。**自由支撑**方法让每个点携带等量的墨迹，位置可以随笔画移动。
 
-## 关键启示
+## 方法
 
-- **分布的表示方式决定了消息的大小。** 传递少量可移动的点，就有可能刻画固定网格需要大量格点才能表达的形状。
-- **平均值准确，个别节点仍可能偏离目标。** 实验中，平均估计趋于稳定后，增加通信轮数主要让各节点的估计更加接近。
-- **何时停止通信会影响理论保证。** 在论文的假设下，每步固定通信轮数可以控制节点分歧。要证明收敛到驻点，还需要更强的通信条件。
-- **共同分布可以用于决策。** 作者将重心作为名义分布，考察各方如何据此协作求解分布鲁棒优化问题。
+每个站点先求解本地的最优传输问题，确定各个点应移向哪里。相邻站点再通过几轮通信，对相应点的位置取平均。原始观测和传输方案留在本地。只交换位置本身并不能提供形式化的隐私保证。
 
 ## 证据与适用边界
 
-稿件在合成测度、图像分布和三维点云上，与代表性固定支撑去中心化算法进行比较，报告了较低的重心目标值、较好的几何保真度，以及所测设置中的显著计算和通信节省；同时评估了协作式分布鲁棒优化应用。
+论文图 4 展示了 MNIST 手写数字 2 的实验。经过 5 轮更新，78 个可移动的点就勾勒出了笔画。此时的运输目标值比 784 个固定像素经过 5,000 轮更新后的结果低 16.2%。这一比较衡量的是形状的拟合程度，各站点对具体点位仍可能有分歧。
 
-在二次代价和精确本地最优传输计划的分析中，精确聚合给出单调下降与最佳迭代的 Clarke 驻点保证。固定 gossip 深度给出的则是依赖拓扑的节点分歧和网络平均运动界，不能据此推出驻点。满足稿件中的紧支撑和混合假设，并充分递增 gossip 深度使混合误差可求和时，节点分歧趋于零，聚点满足 Clarke 驻点条件。驻点结论不等于全局最优。正则化分析要求熵正则子问题被精确求解，不能直接用于证明有限次 Sinkhorn 迭代的保证。
+在采用平方距离、精确求解本地传输问题时，精确平均可使目标值单调不增。每轮只与邻居交换固定次数的信息，可以界定节点间的分歧和全网平均位置的变化幅度。在论文给定的支撑集与网络条件下，若逐轮增加通信次数，使混合误差之和有限，各站点的估计会趋于一致，迭代序列的聚点也满足 Clarke 驻点条件。[^theory]
 
-## 研究定位
+## 关键启示
 
-在 [[AI_and_Networks|AI 与网络]]方向，[[Distributed_Wasserstein_Barycenter|分布式重心计算]]研究各节点需要交换哪些信息才能估计共同分布。[[Wasserstein_Geometry|Wasserstein 几何]]决定怎样选取代表点来刻画各地数据。在[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]中，这一参照可以帮助各方[[Collaborative_Evaluation|共同评估陌生样本]]。
+- **分布表示与通信成本** 允许代表点移动，可以用较短的消息传递原本需要细网格才能表示的形状细节。
+- **估计精度与节点一致性** 全网平均值可能掩盖站点之间的差异。各站点独立使用本地估计时，还需要衡量这种分歧。
 
-## 发表信息
+## 相关研究
 
-已获国际学习表征会议（ICLR 2027）录用。[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
+在[[AI_and_Networks|AI 与网络]]研究中，网络结构决定了各站点交换估计值的速度。另一项关于[[Collaborative_Evaluation|协作评估]]的工作利用共同的参考分布，判断本地少见的合成样本是否合理。
 
-[^manuscript]: 作者提供的稿件，包括摘要、引言、方法、理论、实验与结论；论文元数据由作者于 2026 年 10 月 7 日提供。
+[^manuscript]: [论文](https://openreview.net/forum?id=F6JfzMBdJT)图 4 和表 10。论文还研究了合成分布、三维点云及协作式分布鲁棒优化。
+[^theory]: 精确平均的理论结果给出了最佳迭代点的驻点残差界。满足驻点条件并不意味着达到全局最优。正则化情形的分析假定精确求解熵正则传输子问题，不能直接推广到任意有限次 Sinkhorn 迭代。

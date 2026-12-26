@@ -8,9 +8,9 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-05T19:52:29+08:00'
-modified: '2026-12-26T12:02:04.259Z'
-content_hash: 'sha256:e91dd560852fd1b135ce160227703b195f25bac86806764ada04278e699b1e03'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.556Z'
+content_hash: 'sha256:2041b41518a7837acc61e9455ca860aa91d32e6fe0f86d6a962a75b77409e7c9'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: Influence Functions
 summary: Methods for estimating how training examples affect learned models.
@@ -20,19 +20,16 @@ show_summary: false
 ---
 **Influence Functions** are analytical tools for estimating how a training point affects a fitted model or a downstream prediction. In modern machine learning they are often used as approximations: instead of retraining after changing one point, the method estimates the effect through gradients and curvature information.[^influence]
 
-## Estimating the effect of one record
+## Sample influence on predictions
 
-If a researcher can estimate the effect of a point, group, or weighted subset, they can ask which data should be removed, downweighted, kept, or inspected. Influence functions therefore connect [[Data_Selection|data selection]], [[Machine_Unlearning|machine unlearning]], fairness correction, and robustness analysis. The same idea also motivates why Hessian-vector products and second-order approximations appear in unlearning papers.
+A small change in a record’s weight can affect one prediction more than another. Estimates of this sensitivity help identify records for review in [[Data_Selection|data selection]] and approximate the effects of removing them in [[Machine_Unlearning|machine unlearning]].
 
-## From influence estimates to deletion
+## Influence estimates in data removal
 
-Qiao's unlearning work uses influence-style reasoning in several forms. [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] relies on efficient updates without explicit Hessian inversion. [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure]] uses weighted influence to turn a deletion problem into a corrective intervention for fairness and robustness. Influence functions provide tools for analyzing local sensitivity in Qiao's research on data operations.
+In [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]], the authors use the recorded training trajectory to precompute a correction for each record after training. In [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure]], the authors estimate the effects of reweighting on predictive utility and on a fairness or robustness objective.
 
 ## See also
 
-- [[Machine_Unlearning]]
-- [[Data_Centric_Machine_Learning|data-centric machine learning]]
 - [[Fairness_and_Robustness]]
-- [[Hessian_Free_Online_Certified_Unlearning]]
 
 [^influence]: Koh and Liang, "Understanding Black-box Predictions via Influence Functions", ICML 2017, reintroduced classical influence-function ideas for explaining predictions in modern machine-learning models.

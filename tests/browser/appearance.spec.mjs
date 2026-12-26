@@ -92,8 +92,7 @@ test.describe('touch appearance controls', () => {
     const name = await page.locator('.wiki-portal-name').boundingBox();
     expect(rect.y + rect.height).toBeLessThanOrEqual(name.y);
     const language = await page.locator('.wiki-search-language-seg').boundingBox();
-    expect(language.x + language.width).toBeLessThanOrEqual(rect.x - 4);
-    expect(Math.abs(language.y + language.height / 2 - rect.y - rect.height / 2)).toBeLessThan(3);
+    expect(language.y).toBeGreaterThanOrEqual(name.y + name.height);
     await bar.locator('.site-palette-custom').tap();
     await expect(page.locator('.site-custom-bg-panel')).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
@@ -121,14 +120,13 @@ test('desktop retains the fixed palette and ocean controls', async ({ page }) =>
 });
 
 for (const width of [320, 390, 768, 1440]) {
-  test('homepage profile, navigation and reading space at ' + width + 'px', async ({ page }) => {
+  test('encyclopedia wordmark, bilingual search and disclosures at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: width === 320 ? 670 : 844 });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base + '/', { waitUntil: 'networkidle' });
     const languages = page.locator('.wiki-search-language-seg');
     const search = page.locator('.wiki-portal-search input[role=combobox]');
-    const portrait = page.locator('.wiki-portal-portrait img');
     for (const lang of ['en', 'zh']) {
       const zh = lang === 'zh';
       if (zh) {
@@ -137,28 +135,26 @@ for (const width of [320, 390, 768, 1440]) {
       }
       await expect(page.locator('html')).toHaveAttribute('lang', zh ? 'zh-CN' : 'en');
       await expect(languages.locator('[aria-pressed=true]')).toHaveText(zh ? '中文' : 'EN');
-      await expect(page.locator('.wiki-portal-bio')).toContainText(zh ? '乔鑫宝' : 'Xinbao Qiao');
-      await expect(portrait).toHaveAttribute('alt', zh ? /乔鑫宝/ : /Xinbao Qiao/);
-      await portrait.evaluate(el => el.decode());
-      const topics = page.locator('.wiki-portal-bio a');
-      expect(await topics.evaluateAll(list => list.map(a => a.pathname))).toEqual(
-        ['AI_and_Networks', 'Data_Centric_Machine_Learning'].map(slug => base + '/wiki/' + slug + (zh ? '_zh' : '') + '/')
-      );
-      const slugs = zh ? ['Qiao_Xinbao_zh', 'Research_zh', 'Publications_zh', 'CV_zh'] : ['Xinbao_Qiao', 'Research', 'Publications', 'CV'];
-      const links = page.locator('.wiki-portal-profile-links a');
-      expect(await links.evaluateAll(list => list.map(a => a.pathname))).toEqual(slugs.map(slug => base + '/wiki/' + slug + '/'));
-      await expect(page.locator('.wiki-home-scroll-intro-link')).toHaveAttribute('href', base + '/wiki/' + slugs[0] + '/');
-      await expect(search).toHaveAttribute('placeholder', zh ? '搜索词条' : 'Search the wiki');
-      await page.evaluate(() => document.fonts.ready);
-      await expect.poll(() => page.evaluate(() => {
-        const rect = selector => document.querySelector(selector).getBoundingClientRect();
-        return document.documentElement.scrollWidth <= innerWidth + 1 &&
-          rect('.wiki-portal-name').right <= rect('.wiki-portal-portrait').left &&
-          rect('.wiki-portal-site-name').right <= rect('.wiki-search-language-seg').left &&
-          (rect('.site-palette-switcher').left >= rect('.wiki-search-language-seg').right + 4 ||
-            rect('.site-palette-switcher').right <= rect('.wiki-portal-header').left ||
-            rect('.site-palette-switcher').bottom <= rect('.wiki-portal-header').top) &&
-          rect('#portal-activity').bottom <= rect('.wiki-home-scroll-intro-link').top;
+      await expect(page.locator('.wiki-portal-portrait, .wiki-portal-bio, .wiki-portal-profile-links')).toHaveCount(0);
+      await expect(page.locator('.wiki-portal-search input')).toBeVisible();
+      const primary = page.locator('.wiki-portal-primary a');
+      const destinations = zh ? ['Qiao_Xinbao_zh', 'Research_zh', 'Publications_zh', 'CV_zh'] : ['Xinbao_Qiao', 'Research', 'Publications', 'CV'];
+      await expect(primary).toHaveCount(destinations.length);
+      for (const [index, slug] of destinations.entries()) {
+        await expect(primary.nth(index)).toBeInViewport();
+        await expect(primary.nth(index)).toHaveAttribute('href', base + '/wiki/' + slug + '/');
+      }
+      const rows = await primary.evaluateAll(links => links.map(a => a.getBoundingClientRect().top));
+      expect(new Set(rows).size).toBe(1);
+      await expect(page.locator('.wiki-portal-disclosures > details[open]')).toHaveCount(0);
+      await expect(page.locator('.wiki-portal-search button[type=submit]')).toHaveText(zh ? '搜索' : 'Search');
+      expect(await page.evaluate(() => {
+        const rect = q => document.querySelector(q).getBoundingClientRect();
+        return rect('.wiki-portal-name').bottom <= rect('.wiki-portal-search input').top &&
+          rect('.wiki-search-language-seg').bottom <= rect('#portal-news').top &&
+          (document.querySelector('.wiki-home-scroll-intro').inert ||
+            rect('#portal-activity').bottom <= rect('.wiki-home-scroll-intro-link').top) &&
+          document.documentElement.scrollWidth <= innerWidth + 1;
       })).toBe(true);
     }
     await search.fill('Machine Unlearning');
@@ -168,8 +164,9 @@ for (const width of [320, 390, 768, 1440]) {
     await languages.getByRole('button', { name: 'EN', exact: true }).click();
     await expect(search).toHaveAttribute('aria-expanded', 'false');
     await page.locator('.wiki-portal-name-button').click();
-    await expect(page.locator('.wiki-portal-profile-links')).toBeHidden();
+    await expect(search).toBeHidden();
     await expect(languages).toBeHidden();
+    await expect(page.locator('.wiki-portal-primary')).toBeHidden();
     await page.locator('.wiki-portal-name-button').click();
     await expect(search).toBeVisible();
     expect(errors).toEqual([]);

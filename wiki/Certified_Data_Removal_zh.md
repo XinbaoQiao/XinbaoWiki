@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.217Z'
-content_hash: 'sha256:31165db2fecac45da6df11903cd40446c33953ae7c65fe3cc3075089936315c2'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.532Z'
+content_hash: 'sha256:31cc9ddbee1f3c2714dec567f7fcbac6a4259bce47e2291988255afe9f931dc0'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: 认证数据删除
 language: zh
@@ -23,19 +23,17 @@ translation_of: Certified_Data_Removal
 ---
 **认证数据删除** 指机器学习方法对“删除某些数据后模型应如何变化”给出明确可检验保证。在 [[Machine_Unlearning|机器遗忘]] 中，认证保证约束更新后的模型与去除相应数据后重新训练所得模型之间的差距。[^certified]
 
-## 删除保证以什么为参照
+## 删除保证与重训练基准
 
-“认证”并不意味着模型整体安全或公平，而是指方法陈述了一个可度量的删除标准，例如参数、损失、预测或分布在删除前后的差异。
+删除保证需要明确比较对象，例如两组模型参数或两个训练过程产生的模型分布。保证的范围还取决于允许的偏差和误差界成立的假设。
 
-## 在线删除如何避免计算完整 Hessian 矩阵
+## 无需显式求逆的在线删除
 
-乔鑫宝的 Hessian-free 工作围绕在线更新约束下的认证删除展开。论文避免显式 Hessian 求逆，这一点对已部署系统很重要，因为精确二阶操作可能昂贵且不稳定。认证数据删除也涉及 [[AI_and_Networks|AI 与网络]] 中的系统问题：如何在可接受的计算成本和延迟下提供删除保证。
+训练结束后，乔鑫宝与合作者沿着已保存的参数更新轨迹，为每条记录估计一个修正向量。收到删除请求时，系统把相关的修正量相加，再按误差上界加入噪声。保存这些向量可以缩短响应时间，也增加了存储开销。
 
 ## 参见
 
-- [[Machine_Unlearning|机器遗忘]]
 - [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]
 - [[Influence_Functions|影响函数]]
-- [[Trustworthy_AI|可信 AI]]
 
 [^certified]: Guo 等人在 ICML 2020 的 “Certified Data Removal from Machine Learning Models” 是将删除视为认证式近似重新训练的代表性参考之一。

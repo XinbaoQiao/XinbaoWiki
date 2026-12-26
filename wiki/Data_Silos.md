@@ -8,9 +8,9 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.230Z'
-content_hash: 'sha256:85eb351d331c3794e5bcbfb603799ea81a3555a2c434431748b3731911874844'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T16:36:32.668Z'
+content_hash: 'sha256:c3b8e54d074b87e38eb6eb01f56afd1fe7b24e70cf8c3ba6a95d2d9e74028726'
+reviewed_at: '2026-12-26T16:39:03.886Z'
 review_due: '2027-06-24'
 name: Data Silos
 summary: Learning and evaluation across institutions with limited data sharing.
@@ -20,17 +20,15 @@ show_summary: false
 ---
 **Data Silos** are organizational, legal, technical, or geographic separations that prevent all training data from being pooled in one place. Individual institutions, devices, or clients each hold only a partial view of the target distribution.
 
-## What each site can observe
+## Local data coverage
 
-Data silos are a key reason why [[AI_and_Networks|AI and networks]] differs from ordinary centralized machine learning. When each party only sees local data, model training and evaluation must work under communication, privacy, and representation constraints. A silo can be useful because it protects data ownership, but it also makes global diagnosis harder. Bias may be invisible locally and obvious only when evidence is compared across parties. This is especially consequential for low-resource holders whose local data may underrepresent tail regions from the start.
+An observation that is rare at one institution may be common elsewhere. The smaller the local sample, the easier it is to miss such cases. In [[AI_and_Networks|networked learning]], sharing summaries lets institutions compare coverage while keeping the underlying records local.
 
-## When local filters miss rare examples
+## Selection bias in local filtering
 
-Data silos are central to [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]], where recursive synthetic-data training is studied under low-resource local sample-selection bias. In this setting, the research question is not just model accuracy, but how distributed parties can coordinate without assuming complete data access.
+In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]], each site checks generated examples against a limited set of real observations. Repeated rejection of valid examples can leave later models with little evidence of the missing groups.
 
 ## See also
 
-- [[AI_and_Networks]]
 - [[Distributed_Learning]]
 - [[Collaborative_Evaluation]]
-- [[Sample_Selection_Bias]]

@@ -58,12 +58,14 @@ function paperAcceptance({ dateTime, href, papers, venue }: PaperAcceptance): Si
     dateTime,
     en: {
       detail: papers.length === 1 ? `Accepted paper at ${venue}.` : `${papers.length} papers accepted at ${venue}.`,
+      headline: papers.length > 1 ? `${papers.length} papers accepted at ${venue}` : undefined,
       href: href.en,
       title: `${joinEnglishTitles(titles)} accepted at ${venue}`,
       papers
     },
     zh: {
       detail: papers.length === 1 ? `${venue} 录用论文。` : `${venue} 录用的 ${papers.length} 篇论文。`,
+      headline: papers.length > 1 ? `${papers.length} 篇论文获 ${venue} 录用` : undefined,
       href: href.zh,
       title: `${joinChineseTitles(titles)}获 ${venue} 录用`,
       papers
@@ -96,14 +98,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
     dateTime: '2026-12-17',
     en: {
       headline: 'Two papers accepted at ICLR 2027',
-      detail: 'How can neighboring nodes estimate a common distribution? When does peer advice help or mislead a language model?',
+      detail: 'The studies examine distribution estimation across a network and the effects of peer advice on language model judgments.',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
       headline: '两篇论文获 ICLR 2027 录用',
-      detail: '相邻节点如何共同估计数据分布？同伴的建议何时能帮语言模型纠错，何时反而会让它放弃正确答案？',
+      detail: '两项研究分别考察网络中多个节点对共同分布的估计，以及同伴建议对语言模型判断的影响。',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
       papers: [dwbFirstPage, eviconFirstPage]

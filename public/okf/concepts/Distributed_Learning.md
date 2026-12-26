@@ -2,17 +2,17 @@
 type: Research topic
 title: Distributed Learning
 description: >-
-  How the placement of data, computation and communication affects what each
-  participant can learn.
+  Coordination of training across devices with separate data and computing
+  resources.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-26T13:35:38.595Z'
-content_hash: 'sha256:70b585181e66b15f5da7abb727b1ec57ce218dfc279c9e10850de5232172b5b7'
-reviewed_at: '2026-12-26T13:35:40.367Z'
+modified: '2026-12-26T18:29:47.248Z'
+content_hash: 'sha256:6e80333311622db043d7f44836c21781670e7030a8f37e2601a980197f86ddca'
+reviewed_at: '2026-12-26T18:29:48.843Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -20,34 +20,37 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.367Z'
+  reviewedAt: '2026-12-26T18:29:48.843Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
   document_id: 'wiki:Distributed_Learning'
   chunking: markdown-heading-v1
-source_ids: []
+source_ids:
+  - src-ea6243f5808c707b
 source_path: wiki/Distributed_Learning.md
 ---
 **Distributed learning** divides the work of training a model among devices or institutions. A hospital might contribute an update computed from its own records. A cluster might divide a large training run among processors. In both cases, each participant needs information that other participants hold.
 
-## Who coordinates the updates?
+## Network topology and coordination
 
 In a common federated setup, a server collects local updates and sends an aggregate back to participants.[^fed] In a decentralized network, each device exchanges messages with its neighbors. A change at a distant site may take several rounds to reach it.
 
-## What has to agree?
+## Agreement among nodes
 
 If everyone will use one shared model, the quality of that model matters. If each device acts on its own estimate, an accurate network average can conceal large local errors. The distinction affects how often devices need to communicate and how much information each message should carry.
 
 ## Representative research
 
-In [a study of decentralized barycenters](./Decentralized_Free_Support_Wasserstein_Barycenter.md), Qiao and coauthors examined how neighboring devices estimate a [shared distribution](./Distributed_Wasserstein_Barycenter.md). They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [collaborative evaluation](./Collaborative_Evaluation.md).
+In a study of decentralized barycenters, Qiao and coauthors examined how neighboring devices estimate a [shared distribution](./Distributed_Wasserstein_Barycenter.md). They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [collaborative evaluation](./Collaborative_Evaluation.md).
+
+| Paper | Conference |
+| --- | --- |
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
 
 ## See also
 
-- [AI and Networks](./AI_and_Networks.md)
-- [Data Selection](./Data_Selection.md)
 - [Data Silos](./Data_Silos.md)
 
 [^fed]: McMahan et al., "Communication-Efficient Learning of Deep Networks from Decentralized Data", AISTATS 2017, is a standard reference point for federated learning and communication-efficient decentralized optimization.

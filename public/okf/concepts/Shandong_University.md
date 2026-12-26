@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T12:11:21.808Z'
-content_hash: 'sha256:fedcf0948e3233c1f528283cb21a763cd0f0df09dc03f90a728f422010b5df94'
-reviewed_at: '2026-12-26T12:11:35.372Z'
+modified: '2026-12-26T17:57:21.043Z'
+content_hash: 'sha256:2393f48dd98234857aafc272ddd3935b53ed9d073a7b93946733a25b3e7772de'
+reviewed_at: '2026-12-26T17:57:22.552Z'
 review_due: '2027-06-24'
 language: en
 aliases:
@@ -24,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:11:35.372Z'
+  reviewedAt: '2026-12-26T17:57:22.552Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -37,9 +37,9 @@ source_ids:
   - src-8207d2b85f96e6cb
 source_path: wiki/Shandong_University.md
 ---
-[Xinbao Qiao](./Xinbao_Qiao.md) completed his bachelor’s degree at **Shandong University** (**SDU**) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
+[Xinbao Qiao](./Xinbao_Qiao.md) completed his bachelor’s degree at **Shandong University** (SDU) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
 
-## Program
+## Degree program
 
 Qiao studied Communication Engineering, providing a foundation for his later work on [distributed learning](./Distributed_Learning.md), [data silos](./Data_Silos.md), and data pruning for decentralized learning.
 
@@ -49,14 +49,12 @@ Shandong University identifies its main body, Shandong Imperial College, as esta
 
 ## Connection to Qiao
 
-Qiao's later [AI and networks](./AI_and_Networks.md) research studies model behavior alongside communication constraints, decentralization, and infrastructure. His [machine unlearning](./Machine_Unlearning.md) work also considers latency, update cost, and deployment constraints.
+[AI and Networks](./AI_and_Networks.md). Qiao studies how network topology and communication constraints affect learning across devices.
+
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). Qiao studies the latency and update costs of [machine unlearning](./Machine_Unlearning.md) when a deployed model must respond to a request to delete training data.
 
 ## See also
 
-- [Xinbao Qiao](./Xinbao_Qiao.md)
 - [Education](./Education.md)
-- [AI and Networks](./AI_and_Networks.md)
-- [Distributed Learning](./Distributed_Learning.md)
-- [Zhejiang University](./Zhejiang_University.md)
 
 [^sdu-about]: Shandong University's English [About page](https://en.sdu.edu.cn/About.htm) describes the university as a key comprehensive university with a long history and broad disciplines, and its history section traces the main body to Shandong Imperial College in 1901.

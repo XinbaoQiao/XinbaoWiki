@@ -1,9 +1,7 @@
 ---
 type: Research topic
 title: Language model reliability
-description: >-
-  How to assess the evidence behind a language model’s answer, its willingness
-  to revise and the limits of benchmark scores.
+description: 'Evidence behind language model answers, revisions and benchmark scores.'
 tags:
   - en
   - research
@@ -11,14 +9,12 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T13:35:38.615Z'
-content_hash: 'sha256:06346ff65cab42947a123c9e9b2aa59d9a84eb071743f201b59af6898d3f9482'
-reviewed_at: '2026-12-26T13:35:40.371Z'
+modified: '2026-12-26T20:19:54.129Z'
+content_hash: 'sha256:814022713bfc0cf2e17e0b415afe1b0265afb10814322433c37455b04a94617c'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: Language model reliability
-summary: >-
-  How to assess the evidence behind a language model’s answer, its willingness
-  to revise and the limits of benchmark scores.
+summary: 'Evidence behind language model answers, revisions and benchmark scores.'
 aliases:
   - LLM reliability
   - Language model evaluation
@@ -32,11 +28,11 @@ show_summary: false
 ---
 **Language model reliability** concerns when a model’s answers deserve confidence. A correct answer can come from a guess, and a persuasive explanation can rest on weak evidence. The distinction becomes important when a model faces an unfamiliar question or receives conflicting advice.
 
-## When should a model change its answer?
+## Evidence and answer revision
 
 If the available observations support several explanations, a model may need to express uncertainty or withhold judgment. If new evidence arrives, a useful evaluation records the answer before and after the change. Advice can correct an error or lead a model to abandon a correct answer. A final agreement rate combines those two outcomes.
 
-## What a benchmark measures
+## Benchmark validity
 
 TruthfulQA tests whether models reproduce common misconceptions. Separate work shows that accuracy-only evaluation can reward guessing over abstaining when evidence is insufficient.[^truthfulness] Pretraining on test questions can also inflate scores. Measuring this form of dataset leakage helps distinguish familiarity from generalization.[^leakage]
 
@@ -44,16 +40,17 @@ TruthfulQA tests whether models reproduce common misconceptions. Separate work s
 
 Qiao worked on language model reliability and [[Synthetic_Data_and_Model_Collapse|synthetic data evaluation]] during his research internship at [[NUSRI_CQ|NUSRI-CQ]]. Two studies examine different sources of error.
 
-- In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|three psychological tasks]], Qiao and coauthors compared the patterns people and models inferred from random, unrelated or insufficient observations.
-- [[EviCon]] examines how the quality of another model’s evidence affects the direction of an answer revision.
+- **Initial judgments** The researchers varied the number of reports about each group while holding the proportion of favorable reports constant.
+- **Revised judgments** The researchers varied the quality of a peer’s evidence and tracked corrections and new errors separately.
+
+| Paper | Conference |
+| --- | --- |
+| [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]] | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
+| [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] | [NeurIPS 2026](https://neurips.cc/Conferences/2026), 6-12 December 2026, Sydney, Australia (main site). |
 
 ## See also
 
-- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models]]
-- [[NUSRI_CQ]]
-- [[Synthetic_Data_and_Model_Collapse|Synthetic Data]]
-- [[Collaborative_Evaluation]]
-- [[Trustworthy_AI]]
+- [[Interpretability]]
 
 [^truthfulness]: Lin, Hilton, and Evans introduced [TruthfulQA](https://aclanthology.org/2022.acl-long.229/) to measure whether models imitate common false beliefs. Kalai et al. later showed that next-word prediction and accuracy-only evaluation can reward unsupported guessing, and proposed evaluation rules that make abstention incentives explicit in [Nature (2026)](https://www.nature.com/articles/s41586-026-10549-w).
 

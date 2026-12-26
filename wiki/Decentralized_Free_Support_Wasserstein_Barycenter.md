@@ -2,8 +2,8 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  ICLR 2027 paper on learning a shared Wasserstein barycenter through local
-  communication between nodes.
+  A distributed algorithm for estimating the shape of a shared distribution from
+  local data.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T13:34:25.226Z'
-content_hash: 'sha256:426521af57b409add6401c4da186a95b1f9aadd8da670ff5b9881389e7e0d835'
-reviewed_at: '2026-12-26T13:35:40.366Z'
+modified: '2026-12-26T20:18:55.541Z'
+content_hash: 'sha256:a40ae601112d79ac426ad81dd7aef7ed4551ae02553b9d6f1ba314f56cb0ec11'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
-  ICLR 2027 paper on learning a shared Wasserstein barycenter through local
-  communication between nodes.
+  A distributed algorithm for estimating the shape of a shared distribution from
+  local data.
 occupation: Conference paper
 dates: 26-30 April 2027
 authors:
@@ -43,16 +43,14 @@ links:
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
-    Each node uses local optimal transport to update movable support points and
-    exchanges those updates with its neighbors through gossip. This lets the
-    barycenter adapt to the geometry of the inputs without pooling raw data. The
-    paper distinguishes the communication needed to form a useful shared
-    barycenter from that needed for nodes to agree.
+    Sites that hold different data can estimate a shared distribution by moving
+    a small set of representative points. In image experiments, the average
+    estimate captured the shape of a digit before the individual sites agreed on
+    the positions of their points.
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
   image_alt: >-
-    Figure 1: fixed-support barycenters optimize weights on a prescribed grid,
-    whereas free-support barycenters learn atom locations from the data
-    geometry.
+    The fixed grid on the left limits where the distribution can put mass. On
+    the right, the points move to follow the shape of the data.
   width: 1440
   height: 815
   figures:
@@ -77,35 +75,34 @@ paper_highlight:
       height: 1029
 research_parent: Distributed_Wasserstein_Barycenter
 ---
-Several sites may need one reference distribution even when none can inspect the others’ data. The authors let neighboring sites exchange the positions of a small set of representative points. In their experiments the average estimate could already be useful while individual sites still disagreed.[^manuscript]
+A handwritten digit can be represented by the darkness of each pixel or by a set of points tracing its strokes. This paper uses the second representation to estimate a common distribution across a network. Each site moves its points using local observations and exchanges their positions with its neighbors.[^manuscript]
 
-The paper by **[[Xinbao_Qiao|Xinbao Qiao]]**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, and Ying-Jun Angela Zhang was accepted at ICLR 2027.
+*Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.
 
 ## Overview
 
-A Wasserstein barycenter summarizes several distributions by minimizing the cost of transporting mass between the summary and the inputs. Many decentralized solvers assign mass to a grid fixed in advance. A coarse grid can miss important shapes, while a fine grid gives every site more values to communicate.
+A [[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]] summarizes several distributions. It minimizes the average cost of moving mass between them and the summary. For images, moving ink a short distance costs less than moving it across the frame.
 
-Here each point carries the same mass and can move freely. A site uses its local optimal transport plan to calculate target positions, then exchanges these estimates with its neighbors through gossip. This is the averaging step in a majorization–minimization algorithm. Local observations and transport plans stay on site. The method gives no formal privacy guarantee.
+A fixed grid lets sites vary the amount of mass at each pixel. A finer grid captures more detail but requires more weights to be exchanged. With **free support**, each point carries the same mass and its position can change.
 
-## Key takeaways
+## Method
 
-- **The representation determines message size.** Sending a few point locations lets a network represent shapes that might require a dense fixed grid.
-- **An accurate average can hide local errors.** In the experiments, extra rounds of communication often brought individual estimates closer together after the average had largely stabilized.
-- **The stopping rule matters.** A fixed number of exchanges per step bounds disagreement under the stated assumptions. Proving stationarity requires stronger conditions on communication.
-- **A shared distribution can guide a decision.** The authors use the barycenter as the nominal distribution in a cooperative distributionally robust optimization problem.
+Each site computes a local optimal transport plan and uses it to find new target positions for its points. Neighbors then average corresponding positions over several rounds of communication, a procedure known as gossip. The raw observations and transport plans stay local. Exchanging positions alone gives no formal privacy guarantee.
 
 ## Evidence and boundaries
 
-The manuscript reports experiments on synthetic measures, image distributions, and 3D point clouds, comparing against representative fixed-support decentralized solvers. It reports lower barycenter objectives, better geometric fidelity, and substantial computation and communication savings in the tested settings, together with a cooperative distributionally robust optimization application.
+In the MNIST example in Figure 4, 78 movable points traced the shape of a handwritten 2 in five rounds. At that stage the reported transport objective was 16.2% lower than for the fixed grid of 784 pixels after 5,000 rounds. This comparison concerns the quality of the estimated shape. The sites could still disagree about individual point locations.
 
-For the quadratic-cost analysis with exact local transport plans, exact aggregation gives monotone descent and a best-iterate Clarke-stationarity guarantee. Fixed gossip depth instead gives topology-dependent bounds on disagreement and network-average motion, which do not establish stationarity. Under the stated compact-support and mixing assumptions, sufficiently increasing gossip depth with summable mixing errors yields vanishing disagreement and Clarke-stationary accumulation points. Stationarity does not establish global optimality. The regularized analysis assumes exact entropic subproblem solutions and does not justify a finite number of Sinkhorn iterations.
+For squared distance and exact local transport, exact averaging decreases the objective monotonically. A fixed number of neighbor exchanges gives bounds on disagreement and movement of the network average. If exchanges increase fast enough to make the mixing errors summable, the paper proves consensus and Clarke stationarity of accumulation points under its support and connectivity assumptions.[^theory]
 
-## Placement
+## Key takeaways
 
-In [[AI_and_Networks|AI and networks]], [[Distributed_Wasserstein_Barycenter|distributed barycenter computation]] asks what neighbors must exchange to estimate a common distribution. [[Wasserstein_Geometry|Wasserstein geometry]] determines which locations best represent the inputs. In [[Data_Centric_Machine_Learning|data-centric machine learning]], that reference can help sites [[Collaborative_Evaluation|evaluate unfamiliar examples together]].
+- **Representation and communication** Moving points can capture detail that would otherwise require a finer grid and longer messages.
+- **Accuracy and consensus** A good average can hide differences between sites. Applications that use each site’s estimate separately need a measure of disagreement as well.
 
-## Publication
+## Related research
 
-Accepted at the International Conference on Learning Representations (ICLR), 2027. [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
+In [[AI_and_Networks|AI and Networks]], the communication graph determines how quickly sites exchange estimates. A related study on [[Collaborative_Evaluation|collaborative evaluation]] uses a shared reference to check synthetic examples that are unfamiliar to one site.
 
-[^manuscript]: Author-provided manuscript, including the abstract, introduction, methodology, theory, experiments, and conclusion, with bibliographic metadata supplied by the author on 7 October 2026.
+[^manuscript]: [Paper](https://openreview.net/forum?id=F6JfzMBdJT), Figure 4 and Table 10. The paper also studies synthetic distributions, 3D point clouds and cooperative distributionally robust optimization.
+[^theory]: The exact-aggregation result bounds the best iterate’s stationarity residual. Stationarity does not imply global optimality. The regularized analysis assumes exact entropic transport solves and does not cover an arbitrary finite number of Sinkhorn iterations.

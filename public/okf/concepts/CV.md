@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-26T08:12:27.543Z'
-content_hash: 'sha256:20eaba6b46f49418a017c74e0ccfb8729e020914e065592b9bf664738884366f'
-reviewed_at: '2026-12-26T08:12:43.628Z'
+modified: '2026-12-26T18:35:33.643Z'
+content_hash: 'sha256:6b5d94bac05191006a4338450a2dbcaf770413cf9f4f7dc0637d088e6c246375'
+reviewed_at: '2026-12-26T18:35:35.097Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T08:12:43.628Z'
+  reviewedAt: '2026-12-26T18:35:35.097Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -54,7 +54,7 @@ source_path: wiki/CV.md
 ---
 Academic CV summary for Xinbao Qiao, with a downloadable PDF [résumé](/files/XinbaoQiao_CV.pdf).
 
-Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](./NUSRI_CQ.md), [publications](./Publications.md), [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md), and [EviCon](./EviCon.md).
+See also [Zhejiang University](./Zhejiang_University.md), [NUSRI-CQ](./NUSRI_CQ.md) and [publications](./Publications.md).
 
 ## Contact
 
@@ -68,13 +68,13 @@ Related wiki pages: [Zhejiang University](./Zhejiang_University.md), [NUSRI CQ](
 ## Education
 
 - **The Chinese University of Hong Kong** Ph.D., Information Engineering. Advisor: [Angela Yingjun Zhang](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/). Aug 2026∼present.
-  - **Research Areas** Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.
+  - **Research Areas** AI and Networks focuses on network optimization, distributed learning and inference. Data-Centric Machine Learning focuses on data acquisition, use and deletion. Trustworthy AI focuses on reliability, interpretability and controllability.
 - **Zhejiang University** M.Eng. in Artificial Intelligence. Advised by [Meng Zhang](https://person.zju.edu.cn/mengzhang). Zhejiang. Sep 2022 ∼ Dec 2025.
 - **Shandong University** B.Eng. in Communication Engineering. Shandong. Sep 2018 ∼ Jul 2022.
 
 ## Research interests
 
-- Xinbao Qiao studies how AI systems acquire, use and remove data. He investigates how to make models reliable, interpretable and controllable when data vary across devices and computing power or bandwidth is limited.
+- AI and Networks focuses on network optimization, distributed learning and inference. Data-Centric Machine Learning focuses on data acquisition, use and deletion. Trustworthy AI focuses on reliability, interpretability and controllability.
 
 ## Experience
 
@@ -111,27 +111,27 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
   Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.\
   ICLR 2027.\
   Links: [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
-- **Paper #3: Illusory Pattern Perception Drives Spurious Inference in Large Language Models**.\
+- **Paper #3: [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md)**.\
   Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou†, Yan Pang†.\
   Compares LLM and human illusory pattern perception with SAE analysis of associated features.\
   NeurIPS 2026, accepted.\
   Links: [OpenReview](https://openreview.net/forum?id=VLcmdFfRQc), [arXiv](https://arxiv.org/abs/2610.07791), [GitHub](https://github.com/NusIoraPrivacy/illusory).
-- **Paper #4: When Sample Selection Bias Precipitates Model Collapse**.\
+- **Paper #4: [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md)**.\
   **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
   Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.\
   ICML 2026.\
   Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
-- **Paper #5: Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness**.\
+- **Paper #5: [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md)**.\
   **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
   Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.\
   AAAI 2026.\
   Links: [OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7), [arXiv](https://arxiv.org/abs/2505.18783), [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681).
-- **Paper #6: Hessian-Free Online Certified Unlearning**.\
+- **Paper #6: [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md)**.\
   **Xinbao Qiao**, Meng Zhang†, Ming Tang, Ermin Wei.\
   Replaces explicit Hessian inversion with recollected trajectory statistics for scalable certified deletion.\
   ICLR 2025.\
   Links: [OpenReview](https://openreview.net/forum?id=C3TrHWanh5), [arXiv](https://arxiv.org/abs/2404.01712), [GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning).
-- **Paper #7: DynFrs: An Efficient Framework for Machine Unlearning in Random Forest**.\
+- **Paper #7: [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md)**.\
   Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang†.\
   Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.\
   ICLR 2025.\

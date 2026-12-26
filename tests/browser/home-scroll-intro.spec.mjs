@@ -178,7 +178,7 @@ test('reaching the end of a short screen does not reuse the reading swipe for na
 
   // A finger is still moving when native scrolling reaches the bottom.
   await page.evaluate(() => {
-    const target = document.querySelector('.wiki-portal-bio');
+    const target = document.querySelector('.wiki-portal-disclosures');
     const swipe = (type, y) => {
       const touch = new Touch({identifier: 1, target, clientX: 125, clientY: y});
       target.dispatchEvent(new TouchEvent(type, {

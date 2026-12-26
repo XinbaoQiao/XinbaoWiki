@@ -1,18 +1,17 @@
 ---
 type: Research area
 title: Trustworthy AI
-description: >-
-  Evidence behind model decisions, differences in group errors and stability
-  under changing conditions.
+description: 'Reliability, interpretability and controllability of AI systems.'
 tags:
   - en
   - research
+  - trustworthy-ai
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T13:35:38.638Z'
-content_hash: 'sha256:2c8eb764a9d2c1e5861b1cbf3226ebc3cbfd440fab6ffe7b954aeb62cf4e55ae'
-reviewed_at: '2026-12-26T13:35:40.380Z'
+modified: '2026-12-26T20:18:55.579Z'
+content_hash: 'sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -20,33 +19,45 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.380Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
   document_id: 'wiki:Trustworthy_AI'
   chunking: markdown-heading-v1
-source_ids: []
+source_ids:
+  - src-998b6c4324199ad3
+  - src-b005562340a1c871
+  - src-ea6243f5808c707b
 source_path: wiki/Trustworthy_AI.md
 ---
-**Trustworthy AI** studies when a model’s decisions hold up under scrutiny. A system can perform well on average and still fail the people who depend on it most. A model can also give a correct answer for reasons that will not carry over to a new case.
+**Trustworthy AI** studies the reliability, interpretability and controllability of AI systems. Xinbao Qiao examines how models respond to changing evidence, which factors shape their judgments and how targeted interventions affect other capabilities.
 
-## Research questions
+## Reliability
 
-1. **[Language model reliability](./LLM_Reliability.md)** When should new evidence change a model’s answer? What separates an inference grounded in observations from a pattern perceived by chance?
-2. **[Fairness and robustness](./Fairness_and_Robustness.md)** Who is most affected by an error, and how does performance change when data, labels or operating conditions shift?
+1. **[Language model reliability](./LLM_Reliability.md)** A model may infer a pattern from noise or abandon a correct answer after receiving poor advice.
+2. **[Fairness and robustness](./Fairness_and_Robustness.md)** Comparisons across groups and test conditions reveal disparities in errors and sensitivity to changes in the data.
 
-## Testing an explanation
+## Interpretability
 
-[Interpretability](./Interpretability.md) can suggest which evidence a model used. One way to test that account is to vary the proposed evidence while keeping other features as similar as possible. For a claim about data deletion, the reference is a model trained without the record. [A removal certificate](./Certified_Data_Removal.md) specifies the conditions and tolerance of that comparison.
+[Interpretability](./Interpretability.md) studies the evidence behind a prediction. Training data attribution identifies examples that may have influenced it. Researchers can change the weights of those examples and compare the observed change with the one the explanation predicts.
 
-## Representative research
+## Controllability
 
-Qiao and his coauthors compared judgments made from [random observations](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) with human judgments. In a separate study, [EviCon](./EviCon.md) measured how often peer advice corrected a wrong answer or displaced a correct one. Work on [sample reweighting](./Soft_Weighted_Machine_Unlearning.md) examined how an intervention in training affects group disparities and robustness.
+Researchers can adjust the weights of training examples to reduce error disparities between groups, then check for unintended changes in accuracy elsewhere. For data deletion, the reference is a model trained without the record. [A removal certificate](./Certified_Data_Removal.md) specifies the conditions and tolerance of that comparison.
+
+## Publications
+
+Qiao’s studies of language models examine the evidence behind an initial judgment and the advice that changes it. His work on training data examines whether adjusting sample weights can narrow group disparities or improve robustness while preserving accuracy.
+
+| Paper | Conference |
+| --- | --- |
+| [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
+| [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) | [NeurIPS 2026](https://neurips.cc/Conferences/2026), 6-12 December 2026, Sydney, Australia (main site). |
+| [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/), 20-27 January 2026, Singapore. |
 
 ## See also
 
 - [Machine unlearning](./Machine_Unlearning.md)
 - [Data selection](./Data_Selection.md)
-- [Research projects](./Projects.md)

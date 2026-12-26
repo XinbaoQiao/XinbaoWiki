@@ -9,9 +9,9 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.283Z'
-content_hash: 'sha256:7e3f5de949db130ed904e79a0386073dac2480ad9db494494c39c22d9105ee68'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T16:39:00.904Z'
+content_hash: 'sha256:ebbe797e67dd9c249fd2283aa58de17b8e7750b6ed877118386f569b2b029d6c'
+reviewed_at: '2026-12-26T16:39:03.900Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T16:39:03.900Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -32,19 +32,17 @@ source_path: wiki/Recursive_Synthetic_Data_Training.md
 ---
 **Recursive Synthetic Data Training** is a training process in which generated data from one model generation become part of the training set for a later generation. The process can be intentional, as in self-training or synthetic-data bootstrapping, or incidental, as generated content enters future training corpora.[^recursive]
 
-## How training data change across generations
+## Distribution drift across generations
 
-Recursive reuse can lead to [model collapse](./Model_Collapse.md): a one-time synthetic augmentation may be useful, while repeated reuse can amplify distributional errors. Recursive training is the loop; collapse is one possible degenerative result.
+A small error in the distribution of generated examples becomes part of the next training set. If the same error recurs, rare features may gradually disappear. This loss of diversity is one form of [model collapse](./Model_Collapse.md).
 
 ## Filtering with limited reference data
 
-[When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) studies recursive training under local sample-selection bias. The paper's setting is especially relevant to [AI and networks](./AI_and_Networks.md) because the data process is distributed and often low-resource: parties may see different data, select different samples, and only share limited signals. Recursive synthetic-data training therefore becomes a cross-silo reliability problem, not only a generative-model problem.
+The study [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) compares local filters with filters that use evidence from several sites. In a [network of participants](./AI_and_Networks.md), a site with few real examples can draw on observations elsewhere to check unfamiliar cases.
 
 ## See also
 
 - [Synthetic Data](./Synthetic_Data.md)
-- [Model Collapse](./Model_Collapse.md)
 - [Sample Selection Bias](./Sample_Selection_Bias.md)
-- [Data Silos](./Data_Silos.md)
 
 [^recursive]: Shumailov et al., ["AI models collapse when trained on recursively generated data"](https://www.nature.com/articles/s41586-024-07566-y), *Nature* 631 (2024), study this recursive framing and show that indiscriminate reuse can progressively erase information from the original distribution; their experiments also show less degradation when some original data are retained.

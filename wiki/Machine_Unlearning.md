@@ -2,8 +2,8 @@
 type: Research topic
 title: Machine Unlearning
 description: >-
-  How to remove the effect of training records, verify the result and account
-  for work deferred to later predictions.
+  Removal of training records’ influence, verification against retraining and
+  the cost of model updates.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T22:09:30+08:00'
-modified: '2026-12-26T13:35:38.618Z'
-content_hash: 'sha256:ce837f4c6531d3f97d23bf09a07e0d63cda0a6468412232005f642d69708ef09'
-reviewed_at: '2026-12-26T13:35:40.372Z'
+modified: '2026-12-26T20:18:55.562Z'
+content_hash: 'sha256:f58402eb674a0445b7fe945bb849972956849f71a4cca2d4c95dd9dc08d10634'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: Machine Unlearning
 summary: >-
-  How to remove the effect of training records, verify the result and account
-  for work deferred to later predictions.
+  Removal of training records’ influence, verification against retraining and
+  the cost of model updates.
 occupation: Research topic
 image: /topics/machine-unlearning.webp?v=ab6869c13b2b
 image_alt: >-
@@ -31,32 +31,28 @@ show_summary: false
 ---
 **Machine unlearning** studies how to remove the effects of selected training examples from a model. Deleting a record from storage leaves the model it helped train unchanged. The challenge is to identify which parts of the training process need to be revisited.[^unlearning]
 
-## What should count as removal?
+## Criteria for data removal
 
 A natural reference is a model trained from scratch on the remaining data. If training is randomized, even two fresh runs can differ. An unlearning guarantee may therefore compare distributions of possible models. [[Certified_Data_Removal|Certified removal]] specifies the assumptions and tolerance of that comparison.
 
-## When does the work take place?
+## Training and deletion costs
 
 A record can affect many parameters in a differentiable model. In a [[Random_Forest|random forest]], it may change a split and alter the entire subtree. Storing intermediate results can save computation later. Deferring an update can also shift work from a deletion request to the next prediction. Both costs matter when requests arrive repeatedly.
 
 ## Representative research
 
-- [[Hessian_Free_Online_Certified_Unlearning|Online certified unlearning]] bounds the error of an approximate update under stated assumptions without explicitly inverting the Hessian for each request.
-- [[DynFrs]] reorganizes how random forests are trained and postpones some updates until a prediction needs them.
-- [[Soft_Weighted_Machine_Unlearning|Soft-weighted unlearning]] studies partial changes in influence for [[Fairness_and_Robustness|fairness and robustness]]. A partial reduction does not satisfy a request for full removal.
+**Removing specified records.** Online certified unlearning uses the saved training trajectory to precompute parameter corrections. DynFrs limits a record’s reach within a random forest and rebuilds affected branches when needed.
 
-## Publications
+**Changing a model’s behavior.** Soft weighting adjusts the contribution of individual examples to improve [[Fairness_and_Robustness|fairness or robustness]]. A record with a reduced weight can still influence the model.
 
 | Paper | Conference |
 | --- | --- |
-| [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] | ICLR 2025, 24-28 April 2025, Singapore. |
-| [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]] | ICLR 2025, 24-28 April 2025, Singapore. |
-| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | AAAI 2026, 20-27 January 2026, Singapore. |
+| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/), 20-27 January 2026, Singapore. |
+| [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
+| [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]] | [ICLR 2025](https://iclr.cc/Conferences/2025), 24-28 April 2025, Singapore. |
 
 ## See also
 
-- [[Certified_Data_Removal|Certified data removal]]
 - [[Influence_Functions|Influence functions]]
-- [[Data_Centric_Machine_Learning|Data-centric machine learning]]
 
 [^unlearning]: A widely cited formulation is Bourtoule et al., "Machine Unlearning", IEEE Symposium on Security and Privacy 2021, which introduced SISA-style sharded, isolated, sliced, and aggregated training as a practical route to deletion.

@@ -8,9 +8,9 @@ tags:
   - research
   - research-institute
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T12:02:04.274Z'
-content_hash: 'sha256:213c9f46757a9aa01fbc3a93c1942241ef4b582f2fb925af0e118d1c5721cc67'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T20:18:55.564Z'
+content_hash: 'sha256:a1661d8f3a87de5e461f6944e3ae0d98dee45c1b4b31a61622793861bdd74ca1'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-06-24'
 name: NUSRI-CQ
 summary: Research internship institution of Xinbao Qiao.
@@ -31,9 +31,9 @@ links:
     url: 'https://en.nusricq.cn/about/yjysm'
 show_summary: false
 ---
-**NUSRI-CQ** refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|Xinbao Qiao]] worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [[Zhejiang_University|Zhejiang University]].
+NUSRI-CQ refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|Xinbao Qiao]] worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [[Zhejiang_University|Zhejiang University]].
 
-## Program
+## Research internship
 
 Qiao's internship work focused on trustworthy LLM systems and synthetic-data evaluation. NUSRI-CQ presents itself as a platform for research, technology transfer, education, and innovation in Chongqing.[^nusri-intro]
 
@@ -43,16 +43,11 @@ Public NUS material describes NUSRI-CQ as a joint effort between the National Un
 
 ## Connection to Qiao
 
-The NUSRI-CQ period involved research on [[Synthetic_Data_and_Model_Collapse|synthetic data]], [[Collaborative_Evaluation|collaborative evaluation]], [[Wasserstein_Geometry|Wasserstein geometry]], and [[LLM_Reliability|LLM reliability]]. Related work includes the ICML 2026 paper [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]], which examines how repeated local filtering can remove valid but rare examples from later generations of training data. The NeurIPS 2026 paper [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]] compares how LLMs and humans infer relations from random, unrelated, or insufficient evidence.
+Qiao and his collaborators studied [[Synthetic_Data_and_Model_Collapse|synthetic data]] and [[LLM_Reliability|language model reliability]]. Their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 study]] used [[Wasserstein_Geometry|Wasserstein geometry]] to combine evidence from several sites for [[Collaborative_Evaluation|sample verification]]. Their [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 study]] compared how people and language models weigh evidence when one group receives more coverage than another.
 
 ## See also
 
-- [[Xinbao_Qiao]]
 - [[Experience]]
-- [[Synthetic_Data_and_Model_Collapse]]
-- [[When_Sample_Selection_Bias_Precipitates_Model_Collapse]]
-- [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models]]
-- [[The_Chinese_University_of_Hong_Kong]]
 
 [^nusri-intro]: The NUSRI-CQ English [institute introduction](https://en.nusricq.cn/about/yjyjj) describes the institute as a research, incubation, education, and training platform focused on industry-academia-research integration.
 

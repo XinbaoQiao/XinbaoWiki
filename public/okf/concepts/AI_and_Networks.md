@@ -1,9 +1,9 @@
 ---
 type: Research area
-title: AI and networks
+title: AI and Networks
 description: >-
-  How network conditions shape training and evaluation, and how predictions can
-  guide network decisions.
+  Learning and optimization for network control, and network design for
+  distributed learning and inference.
 tags:
   - en
   - research
@@ -11,9 +11,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:35:38.574Z'
-content_hash: 'sha256:8f95595eb907fef6c0c2a1cbfc9cc3403a404c4e9c66586760646695f22fb6cf'
-reviewed_at: '2026-12-26T13:35:40.364Z'
+modified: '2026-12-26T18:35:33.638Z'
+content_hash: 'sha256:82b4a27e308b40969b976ba32859a4401be23b4192c5f0cee7e3df81d63821f6'
+reviewed_at: '2026-12-26T18:35:35.097Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.364Z'
+  reviewedAt: '2026-12-26T18:35:35.097Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -34,7 +34,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/AI_and_Networks.md
 ---
-**AI and networks** studies how learning and communication affect one another. A scheduler can use a model to allocate bandwidth as traffic changes. The same bandwidth limit determines how often devices training a model can compare their estimates.[^sources]
+**AI and Networks** brings together two strands of [Xinbao Qiao](./Xinbao_Qiao.md)’s research. Learning algorithms help networks adapt to changes in demand. Network design determines how devices with different data and computing resources can train models and run inference together.[^sources]
 
 ## AI for Networks
 
@@ -42,29 +42,26 @@ Network operators make decisions with incomplete information about future demand
 
 ## Networks for AI
 
-In his doctoral work at [CUHK](./The_Chinese_University_of_Hong_Kong.md), [Xinbao Qiao](./Xinbao_Qiao.md) studies what participants can learn when communication is limited and each has access to different observations.
+Qiao’s doctoral research at [CUHK](./The_Chinese_University_of_Hong_Kong.md) spans decentralized learning, data pruning and collaborative evaluation. In [distributed learning](./Distributed_Learning.md), data placement, network topology and message exchange determine the information available to each node. Model performance, communication overhead and deployment costs all influence system design.
 
-1. **[Distributed learning](./Distributed_Learning.md)** Which updates should a device send to its neighbors when every transmission costs time or energy?
-2. **[Collaborative evaluation](./Collaborative_Evaluation.md)** Can one site recognize a valid example that is rare in its own records but common elsewhere?
-3. **[Distributed barycenters](./Distributed_Wasserstein_Barycenter.md)** How can participants agree on representative points for their combined experience while keeping raw observations local?
+For example, participants can compute a [distributed Wasserstein barycenter](./Distributed_Wasserstein_Barycenter.md) to establish a shared reference distribution while keeping their records local. [Collaborative evaluation](./Collaborative_Evaluation.md) draws on observations from multiple sites to fill gaps in local evidence.
 
-## What communication buys
+### Communication, consensus and data coverage
 
-In the [free-support barycenter study](./Decentralized_Free_Support_Wasserstein_Barycenter.md), the average of the nodes’ estimates could already be useful while individual estimates still differed. More exchanges often improved agreement more than they improved the average. The distinction matters when each device must act on its own estimate.
+In the free-support barycenter study, the average of the nodes’ estimates could already be useful while individual estimates still differed. More exchanges often improved agreement more than they improved the average. The distinction matters when each device must act on its own estimate.
 
-The [study of synthetic data](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) considers a different consequence of communication. A broader reference can change which examples a local verifier keeps. This connects network design with [data selection](./Data_Centric_Machine_Learning.md).
+The study of synthetic data considers a different consequence of communication. A broader reference can change which examples a local verifier keeps. This connects network design with [data selection](./Data_Centric_Machine_Learning.md).
 
 ## Publications
 
 | Paper | Conference |
 | --- | --- |
-| [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) | ICML 2026, 6-11 July 2026, Seoul. |
-| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco. |
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) | [ICLR 2027](https://iclr.cc/Conferences/2027), 26-30 April 2027, San Francisco, CA, USA. |
+| [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) | [ICML 2026](https://icml.cc/Conferences/2026), 6-11 July 2026, Seoul, South Korea. |
 
 ## See also
 
 - [Data silos](./Data_Silos.md)
 - [Wasserstein geometry](./Wasserstein_Geometry.md)
-- [Research projects](./Projects.md)
 
 [^sources]: The topic label follows CUHK IE's [official department description](https://www.ie.cuhk.edu.hk/about-the-department/), which frames information engineering around information generation, communication, storage, and processing in real-world applications; the ICML 2026 timing in the publications table follows the [official ICML 2026 conference page](https://icml.cc/Conferences/2026).

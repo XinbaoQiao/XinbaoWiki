@@ -21,7 +21,6 @@ type NavEntry = { slug: string; label: LocalizedText };
 
 const hasPage = (slug: string) => Boolean(getWikiManifestEntry(slug) && getWikiManifestEntry(`${slug}_zh`));
 const present = (slugs: readonly string[]) => slugs.filter(hasPage);
-const presentEntries = (entries: readonly NavEntry[]) => entries.filter((entry) => hasPage(entry.slug));
 
 function group(label: LocalizedText, slugs: readonly string[]): CuratedLinkGroup | null {
   const en = present(slugs);
@@ -58,15 +57,15 @@ export const directorySections: CuratedDirectorySection[] = [
 
 const sidebarCandidates = [
   { key: 'navigation', label: { en: 'Navigation', zh: '导航' }, links: present(['Your_Name', 'Research', 'Publications', 'CV']) },
-  { key: 'researchTopics', label: { en: 'Research areas', zh: '研究方向' }, links: slugsOf(presentEntries(siteConfig.researchAreas)) },
-  { key: 'education', label: { en: 'Education', zh: '教育经历' }, links: slugsOf(presentEntries(siteConfig.education)) },
-  { key: 'experience', label: { en: 'Experience', zh: '研究经历' }, links: slugsOf(presentEntries(siteConfig.experience)) }
+  { key: 'researchAreas', label: { en: 'Research areas', zh: '研究方向' }, links: present(slugsOf(siteConfig.researchAreas)) },
+  { key: 'education', label: { en: 'Education', zh: '教育经历' }, links: present(slugsOf(siteConfig.education)) },
+  { key: 'experience', label: { en: 'Experience', zh: '研究经历' }, links: present(slugsOf(siteConfig.experience)) }
 ];
 
 export const sidebarSections = sidebarCandidates.filter((item) => item.links.length > 0);
 
 export const navigationLabels: Record<string, LocalizedText> = {
-  Your_Name: { en: 'Main page', zh: '主页' },
+  Your_Name: { en: 'Profile', zh: '简介' },
   Research: { en: 'Research', zh: '研究' },
   Projects: { en: 'Projects', zh: '项目' },
   index: { en: 'Site index', zh: '全站索引' },

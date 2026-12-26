@@ -10,8 +10,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-01-01T00:00:00+00:00'
-modified: '2026-10-21T06:35:30.477Z'
-content_hash: 'sha256:4a9aa4abcaebfac6b451283859131f8ddb270351a87f4ee7886cb8368598e985'
+modified: '2026-12-26T18:32:40.441Z'
+content_hash: 'sha256:6af7a70c8da940a5e2a4fe156f24710bdb728c974d737e30d92ebf88ffc4a5e6'
+reviewed_at: '2026-12-26T18:32:42.000Z'
+review_due: '2027-03-26'
 name: Your Name
 summary: >-
   PhD student at Example University working on Research Area 1 and Research Area
@@ -66,12 +68,6 @@ Describe what you are working on now. Link to topic pages such as [[Research_Are
 ### Example Lab (2025)
 
 In 2025, Your Name was a research intern at [[Example_Lab|Example Lab]]. This period produced [[Example_Paper|An Example Paper Title for Your Template]].
-
-## Academic projects
-
-### Personal wiki homepage
-
-This homepage itself is an example project: a bilingual personal wiki whose pages double as a knowledge base for page-grounded AI answers. See [[Projects]].
 
 ## Academic service
 

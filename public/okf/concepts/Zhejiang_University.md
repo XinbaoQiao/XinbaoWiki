@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-26T12:13:29.240Z'
-content_hash: 'sha256:1f6581dd65af308ce3c46a97720daf689b8fb3f58e4d054e97655a9296cef95f'
-reviewed_at: '2026-12-26T12:13:38.002Z'
+modified: '2026-12-26T17:57:21.052Z'
+content_hash: 'sha256:def5b9f0a402f6c9fedb4d9e2aad354bb8e04c0e400b8bff97a556c5457e7cff'
+reviewed_at: '2026-12-26T17:57:22.553Z'
 review_due: '2027-06-24'
 language: en
 aliases:
@@ -24,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:13:38.002Z'
+  reviewedAt: '2026-12-26T17:57:22.553Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -36,9 +36,9 @@ source_ids:
   - src-c051bd6dcf566058
 source_path: wiki/Zhejiang_University.md
 ---
-[Xinbao Qiao](./Xinbao_Qiao.md) studied at **Zhejiang University** (**ZJU**) from 2022 to 2025. His research concerned [machine unlearning](./Machine_Unlearning.md) and how estimates of a training example’s influence can guide corrections to a model.
+[Xinbao Qiao](./Xinbao_Qiao.md) studied at **Zhejiang University** (ZJU) from 2022 to 2025. His research concerned [machine unlearning](./Machine_Unlearning.md) and how estimates of a training example’s influence can guide corrections to a model.
 
-## Program
+## Degree program
 
 Qiao studied Artificial Intelligence at Zhejiang University and received a Master of Engineering degree in 2025. His master's research was advised by [Meng Zhang](./Meng_Zhang.md). His major GPA was 90/100, with a rank of 3/25.
 
@@ -52,11 +52,6 @@ During the ZJU phase Qiao worked with [Meng Zhang](./Meng_Zhang.md) on [Hessian-
 
 ## See also
 
-- [Xinbao Qiao](./Xinbao_Qiao.md)
-- [Meng Zhang](./Meng_Zhang.md)
-- [Machine Unlearning](./Machine_Unlearning.md)
 - [Data Centric Machine Learning](./Data_Centric_Machine_Learning.md)
-- [Hessian Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md)
-- [Soft Weighted Machine Unlearning](./Soft_Weighted_Machine_Unlearning.md)
 
 [^zju-about]: Zhejiang University's English [About page](https://www.zju.edu.cn/english/_t874/about/list.htm) places the university's historical origin in 1897 and describes it as a comprehensive research university headquartered in Hangzhou.

@@ -2,22 +2,22 @@
 type: Research topic
 title: Data Selection
 description: >-
-  Which records to keep, how much weight each should have and how to detect gaps
-  left by a selection rule.
+  The effects of sample selection and weighting on data coverage and model
+  performance.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T13:35:38.588Z'
-content_hash: 'sha256:1b78140485741b3776cc1c36e79bb5183f43ec24a61a6f5a142b1e1015909a3f'
-reviewed_at: '2026-12-26T13:35:40.366Z'
+modified: '2026-12-26T18:29:47.243Z'
+content_hash: 'sha256:544e5383b56940f0ccb0689fbccdfb33ab94b75f7ed5dfc498c3ee5f41c0ad20'
+reviewed_at: '2026-12-26T18:29:48.843Z'
 review_due: '2027-06-24'
 name: Data Selection
 summary: >-
-  Which records to keep, how much weight each should have and how to detect gaps
-  left by a selection rule.
+  The effects of sample selection and weighting on data coverage and model
+  performance.
 occupation: Research topic
 image: /topics/data-selection.webp?v=303cb53fb877
 image_alt: A hand lifts a gold diamond from a field of circles and triangles.
@@ -30,21 +30,23 @@ show_summary: false
 ---
 **Data selection** determines which observations enter a training or evaluation set. Weighting determines how much each observation counts. Removing a duplicate and discarding the only record of a rare event both shrink a dataset, with very different consequences.
 
-## Which examples are worth keeping?
+## Sample representativeness
 
 An unusual record might be a labeling error or an important exception. A filter that favors familiar examples can raise the average score of selected records while excluding whole groups. Checking what was rejected against the population of interest helps reveal [[Sample_Selection_Bias|selection bias]].
 
-## How much should a record count?
+## Sample weights and model utility
 
 A hard filter keeps or discards an example. A weighting rule can give less influence to an uncertain observation while retaining it for training. [[Influence_Functions|Influence functions]] estimate how a small change in weight might affect a prediction. Evaluating the result requires checking group errors and performance on independent data.
 
 ## Representative research
 
-Qiao and coauthors studied how [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|repeated filtering]] can narrow the range of examples a generator produces. In [[Soft_Weighted_Machine_Unlearning|soft-weighted unlearning]], they examined how changing sample weights affects fairness and robustness. Lowering a weight alone cannot certify deletion.
+Qiao and coauthors studied how repeated filtering can narrow the range of examples a generator produces. In soft-weighted unlearning, they examined how changing sample weights affects fairness and robustness. Lowering a weight alone cannot certify deletion.
+
+| Paper | Conference |
+| --- | --- |
+| [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]] | [ICML 2026](https://icml.cc/Conferences/2026), 6-11 July 2026, Seoul, South Korea. |
+| [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]] | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/), 20-27 January 2026, Singapore. |
 
 ## See also
 
-- [[Sample_Selection_Bias]]
-- [[Data_Centric_Machine_Learning|data-centric machine learning]]
-- [[Distributed_Learning]]
 - [[Synthetic_Data]]

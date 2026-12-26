@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-26T12:02:04.270Z'
-content_hash: 'sha256:9eb807ed52841846716bd5ec4861dc3fc3991827fbdf3b899dc51c4c0b70a386'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T18:29:47.269Z'
+content_hash: 'sha256:527e0fed8823918b667e9ee82300571273eda29fed0538ffb530df116ea6d0af'
+reviewed_at: '2026-12-26T18:29:48.847Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T12:02:47.133Z'
+  reviewedAt: '2026-12-26T18:29:48.847Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -37,17 +37,10 @@ Zhang was [Xinbao Qiao](./Xinbao_Qiao.md)'s master's advisor at [Zhejiang Univer
 
 ## Research
 
-The ZJU profile lists Zhang's research areas as wireless and computer networks, edge intelligence, network economics, and intelligent IoT. These topics form a network-systems background that is close to research on [AI and networks](./AI_and_Networks.md), [distributed learning](./Distributed_Learning.md), and [data-centric machine learning](./Data_Centric_Machine_Learning.md).
+The ZJU profile lists Zhang's research areas as wireless and computer networks, edge intelligence, network economics, and intelligent IoT. Qiao’s research interests include [AI and Networks](./AI_and_Networks.md), [Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md) and [Trustworthy AI](./Trustworthy_AI.md). In [distributed learning](./Distributed_Learning.md), the connections between devices affect which observations each device can use.
 
 ## Connection to Qiao
 
-Zhang was Qiao's master's advisor during the Zhejiang University phase. Qiao's research during this period included data-centric machine learning, machine unlearning, and data influence analysis. This work includes [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) and [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md).
-
-## See also
-
-- [Xinbao Qiao](./Xinbao_Qiao.md)
-- [Zhejiang University](./Zhejiang_University.md)
-- [Machine Unlearning](./Machine_Unlearning.md)
-- [data-centric machine learning](./Data_Centric_Machine_Learning.md)
+Zhang was Qiao's master's advisor during the Zhejiang University phase. Qiao's research during this period included data-centric machine learning, machine unlearning, and data influence analysis. This work includes [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md), [DynFrs](./DynFrs.md) and [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md).
 
 [^zju-profile]: Zhejiang University's official profile for [Meng Zhang](https://person.zju.edu.cn/mengzhang) lists the position, affiliation, email address, and research directions used in this article.

@@ -8,9 +8,9 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:11:21.807Z'
-content_hash: 'sha256:2cca3355c4c09f1b173c0c6a9684c7d1da8b9e735d9266a6f7bccce2f640de1b'
-reviewed_at: '2026-12-26T12:11:35.372Z'
+modified: '2026-12-26T17:57:21.043Z'
+content_hash: 'sha256:1c8b62e5ffb130e11dcd248dbb4d426e9a88afbdd48dba1d554102d106f5794c'
+reviewed_at: '2026-12-26T17:57:22.552Z'
 review_due: '2027-06-24'
 name: 山东大学
 language: zh
@@ -36,9 +36,9 @@ links:
 show_summary: false
 translation_of: Shandong_University
 ---
-[[Xinbao_Qiao|乔鑫宝]]于 2022 年在**山东大学**（**SDU**）获得通信工程工学学士学位。[^sdu-about]
+[[Xinbao_Qiao|乔鑫宝]]于 2022 年在**山东大学**（SDU）获得通信工程工学学士学位。[^sdu-about]
 
-## 项目
+## 学位项目
 
 乔鑫宝本科专业为通信工程，为他后来的 [[Distributed_Learning|分布式学习]]、[[Data_Silos|数据孤岛]] 和去中心化学习数据剪枝研究提供了基础。
 
@@ -48,14 +48,12 @@ translation_of: Shandong_University
 
 ## 与乔鑫宝的关系
 
-乔鑫宝后来的 [[AI_and_Networks|AI 与网络]] 研究同时考察模型行为、通信约束、去中心化和基础设施。其 [[Machine_Unlearning|机器遗忘]] 工作也关注延迟、更新成本和部署约束。
+[[AI_and_Networks|AI 与网络]]。乔鑫宝研究网络拓扑和通信条件对多设备协同学习的影响。
+
+[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]。乔鑫宝研究已部署的模型在收到训练数据删除请求后，执行[[Machine_Unlearning|机器遗忘]]所需的时间和更新成本。
 
 ## 参见
 
-- [[Xinbao_Qiao|乔鑫宝]]
 - [[Education|教育经历]]
-- [[AI_and_Networks|AI 与网络]]
-- [[Distributed_Learning|分布式学习]]
-- [[Zhejiang_University|浙江大学]]
 
 [^sdu-about]: 山东大学英文 [About 页面](https://en.sdu.edu.cn/About.htm)介绍其为历史悠久、学科广泛的重点综合性大学，并在校史中追溯至 1901 年的山东大学堂。

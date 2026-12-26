@@ -36,7 +36,10 @@ assert.equal(publicationLinkKind('https://proceedings.iclr.cc/paper_files/paper/
 assert.equal(publicationLinkKind('/files/XinbaoQiao_CV.pdf'), 'pdf');
 assert.equal(isPdfHref('https://arxiv.org/pdf/2610.07791'), false, 'arXiv PDF paths often omit a .pdf suffix');
 assert.equal(isPdfHref('/files/XinbaoQiao_CV.pdf'), true);
-assert.equal(publicationResourceLabel('https://arxiv.org/pdf/2610.07791', 'en', 'PDF'), 'arXiv');
+for (const lang of ['en', 'zh']) {
+  assert.equal(publicationResourceLabel('https://arxiv.org/pdf/2610.07791', lang, 'arXiv'), 'PDF');
+  assert.equal(publicationResourceLabel('https://arxiv.org/abs/2610.07791', lang), 'arXiv');
+}
 assert.equal(publicationResourceLabel('https://ojs.aaai.org/index.php/AAAI/article/view/39681/43642', 'en', 'PDF'), 'Publisher');
 const pdfIcon = renderToStaticMarkup(createElement(PublicationLinkIcon, { href: '/files/XinbaoQiao_CV.pdf' }));
 assert.ok(pdfIcon.includes('data-link-icon="pdf"'), 'Real .pdf assets can use the PDF glyph');

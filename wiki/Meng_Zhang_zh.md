@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T12:02:04.270Z'
-content_hash: 'sha256:b9a19d3b8d3ad19f2229af36fe8b992d5879b71054995da7629c894f7cea7e0c'
-reviewed_at: '2026-12-26T12:02:47.133Z'
+modified: '2026-12-26T18:29:47.268Z'
+content_hash: 'sha256:fdbc18b9f7878035409c9858a5ea51af2d04ecc59a715ac97ec42a3084ce6a34'
+reviewed_at: '2026-12-26T18:29:48.847Z'
 review_due: '2027-06-24'
 name: 张萌
 language: zh
@@ -27,7 +27,7 @@ links:
     url: 'https://person.zju.edu.cn/mengzhang'
 translation_of: Meng_Zhang
 ---
-**张萌** 是浙江大学 ZJU-UIUC Institute 的研究员/助理教授。浙江大学官方个人主页列出其为浙江大学-伊利诺伊大学厄巴纳香槟校区联合学院博士生导师。[^zju-profile]
+**张萌**是浙江大学 ZJU-UIUC Institute 的研究员/助理教授。浙江大学官方个人主页列出其为浙江大学-伊利诺伊大学厄巴纳香槟校区联合学院博士生导师。[^zju-profile]
 
 ## 传记
 
@@ -35,17 +35,10 @@ translation_of: Meng_Zhang
 
 ## 研究
 
-浙江大学主页列出的研究方向包括无线与计算机网络、边缘智能、网络经济学和智能 IoT。这些方向构成网络系统背景，与 [[AI_and_Networks|AI 与网络]]、[[Distributed_Learning|分布式学习]] 和 [[Data_Centric_Machine_Learning|以数据为中心的机器学习]] 等研究方向相关。
+浙江大学主页列出的研究方向包括无线与计算机网络、边缘智能、网络经济学和智能 IoT。乔鑫宝的研究方向包括 [[AI_and_Networks|AI 与网络]]、[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]和[[Trustworthy_AI|可信 AI]]。在[[Distributed_Learning|分布式学习]]中，设备之间的连接方式影响各自可利用的观测数据。
 
 ## 与乔鑫宝的关系
 
-张萌是乔鑫宝在浙江大学阶段的硕士导师。乔鑫宝在该阶段研究以数据为中心的机器学习、机器遗忘和数据影响分析，相关工作包括 [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]] 和 [[Soft_Weighted_Machine_Unlearning|超越二元擦除]]。
-
-## 参见
-
-- [[Xinbao_Qiao|乔鑫宝]]
-- [[Zhejiang_University|浙江大学]]
-- [[Machine_Unlearning|机器遗忘]]
-- [[Data_Centric_Machine_Learning|以数据为中心的机器学习]]
+张萌是乔鑫宝在浙江大学阶段的硕士导师。乔鑫宝在该阶段研究以数据为中心的机器学习、机器遗忘和数据影响分析，相关工作包括 [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]、[[DynFrs]] 和 [[Soft_Weighted_Machine_Unlearning|超越二元擦除]]。
 
 [^zju-profile]: 浙江大学 [张萌个人主页](https://person.zju.edu.cn/mengzhang)列出了本文使用的职务、单位、邮箱和研究方向。

@@ -2,187 +2,254 @@
 type: Research overview
 title: Research
 description: >-
-  Xinbao Qiao studies how networks connect learners, how training examples shape
-  models and when their predictions can be trusted.
+  Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning
+  and Trustworthy AI. His goal is to make advanced AI accessible to people and
+  institutions with limited resources while maintaining reliability at scale.
 tags:
   - en
   - research
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:34:25.264Z'
-content_hash: 'sha256:70b9e3a1de999eab9927a015913f574943229caf824783ab5960fedb207f2924'
-reviewed_at: '2026-12-26T13:35:40.378Z'
+modified: '2026-12-26T20:18:55.572Z'
+content_hash: 'sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: Research
 summary: >-
-  Xinbao Qiao studies how networks connect learners, how training examples shape
-  models and when their predictions can be trusted.
+  Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning
+  and Trustworthy AI. His goal is to make advanced AI accessible to people and
+  institutions with limited resources while maintaining reliability at scale.
 occupation: Research overview
 research_guide:
   areas:
     - slug: AI_and_Networks
-      label: AI and networks
-      question: What should devices exchange?
-      overview: >-
-        A network determines who can share information, how often and at what
-        cost. The reverse also matters. Learning from traffic patterns can help
-        a network allocate scarce bandwidth.
-      topics:
-        - Distributed_Learning
-        - Collaborative_Evaluation
-        - Distributed_Wasserstein_Barycenter
-      initial: Collaborative_Evaluation
+      label: AI and Networks
+      subareas:
+        - id: ai-for-networks
+          label: AI for Networks
+          overview: >-
+            Learning and optimization guide routing, scheduling and resource
+            allocation. Traffic forecasts help network operators reroute packets
+            before a link becomes congested.
+          image: /topics/network-routing.webp?v=15a126d74784
+          problems: []
+          alt: >-
+            Packets follow the less congested of two routes between the same
+            endpoints.
+          example: Routing and resource allocation under changing demand
+        - id: networks-for-ai
+          label: Networks for AI
+          overview: >-
+            Network topology and communication protocols shape distributed
+            training and inference. Devices with limited bandwidth and
+            computation can cooperate by exchanging selected information with
+            their neighbors.
+          image: Distributed_Learning
+          problems:
+            - Distributed_Learning
+            - Distributed_Wasserstein_Barycenter
     - slug: Data_Centric_Machine_Learning
-      label: Data-centric ML
-      question: Which examples shape a model?
-      overview: >-
-        The same record can be useful because it is rare, overlooked by a filter
-        and later withdrawn by its owner. These decisions affect both the
-        examples a learner sees and the influence they retain after training.
-      topics:
-        - Synthetic_Data_and_Model_Collapse
-        - Data_Selection
-        - Machine_Unlearning
-      initial: Synthetic_Data_and_Model_Collapse
+      label: Data-Centric Machine Learning
+      subareas:
+        - id: data-acquisition
+          label: Data Acquisition
+          overview: >-
+            Data sources and verification methods shape the quality and coverage
+            of a training set. Synthetic data can supplement observations, but
+            repeated filtering may exclude valid rare cases.
+          image: Data_Centric_Machine_Learning
+          problems:
+            - Collaborative_Evaluation
+            - Synthetic_Data_and_Model_Collapse
+        - id: data-use
+          label: Data Use
+          overview: >-
+            Data modeling, sample selection and collaborative optimization
+            determine how much each observation contributes to training.
+            Changing the weights of examples can affect overall accuracy and the
+            distribution of errors across groups.
+          image: Data_Selection
+          problems:
+            - Data_Selection
+        - id: data-deletion
+          label: Data Deletion
+          overview: >-
+            A record can influence predictions even after it is deleted from
+            storage. Machine unlearning seeks to remove that influence while
+            balancing removal guarantees, model utility and update costs.
+          image: Machine_Unlearning
+          problems:
+            - Machine_Unlearning
     - slug: Trustworthy_AI
       label: Trustworthy AI
-      question: When can a prediction be trusted?
-      overview: >-
-        An average score can conceal who bears the cost of errors. A plausible
-        explanation can also persuade a model to abandon a correct answer.
-        Testing reliability means changing the evidence or the population and
-        checking which decisions change.
-      topics:
-        - LLM_Reliability
-        - Fairness_and_Robustness
-      initial: LLM_Reliability
-  initial: Collaborative_Evaluation
-  topics:
+      subareas:
+        - id: reliability
+          label: Reliability
+          overview: >-
+            Reliability concerns the consistency of model judgments when
+            evidence is limited or conditions change. Comparing errors across
+            groups and settings can reveal failures that average accuracy
+            conceals.
+          image: LLM_Reliability
+          problems:
+            - LLM_Reliability
+            - Fairness_and_Robustness
+        - id: interpretability
+          label: Interpretability
+          overview: >-
+            Interpretability concerns the input features and training examples
+            behind a prediction. Varying one factor at a time can test whether
+            the model relies on the evidence an explanation identifies.
+          image: Trustworthy_AI
+          problems: []
+          example: Training data attribution and tests of explanations
+        - id: controllability
+          label: Controllability
+          overview: >-
+            Controllability concerns the ability to change a particular behavior
+            while preserving others. Reweighting examples may narrow an error
+            gap between groups. Evaluation must also account for effects on
+            other groups and tasks.
+          image: Fairness_and_Robustness
+          problems: []
+          example: Targeted changes to model behavior and their effects
+  problems:
     Distributed_Learning:
       label: Distributed learning
-      question: How can a device learn from distant peers?
+      heading: Communication cost and convergence
       steps:
         - image: Distributed_Learning
           title: Local observations
-          text: Each node sees part of the data.
+          text: Each device observes part of the training data.
         - image: AI_and_Networks
-          title: Neighbor exchanges
-          text: Updates travel through nearby nodes.
+          title: Network topology
+          text: >-
+            Updates reach distant peers through successive exchanges between
+            neighbors.
         - image: Distributed_Wasserstein_Barycenter
-          title: Check agreement
-          text: A good average can hide local errors.
+          title: Agreement among nodes
+          text: >-
+            The network average may stabilize while individual estimates still
+            differ.
       papers:
         - Decentralized_Free_Support_Wasserstein_Barycenter
     Collaborative_Evaluation:
       label: Collaborative evaluation
-      question: Should a filter reject an unfamiliar fish?
+      heading: Sample verification with incomplete coverage
       steps:
         - image: Collaborative_Evaluation
-          title: 'One fish, two coastlines'
-          text: Imagine a generated fish that is rare here but common elsewhere.
+          title: Coverage of local records
+          text: A fish that is rare on one coast may be common on another.
         - image: Data_Selection
-          title: A local filter
-          text: A local filter may mistake rarity for a generation error.
+          title: False rejection
+          text: >-
+            A filter trained on local records may reject a realistic image of
+            that fish.
         - image: Synthetic_Data_and_Model_Collapse
-          title: Repeated filtering
-          text: Repeated rejection can make this fish harder to generate.
+          title: Cumulative loss
+          text: >-
+            Repeated rejection leaves fewer examples of the species for later
+            models to learn from.
       comparison:
         labels:
-          - Local records only
-          - Shared evidence
+          - Local records
+          - Records across sites
         steps:
           - image: Distributed_Wasserstein_Barycenter
-            title: A broader reference
-            text: >-
-              Surveys elsewhere give this fish a place in the shared
-              distribution.
+            title: Shared reference distribution
+            text: Surveys from both coasts give the filter evidence of the species.
           - image: Data_Selection
-            title: Reassess the sample
+            title: Sample verification
             text: >-
-              A shared reference may reduce false rejections. Each example still
-              needs checking.
-      related: Data_Selection
+              A broader reference can reduce false rejections. An individual
+              image may still contain errors.
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Distributed_Wasserstein_Barycenter:
       label: Distributed barycenters
-      question: How can sites agree on a reference while keeping records local?
+      heading: Distribution estimation from local observations
       steps:
         - image: Distributed_Learning
-          title: Separate datasets
-          text: Local distributions differ in shape.
+          title: Local distributions
+          text: The observations at each site form a distinct distribution.
         - image: AI_and_Networks
-          title: Messages between peers
-          text: Peers share the positions of representative points.
+          title: Representative points
+          text: >-
+            Sites exchange the positions of representative points with their
+            neighbors.
         - image: Distributed_Wasserstein_Barycenter
-          title: Estimate a barycenter
-          text: Locations move to fit the data while weights stay fixed.
+          title: Barycenter estimation
+          text: Each site adjusts its points to approximate a common distribution.
       papers:
         - Decentralized_Free_Support_Wasserstein_Barycenter
+        - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Synthetic_Data_and_Model_Collapse:
       label: Synthetic data
-      question: Which features can disappear when generated data are reused?
+      heading: Diversity loss across generations
       steps:
         - image: Data_Centric_Machine_Learning
-          title: Original data
-          text: Some features are rare to begin with.
+          title: Initial distribution
+          text: Some features occur in very few training examples.
         - image: Data_Selection
-          title: Select the next batch
-          text: A biased filter favors familiar features.
+          title: Selection bias
+          text: A filter that favors familiar examples further reduces their share.
         - image: Synthetic_Data_and_Model_Collapse
-          title: Train the next model
-          text: Rare features can become harder to reproduce.
+          title: Distribution drift
+          text: Later models reproduce the missing features less often.
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
     Data_Selection:
       label: Selection and weighting
-      question: How much should one record count?
+      heading: Sample weighting and model utility
       steps:
         - image: Data_Selection
-          title: Select examples
-          text: An outlier can be a valid rare example.
+          title: Sample selection
+          text: Filtering outliers can discard rare but valid observations.
         - image: Data_Centric_Machine_Learning
-          title: Adjust weights
-          text: A record can remain but carry less weight.
+          title: Relative weight
+          text: A smaller weight reduces a record’s contribution to training.
         - image: Trustworthy_AI
-          title: Evaluate trade-offs
-          text: How do group errors and overall utility change?
-      related: Collaborative_Evaluation
+          title: Group and overall errors
+          text: >-
+            Reweighting can narrow an error gap between groups while raising the
+            overall error rate.
       papers:
         - When_Sample_Selection_Bias_Precipitates_Model_Collapse
         - Soft_Weighted_Machine_Unlearning
     Machine_Unlearning:
       label: Machine unlearning
-      question: What remains after a training record is deleted?
+      heading: Removal guarantees and update costs
       steps:
         - image: Data_Centric_Machine_Learning
-          title: Identify influence
-          text: A record may have changed the model.
+          title: Training influence
+          text: A record can affect model parameters even after its file is deleted.
         - image: Machine_Unlearning
-          title: Update the model
-          text: Deleting a file leaves its training effect behind.
+          title: Model update
+          text: An unlearning method updates the model to remove that influence.
         - image: Trustworthy_AI
-          title: Verify removal
-          text: Compare with retraining without that record.
+          title: Retraining baseline
+          text: >-
+            A model retrained without the record serves as the reference for
+            evaluating removal.
       papers:
         - DynFrs
         - Hessian_Free_Online_Certified_Unlearning
         - Soft_Weighted_Machine_Unlearning
     LLM_Reliability:
       label: Language model reliability
-      question: What evidence should change a language model’s answer?
+      heading: Evidence and errors in language model judgments
       steps:
         - image: LLM_Reliability
-          title: A pattern in the noise?
+          title: Spurious associations
           text: >-
-            Scattered stars can look like a bird. When does a model infer a
-            relationship from chance?
+            Randomly scattered stars can resemble a bird. A model may infer a
+            relationship from a chance pattern.
         - image: Trustworthy_AI
-          title: Should a model follow its peers?
+          title: Reliance on peer advice
           text: >-
-            After hearing advice, how many errors does a model correct and how
-            many right answers does it abandon?
+            Advice can correct a mistake or overturn a correct answer. Agreement
+            alone obscures the difference.
       parallel: true
       papers:
         - >-
@@ -190,19 +257,19 @@ research_guide:
         - EviCon
     Fairness_and_Robustness:
       label: Fairness and robustness
-      question: Can the same average hide different risks?
+      heading: Error disparities and distribution shifts
       parallel: true
       steps:
         - image: Fairness_and_Robustness
-          title: Compare groups
+          title: Error disparities
           text: >-
-            Which groups face more false rejections? Check the kinds of errors
-            as well as their frequency.
+            Similar overall accuracy can mask a higher false rejection rate for
+            one group.
         - image: Data_Selection
-          title: Change the conditions
+          title: Robustness to data changes
           text: >-
-            If some labels are wrong or new inputs look different, which
-            predictions remain stable?
+            Label errors and shifts in the input distribution can alter
+            prediction accuracy.
       papers:
         - Soft_Weighted_Machine_Unlearning
   papers:
@@ -213,21 +280,22 @@ research_guide:
         valid rare examples. The study compares local verification with
         verification using a shared reference.
     Decentralized_Free_Support_Wasserstein_Barycenter:
-      label: Estimating a shared distribution
+      label: Distributed barycenter estimation
       text: >-
-        Neighbors exchange point locations. An accurate network average can hide
-        local disagreement. With a fixed communication budget, the bound on
-        disagreement does not guarantee stationarity.
+        An accurate network average can hide considerable disagreement between
+        sites. The study measures both the quality of the average and how
+        closely the local estimates agree.
     DynFrs:
       label: Deferred updates in random forests
       text: >-
         DynFrs marks affected parts of the forest and postpones some
         recomputation until a prediction needs the result.
     Hessian_Free_Online_Certified_Unlearning:
-      label: Certifying successive deletions
+      label: Certification of successive deletions
       text: >-
-        The method reuses statistics from training to process successive removal
-        requests without explicitly inverting the full Hessian.
+        After training, the method prepares a correction for each record. It
+        combines the requested corrections and adds noise calibrated to the
+        error bound.
     Soft_Weighted_Machine_Unlearning:
       label: 'Sample weights, fairness and robustness'
       text: >-
@@ -235,23 +303,21 @@ research_guide:
         fairness, robustness and utility. Lowering a weight alone does not
         certify deletion.
     Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models:
-      label: Inferring patterns from noise
+      label: Exposure and judgment
       text: >-
-        Three psychological tasks compare how people and language models infer
-        relationships from random, unrelated or insufficient observations.
+        Most models preferred the company with more coverage even when both
+        companies had the same proportion of favorable reports.
     EviCon:
-      label: When another model’s advice misleads
+      label: Evidence quality and conformity
       text: >-
         Advice can correct an error or displace a correct answer. Identical
         final agreement rates can hide different proportions of these changes.
 show_summary: false
 ---
-Xinbao Qiao studies how networks connect learners, how training examples shape models and when their predictions can be trusted.
+Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning and Trustworthy AI. His goal is to make advanced AI accessible to people and institutions with limited resources while maintaining reliability at scale.
 
 ## Research areas
 
-1. **[[AI_and_Networks|AI and networks]]** How do devices [[Distributed_Learning|learn together]], [[Collaborative_Evaluation|evaluate evidence]] and [[Distributed_Wasserstein_Barycenter|estimate a shared distribution]] when communication is limited?
-2. **[[Data_Centric_Machine_Learning|Data-centric machine learning]]** What happens when examples are [[Synthetic_Data_and_Model_Collapse|generated]], [[Data_Selection|selected and reweighted]] or [[Machine_Unlearning|removed after training]]?
-3. **[[Trustworthy_AI|Trustworthy AI]]** Which evidence supports a [[LLM_Reliability|language model’s answer]]? How do errors vary [[Fairness_and_Robustness|across groups and changing conditions]]?
-
-[[Projects|Research projects]] · [[Publications|Publications by year]]
+1. **[[AI_and_Networks|AI and Networks]]** Network control uses learning and optimization to allocate resources. Distributed learning and inference depend on the design of the network.
+2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** Data acquisition, use and deletion shape what a model learns and retains. The research covers synthetic data quality, collaborative optimization and machine unlearning.
+3. **[[Trustworthy_AI|Trustworthy AI]]** Reliability, interpretability and controllability guide the evaluation of model decisions, the evidence behind them and the effects of interventions.

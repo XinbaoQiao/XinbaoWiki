@@ -1,16 +1,18 @@
 ---
 type: 研究概览
 title: 研究
-description: 乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。
+description: >-
+  乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信
+  AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 tags:
   - zh
   - research
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:47:48.088Z'
-content_hash: 'sha256:1db3097419ca6ba2a2c587efbb3f3afb2469f066fab8978cdf0a0e31cff0891d'
-reviewed_at: '2026-12-26T13:47:49.947Z'
+modified: '2026-12-26T20:18:55.570Z'
+content_hash: 'sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 language: zh
 lifecycle:
@@ -18,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:47:49.947Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -28,12 +30,10 @@ retrieval:
 source_ids: []
 source_path: wiki/Research_zh.md
 ---
-乔鑫宝研究设备如何协同学习、训练数据如何塑造模型，以及怎样判断模型的预测是否可靠。
+乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 
 ## 研究方向
 
-1. **[AI 与网络](./AI_and_Networks_zh.md)** 通信受限时，设备如何[协同学习](./Distributed_Learning_zh.md)、[共同评估证据](./Collaborative_Evaluation_zh.md)、[估计共享分布](./Distributed_Wasserstein_Barycenter_zh.md)？
-2. **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 从[生成数据](./Synthetic_Data_and_Model_Collapse_zh.md)、[选择样本与调整权重](./Data_Selection_zh.md)到[消除指定记录的影响](./Machine_Unlearning_zh.md)，哪些决策会改变训练结果？
-3. **[可信 AI](./Trustworthy_AI_zh.md)** 哪些证据足以支持[语言模型的回答](./LLM_Reliability_zh.md)？模型在[不同群体和环境](./Fairness_and_Robustness_zh.md)下的表现是否稳定？
-
-[研究项目](./Projects_zh.md) · [按年份浏览论文](./Publications_zh.md)
+1. **[AI 与网络](./AI_and_Networks_zh.md)** 用 AI 优化网络的资源分配与调度，用网络支持分布式学习与推理。
+2. **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究数据获取、数据使用与数据删除，关注合成数据的质量、协同优化和训练样本对模型的影响。
+3. **[可信 AI](./Trustworthy_AI_zh.md)** 研究模型判断的可靠性、可解释性与可控性，关注证据变化、决策依据和行为干预的效果。

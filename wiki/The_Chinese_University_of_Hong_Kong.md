@@ -8,10 +8,10 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-10-07T07:07:23.983Z'
-content_hash: 'sha256:c77c7bbf6178291e65e15c442ee5c3940c3a286fe04489d1258176dfd2a78e6f'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T18:13:49.563Z'
+content_hash: 'sha256:6ac93575380df83ff342b367f5033f4154a7dd7ac460c58f7a2dbd9f07283106'
+reviewed_at: '2026-12-26T18:13:51.952Z'
+review_due: '2027-06-24'
 name: The Chinese University of Hong Kong
 summary: Current doctoral institution of Xinbao Qiao.
 person:
@@ -22,7 +22,7 @@ school: Faculty of Engineering
 department: Department of Information Engineering
 dates: 2026-present
 place: 'Sha Tin, Hong Kong'
-focus: Data-centric ML; AI for Networks; Networks for AI; trustworthy AI
+focus: 'AI and Networks, Data-Centric Machine Learning and Trustworthy AI'
 image: /institutions/cuhk-emblem.svg
 image_caption: Emblem of The Chinese University of Hong Kong
 links:
@@ -31,11 +31,11 @@ links:
   - label: MPhil-PhD in Information Engineering
     url: 'https://www.gs.cuhk.edu.hk/admissions/programme/engineering'
 ---
-**The Chinese University of Hong Kong** (**CUHK**) is the current doctoral institution of [[Xinbao_Qiao|Xinbao Qiao]], who is affiliated with its Department of Information Engineering.[^cuhk-intro]
+**The Chinese University of Hong Kong** (CUHK) is the current doctoral institution of [[Xinbao_Qiao|Xinbao Qiao]], who is affiliated with its Department of Information Engineering.[^cuhk-intro]
 
-## Program
+## Degree program
 
-Qiao's current program is Information Engineering within CUHK Engineering, advised by [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]]. The CUHK Graduate School describes the MPhil-PhD in Information Engineering as a research program for students pursuing fundamental and applied work in communications, networking, information processing, and security.[^cuhk-grad] This program context is closely aligned with Qiao's current emphasis on [[Data_Centric_Machine_Learning|data-centric ML]] and [[AI_and_Networks|AI and networks]], where learning algorithms are studied together with communication constraints, decentralized data access, distributed computation, and cross-silo evaluation.
+Qiao is a PhD student in Information Engineering under the supervision of [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]]. The CUHK Graduate School describes the MPhil-PhD in Information Engineering as a research program for students pursuing fundamental and applied work in communications, networking, information processing, and security.[^cuhk-grad]
 
 ## Academic context
 
@@ -43,16 +43,13 @@ The Department of Information Engineering was established in 1989 and describes 
 
 ## Connection to Qiao
 
-Qiao's CUHK period begins after a master's phase focused on [[Data_Centric_Machine_Learning|data-centric ML]] and [[Machine_Unlearning|machine unlearning]]. Under [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]]'s supervision, the doctoral phase emphasizes data-centric ML, AI for Networks, and Networks for AI: efficient decentralized learning, collaborative evaluation across [[Data_Silos|data silos]], communication-aware reliability, and distributed methods such as [[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]] computation.
+Qiao’s doctoral research spans [[AI_and_Networks|AI and Networks]], [[Data_Centric_Machine_Learning|Data-Centric Machine Learning]] and [[Trustworthy_AI|Trustworthy AI]]. His earlier research on [[Machine_Unlearning|machine unlearning]] examined the influence of individual training records. At CUHK, he also studies the effect of communication constraints on models trained and evaluated across [[Data_Silos|data silos]].
+
+One example is the distributed computation of a [[Distributed_Wasserstein_Barycenter|Wasserstein barycenter]]. Neighboring devices exchange representative points to estimate a common distribution without pooling their original observations. The cost of communication and the agreement among devices both affect the usefulness of this estimate for collaborative evaluation.
 
 ## See also
 
-- [[Xinbao_Qiao]]
-- [[Angela_Yingjun_Zhang|Angela Yingjun Zhang]]
-- [[AI_and_Networks]]
 - [[Education]]
-- [[Experience]]
-- [[Zhejiang_University]]
 
 [^cuhk-intro]: CUHK's [official university introduction](https://www.cuhk.edu.hk/english/aboutus/university-intro.html) describes the university as founded in 1963 and as a comprehensive research university with a college system, bilingualism, and multiculturalism.
 

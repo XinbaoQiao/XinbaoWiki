@@ -2,17 +2,18 @@
 type: PhD student
 title: Xinbao Qiao
 description: >-
-  PhD student in Information Engineering at The Chinese University of Hong Kong
-  whose research connects AI and networks with data-centric machine learning.
+  PhD student in Information Engineering at The Chinese University of Hong Kong.
+  His research spans AI and Networks, Data-Centric Machine Learning and
+  Trustworthy AI.
 tags:
   - en
   - person
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:34:25.278Z'
-content_hash: 'sha256:c8f184e4529422136c96c1cc227a1d3acf3069ff73a3003f0b9c705e81ba95b9'
-reviewed_at: '2026-12-26T13:35:40.381Z'
+modified: '2026-12-26T18:29:47.292Z'
+content_hash: 'sha256:5756eebfc623f8b50ab3504ae55a343852e73eafd0c6b32d9d87565ca6854615'
+reviewed_at: '2026-12-26T18:29:48.852Z'
 review_due: '2027-03-26'
 language: en
 aliases:
@@ -24,7 +25,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.381Z'
+  reviewedAt: '2026-12-26T18:29:48.852Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -46,75 +47,40 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Xinbao_Qiao.md
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) asks what AI systems can learn when data are scattered across devices and communication is costly.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) aims to make advanced AI accessible to people and institutions with limited resources.
 
-[AI and networks](./AI_and_Networks.md). **AI for Networks** uses learning and optimization to allocate resources as network conditions change. **Networks for AI** asks how devices can train models and run inference together with limited bandwidth, computing power and access to data.
+[AI and Networks](./AI_and_Networks.md). He studies the interaction between learning algorithms and communication networks. **AI for Networks** uses learning and optimization to allocate resources efficiently and adapt to changes in network demand. **Networks for AI** uses communication-efficient methods for distributed learning and inference when bandwidth, computation and access to data are limited.
 
-Qiao’s work on [data-centric machine learning](./Data_Centric_Machine_Learning.md) follows individual examples through the data lifecycle, from data generation and selection to data deletion. His work examines which rare cases disappear when generated data are repeatedly filtered and how [machine unlearning](./Machine_Unlearning.md) can remove a record’s influence after training.
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). He studies how training data shape a model throughout its lifecycle. **Data Acquisition** focuses on the quality of synthetic data and its effects on privacy and generalization. **Data Use** focuses on data modeling, collaborative optimization and learning system design. **Data Deletion** focuses on measuring and removing the influence of individual training examples.
 
-In [trustworthy AI](./Trustworthy_AI.md), Qiao studies what makes a prediction reliable. He examines when language models follow misleading advice and how changes to training data affect errors across groups.
+[Trustworthy AI](./Trustworthy_AI.md). He studies the basis of model judgments and the effects of interventions. **Reliability** concerns performance across groups and conditions. **Interpretability** concerns the evidence and training examples behind predictions. **Controllability** concerns the ability to change specific behaviors while preserving other capabilities.
 
 ## Education
 
-Xinbao Qiao began his PhD in Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) on August 1, 2026, advised by [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).[^cuhk-ie]
+On August 1, 2026, Qiao began his PhD in Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) under the supervision of [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).[^cuhk-ie]
 
-He earned a Master of Engineering in Artificial Intelligence from [Zhejiang University](./Zhejiang_University.md) (2022–2025), advised by [Meng Zhang](./Meng_Zhang.md). His transcript records a major GPA of 90/100 and a rank of 3/25.
+From 2022 to 2025, Qiao studied at [Zhejiang University](./Zhejiang_University.md) under the supervision of [Meng Zhang](./Meng_Zhang.md). He earned a Master of Engineering in Artificial Intelligence with a major GPA of 90/100 and ranked third out of 25.
 
-Xinbao Qiao received a Bachelor of Engineering in Communication Engineering from [Shandong University](./Shandong_University.md) in 2022.
+From 2018 to 2022, Qiao studied at [Shandong University](./Shandong_University.md). He earned a Bachelor of Engineering in Communication Engineering.
 
 ## Research experience
 
-### The Chinese University of Hong Kong (2026–present)
+### Doctoral research at CUHK (2026–present)
 
 At [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), Xinbao Qiao studies how to train, evaluate, and maintain learning systems when data and computation are distributed. One challenge is to estimate a [shared distribution](./Distributed_Wasserstein_Barycenter.md) across a network while keeping each participant’s data local.
 
-### Trustworthy LLM systems at NUSRI-CQ (2025)
+### Research internship at NUSRI-CQ (2025)
 
 From June to December 2025, Xinbao Qiao worked as a full-time research intern at [NUSRI-CQ](./NUSRI_CQ.md). He studied language model reliability and how selection bias accumulates across training rounds when little real data is available.
 
-In [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) (NeurIPS 2026), he and his colleagues compared how people and language models perceive patterns in unrelated events.
-
-### Data-centric machine learning at Zhejiang University (2023–2025)
+### Master’s research at Zhejiang University (2023–2025)
 
 From March 2023 to December 2025, Xinbao Qiao worked on data-centric machine learning systems at [Zhejiang University](./Zhejiang_University.md) under the supervision of [Meng Zhang](./Meng_Zhang.md). He studied how individual training examples influence a model and how changing that influence affects fairness, robustness, privacy, and model utility.
-
-
-## Academic projects
-
-### AI and networks (2024–present)
-
-An observation that looks unusual at one institution may be common elsewhere. In his work on [AI and networks](./AI_and_Networks.md), Xinbao Qiao studies how communication can fill gaps in local evidence. [Collaborative evaluation](./Collaborative_Evaluation.md) draws on evidence across [data silos](./Data_Silos.md) to help distinguish such observations from errors.
-
-In [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter.md) (ICLR 2027), Xinbao Qiao and colleagues study how neighboring nodes can build a shared picture of their data. Each node keeps its observations locally and exchanges the locations of a small set of representative points.
-
-### Machine unlearning (2023–2026)
-
-Xinbao Qiao studies how to update a trained model when a data owner requests a deletion or correction.
-
-- [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) handles successive deletion requests without explicitly inverting the Hessian.
-- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md) updates only the affected parts of a random forest.
-- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md) adjusts how much influence a sample retains to address fairness and robustness concerns.
-
-### Synthetic-data model collapse (2025–2026)
-
-In [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) (ICML 2026), Xinbao Qiao and colleagues study what happens when a model repeatedly trains on its own filtered output. A verifier with limited real data may reject valid examples that it rarely encounters. As this [selection bias](./Sample_Selection_Bias.md) recurs, later models see fewer examples of those cases and become less likely to generate them.
-
-### LLM reliability
-
-Xinbao Qiao’s work on [language model reliability](./LLM_Reliability.md) examines how models respond to weak or misleading evidence. In [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon.md) (ICLR 2027), the authors track both mistakes corrected after peer advice and correct answers lost to peer pressure.
 
 ## Academic service
 
 - **2026**: reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.
 - **2025**: reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.
-
-## See also
-
-- [Research](./Research.md)
-- [Publications](./Publications.md)
-- [Projects](./Projects.md)
-- [Résumé](./CV.md)
-- [Education](./Education.md)
 
 ## External links
 

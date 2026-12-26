@@ -1,17 +1,17 @@
 ---
-type: 研究专题
+type: 研究概念
 title: 分布式 Wasserstein 重心
-description: 各方保留本地观测时，如何估计共同分布，并衡量为达成一致所需的通信代价。
+description: 基于局部观测的共同分布估计与节点达成一致所需的通信开销。
 tags:
   - zh
   - research
   - wasserstein
-  - topic
-  - 研究专题
+  - concept
+  - 研究概念
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T13:35:38.596Z'
-content_hash: 'sha256:0681580dd79968c3bc1ee4417b87779a36d9008e1506ccb3f3fff5d865a731bf'
-reviewed_at: '2026-12-26T13:35:40.367Z'
+modified: '2026-12-26T18:29:47.249Z'
+content_hash: 'sha256:01785a44cdcb491659efc2f6148cf3c9d61b1e1eadb1ac2325e7b1b0936985a7'
+reviewed_at: '2026-12-26T18:29:48.843Z'
 review_due: '2027-06-24'
 language: zh
 aliases:
@@ -20,10 +20,10 @@ aliases:
   - 分布式最优传输 barycenter
 lifecycle:
   status: active
-  confidence: 0.9
-  review: periodic
-  retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.367Z'
+  confidence: 0.8
+  review: periodic or when linked evidence changes
+  retention: semantic memory with quality warnings
+  reviewedAt: '2026-12-26T18:29:48.843Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -33,17 +33,19 @@ retrieval:
 source_ids:
   - src-0d6548913a8c228f
   - src-3157a848b3737221
+  - src-766234e11681dad2
+  - src-ea6243f5808c707b
 source_path: wiki/Distributed_Wasserstein_Barycenter_zh.md
 ---
 **分布式 Wasserstein 重心**是多个参与方共同估计的参考分布。各方分别掌握自己的观测，希望找到一个在[最优传输](./Wasserstein_Geometry_zh.md)意义下与各地分布都较接近的分布。[^barycenter]
 
-## 共同参照保留了哪些信息？
+## 参考分布的几何特征
 
 把各地样本汇在一起，得到的是这些样本的混合分布。计算重心时，还要考虑概率质量需要移动多远。例如，两地各自在直线上观测到一个点，双方权重相等。采用平方距离时，重心集中在两点的中点。直接合并样本则会保留两端的点。
 
-## 需要交换多少信息？
+## 通信开销与节点一致性
 
-原始观测留在本地时，各方可以交换分布的摘要。难点是如何在有限的通信量内保留重要的几何特征。每个节点各自保存一份估计时，还要分开衡量两个问题。各自的估计在多大程度上代表了所有参与方？不同节点的估计彼此相差多少？
+原始观测留在本地时，各方可以交换保留分布几何特征的摘要。通信开销取决于摘要的大小和交换次数。估计精度衡量结果与目标分布的接近程度，节点一致性衡量各方估计之间的差异。各方可能得出相近的结果，却共同偏离目标。
 
 ## 数学定义
 
@@ -58,16 +60,17 @@ $$
 
 ## 代表性研究
 
-乔鑫宝等人在[去中心化重心计算](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
+乔鑫宝等人在去中心化重心计算中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
 
-在另一项[合成数据验证](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)研究中，研究者用共同参照开展[协作评估](./Collaborative_Evaluation_zh.md)，帮助判断在一地较少见的样本。
+在另一项合成数据验证研究中，研究者用共同参照开展[协作评估](./Collaborative_Evaluation_zh.md)，帮助判断在一地较少见的样本。
+
+| 论文 | 会议 |
+| --- | --- |
+| [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) | [ICLR 2027](https://iclr.cc/Conferences/2027)，2027年4月26日至30日，美国加州旧金山。 |
+| [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) | [ICML 2026](https://icml.cc/Conferences/2026)，2026年7月6日至11日，韩国首尔。 |
 
 ## 参见
 
-- [AI 与网络](./AI_and_Networks_zh.md)
-- [Wasserstein 几何](./Wasserstein_Geometry_zh.md)
 - [分布式学习](./Distributed_Learning_zh.md)
-- [协作评估](./Collaborative_Evaluation_zh.md)
-- [数据孤岛](./Data_Silos_zh.md)
 
 [^barycenter]: Agueh 和 Carlier 在 SIAM 论文 [Barycenters in the Wasserstein Space](https://epubs.siam.org/doi/10.1137/100805741) 中引入 Wasserstein 空间中的 barycenter；Cuturi 和 Doucet 的 ICML 2014 论文 [Fast Computation of Wasserstein Barycenters](https://proceedings.mlr.press/v32/cuturi14.html) 是常用计算参考。

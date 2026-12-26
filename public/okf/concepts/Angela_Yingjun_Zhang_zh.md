@@ -8,18 +8,18 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-10-07T07:07:23.802Z'
-content_hash: 'sha256:9604d49f7c8c9ee69e0f4a1506becfd9cc831e42d10a57864488bedd850ae280'
-reviewed_at: '2026-10-07T07:07:51.129Z'
-review_due: '2027-04-05'
+modified: '2026-12-26T15:55:35.480Z'
+content_hash: 'sha256:c3aef5eb56524b237be2bf32fd3437870ce70698394f6a93362da948c20fca0c'
+reviewed_at: '2026-12-26T15:56:28.043Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-10-07T07:07:51.129Z'
-  reviewDue: '2027-04-05'
+  reviewedAt: '2026-12-26T15:56:28.043Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:
@@ -44,13 +44,6 @@ source_path: wiki/Angela_Yingjun_Zhang_zh.md
 ## 与乔鑫宝的关系
 
 张颖珺是[乔鑫宝](./Qiao_Xinbao_zh.md)在香港中文大学的博士导师。乔鑫宝的博士研究关注网络化 AI 系统、去中心化学习，以及通信约束下的可靠性。
-
-## 参见
-
-- [乔鑫宝](./Qiao_Xinbao_zh.md)
-- [香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)
-- [AI 与网络](./AI_and_Networks_zh.md)
-- [分布式学习](./Distributed_Learning_zh.md)
 
 [^cuhk-profile]: 张颖珺的 [CUHK 官方主页](https://staff.ie.cuhk.edu.hk/~yjzhang/)列出其为香港中文大学信息工程系教授和 IEEE Fellow。
 

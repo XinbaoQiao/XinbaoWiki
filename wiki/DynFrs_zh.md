@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: ICLR 2025 论文，研究随机森林中的高效机器遗忘。
+description: DynFrs 在随机森林中支持精确遗忘，并处理交替到来的新增、删除和预测请求。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T13:34:25.230Z'
-content_hash: 'sha256:05150a1ab97688323146f7c6ac5b8210c65d157386a174cc7a6b95e46f8ee211'
-reviewed_at: '2026-12-26T13:35:40.368Z'
+modified: '2026-12-26T20:18:55.544Z'
+content_hash: 'sha256:729fbab3e4c83c3af4dee4e091bce3499ae3c6c9a16f193d0eb11e8de9cea812'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 language: zh
-summary: ICLR 2025 论文，研究随机森林中的高效机器遗忘。
+summary: DynFrs 在随机森林中支持精确遗忘，并处理交替到来的新增、删除和预测请求。
 dates: 2025年4月24日至28日
 authors:
   - Shurong Wang
@@ -39,9 +39,10 @@ links:
     url: 'https://github.com/shurongwang/DynFrs'
 paper_highlight:
   tldr: >-
-    随机森林的精确遗忘可以转化为动态数据结构维护：通过树子采样限制每个样本影响的范围，再用惰性标记把子树重建推迟到实际查询时。这样能同时支持删除、插入和预测，并保持与重训练的分布等价性。
+    删除一条训练记录，可能改变决策树的分支。DynFrs
+    让每条记录只参与部分树的训练，并标记需要修复的分支。把重建推迟到预测经过这些分支时，可以省去重复计算，也会让部分预测承担修复成本。
   image: /papers/dynfrs/overview.webp
-  image_alt: DynFrs 惰性标记策略：删除节点、标记节点与延迟子树重建。
+  image_alt: 删除记录后，算法标记受影响的节点。只有后续预测经过这些节点时，才需要重建相应的分支。
   width: 1008
   height: 252
   poster:
@@ -65,40 +66,39 @@ paper_highlight:
 research_parent: Machine_Unlearning_zh
 translation_of: DynFrs
 ---
-删除一条训练记录时，随机森林里只有部分树用过它。**DynFrs** 先限制每条记录参与训练的树数，再把受影响子树的重建推迟到预测确实需要时。这样既能加快响应，又能让删除后森林的分布与用剩余数据重新训练所得的分布一致。
+删除一条训练记录，可能改变一棵树的第一次判断，连带影响下面的所有分支。**DynFrs** 让每条记录只参与部分树的训练。更新和预测交替到来时，系统可以等预测经过某个分支时再重建它。
 
-该论文由汪树荣、沈卓洋、**[[Xinbao_Qiao|乔鑫宝]]**、Tongning Zhang、张萌合著，获 ICLR 2025 录用。
+*作者*　汪树荣、沈卓洋、**[[Xinbao_Qiao|乔鑫宝]]**、Tongning Zhang、张萌。
 
 ![DynFrs ICLR 2025 poster](/papers/dynfrs/poster.webp)
 
 ## 概述
 
-在[[Random_Forest|随机森林]]中，一条记录可能影响节点选用哪个特征来划分样本。删掉这条记录，其他样本经过的路径也可能改变。由于节点的划分是离散的，其他模型常用的梯度校正方法很难直接套用。
+[[Random_Forest|随机森林]]综合多棵决策树的预测。每棵树都要学习一系列规则，把记录分到不同的组。删去一条记录后，某个节点的分组规则可能改变，其他记录也会因此走向不同的分支。
 
-在线系统会交替收到添加、删除和预测请求。为了实现精确的[[Machine_Unlearning|机器遗忘]]，系统在决定修复哪些树、何时重建时，还需要考虑训练过程的随机性。
+训练决策树时会用到随机抽样。这里的**精确遗忘**要求更新后的森林与在剩余数据上从头训练得到的森林服从相同的概率分布。两次训练得到的树可以长得不一样。
 
 ## 方法
 
-每次请求要做多少工作，取决于三项设计。
+DynFrs 把每条记录分配给固定比例的树，并在每个节点随机抽取候选的分裂规则。删除一条记录时，只需检查接收过它的树。
 
-- **OCC(q)**：树子采样规则，使每个训练样本只出现在 $T$ 棵树中的 $\lceil qT\rceil$ 棵；
-- **LZY**：延迟标记（lazy-tag）机制，将子树重建推迟到后续查询真正经过受影响路径时；
-- **ERT**：使用极端随机树（Extremely Randomized Tree）作为基学习器，通过随机划分候选降低树结构对局部样本变化的敏感性。
+如果某个节点的分裂规则需要改变，算法可以先在这里做标记。下一次预测经过这个节点之前，可能又有几条记录发生变化。系统可以等到那时，用最新的数据一次完成重建。
 
 ![DynFrs lazy-tag 策略](/papers/dynfrs/lazy-tags.webp)
 
-## 关键启示
-
-- **精确遗忘也可以是数据结构问题。** 检验标准是更新后的森林与去掉该记录后重新训练得到的森林是否具有相同的分布。
-- **记录参与训练的范围决定了修复范围。** 每条记录只分配给部分树，就能限制需要更新的树数。
-- **快速删除可能把开销留给后续预测。** 在混合请求流中同时测量修改和查询延迟，才能看出预测要为延迟重建付出多少代价。
-
 ## 结果
 
-OpenReview 论文报告 DynFrs 相比已有随机森林遗忘方法实现数量级加速，同时保持或提高预测准确率。论文 PDF 报告相对朴素重新训练有 4000 到 1,500,000 倍加速，相对 DaRE 在顺序遗忘中有 22 到 523 倍加速；在大规模数据集的混合在线流中，修改请求延迟约为 0.12 ms，查询请求约为 1.3 ms。
+在关闭延迟重建的逐条删除实验中，DynFrs 的删除速度为对照方法 DaRE 的 22 至 523 倍。研究者另用增删记录和预测交替出现的请求流，评估延迟重建的效果。[^forest]
 
-作者分别评估了顺序删除和批量删除。树子采样限制了每条记录涉及的树数，延迟标记则允许多次修改累积到下一次查询经过相应子树时再一起处理。
+在 Higgs 数据集的一组 25 线程实验中，系统处理了 50 万次新增、50 万次删除和 100 万次查询。新增和删除平均每次都约需 0.12 毫秒。查询可能触发分支重建，平均每次约需 1.22 毫秒。
 
-## 定位
+## 关键启示
 
-在[[Machine_Unlearning|机器遗忘]]中，[[Random_Forest|随机森林]]的结构允许系统只修复受影响的部分。[[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]] 则利用训练轨迹估计可微模型的变化。两者都涉及[[Trustworthy_AI|可信 AI]] 研究中的同一个问题。更新后的模型需要在什么意义上与重新训练的模型一致？
+- **局部更新范围** 训练时限定每条记录参与哪些树，就能限制日后删除它时可能引发的重算范围。
+- **删除与预测延迟** 推迟重建可以合并重复工作。只统计删除耗时，会漏掉后续预测承担的修复成本。
+
+## 相关研究
+
+[[Machine_Unlearning|机器遗忘]]的实现取决于模型保存训练信息的方式。DynFrs 修复树结构，[[Hessian_Free_Online_Certified_Unlearning|在线认证遗忘]]则估计可微模型的参数变化。
+
+[^forest]: [论文原文](https://arxiv.org/abs/2410.01588)第 5 节、表 13 的第 2 种设置。

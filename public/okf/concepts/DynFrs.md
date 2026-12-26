@@ -1,7 +1,9 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: ICLR 2025 paper on efficient machine unlearning for random forests.
+description: >-
+  DynFrs supports exact removal, insertion and prediction in a changing random
+  forest.
 tags:
   - en
   - publication
@@ -9,9 +11,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T13:34:25.232Z'
-content_hash: 'sha256:f7d4b545e8a8481aaadc24a43b7e0650a3dd92469c88ecbb21d94fb7f75bdade'
-reviewed_at: '2026-12-26T13:35:40.368Z'
+modified: '2026-12-26T20:18:55.545Z'
+content_hash: 'sha256:a343c7ff0d8438ae335294395df037bc779183834b64ed693caff3b1f2c682b2'
+reviewed_at: '2026-12-26T20:20:48.972Z'
 review_due: '2027-03-26'
 language: en
 lifecycle:
@@ -19,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T13:35:40.368Z'
+  reviewedAt: '2026-12-26T20:20:48.972Z'
   reviewDue: '2027-03-26'
   pendingReview: false
   overdue: false
@@ -33,40 +35,39 @@ source_ids:
   - src-da17eb3884244bd3
 source_path: wiki/DynFrs.md
 ---
-When a training record leaves a random forest, only some trees have seen it. **DynFrs** limits that set of trees and postpones repairs until a prediction needs them. The aim is to serve requests quickly while matching the distribution of forests that retraining on the remaining data would produce.
+Deleting a training record can change the first decision in a tree and every branch below it. **DynFrs** limits how many trees see each record. In a stream of updates and predictions, it can also wait to rebuild an affected branch until a prediction needs it.
 
-The paper by Shurong Wang, Zhuoyang Shen, **[Xinbao Qiao](./Xinbao_Qiao.md)**, Tongning Zhang, and Meng Zhang was accepted at ICLR 2025.
+*Authors*  Shurong Wang, Zhuoyang Shen, **[Xinbao Qiao](./Xinbao_Qiao.md)**, Tongning Zhang, Meng Zhang.
 
 ![ICLR 2025 poster for DynFrs](/papers/dynfrs/poster.webp)
 
 ## Overview
 
-A record can influence which feature splits a node in a [random forest](./Random_Forest.md). Removing the record can therefore change the paths taken by other examples. Trees have discrete splits, so the gradient corrections used in many other models do not directly apply.
+A [random forest](./Random_Forest.md) combines the predictions of many trees. Each tree learns rules for splitting records into groups. Removing one record may change a split, and the new rule can send other records down a different path.
 
-An online system interleaves additions, removals and predictions. To support exact [machine unlearning](./Machine_Unlearning.md), it must account for the randomness of training when deciding which trees to update and when to rebuild them.
+The trees also depend on random choices made during training. For **exact unlearning**, the updated forest must follow the same probability distribution as a forest trained from scratch on the remaining records. Two runs need not produce identical trees.
 
 ## Method
 
-Three choices determine how much work each request creates.
+DynFrs assigns each example to a fixed fraction of the trees and samples candidate splits at each node. A deletion can affect only the trees that received the record.
 
-- **OCC(q)**, a tree-subsampling rule that places each training sample in only `ceil(qT)` of `T` trees;
-- **LZY**, a lazy-tag mechanism that postpones subtree reconstruction until a later query actually traverses the affected path;
-- **ERT**, an Extremely Randomized Tree base learner, chosen because randomized split candidates make the structure less sensitive to local sample changes.
+If a split must change, the algorithm can mark that part of the tree for repair. Several changes can accumulate at the same marked node before a query reaches it. The system can then rebuild the branch once using the current data.
 
 ![DynFrs lazy-tag strategy](/papers/dynfrs/lazy-tags.webp)
 
-## Key takeaways
-
-- **Exact unlearning can be a data-structure problem.** The test is whether the updated forest has the same distribution as a fresh forest trained without the record.
-- **A record’s reach determines the scope of a repair.** Restricting how many trees see each example limits how many can require an update.
-- **A fast deletion can shift work to a later prediction.** Measuring both operations in a mixed stream shows how often queries pay for deferred repairs.
-
 ## Results
 
-The OpenReview paper reports that DynFrs achieves orders-of-magnitude faster unlearning than existing random-forest unlearning methods while preserving or improving predictive accuracy. In the PDF, the authors report a 4000 to 1,500,000 times speedup relative to naive retraining, a 22 to 523 times speedup relative to DaRE in sequential unlearning, and online mixed-stream latency of about 0.12 ms for modification requests and 1.3 ms for querying requests on a large-scale dataset.
+With deferred rebuilding disabled, DynFrs processed sequential deletions 22 to 523 times as fast as DaRE across the reported comparisons. The authors evaluated deferred rebuilding separately in streams of insertions, deletions and queries.[^forest]
 
-The authors evaluate both sequential requests and batches of deletions. Tree subsampling bounds the number of trees touched per example, while lazy tags allow several changes to accumulate before a query needs a rebuilt subtree.
+In one Higgs experiment with 25 threads, the stream contained 500,000 insertions, 500,000 deletions and one million queries. Insertions and deletions took about 0.12 milliseconds each on average. Queries took about 1.22 milliseconds because a prediction could trigger a repair.
 
-## Placement
+## Key takeaways
 
-For [machine unlearning](./Machine_Unlearning.md), the structure of a [random forest](./Random_Forest.md) makes it possible to localize repairs. [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md) instead estimates changes to a differentiable model from its training trajectory. Both raise a question for [trustworthy AI](./Trustworthy_AI.md) about how closely an updated model must resemble a retrained one.
+- **Scope of local updates** Restricting which trees receive a record during training limits the work that a later deletion can trigger.
+- **Deletion and prediction latency** Deferring a repair can save repeated work. Measuring only deletion time misses the cost paid by a later query.
+
+## Related research
+
+[Machine unlearning](./Machine_Unlearning.md) depends on how a model represents its training data. DynFrs repairs tree structures. [Online certified unlearning](./Hessian_Free_Online_Certified_Unlearning.md) estimates changes to the parameters of a differentiable model.
+
+[^forest]: [Full paper](https://arxiv.org/abs/2410.01588), Section 5 and Table 13, scenario 2.
