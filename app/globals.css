@@ -6830,6 +6830,12 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   view-transition-class: wiki-title-morph;
 }
 
+/* Prose links wrap like text, keeping punctuation with the last word.
+   A selected transition source still uses the single box defined above. */
+.wiki-body > :is(p, ul) a.wiki-link-page > .wiki-vt-title:not([data-wiki-vt-source]) {
+  display: inline;
+}
+
 /* Body/content wiki links: chip stays one paint box for a clearer flight. */
 .wiki-main a.wiki-link-page > .wiki-vt-title {
   box-decoration-break: clone;
@@ -8384,10 +8390,6 @@ body:has(.wiki-page) .site-character-ocean {
   .wiki-page[data-section] .wiki-title {
     min-height: 0;
     line-height: 1.35;
-  }
-
-  .wiki-page .wiki-body > p a.wiki-link-page > .wiki-vt-title {
-    max-width: calc(100% - .5em);
   }
 
   .wiki-page[data-section] .wiki-article-contents {
