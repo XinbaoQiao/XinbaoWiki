@@ -8,6 +8,7 @@ import { CvDocument } from '@/components/CvDocument';
 import { ArticleTools } from '@/components/ArticleTools';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { researchProjects, resolveDiagram, resolveResearchGuide, subareaFor } from '@/lib/research-guide';
+import { matchPaperByline } from '@/lib/paper-highlights';
 import { WikiTitleText } from '@/components/WikiTitleText';
 import {
   getPublicWikiSlugs,
@@ -138,7 +139,7 @@ export default async function WikiPage({ params }: Props) {
   // A localized author line may carry links and equal-contribution marks.
   // Keep it intact, once, directly below the title.
   const localized = preprocessWikiLinks(page.content, { language });
-  const byline = paper && localized.match(/^\*(?:Authors|作者)\*[^\S\r\n]+(.+(?:\n\n\\\* (?:Co-first authors\.|共同第一作者。))?)$/m);
+  const byline = paper && matchPaperByline(localized);
   const articleText = byline ? localized.replace(byline[0], '') : localized;
   const facts = { ...page.data };
   if (illustration) delete facts.image;

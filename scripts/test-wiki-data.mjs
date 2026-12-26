@@ -670,6 +670,18 @@ const { getWikiRetrievalIndex, retrieveWikiContext } = await import('../lib/wiki
 
 // Quick-prompt grounding: Research/Papers/Projects/Contact must retrieve local wiki evidence.
 {
+  for (const [language, question, slug] of [
+    ['en', 'Which paper studies efficient machine unlearning for random forests?', 'DynFrs'],
+    ['zh', '哪篇论文研究随机森林中的机器遗忘？', 'DynFrs_zh']
+  ]) {
+    const lookup = retrieveWikiContext(question, { language });
+    assert.equal(lookup.sources[0]?.chunkId, slug + '#overview');
+    assert.ok(lookup.sources.every(item => item.slug === slug), 'single-paper identification cites the publication');
+  }
+  for (const question of ['Which paper studies machine unlearning?', 'Which papers study machine unlearning for random forests?']) {
+    const survey = retrieveWikiContext(question, { language: 'en' });
+    assert.ok(new Set(survey.sources.map(source => source.slug)).size > 1, 'ambiguous and plural requests retain alternative sources');
+  }
   const zhResearch = retrieveWikiContext('乔鑫宝的研究方向是什么？', { language: 'zh', limit: 6 });
   assert.equal(zhResearch.shouldAbstain, false, 'Chinese Research chip stays grounded');
   assert.ok(zhResearch.sources.some((source) => source.slug === 'Research_zh'), 'Chinese Research chip hits Research_zh');
@@ -1895,6 +1907,7 @@ const acceptedPublicationChinesePages = [
   'DynFrs_zh.md'
 ];
 
+const { matchPaperByline } = await import('../lib/paper-highlights.ts');
 // The localized publication index and the one byline on each detail page agree.
 for (const zh of [false, true]) {
   const suffix = zh ? '_zh.md' : '.md';
@@ -1903,6 +1916,14 @@ for (const zh of [false, true]) {
     const key = row.match(/^\| \*\*\[\[([^\]|]+)/)[1].replace(/_zh$/, '');
     const paper = read(key + suffix);
     const authors = row.split('<br />')[1].trim();
+    for (const separator of ['\n', '\r\n']) {
+      const article = paper.replace(/\r?\n/g, separator);
+      const line = matchPaperByline(article);
+      assert.ok(line, key + ' has a byline');
+      const note = zh ? '共同第一作者。' : 'Co-first authors.';
+      assert.equal(line[1].includes(note), authors.includes('\\*'), key + ' keeps its contribution legend with the names');
+      assert.ok(!article.replace(line[0], '').includes(note), key + ' leaves no detached contribution legend');
+    }
     const bylines = paper.match(/^\*(?:Authors|作者)\*.+$/gm) || [];
     assert.equal(bylines.length, 1, key + ' has a single author line');
     assert.equal(bylines[0].replace(/^\*[^*]+\*\s+/, '').replace(/\[\[Xinbao_Qiao\|([^\]]+)\]\]/, '$1'), authors);

@@ -797,6 +797,21 @@ function selectSources(scored: ScoredChunk[], limit: number, fallbackSlug = '') 
   return selected;
 }
 
+// A single-paper lookup should cite the publication itself when it is a clear
+// match. Preserve the normal evidence set for surveys, comparisons and ties.
+function paperLookupSources(query: string, scored: ScoredChunk[], selected: ScoredChunk[], limit: number) {
+  if (!/^(?:which|what)\s+(?:[\p{L}'’-]+\s+){0,3}(?:paper|publication)\b|哪(?:一)?篇论文/iu.test(query.trim())
+    || /\b(?:other|compare|versus|and|or)\b|比较|对比|哪些|以及|或者/iu.test(query)) return selected;
+  const papers = selectSources(scored.filter(item => item.prepared.chunk.tags.includes('publication')), 3);
+  const [first, second, alternative] = papers;
+  if (!first || !second || first.prepared.chunk.slug !== second.prepared.chunk.slug
+    || !selected.includes(first) || first.matchedTerms.length < 2
+    || (alternative && alternative.score >= first.score * 0.75)) return selected;
+
+  const overview = scored.find(item => item.prepared.chunk.chunkId === first.prepared.chunk.slug + '#overview');
+  return (overview && overview !== first ? [overview, first] : [first, second]).slice(0, limit);
+}
+
 function contextForSources(sources: ScoredChunk[]) {
   let context = '';
   const included: ScoredChunk[] = [];
@@ -911,7 +926,8 @@ export function retrieveWikiContext(query: string, options: RetrievalOptions): W
     return selected.length > 0 ? boundedRetrievalResult(index, selected) : emptyRetrievalResult(index);
   }
   const { scored, terms } = scoreChunks(index, query, options.language, options.contextSlug);
-  const selected = selectSources(scored, limit, options.contextSlug);
+  const ranked = selectSources(scored, limit, options.contextSlug);
+  const selected = paperLookupSources(query, scored, ranked, limit);
   const matched = new Set(selected.flatMap((item) => item.matchedTerms));
   const substantiveTerms = terms.filter((term) => !IDENTITY_QUERY_TERMS.has(term));
   const matchedSubstantiveTerms = substantiveTerms.filter((term) => matched.has(term));

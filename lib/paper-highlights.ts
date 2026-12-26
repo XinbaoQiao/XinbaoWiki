@@ -17,6 +17,11 @@ export type PaperHighlightCatalog = Record<string, Record<SiteLanguage, PaperHig
   resources: { label: string; url: string }[];
 }>>;
 
+// Release worktrees on Windows can use CRLF even when the source uses LF.
+export function matchPaperByline(markdown: string) {
+  return markdown.match(/^\*(?:Authors|作者)\*[^\S\r\n]+([^\r\n]+(?:\r?\n[ \t]*\r?\n\\\* (?:Co-first authors\.|共同第一作者。))?)$/m);
+}
+
 /** Gallery paths already include the site's base path. Only wide WebPs have 720px siblings. */
 export function gallerySrcSet(src: string, width: number): string | undefined {
   if (!/\.webp$/i.test(src) || width <= 720) return undefined;
