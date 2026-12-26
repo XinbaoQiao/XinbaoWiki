@@ -351,6 +351,19 @@
   color: var(--cv-text);
 }
 
+@media (max-width: 960px) {
+  .identity {
+    padding-right: 52px;
+  }
+}
+
+@media (max-width: 960px), (pointer: coarse) {
+  .cvDocument .pubLinks a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 720px) {
   .row,
   .cvDocument .paperItem,
@@ -375,7 +388,6 @@
   }
 
   .identity {
-    padding-right: 52px;
     gap: .5rem;
   }
 
@@ -409,6 +421,12 @@
   .paperLabel {
     padding-left: .85rem;
     font-size: .94em;
+  }
+}
+
+@media (max-width: 389px) {
+  .downloadText {
+    display: none;
   }
 }
 

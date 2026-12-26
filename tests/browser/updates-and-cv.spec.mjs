@@ -31,6 +31,26 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+async function expectResourceAlignment(links) {
+  expect(await links.count()).toBeGreaterThan(0);
+  const errors = await links.evaluateAll(items => items.flatMap(link => {
+    const icon = link.querySelector('svg').getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    const text = [...link.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    const centerY = rect => rect.top + rect.height / 2;
+    if (!text) {
+      const dx = (box.left + box.right - icon.left - icon.right) / 2;
+      return Math.abs(dx) > 1 || Math.abs(centerY(box) - centerY(icon)) > 1 ? [link.href] : [];
+    }
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const label = range.getBoundingClientRect();
+    return Math.abs(centerY(icon) - centerY(label)) > 1.6 || icon.right > label.left || label.right > box.right + 1
+      ? [link.textContent] : [];
+  }));
+  expect(errors).toEqual([]);
+}
+
 async function captureScreenshot(target, filename) {
   if (!screenshotsAvailable) return;
   try {
@@ -66,6 +86,15 @@ for (const width of [1440, 390, 320]) {
     await expect(newsSummary.locator('time')).toHaveAttribute('datetime', '2026-12-17');
     await newsSummary.click();
     await expect(newsSummary).not.toContainText(/past 4 years/i);
+    await expect.poll(() => news.evaluate(parent => {
+      const heading = parent.querySelector('summary').getBoundingClientRect();
+      const actions = parent.querySelectorAll('.wiki-portal-view-switcher :is(button,a)');
+      return [...actions].every(el => {
+        const button = el.getBoundingClientRect();
+        return button.height >= 43.9 && button.left >= heading.right - 1 &&
+          Math.abs(button.top + button.height / 2 - heading.top - heading.height / 2) <= 1;
+      });
+    })).toBe(true);
     await expect(news).toHaveAttribute('data-updates-view', 'compact');
     const rows = page.locator('.wiki-portal-news-list > li');
     await expect(rows.locator('time')).toHaveText(updateDates.en.slice(0, 9));
@@ -195,6 +224,9 @@ for (const width of [1440, 390, 320]) {
       expect(Math.abs(titleRect.y + titleRect.height / 2 - carouselRect.y - carouselRect.height / 2)).toBeLessThan(1);
     } else {
       expect(firstControl.height).toBeGreaterThanOrEqual(43.9);
+      const overview = await currentPreview.locator('summary').boundingBox();
+      expect(overview.x + overview.width).toBeLessThanOrEqual(carouselRect.x);
+      expect(Math.abs(overview.y - carouselRect.y)).toBeLessThan(1);
       expect(carouselRect.x + carouselRect.width).toBeLessThanOrEqual(width + 1);
       expect(titleRect.y + titleRect.height <= carouselRect.y + 1 || titleRect.x + titleRect.width <= carouselRect.x).toBe(true);
     }
@@ -404,6 +436,11 @@ for (const zh of [false, true]) {
           }
           await filters.getByRole('button').first().click();
           await expect(papers).toHaveCount(venues.length);
+          await expectResourceAlignment(papers.locator('a.publication-resource-link'));
+          expect(await papers.locator('[data-resources]').evaluateAll(fields => fields.every(field => {
+            const links = [...field.querySelectorAll('a')];
+            return links.every(link => Math.abs(link.offsetTop - links[0].offsetTop) <= 1);
+          }))).toBeTruthy();
           // Returning to all years can bring new links into view. Let Next.js
           // finish those prefetches before navigating to the CV.
           let quietSince = Date.now();
@@ -442,6 +479,9 @@ for (const slug of ['CV', 'CV_zh']) {
       const cv = page.locator('[data-cv-document]');
       await expect(cv).toHaveCount(1);
       await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
+      await expectResourceAlignment(cv.locator('[data-cv-paper] a.publication-resource-link'));
+      const [name, download] = await Promise.all([cv.locator('h2').boundingBox(), cv.locator('a[download]').boundingBox()]);
+      expect(Math.abs(name.y + name.height / 2 - download.y - download.height / 2)).toBeLessThan(1);
       for (let index = 2; index < 7; index++) {
         const row = cv.locator('[data-cv-paper]').nth(index);
         await expect(row.locator('a.publication-resource-link svg')).toHaveCount(3);

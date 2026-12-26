@@ -121,8 +121,8 @@ test('long linked paper titles inside footnotes wrap on narrow screens', async (
   }
 });
 
-for (const width of [721, 768, 820, 960]) {
-  test(`tablet navigation clears the article and sticky contents at ${width}px`, async ({ page }) => {
+for (const width of [320, 390, 721, 768, 820, 960]) {
+  test(`mobile and tablet navigation clears the article and sticky contents at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
     for (const slug of ['DynFrs', 'Trustworthy_AI_zh']) {
       await page.goto(`${basePath}/wiki/${slug}/`);

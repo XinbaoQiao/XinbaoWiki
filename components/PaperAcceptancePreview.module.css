@@ -253,14 +253,15 @@
   width: 32px;
   min-height: 32px;
   padding: 0;
-  border: 1px solid var(--wiki-border-light);
-  border-radius: 2px;
-  background: var(--wiki-bg);
+  border: 0;
+  background: transparent;
   color: var(--site-theme-action-ink);
   cursor: pointer;
-  font: inherit;
-  font-size: 24px;
   line-height: 1;
+}
+
+.navigation button:enabled:hover {
+  background: var(--site-theme-chrome-surface-strong);
 }
 
 .navigation button:disabled {
@@ -340,9 +341,52 @@
     min-height: 44px;
   }
 
+  .paper .resources a {
+    min-height: 44px;
+  }
+
   .navigation button {
     width: 44px;
     min-height: 44px;
+  }
+}
+
+/* Keep the headline at full width. The controls occupy the free end of
+   the summary row, outside its click target and the animated disclosure. */
+@media (max-width: 540px) {
+  div:has(> .announcement) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .announcement {
+    display: contents;
+  }
+
+  .announcement > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .announcement .navigation {
+    grid-area: 2 / 2;
+    align-self: start;
+    gap: 4px;
+    z-index: 1;
+  }
+
+  .announcement + .disclosure {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-top: 0;
+  }
+
+  .announcement + .disclosure > summary {
+    margin-bottom: 4px;
+    max-width: calc(100% - 144px);
+  }
+
+  .announcement + .disclosure > summary span {
+    display: none;
   }
 }
 

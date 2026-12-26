@@ -41,7 +41,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   const neutralFirstPages = papers.some((paper) => paper.pageKind === 'first-page');
   const copy = language === 'zh'
     ? { summary: '查看 Camera-Ready 首页', details: '查看论文与概览', gallery: '论文首页与标题', showcase: '论文首页、配图与概览', page: 'Camera-Ready 首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
-    : { summary: 'View Camera-Ready first pages', details: 'View paper and overview', gallery: 'Paper first pages and titles', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
+    : { summary: 'View Camera-Ready first pages', details: 'Paper overview', gallery: 'Paper first pages and titles', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
 
   const compactSummary = neutralFirstPages
     ? (language === 'zh' ? '查看论文首页' : 'View first pages')
@@ -73,11 +73,11 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   const navigation = detailed && papers.length > 1 && visible && open ? (
     <div className={styles.navigation} data-paper-navigation="" role="group" aria-label={copy.navigation}>
       <button type="button" aria-label={copy.previous} aria-controls={galleryId} disabled={activePaper === 0} onClick={() => setActivePaper((index) => index - 1)}>
-        <span aria-hidden="true">‹</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 5l-5 5 5 5" /></svg>
       </button>
       <output aria-live="polite" aria-atomic="true">{activePaper + 1} / {papers.length}</output>
       <button type="button" aria-label={copy.next} aria-controls={galleryId} disabled={activePaper === papers.length - 1} onClick={() => setActivePaper((index) => index + 1)}>
-        <span aria-hidden="true">›</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M8 5l5 5-5 5" /></svg>
       </button>
     </div>
   ) : null;
