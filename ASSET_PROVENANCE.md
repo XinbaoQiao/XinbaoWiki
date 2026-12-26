@@ -40,6 +40,8 @@ terms remain [LICENSING.md](LICENSING.md) and
 | `assets/cv-fonts/SourceSansPro-SemiboldIt.otf` | Source Sans Pro 3.006; Adobe; OFL-1.1 with Reserved Font Name "Source". | **Documented upstream terms.** |
 | `assets/cv-fonts/fa-brands-400.ttf` | Font Awesome 5 Free 5.15.4; Fonticons, Inc.; font binary under OFL-1.1. | **Documented upstream terms.** |
 | `assets/cv-fonts/fa-solid-900.ttf` | Font Awesome 5 Free 5.15.4; Fonticons, Inc.; font binary under OFL-1.1. | **Documented upstream terms.** |
+| `app/fonts/AlexBrush-Regular.woff2` | Alex Brush Regular; The Alex Brush Project Authors; OFL-1.1; WOFF2 converted from the official google/fonts TTF. | **Documented upstream terms.** |
+| `app/fonts/OFL.txt` | Upstream SIL OFL 1.1 text shipped with Alex Brush. | **Documented upstream terms.** |
 
 The component notices and full local license texts are linked from
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -97,29 +99,26 @@ The former Soft-Weighted poster and its preview were withdrawn at the author’s
 
 ## Generated research-topic illustrations
 
-The following four illustrations were replaced on 2026-10-20 with qualitative
-academic mechanism diagrams generated using the built-in image-generation tool.
-The exact model version was not exposed. Author feedback rejected the initial
-decorative and overly uniform drafts; those drafts are not deployed. Human input selected
-topic-specific visual mechanisms, checked labels and arrows, and scoped the unlearning
-influence illustration. Prompts and source mechanisms are preserved in
-[research-topic-image-prompts.md](docs/research-topic-image-prompts.md).
-Exports were resized and served as WebP for the website (display width capped near 1000px). These are
-illustrative schematics, not measured experimental results. Publication was
-requested by the site owner; output-terms and downstream licensing are not
-expanded by this record, and no downstream reuse permission is granted.
+The 2026-12-26 set consists of four original editorial illustrations for the
+bilingual research-topic sidebars. The site owner supplied a reference
+collection for art direction. The built-in image generation tool produced
+each illustration from text alone. The exact model version was unavailable.
+See the [prompts and interpretation notes](docs/research-topic-image-prompts.md).
+All four depict concepts. The publication figures and experimental evidence
+remain separate. No downstream reuse permission is granted by this record.
 
-- `public/topics/ai-and-networks.webp`
-- `public/topics/data-centric-ml.webp`
-- `public/topics/machine-unlearning.webp`
-- `public/topics/synthetic-data.webp`
+The earlier 2026-10-20 series used landscape diagrams. Two local revisions on
+2026-11-12 explored square particle plots for AI and Networks and Data Centric
+ML. The current set uses a square format for all four topics. Each full
+1254 × 1254 PNG was downsampled to 1000 × 1000 and encoded as WebP with
+Sharp, quality 87, effort 5 and smart chroma subsampling.
 
-| Asset | SHA-256 |
-| --- | --- |
-| AI and Networks | `375f0f6c00573248ed1c020042c608bf9124e1809f817b4aa377ec8270518609` |
-| Machine Unlearning | `4b2b5edd8d4abef8c834ea6fd44761a6c7284f3e7c265aea203c84d60c54bc3f` |
-| Synthetic Data | `02824b1ec6d14458637ced9a4ba6d5e84a0fa56160c54674cb1123d778fc074a` |
-| Data Centric ML | `123ab3423e05712d7730fbeab3e84b7ae01ae7f40d250841a850777efe07b071` |
+| Asset under `public/topics/` | Source PNG SHA-256 | Delivered WebP SHA-256 |
+| --- | --- | --- |
+| `ai-and-networks.webp` | `e48a377172f8084390c7f3946d37c538a1b75c681056e0a4cf23ba41a50a9ef6` | `58ebd4a2992fb7871a9415fd61fe911088a02a51a45aa11f16b38dca32be3c55` |
+| `data-centric-ml.webp` | `461e4debc86fffdee7e216693b22cbdf82c47ea4302ad01ff97319eae99b9f4f` | `5763eb4c7aaac64fa98f73d1fa5cf0c74f1722d5ed78bd555acbef68a63328b4` |
+| `machine-unlearning.webp` | `b7fc422abd9d112d2d342aea95f109fe5b6a71b99903aa68ae8daec0078fc78f` | `ab6869c13b2b6bd19caaafab38bfa7ed69cae194925c4e1b34b0409bb6f9b52e` |
+| `synthetic-data.webp` | `ee841935f7e894fb0bff57a6b2363a7440334398af254df3436985c23461e3f3` | `22b15c45b3c847d99433a9b20d06058f9f5231d23647a05bc12686093fc55394` |
 
 ## Xinbaopedia brand assets
 

@@ -9,18 +9,19 @@ tags:
   - 研究专题
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.143Z'
-content_hash: 'sha256:aa13930cbccd4758b98daa2a578011f0bcd7c80fc7c242a6ef4038460ada06e1'
-reviewed_at: '2026-12-18T13:25:32.241Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.589Z'
+content_hash: 'sha256:766a84f50797902c04dddde2c3c312789c684162fe62155e8dc2612201b2a5ee'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: 合成数据
 language: zh
 summary: 反复用生成数据训练模型时，筛选过程为何会让罕见但有效的样本逐渐消失。
 aliases:
   - Synthetic Data and Model Collapse
 occupation: 研究专题
-image: /topics/synthetic-data.webp
-image_caption: 合成数据主题图
+image: /topics/synthetic-data.webp?v=22b15c45b3c8
+image_alt: 从上到下，鱼群中的黄鱼和红鱼先后消失，最后只剩下青色的鱼。
+image_caption: 多轮训练中的筛选偏差可能让罕见但有效的样本逐渐消失。
 relations:
   - type: depends-on
     target: Synthetic_Data

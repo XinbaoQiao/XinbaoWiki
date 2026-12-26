@@ -10,10 +10,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.015Z'
-content_hash: 'sha256:f7318fa084ff469431cff2bdfe81de0756a4d51c6782ce9dab83673f54a81dd9'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.558Z'
+content_hash: 'sha256:8259b16fb776ab8b791a441ece76eb80edc3cd6f648ce9f6885b44bfbda90d84'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: Data Centric ML
 summary: >-
   How selecting, weighting, and correcting training examples changes model
@@ -21,8 +21,13 @@ summary: >-
 aliases:
   - Data-Centric Machine Learning
 occupation: Research topic
-image: /topics/data-centric-ml.webp
-image_caption: Data centric ML topic diagram
+image: /topics/data-centric-ml.webp?v=5763eb4c7aaa
+image_alt: >-
+  A magnifying glass highlights a sample on the curved boundary between teal
+  circles and orange triangles.
+image_caption: >-
+  Inside the lens, larger marks mean higher sample weights. Hollow marks have
+  zero weight.
 ---
 **Data Centric ML**, or data-centric machine learning, studies how changes to data can improve model behavior, treating data alongside model architecture as a central focus of improvement. The relevant operations include selection, pruning, weighting, deletion, synthesis, and cross-party evaluation.
 

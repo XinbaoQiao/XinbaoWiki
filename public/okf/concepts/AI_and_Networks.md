@@ -11,18 +11,18 @@ tags:
   - research-topic
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:35.187Z'
-content_hash: 'sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56'
-reviewed_at: '2026-12-18T13:25:32.238Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.553Z'
+content_hash: 'sha256:9378c070accb6b26486c5e65fac791b194d6e65c7d1de2950bdb9403807b8d2c'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.238Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

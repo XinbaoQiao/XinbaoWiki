@@ -9,18 +9,18 @@ tags:
   - 研究专题
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-18T13:23:24.094Z'
-content_hash: 'sha256:fde193790790dbf9f50a04f5ec71bda22e049cfc984b191357a7813f026a484e'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.578Z'
+content_hash: 'sha256:3ddf55547883710ba4d72a944d269cecd4cf2f1f188bf557ffab1e09aa671703'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.240Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

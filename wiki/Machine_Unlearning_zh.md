@@ -9,16 +9,17 @@ tags:
   - 研究专题
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-18T13:23:24.094Z'
-content_hash: 'sha256:fde193790790dbf9f50a04f5ec71bda22e049cfc984b191357a7813f026a484e'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.578Z'
+content_hash: 'sha256:3ddf55547883710ba4d72a944d269cecd4cf2f1f188bf557ffab1e09aa671703'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: 机器遗忘
 language: zh
 summary: 如何消除指定训练数据对模型的影响，并降低模型更新成本。
 occupation: 研究专题
-image: /topics/machine-unlearning.webp
-image_caption: 机器遗忘主题图
+image: /topics/machine-unlearning.webp?v=ab6869c13b2b
+image_alt: 镊子提起一个红色三角形，它与青色节点之间的虚线逐渐淡去，周围的连线仍在。
+image_caption: 机器遗忘旨在减弱指定样本对已训练模型的影响。
 translation_of: Machine_Unlearning
 ---
 **机器遗忘** 研究模型训练完成后，如何删除、降低或纠正特定训练数据对模型的影响。它既是隐私问题，也是数据中心系统问题：一个遗忘算法需要说明删除了什么、与重新训练的结果有多接近，以及节省了多少计算和延迟成本。[^unlearning]

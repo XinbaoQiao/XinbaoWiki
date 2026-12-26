@@ -11,18 +11,18 @@ tags:
   - research-topic
   - machine-unlearning
 timestamp: '2026-05-05T22:09:30+08:00'
-modified: '2026-12-18T13:23:24.102Z'
-content_hash: 'sha256:f9816ff78ece522828aed6b395edba1e550df8386dffaf85a460ac4443320ae9'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.579Z'
+content_hash: 'sha256:83b8ca2412e3239cfb8fe6407461e917f245c023126a9551e6118a61ff9c7cd0'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.240Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

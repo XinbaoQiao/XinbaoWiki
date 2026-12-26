@@ -9,18 +9,18 @@ tags:
   - 研究专题
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:35.178Z'
-content_hash: 'sha256:04640878f53271b6d54d97e9ff364f338a4c4da1f490ba3c973d752e8eeb481b'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:25:16.599Z'
+content_hash: 'sha256:0440d6571ddb225be8ecc3a31b66324ef52421404780d5462d097d25ed3cb938'
+reviewed_at: '2026-12-26T05:25:33.693Z'
+review_due: '2027-06-24'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.239Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:25:33.693Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

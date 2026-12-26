@@ -11,10 +11,10 @@ tags:
   - research-topic
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.151Z'
-content_hash: 'sha256:294528080815edeed1f589612fda095c8ae89f74552912a15519543d1220d340'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.589Z'
+content_hash: 'sha256:80f0e6460eb65db82ac119254f4a8a5e42389aca400c8abe7406c42b66a37e47'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: Synthetic Data
 summary: >-
   Why filtering generated data can gradually erase rare examples over successive
@@ -22,8 +22,11 @@ summary: >-
 aliases:
   - Synthetic Data and Model Collapse
 occupation: Research topic
-image: /topics/synthetic-data.webp
-image_caption: Synthetic data topic diagram
+image: /topics/synthetic-data.webp?v=22b15c45b3c8
+image_alt: >-
+  Across three successive schools of fish, the yellow fish disappears first,
+  then the red ones. Only teal fish remain.
+image_caption: Biased filtering across training rounds can eliminate rare but valid examples.
 relations:
   - type: depends-on
     target: Synthetic_Data

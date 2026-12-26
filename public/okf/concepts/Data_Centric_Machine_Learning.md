@@ -10,10 +10,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.015Z'
-content_hash: 'sha256:f7318fa084ff469431cff2bdfe81de0756a4d51c6782ce9dab83673f54a81dd9'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.558Z'
+content_hash: 'sha256:8259b16fb776ab8b791a441ece76eb80edc3cd6f648ce9f6885b44bfbda90d84'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: en
 aliases:
   - Data-Centric Machine Learning
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.239Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

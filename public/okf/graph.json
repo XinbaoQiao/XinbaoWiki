@@ -9,7 +9,7 @@
         "src-766234e11681dad2",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56",
+      "contentHash": "sha256:9378c070accb6b26486c5e65fac791b194d6e65c7d1de2950bdb9403807b8d2c",
       "file": "AI_and_Networks.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -22,12 +22,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.238Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:24:35.187Z",
+      "modifiedAt": "2026-12-26T05:15:43.553Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Data_Centric_Machine_Learning",
@@ -59,12 +59,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI and Networks",
       "type": "Research topic",
-      "reviewedAt": "2026-12-18T13:25:32.238Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56",
+        "contentHash": "sha256:9378c070accb6b26486c5e65fac791b194d6e65c7d1de2950bdb9403807b8d2c",
         "textFields": [
           "title",
           "aliases",
@@ -115,7 +115,7 @@
         "src-766234e11681dad2",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:04640878f53271b6d54d97e9ff364f338a4c4da1f490ba3c973d752e8eeb481b",
+      "contentHash": "sha256:0440d6571ddb225be8ecc3a31b66324ef52421404780d5462d097d25ed3cb938",
       "file": "AI_and_Networks_zh.md",
       "footnoteSourceIds": [
         "src-5ffca2a581311c27",
@@ -128,12 +128,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.239Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:24:35.178Z",
+      "modifiedAt": "2026-12-26T05:25:16.599Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -165,12 +165,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "AI 与网络",
       "type": "研究专题",
-      "reviewedAt": "2026-12-18T13:25:32.239Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:25:33.693Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:AI_and_Networks_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:04640878f53271b6d54d97e9ff364f338a4c4da1f490ba3c973d752e8eeb481b",
+        "contentHash": "sha256:0440d6571ddb225be8ecc3a31b66324ef52421404780d5462d097d25ed3cb938",
         "textFields": [
           "title",
           "aliases",
@@ -933,7 +933,7 @@
         "Data-Centric Machine Learning"
       ],
       "citationSourceIds": [],
-      "contentHash": "sha256:f7318fa084ff469431cff2bdfe81de0756a4d51c6782ce9dab83673f54a81dd9",
+      "contentHash": "sha256:8259b16fb776ab8b791a441ece76eb80edc3cd6f648ce9f6885b44bfbda90d84",
       "file": "Data_Centric_Machine_Learning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -943,12 +943,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.239Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.015Z",
+      "modifiedAt": "2026-12-26T05:15:43.558Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -977,12 +977,12 @@
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Data Centric ML",
       "type": "Research topic",
-      "reviewedAt": "2026-12-18T13:25:32.239Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f7318fa084ff469431cff2bdfe81de0756a4d51c6782ce9dab83673f54a81dd9",
+        "contentHash": "sha256:8259b16fb776ab8b791a441ece76eb80edc3cd6f648ce9f6885b44bfbda90d84",
         "textFields": [
           "title",
           "aliases",
@@ -1025,7 +1025,7 @@
         "Data-Centric Machine Learning"
       ],
       "citationSourceIds": [],
-      "contentHash": "sha256:e8472260021c7586ee6eaa0995c205173b61ba26212a6bf39c9e8cd384f36623",
+      "contentHash": "sha256:a6fe4512c38788cd869e57a7a0fca009b7cc600d0d5939d8243e1d87b85bfb0a",
       "file": "Data_Centric_Machine_Learning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -1035,12 +1035,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.239Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:25:33.693Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.009Z",
+      "modifiedAt": "2026-12-26T05:25:16.681Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -1069,12 +1069,12 @@
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "数据中心 ML",
       "type": "研究专题",
-      "reviewedAt": "2026-12-18T13:25:32.239Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:25:33.693Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e8472260021c7586ee6eaa0995c205173b61ba26212a6bf39c9e8cd384f36623",
+        "contentHash": "sha256:a6fe4512c38788cd869e57a7a0fca009b7cc600d0d5939d8243e1d87b85bfb0a",
         "textFields": [
           "title",
           "aliases",
@@ -3895,7 +3895,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:f9816ff78ece522828aed6b395edba1e550df8386dffaf85a460ac4443320ae9",
+      "contentHash": "sha256:83b8ca2412e3239cfb8fe6407461e917f245c023126a9551e6118a61ff9c7cd0",
       "file": "Machine_Unlearning.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3905,12 +3905,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.240Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.102Z",
+      "modifiedAt": "2026-12-26T05:15:43.579Z",
       "outgoing": [
         "Certified_Data_Removal",
         "Data_Centric_Machine_Learning",
@@ -3939,12 +3939,12 @@
       "timestamp": "2026-05-05T22:09:30+08:00",
       "title": "Machine Unlearning",
       "type": "Research topic",
-      "reviewedAt": "2026-12-18T13:25:32.240Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f9816ff78ece522828aed6b395edba1e550df8386dffaf85a460ac4443320ae9",
+        "contentHash": "sha256:83b8ca2412e3239cfb8fe6407461e917f245c023126a9551e6118a61ff9c7cd0",
         "textFields": [
           "title",
           "aliases",
@@ -3987,7 +3987,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:fde193790790dbf9f50a04f5ec71bda22e049cfc984b191357a7813f026a484e",
+      "contentHash": "sha256:3ddf55547883710ba4d72a944d269cecd4cf2f1f188bf557ffab1e09aa671703",
       "file": "Machine_Unlearning_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -3997,12 +3997,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.240Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.094Z",
+      "modifiedAt": "2026-12-26T05:15:43.578Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -4031,12 +4031,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "机器遗忘",
       "type": "研究专题",
-      "reviewedAt": "2026-12-18T13:25:32.240Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fde193790790dbf9f50a04f5ec71bda22e049cfc984b191357a7813f026a484e",
+        "contentHash": "sha256:3ddf55547883710ba4d72a944d269cecd4cf2f1f188bf557ffab1e09aa671703",
         "textFields": [
           "title",
           "aliases",
@@ -6446,7 +6446,7 @@
       "citationSourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "contentHash": "sha256:294528080815edeed1f589612fda095c8ae89f74552912a15519543d1220d340",
+      "contentHash": "sha256:80f0e6460eb65db82ac119254f4a8a5e42389aca400c8abe7406c42b66a37e47",
       "file": "Synthetic_Data_and_Model_Collapse.md",
       "footnoteSourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -6458,12 +6458,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.240Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.151Z",
+      "modifiedAt": "2026-12-26T05:15:43.589Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -6495,12 +6495,12 @@
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "Synthetic Data",
       "type": "Research topic",
-      "reviewedAt": "2026-12-18T13:25:32.240Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:294528080815edeed1f589612fda095c8ae89f74552912a15519543d1220d340",
+        "contentHash": "sha256:80f0e6460eb65db82ac119254f4a8a5e42389aca400c8abe7406c42b66a37e47",
         "textFields": [
           "title",
           "aliases",
@@ -6545,7 +6545,7 @@
       "citationSourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
-      "contentHash": "sha256:aa13930cbccd4758b98daa2a578011f0bcd7c80fc7c242a6ef4038460ada06e1",
+      "contentHash": "sha256:766a84f50797902c04dddde2c3c312789c684162fe62155e8dc2612201b2a5ee",
       "file": "Synthetic_Data_and_Model_Collapse_zh.md",
       "footnoteSourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -6557,12 +6557,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-18T13:25:32.241Z",
-        "reviewDue": "2027-06-16",
+        "reviewedAt": "2026-12-26T05:16:17.711Z",
+        "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-18T13:23:24.143Z",
+      "modifiedAt": "2026-12-26T05:15:43.589Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -6594,12 +6594,12 @@
       "timestamp": "2026-05-27T17:56:27+08:00",
       "title": "合成数据",
       "type": "研究专题",
-      "reviewedAt": "2026-12-18T13:25:32.241Z",
-      "reviewDue": "2027-06-16",
+      "reviewedAt": "2026-12-26T05:16:17.711Z",
+      "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:aa13930cbccd4758b98daa2a578011f0bcd7c80fc7c242a6ef4038460ada06e1",
+        "contentHash": "sha256:766a84f50797902c04dddde2c3c312789c684162fe62155e8dc2612201b2a5ee",
         "textFields": [
           "title",
           "aliases",

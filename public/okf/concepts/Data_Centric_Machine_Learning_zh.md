@@ -8,10 +8,10 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.009Z'
-content_hash: 'sha256:e8472260021c7586ee6eaa0995c205173b61ba26212a6bf39c9e8cd384f36623'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:25:16.681Z'
+content_hash: 'sha256:a6fe4512c38788cd869e57a7a0fca009b7cc600d0d5939d8243e1d87b85bfb0a'
+reviewed_at: '2026-12-26T05:25:33.693Z'
+review_due: '2027-06-24'
 language: zh
 aliases:
   - Data-Centric Machine Learning
@@ -20,8 +20,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.239Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:25:33.693Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

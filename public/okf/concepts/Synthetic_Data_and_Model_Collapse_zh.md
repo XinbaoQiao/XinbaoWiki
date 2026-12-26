@@ -9,10 +9,10 @@ tags:
   - 研究专题
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.143Z'
-content_hash: 'sha256:aa13930cbccd4758b98daa2a578011f0bcd7c80fc7c242a6ef4038460ada06e1'
-reviewed_at: '2026-12-18T13:25:32.241Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.589Z'
+content_hash: 'sha256:766a84f50797902c04dddde2c3c312789c684162fe62155e8dc2612201b2a5ee'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: zh
 aliases:
   - Synthetic Data and Model Collapse
@@ -25,8 +25,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.241Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

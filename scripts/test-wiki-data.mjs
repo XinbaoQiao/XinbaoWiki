@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import matter from 'gray-matter';
 import sharp from 'sharp';
 
@@ -2695,13 +2696,6 @@ function assertSectionOrder(page, sections) {
   }
 }
 
-const researchTopicPages = [
-  'AI_and_Networks.md',
-  'Machine_Unlearning.md',
-  'Synthetic_Data_and_Model_Collapse.md',
-  'Data_Centric_Machine_Learning.md'
-];
-
 const researchTopicImages = new Map([
   ['AI_and_Networks.md', '/topics/ai-and-networks.webp'],
   ['Machine_Unlearning.md', '/topics/machine-unlearning.webp'],
@@ -2709,24 +2703,28 @@ const researchTopicImages = new Map([
   ['Data_Centric_Machine_Learning.md', '/topics/data-centric-ml.webp']
 ]);
 
-for (const page of researchTopicPages) {
+for (const [page, image] of researchTopicImages) {
   const body = read(page);
-  const data = frontmatterData(page);
-  const image = researchTopicImages.get(page);
-  assert.ok(image, `${page} has a topic image mapping`);
-  assert.equal(data.image, image, `${page} uses a custom topic illustration`);
-  assert.match(data.image_caption, /topic diagram/, `${page} captions the topic illustration`);
-  assert.doesNotMatch(`${data.image}\n${data.image_caption}`, /institutions|university|emblem|logo/i, `${page} does not reuse school imagery`);
+  const bytes = fs.readFileSync(path.join(root, 'public', image));
+  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  const { format, width, height } = await sharp(bytes).metadata();
+  assert.deepEqual([format, width, height], ['webp', 1000, 1000], `${page} uses the square sidebar export`);
+  for (const file of [page, page.replace('.md', '_zh.md')]) {
+    const data = frontmatterData(file);
+    assert.equal(data.image, `${image}?v=${version}`, `${file} uses the current artwork`);
+    for (const key of ['image_alt', 'image_caption']) {
+      assert.match(data[key], file.endsWith('_zh.md') ? /\p{Script=Han}/u : /[a-z]/i, `${file} localizes ${key}`);
+      assert.doesNotMatch(data[key], /topic diagram|主题图|institutions|university|emblem|logo/i, `${file} describes the research illustration`);
+    }
+    assert.notEqual(data.image_alt, data.image_caption, `${file} distinguishes visual description from explanation`);
+  }
   assertSectionOrder(page, ['## Introduction', '## Research context', '## Publications', "## Connection to Qiao's work", '## See also']);
   assert.match(body, /\| Paper \| Venue\/status \|/, `${page} uses the shared publications table heading`);
   assert.doesNotMatch(body, /Central paper|Central publication/i, `${page} avoids inconsistent central-paper phrasing`);
 }
 
 const generatedConceptImages = [
-  'public/topics/ai-and-networks.webp',
-  'public/topics/machine-unlearning.webp',
-  'public/topics/synthetic-data.webp',
-  'public/topics/data-centric-ml.webp',
+  ...Array.from(researchTopicImages.values(), (src) => `public${src}`),
   'public/papers/model-collapse/teaser.webp'
 ];
 
@@ -2753,7 +2751,7 @@ function sectionBetween(body, start, end) {
 }
 
 const verboseStatusPattern = /owner-provided|author-notification|OpenReview published|accepted main track|presentation listed|ongoing journal manuscript|according to|listed in the CV|arXiv v1/i;
-for (const page of researchTopicPages) {
+for (const page of researchTopicImages.keys()) {
   const publicationsBlock = sectionBetween(read(page), '## Publications', "## Connection to Qiao's work");
   assert.doesNotMatch(publicationsBlock, verboseStatusPattern, `${page} keeps Venue/status cells concise`);
 }

@@ -39,15 +39,30 @@ for(const width of [1440,390]) test(`measured disclosure opening, closing and re
  await expect.poll(async()=>Math.abs((await news.boundingBox()).width-initialWidth)).toBeLessThan(1);
 });
 
-test('research topic images load in both languages',async({page})=>{
- for(const slug of ['AI_and_Networks','Machine_Unlearning','Synthetic_Data_and_Model_Collapse','Data_Centric_Machine_Learning']){
-  for(const suffix of ['', '_zh']){
-   await page.goto(`/wiki/${slug}${suffix}/`,{waitUntil:'domcontentloaded'});
-   const img=page.locator('img[src^="/topics/"]').first();
-   await img.scrollIntoViewIfNeeded();
-   // Current canonical topic WebP assets are 1000 x 666 (not the former 1400 px exports).
-   await expect.poll(()=>img.evaluate(el=>el.complete&&el.naturalWidth===1000&&el.naturalHeight===666)).toBe(true);
-   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-  }
- }
-});
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+for (const width of [1440, 390]) {
+  test(`research topic images load in both languages at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.route(url => url.pathname === `${basePath}/api/site-activity/v2/`, route => route.fulfill({
+      json: { cells: [], enabled: false, schemaVersion: 2, uniqueBrowsersEstimate: null }
+    }));
+    for (const slug of ['AI_and_Networks', 'Machine_Unlearning', 'Synthetic_Data_and_Model_Collapse', 'Data_Centric_Machine_Learning']) {
+      for (const suffix of ['', '_zh']) {
+        await page.goto(`${basePath}/wiki/${slug}${suffix}/`);
+        const facts = page.locator('.wiki-article-facts');
+        if (width <= 1100) await facts.locator('summary').click();
+        const img = facts.locator(`img[src^="${basePath}/topics/"]`);
+        await expect(img).toBeVisible();
+        await expect.poll(() => img.evaluate(el => [el.naturalWidth, el.naturalHeight])).toEqual([1000, 1000]);
+        await expect(img).toHaveCSS('object-fit', 'contain');
+        await expect(img).toHaveCSS('padding', '0px');
+        const box = await img.boundingBox();
+        expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+        const caption = facts.locator('.wiki-infobox-caption');
+        await expect(caption).toBeVisible();
+        await expect(caption).toHaveCSS('text-wrap', 'balance');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      }
+    }
+  });
+}

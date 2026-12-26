@@ -9,16 +9,17 @@ tags:
   - 研究专题
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:35.178Z'
-content_hash: 'sha256:04640878f53271b6d54d97e9ff364f338a4c4da1f490ba3c973d752e8eeb481b'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:25:16.599Z'
+content_hash: 'sha256:0440d6571ddb225be8ecc3a31b66324ef52421404780d5462d097d25ed3cb938'
+reviewed_at: '2026-12-26T05:25:33.693Z'
+review_due: '2027-06-24'
 name: AI 与网络
 language: zh
 summary: 网络连接方式和通信成本如何影响各方利用彼此的数据开展学习与评估。
 occupation: 研究专题
-image: /topics/ai-and-networks.webp
-image_caption: AI 与网络主题图
+image: /topics/ai-and-networks.webp?v=58ebd4a2992f
+image_alt: 三部手机的屏幕分别显示圆点、三角形和方块，箭头将三部手机连成一圈。
+image_caption: 设备间交换更新（金色菱形），训练数据留在各自的设备上。
 translation_of: AI_and_Networks
 ---
 **AI 与网络** 是 [[Xinbao_Qiao|乔鑫宝]] 当前的主要研究方向。这里的“网络”并不只指通信网络本身，也包括数据所在位置、信息如何流动、哪些机构可以评估模型，以及学习系统在通信、隐私和数据孤岛约束下如何保持可靠。[^sources]

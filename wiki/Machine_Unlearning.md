@@ -11,17 +11,20 @@ tags:
   - research-topic
   - machine-unlearning
 timestamp: '2026-05-05T22:09:30+08:00'
-modified: '2026-12-18T13:23:24.102Z'
-content_hash: 'sha256:f9816ff78ece522828aed6b395edba1e550df8386dffaf85a460ac4443320ae9'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.579Z'
+content_hash: 'sha256:83b8ca2412e3239cfb8fe6407461e917f245c023126a9551e6118a61ff9c7cd0'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: Machine Unlearning
 summary: >-
   How to remove the influence of training data while limiting the cost of
   updating a model.
 occupation: Research topic
-image: /topics/machine-unlearning.webp
-image_caption: Machine unlearning topic diagram
+image: /topics/machine-unlearning.webp?v=ab6869c13b2b
+image_alt: >-
+  Tweezers lift a red triangle from a mesh of teal nodes. Its dashed connections
+  fade while the surrounding links remain.
+image_caption: Unlearning aims to reduce a selected sample’s influence on a trained model.
 ---
 **Machine Unlearning** studies how to remove, reduce, or correct the effect of selected training data after a model has already been trained. It addresses both privacy and data-centric systems questions: an unlearning method must say what it removes, how faithfully it approximates retraining, and how much computation or latency is saved.[^unlearning]
 

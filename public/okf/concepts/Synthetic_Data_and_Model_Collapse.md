@@ -11,10 +11,10 @@ tags:
   - research-topic
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.151Z'
-content_hash: 'sha256:294528080815edeed1f589612fda095c8ae89f74552912a15519543d1220d340'
-reviewed_at: '2026-12-18T13:25:32.240Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.589Z'
+content_hash: 'sha256:80f0e6460eb65db82ac119254f4a8a5e42389aca400c8abe7406c42b66a37e47'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 language: en
 aliases:
   - Synthetic Data and Model Collapse
@@ -27,8 +27,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-18T13:25:32.240Z'
-  reviewDue: '2027-06-16'
+  reviewedAt: '2026-12-26T05:16:17.711Z'
+  reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
 retrieval:

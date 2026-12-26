@@ -11,17 +11,20 @@ tags:
   - research-topic
   - ai-and-networks
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-18T13:24:35.187Z'
-content_hash: 'sha256:677ae83a37052feced32cde93a909d5ec4cbc17c891d81a311d02ff5a04fdc56'
-reviewed_at: '2026-12-18T13:25:32.238Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:15:43.553Z'
+content_hash: 'sha256:9378c070accb6b26486c5e65fac791b194d6e65c7d1de2950bdb9403807b8d2c'
+reviewed_at: '2026-12-26T05:16:17.711Z'
+review_due: '2027-06-24'
 name: AI and Networks
 summary: >-
   How network connectivity and communication costs affect what participants can
   learn from one another.
 occupation: Research topic
-image: /topics/ai-and-networks.webp
-image_caption: AI and networks topic diagram
+image: /topics/ai-and-networks.webp?v=58ebd4a2992f
+image_alt: >-
+  Three phones display circles, triangles and squares on separate screens.
+  Arrows link the phones in a ring.
+image_caption: Devices share updates (gold diamonds) and keep training data local.
 ---
 **AI and Networks** is a primary research direction of [[Xinbao_Qiao|Xinbao Qiao]]. It covers AI for Networks, Networks for AI, and learning algorithms whose behavior depends on communication, decentralization, edge devices, institutional data silos, or cross-party evaluation.[^sources]
 

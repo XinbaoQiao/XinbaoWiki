@@ -8,18 +8,19 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-18T13:23:24.009Z'
-content_hash: 'sha256:e8472260021c7586ee6eaa0995c205173b61ba26212a6bf39c9e8cd384f36623'
-reviewed_at: '2026-12-18T13:25:32.239Z'
-review_due: '2027-06-16'
+modified: '2026-12-26T05:25:16.681Z'
+content_hash: 'sha256:a6fe4512c38788cd869e57a7a0fca009b7cc600d0d5939d8243e1d87b85bfb0a'
+reviewed_at: '2026-12-26T05:25:33.693Z'
+review_due: '2027-06-24'
 name: 数据中心 ML
 language: zh
 summary: 选择训练样本、调整样本权重和修正数据如何改变模型行为。
 aliases:
   - Data-Centric Machine Learning
 occupation: 研究专题
-image: /topics/data-centric-ml.webp
-image_caption: 数据中心 ML 主题图
+image: /topics/data-centric-ml.webp?v=5763eb4c7aaa
+image_alt: 放大镜下，青色圆点和橙色三角形之间有一条弯曲的分类边界，金色圆环标出边界上的一个样本。
+image_caption: 镜内符号越大，样本权重越高。空心符号代表权重为零的样本。
 translation_of: Data_Centric_Machine_Learning
 ---
 **数据中心 ML**（data-centric machine learning）研究如何通过改进数据来改变模型表现，将数据与模型结构同样视为重要的改进对象。相关操作包括选择、剪枝、加权、删除、合成和跨方评估。
