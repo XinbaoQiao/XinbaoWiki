@@ -738,13 +738,16 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       appended = true;
     }
 
-    // Only the public article IDs survive a comparison. Never send the transcript.
+    // Keep references to the last cited public passages, never the transcript.
     const previous = messages.at(-1);
     const citations = previous?.role === 'assistant' ? previous.sources : undefined;
     const followUpSlug = citations?.length && citations.every(source => source.slug === citations[0].slug)
       ? citations[0].slug : undefined;
     const followUpFocus = previous?.role === 'assistant' ? previous.followUpFocus : undefined;
     const followUpSlugs = previous?.role === 'assistant' ? previous.followUpSlugs : undefined;
+    const followUpChunks = citations?.length ? citations
+      .filter(s => s.chunkId.startsWith(s.slug + '#') && s.chunkId.length <= 256)
+      .slice(0, 6).map(s => s.chunkId) : undefined;
     const controller = new AbortController();
     requestVersion.current++;
     activeRequestRef.current = controller;
@@ -760,7 +763,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       const response = await fetch(chatEndpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()), followUpSlug, followUpSlugs, followUpFocus }),
+        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()), followUpSlug, followUpSlugs, followUpFocus, followUpChunks }),
         signal: controller.signal
       });
       const data = await response.json().catch(() => null) as
@@ -812,7 +815,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
         role: 'assistant',
         content: reply,
         sources, followUpSlugs: subjects,
-        followUpFocus: subjects && typeof data?.followUpFocus === 'string' ? data.followUpFocus : undefined
+        followUpFocus: sources.length && typeof data?.followUpFocus === 'string' ? data.followUpFocus : undefined
       }]);
       shouldArmComposerPredict = true;
       remainingAfterQuotaSpend = typeof data?.remaining === 'number' ? data.remaining : remaining;
