@@ -2,22 +2,22 @@
 type: Research topic
 title: Fairness and Robustness
 description: >-
-  Disparities in prediction errors across groups and the stability of
-  predictions under changing conditions.
+  Error rates across groups reveal disparities that overall accuracy can hide.
+  Changes to inputs or labels test how well predictions hold up.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.706Z'
-content_hash: 'sha256:ee892ca063898ab960745a69327f53b7efa6323c46776dffe237cfae611d42e6'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.644Z'
+content_hash: 'sha256:659651561e3caa436f2ff14d55afbc38c84a92aadd8341b1694da338eac75598'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: Fairness and Robustness
 summary: >-
-  Disparities in prediction errors across groups and the stability of
-  predictions under changing conditions.
+  Error rates across groups reveal disparities that overall accuracy can hide.
+  Changes to inputs or labels test how well predictions hold up.
 occupation: Research topic
 image: /topics/fairness-robustness.webp?v=7b42d91fd5aa
 image_alt: >-
@@ -42,7 +42,7 @@ A test might vary the quality of the input, introduce errors in training labels 
 
 ## Representative research
 
-In their study of soft-weighted unlearning, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors examined how [[Data_Selection|changing training weights]] affects group disparities, robustness and overall utility. This [[Data_Centric_Machine_Learning|data-centric approach]] extends [[Machine_Unlearning|machine unlearning]] to settings where an example’s influence should change by degrees.
+[[Xinbao_Qiao|Xinbao Qiao]] and colleagues proposed soft-weighted [[Machine_Unlearning|unlearning]], a [[Data_Centric_Machine_Learning|data-centric approach]] that optimizes [[Data_Selection|sample weights]] through a convex quadratic program. The method targets fairness or adversarial robustness subject to a bound on estimated utility loss. It typically preserved more predictive utility than binary deletion in the reported experiments.
 
 | Paper | Conference |
 | --- | --- |

@@ -1,25 +1,25 @@
 ---
 type: 模型族
 title: 随机森林
-description: 随机化决策树集成模型及其在 DynFrs 中的高效维护。
+description: 随机森林汇总多棵决策树的预测。删除一条记录时，只有用过它的树可能需要重建。
 tags:
   - zh
   - research
   - model
   - 模型族
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T16:36:32.713Z'
-content_hash: 'sha256:f7f4b7176d3aa8dc6eed5da40444f2881179f72006066cb4c94fbe45b7591d37'
-reviewed_at: '2026-12-26T16:39:03.899Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.308Z'
+content_hash: 'sha256:16cd43e6df2e9cf162810197a1850d00673ce49d424b1fb22f9b85048883f561'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T16:39:03.899Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -28,7 +28,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Random_Forest_zh.md
 ---
-**随机森林** 是由多棵决策树组成的集成模型，训练中通常对样本、特征或划分候选引入随机性。它在表格数据上表现强、相对稳健，并且比许多神经模型更容易检查。[^breiman]
+**随机森林**由多棵决策树组成。训练时，各棵树可以随机抽取不同的样本或特征。预测时，同一条输入沿每棵树的分支到达一个叶节点，森林再汇总各棵树给出的预测。[^breiman]
 
 ## 随机森林的更新范围
 
@@ -36,7 +36,7 @@ source_path: wiki/Random_Forest_zh.md
 
 ## DynFrs 的延迟更新
 
-DynFrs 用延迟标记记录受影响的子树。后续预测经过相应路径时，系统才重建子树。这种[机器遗忘](./Machine_Unlearning_zh.md)方法把部分删除开销推迟到了预测阶段。在通过[网络](./AI_and_Networks_zh.md)提供预测服务的系统中，两类请求的延迟都会影响响应时间。
+DynFrs 在收到删除请求时先标记受影响的分支。若几条请求涉及同一分支，等预测用到它时就能合并重建。这种[机器遗忘](./Machine_Unlearning_zh.md)方法把部分计算推迟到了预测阶段。在通过[网络](./AI_and_Networks_zh.md)提供服务时，删除耗时和下一次查询的等待时间都需要测量。
 
 ## 参见
 

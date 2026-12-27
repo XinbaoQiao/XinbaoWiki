@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
-description: 软加权遗忘根据每条训练样本对模型公平性或鲁棒性的影响，调整它在训练中的权重。
+description: 将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T06:48:21.932Z'
-content_hash: 'sha256:f519c73a957c993448e6bcd5e94530997fec9bf8b4afc4bd4604241a6f7145a8'
-reviewed_at: '2026-12-27T06:48:45.820Z'
+modified: '2026-12-27T14:25:16.722Z'
+content_hash: 'sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 language: zh
-summary: 软加权遗忘根据每条训练样本对模型公平性或鲁棒性的影响，调整它在训练中的权重。
+summary: 将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。
 dates: 2026年1月20日至27日
 authors:
   - Xinbao Qiao
@@ -39,7 +39,7 @@ links:
     url: 'https://ojs.aaai.org/index.php/AAAI/article/view/39681'
 paper_highlight:
   tldr: >-
-    有些样本能提高整体准确率，却拉大不同群体的错误率差距。研究者分别估计这两种影响，再调整每个样本的权重。在所测任务中，这样做通常比直接删除选中的样本保留了更高的准确率。
+    以公平性或对抗鲁棒性为目标时，完全删除某些训练样本可能损失有用信息。软加权遗忘通过凸二次规划联合优化样本权重，并约束预估效用损失。在所测任务中，该方法通常比二元删除保留了更多预测效用。
   image: /papers/soft-weighted/overview.webp
   image_alt: 两条路径从同一组影响估计出发。一条决定保留或删除每个样本，另一条先调节样本的权重，再更新模型。
   width: 1398
@@ -60,7 +60,7 @@ paper_highlight:
 research_parent: Machine_Unlearning_zh
 translation_of: Soft_Weighted_Machine_Unlearning
 ---
-同一条训练样本可能提高分类器的整体准确率，却拉大不同群体之间的错误率差距。**软加权遗忘**允许模型保留这条样本的部分贡献。这种做法也可以用来提高模型抵抗对抗扰动的能力。
+一条训练记录可能同时提高预测准确率、扩大群体间的错误率差距。直接删除这类记录会损失部分预测价值。**软加权遗忘**将二元删除推广为连续的样本重加权，通过凸二次规划在预估效用损失约束下优化公平性或对抗鲁棒性。
 
 *作者*　**[[Xinbao_Qiao|乔鑫宝]]**、丁宁宁、程雨诗、张萌。
 
@@ -70,7 +70,7 @@ translation_of: Soft_Weighted_Machine_Unlearning
 
 ## 方法
 
-研究者分别估计改变一条样本的权重会怎样影响目标指标和预测效用，再用二次规划共同确定各条样本的权重。优化过程限制预计的效用损失，允许部分样本增权、部分样本降权。最后，研究者用[[Influence_Functions|影响函数]]等方法把权重变化转化为模型更新。
+研究者分别估计改变一条样本的权重会怎样影响目标指标和预测效用，再用凸二次规划共同确定各条样本的权重。优化过程限制预计的效用损失，允许部分样本增权、部分样本降权。最后，研究者用[[Influence_Functions|影响函数]]等方法把权重变化转化为模型更新。
 
 ![软加权机器遗忘框架](/papers/soft-weighted/framework.webp)
 

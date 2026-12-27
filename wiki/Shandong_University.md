@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.738Z'
-content_hash: 'sha256:40c06fbb7813ee3b39458d2e6ee1a88dd325496c4299df4e57a44b2fd4e6f9f6'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:46:13.915Z'
+content_hash: 'sha256:479da55ae658ece855c90ae944fd7b4ab00b9047a04d5621e3840eb3ab1dc5f8'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: Shandong University
 summary: >-
@@ -43,11 +43,11 @@ show_summary: false
 
 ## Degree program
 
-His training in communication engineering laid the groundwork for his later research on [[Distributed_Learning|distributed learning]], [[Data_Silos|data silos]], and data pruning for decentralized learning.
+His later research on [[Distributed_Learning|distributed learning]] draws on communication engineering. When records remain in separate [[Data_Silos|data silos]], for instance, devices must choose which information to send in a limited number of exchanges.
 
 ## Academic context
 
-Shandong University identifies its main body, Shandong Imperial College, as established in 1901 and describes it as one of the first institutions of modern higher education in China. The university is a broad comprehensive institution with campuses across Jinan, Qingdao, and Weihai.
+Shandong University traces its origins to Shandong Imperial College, founded in 1901. It has campuses in Jinan, Qingdao and Weihai.
 
 ## Subsequent research
 

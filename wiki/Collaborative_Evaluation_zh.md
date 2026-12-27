@@ -1,20 +1,20 @@
 ---
 type: 研究概念
 title: 协作评估
-description: 观测范围与判断标准不同的参与方对模型、预测结果和样本质量的共同评估。
+description: 多个站点用各自的观测核验同一批样本，帮助区分生成错误与本地少见的有效样本。
 tags:
   - zh
   - research
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.680Z'
-content_hash: 'sha256:067d958b467d4b4995905faafa1cb7a188a4e7a1aa72238f035da9a02f7eb57e'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.621Z'
+content_hash: 'sha256:8f9e0298a1b5072eb3e3882c5dd6b10ae81d8adbd0b1aa7a3df96e404ce89bbe'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: 协作评估
 language: zh
-summary: 观测范围与判断标准不同的参与方对模型、预测结果和样本质量的共同评估。
+summary: 多个站点用各自的观测核验同一批样本，帮助区分生成错误与本地少见的有效样本。
 occupation: 研究概念
 image: /topics/collaborative-evaluation.webp?v=63fa3f52f42a
 image_alt: 放大镜中的黄色条纹鱼只出现在两张观察记录中的一张。
@@ -24,7 +24,7 @@ short_title: 协作评估
 show_summary: false
 translation_of: Collaborative_Evaluation
 ---
-**协作评估**是一种综合多方证据来判断模型表现、预测结果或样本质量的方法。各方接触的群体和环境可能不同，对错误的判定标准也可能有差异。
+**协作评估**由多个参与方共同检验模型、预测结果或数据质量。一个站点认为不可信的样本，可能只是当地很少见。要解释不同站点的评分差异，需要分清各自见过哪些样本、采用了什么标准。
 
 ## 样本权重与群体代表性
 
@@ -36,7 +36,7 @@ translation_of: Collaborative_Evaluation
 
 ## 代表性研究
 
-[[Xinbao_Qiao|乔鑫宝]]等人在合成数据验证研究中比较了本地参照与多方参照，追踪误删罕见样本对后续几代模型的影响。
+[[Xinbao_Qiao|乔鑫宝]]与合作者研究了参考数据分散在多个站点时的合成样本筛选。团队利用各站点的局部分布构建 Wasserstein 参考分布，减轻单个站点的样本偏差。在各站点类别比例不同的图像实验中，采用共同参照缓解了递归训练中的多样性流失。
 
 | 论文 | 会议 |
 | --- | --- |

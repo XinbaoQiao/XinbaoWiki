@@ -2,8 +2,8 @@
 type: Research topic
 title: Synthetic data and model collapse
 description: >-
-  Effects of repeated selection and reuse of generated examples on the diversity
-  of later models’ outputs.
+  When filtered outputs become training data, a class missing from one
+  generation can grow progressively rarer in later generations.
 tags:
   - en
   - research
@@ -11,9 +11,9 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.742Z'
-content_hash: 'sha256:48ae27c2dcc4bde3836c1f2d710709f90465d3d9162d49c41a84deaa818a8919'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.724Z'
+content_hash: 'sha256:1f5ce0e826bf3fcc522180db62ee01bb871344cff2e8f87803f951a831d06ae7'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: en
 aliases:
@@ -27,7 +27,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -51,7 +51,7 @@ Individual outputs may look convincing even as rare cases disappear from a batch
 
 ## Representative research
 
-[Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors examined [selection bias](./Sample_Selection_Bias.md) in synthetic data verification. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [evidence from other sites](./Collaborative_Evaluation.md) can fill gaps in the verifier’s observations.
+[Xinbao Qiao](./Xinbao_Qiao.md) and colleagues analyzed how [selection bias](./Sample_Selection_Bias.md) accumulates during recursive training. In image experiments with different class proportions across sites, some local filters accelerated diversity loss relative to random sampling. A [shared Wasserstein reference](./Collaborative_Evaluation.md) constructed from several sites mitigated that loss.
 
 | Paper | Conference |
 | --- | --- |

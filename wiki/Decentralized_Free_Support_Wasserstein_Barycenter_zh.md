@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
+description: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T06:42:57.115Z'
-content_hash: 'sha256:71f8bdf5763b4d0080afb8dcb7caa4e5ed85543a510eaf7456254c2aa6d2c4fb'
-reviewed_at: '2026-12-27T06:43:39.314Z'
+modified: '2026-12-27T14:25:16.629Z'
+content_hash: 'sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
-summary: 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
+summary: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
 occupation: 会议论文
 dates: 2027年4月26日至30日
 authors:
@@ -39,7 +39,9 @@ links:
     url: >-
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
-  tldr: 多个站点各自保存数据，通过移动少量代表点来估计共同的分布。手写数字实验中，各站点的平均估计已经勾勒出数字轮廓时，单个站点对点的位置仍有分歧。
+  tldr: >-
+    固定支撑集限制了 Wasserstein 重心对输入分布几何结构的适应能力。Interpolation-Then-Gossip
+    交替执行局部最优传输更新和邻居平均，直接优化支撑点位置。与所比较的固定支撑算法相比，该方法在实验中降低了运输目标值和通信开销。
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
   image_alt: 左图只能在固定网格上调整各点的权重，右图中的点可以移动，沿着数据的轮廓重新排列。
   width: 1440
@@ -60,7 +62,7 @@ paper_highlight:
 research_parent: Distributed_Wasserstein_Barycenter_zh
 translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 ---
-描述一个手写数字，可以记录每个像素的深浅，也可以用一组点勾勒笔画。研究者采用后一种方式，让各站点根据本地数据移动代表点，再与邻居交换位置，共同估计一个分布。[^manuscript]
+现有去中心化 Wasserstein 重心算法通常在预设网格上优化概率权重，难以同时兼顾几何精度和通信成本。本文提出 **Interpolation-Then-Gossip（ITG）**，让各节点根据本地最优传输方案更新支撑点位置，再通过邻居通信协调估计。实验中，ITG 相比所测试的固定支撑算法以更低的通信开销取得了更小的运输目标值。[^manuscript]
 
 *作者*　**[[Xinbao_Qiao|乔鑫宝]]**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。
 
@@ -72,7 +74,7 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 ## 方法
 
-每个站点先求解本地的最优传输问题，确定各个点应移向哪里。相邻站点再通过几轮通信，对相应点的位置取平均。原始观测和传输方案留在本地。只交换位置本身并不能提供形式化的隐私保证。
+ITG 让每个站点先求解本地的最优传输问题，确定各个点应移向哪里。相邻站点再通过几轮通信，对相应点的位置取平均。原始观测和传输方案留在本地。只交换位置本身并不能提供形式化的隐私保证。
 
 ## 证据与适用边界
 

@@ -37,9 +37,9 @@ import {
 const root = fileURLToPath(new URL('..', import.meta.url));
 assert.equal(Number.parseInt(process.versions.node, 10), 22, 'release workflow tests execute under Node 22');
 const CHAT_CONTRACT_META = Object.freeze({
-  backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v6',
-  promptVersion: 'xinbao-grounded-conversation-v10',
+  backendVersion: 'xinbao-chat-api-v12',
+  responsePolicyVersion: 'grounded-conversation-v7',
+  promptVersion: 'xinbao-grounded-conversation-v11',
   indexVersion: 'wiki-heading-lexical-v3:test',
 });
 

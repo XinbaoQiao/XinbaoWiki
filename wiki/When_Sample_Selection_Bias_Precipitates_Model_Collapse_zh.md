@@ -1,7 +1,7 @@
 ---
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
-description: 模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。
+description: 揭示局部参照偏差加速模型坍缩的机制，并利用多个站点共同构建的 Wasserstein 参考分布缓解多样性流失。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-27T06:48:21.938Z'
-content_hash: 'sha256:7b2dea4dac828159fa1dd2f16495c1887d2f4c95d890b876d39ae7180ad34770'
-reviewed_at: '2026-12-27T06:48:45.822Z'
+modified: '2026-12-27T14:25:16.730Z'
+content_hash: 'sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
-summary: 模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。
+summary: 揭示局部参照偏差加速模型坍缩的机制，并利用多个站点共同构建的 Wasserstein 参考分布缓解多样性流失。
 aliases:
   - 样本选择偏差何以促成模型坍缩
 occupation: ICML 2026 paper
@@ -46,7 +46,8 @@ links:
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:
   tldr: >-
-    筛选器只见过少量真实样本时，可能把本地少见但有效的样本当作错误剔除。每一代模型都用筛选后的数据训练，某些类别就可能逐渐消失。图像实验中，综合多个站点的信息有助于保留这些类别。
+    在递归合成数据训练中，局部筛选可能持续排除全局分布中的尾部样本。论文在高斯模型下分析了选择偏差导致的多样性衰减，并提出跨站点构建 Wasserstein
+    参考分布的方法。图像实验表明，共同参照可缓解局部筛选引起的多样性流失。
   image: /papers/model-collapse/overview.webp
   image_alt: 各站点分别提供有关本地分布的信息。共同的参考分布扩大了筛选器判断新样本时可以参照的范围。
   width: 1800
@@ -72,7 +73,7 @@ paper_highlight:
 research_parent: Synthetic_Data_and_Model_Collapse_zh
 translation_of: When_Sample_Selection_Bias_Precipitates_Model_Collapse
 ---
-一张合成图像可能完全合理，却因为筛选器从未见过类似图像而被丢弃。如果每一代模型都用筛选后留下的图像训练，原本少见的类别就可能逐渐消失。实验发现，参考数据有偏时，筛选本身可能加速[[Model_Collapse|模型坍缩]]。
+当各站点的数据分布不同时，依据本地样本筛选合成数据可能反复剔除全局分布中的尾部样本，加速[[Model_Collapse|模型坍缩]]。本文分析了选择偏差在递归训练中的累积机制，并提出在保留原始数据的条件下跨站点构建 Wasserstein 参考分布。实验表明，这种协作筛选方法能缓解生成数据的多样性流失。
 
 *作者*　**[[Xinbao_Qiao|乔鑫宝]]**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。
 

@@ -2,8 +2,8 @@
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 description: >-
-  Soft-weighted unlearning adjusts how much each training example contributes to
-  improve fairness or robustness.
+  Soft-weighted unlearning optimizes continuous sample weights to improve
+  fairness or adversarial robustness while bounding estimated utility loss.
 tags:
   - en
   - publication
@@ -12,9 +12,9 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:48:21.933Z'
-content_hash: 'sha256:4875c82ee688e3265feea85aeb30a3042c6253d8655b607e683f249dd540a9ee'
-reviewed_at: '2026-12-27T06:48:45.818Z'
+modified: '2026-12-27T14:25:16.723Z'
+content_hash: 'sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T06:48:45.818Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_ids:
   - src-a78d76c8d4e4ee84
 source_path: wiki/Soft_Weighted_Machine_Unlearning.md
 ---
-A training example can help a classifier make more correct predictions overall while widening the gap in error rates between groups. **Soft-weighted unlearning** lets the model retain part of that example’s contribution. The same approach can target performance under adversarial perturbations.
+A training example can improve accuracy while widening disparities in error rates across groups. Removing it entirely sacrifices useful information. **Soft-weighted unlearning** replaces binary removal decisions with continuous sample weights, optimized through a convex quadratic program for fairness or adversarial robustness subject to a bound on estimated utility loss.
 
 *Authors*  **[Xinbao Qiao](./Xinbao_Qiao.md)**, Ningning Ding, Yushi Cheng, Meng Zhang.
 
@@ -46,7 +46,7 @@ A request to delete a record identifies the data to remove. To narrow an error g
 
 ## Method
 
-The authors estimate the effect of changing each example’s weight on a target metric and on predictive utility. A quadratic program chooses the weights together, subject to a limit on estimated utility loss. It can increase some weights and decrease others. An update based on [influence functions](./Influence_Functions.md) or another correction method then changes the model.
+The authors estimate the effect of changing each example’s weight on a target metric and on predictive utility. A convex quadratic program chooses the weights together, subject to a limit on estimated utility loss. It can increase some weights and decrease others. An update based on [influence functions](./Influence_Functions.md) or another correction method then changes the model.
 
 ![Soft-weighted unlearning framework](/papers/soft-weighted/framework.webp)
 

@@ -1,7 +1,7 @@
 ---
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
-description: 模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。
+description: 揭示局部参照偏差加速模型坍缩的机制，并利用多个站点共同构建的 Wasserstein 参考分布缓解多样性流失。
 tags:
   - zh
   - publication
@@ -10,9 +10,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-27T06:48:21.938Z'
-content_hash: 'sha256:7b2dea4dac828159fa1dd2f16495c1887d2f4c95d890b876d39ae7180ad34770'
-reviewed_at: '2026-12-27T06:48:45.822Z'
+modified: '2026-12-27T14:25:16.730Z'
+content_hash: 'sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 language: zh
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T06:48:45.822Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md
 ---
-一张合成图像可能完全合理，却因为筛选器从未见过类似图像而被丢弃。如果每一代模型都用筛选后留下的图像训练，原本少见的类别就可能逐渐消失。实验发现，参考数据有偏时，筛选本身可能加速[模型坍缩](./Model_Collapse_zh.md)。
+当各站点的数据分布不同时，依据本地样本筛选合成数据可能反复剔除全局分布中的尾部样本，加速[模型坍缩](./Model_Collapse_zh.md)。本文分析了选择偏差在递归训练中的累积机制，并提出在保留原始数据的条件下跨站点构建 Wasserstein 参考分布。实验表明，这种协作筛选方法能缓解生成数据的多样性流失。
 
 *作者*　**[乔鑫宝](./Qiao_Xinbao_zh.md)**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。
 

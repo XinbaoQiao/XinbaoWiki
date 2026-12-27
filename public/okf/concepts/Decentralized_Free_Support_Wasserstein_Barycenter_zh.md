@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
+description: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
 tags:
   - zh
   - publication
@@ -9,9 +9,9 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T06:42:57.115Z'
-content_hash: 'sha256:71f8bdf5763b4d0080afb8dcb7caa4e5ed85543a510eaf7456254c2aa6d2c4fb'
-reviewed_at: '2026-12-27T06:43:39.314Z'
+modified: '2026-12-27T14:25:16.629Z'
+content_hash: 'sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T06:43:39.314Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -32,7 +32,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md
 ---
-描述一个手写数字，可以记录每个像素的深浅，也可以用一组点勾勒笔画。研究者采用后一种方式，让各站点根据本地数据移动代表点，再与邻居交换位置，共同估计一个分布。[^manuscript]
+现有去中心化 Wasserstein 重心算法通常在预设网格上优化概率权重，难以同时兼顾几何精度和通信成本。本文提出 **Interpolation-Then-Gossip（ITG）**，让各节点根据本地最优传输方案更新支撑点位置，再通过邻居通信协调估计。实验中，ITG 相比所测试的固定支撑算法以更低的通信开销取得了更小的运输目标值。[^manuscript]
 
 *作者*　**[乔鑫宝](./Qiao_Xinbao_zh.md)**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。
 
@@ -44,7 +44,7 @@ source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md
 
 ## 方法
 
-每个站点先求解本地的最优传输问题，确定各个点应移向哪里。相邻站点再通过几轮通信，对相应点的位置取平均。原始观测和传输方案留在本地。只交换位置本身并不能提供形式化的隐私保证。
+ITG 让每个站点先求解本地的最优传输问题，确定各个点应移向哪里。相邻站点再通过几轮通信，对相应点的位置取平均。原始观测和传输方案留在本地。只交换位置本身并不能提供形式化的隐私保证。
 
 ## 证据与适用边界
 

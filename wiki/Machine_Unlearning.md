@@ -2,8 +2,8 @@
 type: Research topic
 title: Machine Unlearning
 description: >-
-  Removal of training records’ influence, verification against retraining and
-  the cost of model updates.
+  Machine unlearning aims to remove a record’s influence from a trained model.
+  Retraining on the remaining data provides a benchmark.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T22:09:30+08:00'
-modified: '2026-12-26T20:18:55.562Z'
-content_hash: 'sha256:f58402eb674a0445b7fe945bb849972956849f71a4cca2d4c95dd9dc08d10634'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T14:25:16.705Z'
+content_hash: 'sha256:12305b0ca515ef4a77a203ce2ef51e9a78c9b4c5f0ef00b217ad31cfd3e712b1'
+reviewed_at: '2026-12-27T14:25:37.748Z'
+review_due: '2027-06-25'
 name: Machine Unlearning
 summary: >-
-  Removal of training records’ influence, verification against retraining and
-  the cost of model updates.
+  Machine unlearning aims to remove a record’s influence from a trained model.
+  Retraining on the remaining data provides a benchmark.
 occupation: Research topic
 image: /topics/machine-unlearning.webp?v=ab6869c13b2b
 image_alt: >-
@@ -41,9 +41,9 @@ A record can affect many parameters in a differentiable model. In a [[Random_For
 
 ## Representative research
 
-**Removing specified records.** Online certified unlearning uses the saved training trajectory to precompute parameter corrections. DynFrs limits a record’s reach within a random forest and rebuilds affected branches when needed.
+**Removing specified records.** The online certified unlearning method precomputes per-example corrections along the training trajectory and calibrates noise to a bound on approximation error. For random forests, DynFrs reduces the cost of exact unlearning by restricting each record to a subset of trees and rebuilding subtrees on demand.
 
-**Changing a model’s behavior.** Soft weighting adjusts the contribution of individual examples to improve [[Fairness_and_Robustness|fairness or robustness]]. A record with a reduced weight can still influence the model.
+**Adjusting sample weights.** To improve [[Fairness_and_Robustness|fairness or robustness]], soft-weighted unlearning raises or lowers weights according to each example’s effect. It usually preserved more predictive utility than removal in the tasks studied. A downweighted record can still influence the model.
 
 | Paper | Conference |
 | --- | --- |

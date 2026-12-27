@@ -1,25 +1,25 @@
 ---
 type: 技术技能
 title: 技能
-description: 编程语言、机器学习框架、研究工具与语言能力。
+description: 乔鑫宝使用的编程语言、机器学习框架和科研写作工具，以及中英文语言能力。
 tags:
   - zh
   - skills
   - profile
   - 技术技能
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T15:56:41.503Z'
-content_hash: 'sha256:51db0d9614ac8962e2e8c3ced8759cd8397555836e985baf6662bd22d788069a'
-reviewed_at: '2026-12-26T15:57:34.900Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.318Z'
+content_hash: 'sha256:5ed64f96ecd150c18fa27b5f9fca276b0092188cb37907380f4089ca62415bd8'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T15:57:34.900Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:

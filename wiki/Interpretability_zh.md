@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 可解释性
-description: 理解模型行为及训练数据的影响。
+description: 把模型的判断追溯到输入特征或训练记录，再改变这些因素，检验预测是否按预期变化。
 tags:
   - zh
   - research
@@ -9,19 +9,19 @@ tags:
   - 研究概念
   - llm
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.714Z'
-content_hash: 'sha256:a0c079191dd284a383ffc17f6e72c99e26307f632880500dba3543065b924dc8'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.265Z'
+content_hash: 'sha256:ef5d1d0da763aec83904810f8406ffc655e25ec8f5d9e510a7d20862b44447c8'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 可解释性
 language: zh
-summary: 理解模型行为及训练数据的影响。
+summary: 把模型的判断追溯到输入特征或训练记录，再改变这些因素，检验预测是否按预期变化。
 occupation: 研究概念
 research_parent: Trustworthy_AI_zh
 show_summary: false
 translation_of: Interpretability
 ---
-**可解释性** 指帮助人理解模型为何产生某种行为的方法。[[Xinbao_Qiao|乔鑫宝]]研究如何从模型的预测错误追溯到影响预测的训练样本。
+**可解释性**研究模型作出某次判断的依据。[[Xinbao_Qiao|乔鑫宝]]关注两类线索，一类是训练时见过的记录，另一类是模型处理当前输入时激活的内部特征。
 
 ## 训练数据归因
 
@@ -31,4 +31,4 @@ translation_of: Interpretability
 
 改变一条训练记录的权重，再比较预测的实际变化与[[Influence_Functions|影响函数]]的估计值，可以检验归因结果。他参与的[[Hessian_Free_Online_Certified_Unlearning|认证删除]]和[[Soft_Weighted_Machine_Unlearning|样本重加权]]研究分别考察了这类干预对模型参数或预测结果的影响。
 
-在另一项关于[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知]]的研究中，作者使用稀疏自编码器识别了与错误推断相关的模型内部特征。研究者在三个模型中干预了一组特征。干预后，三个模型都更常选择描述次数较少的社群。这个实验检验了整组特征的作用，尚不能区分每个特征的贡献。
+在[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|错觉模式感知研究]]的社群评价任务中，研究者用稀疏自编码器找出与模型选择相关的一组内部特征。调整这组特征后，三个开放模型都更常选择描述次数较少的社群。这次干预检验了整组特征的作用，尚无法区分每个特征的贡献。

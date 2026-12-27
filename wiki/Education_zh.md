@@ -1,20 +1,20 @@
 ---
 type: 教育时间线
 title: 教育经历
-description: 乔鑫宝的教育经历、学业成绩及部分课程。
+description: 乔鑫宝在山东大学学习通信工程，在浙江大学获人工智能工学硕士学位，现于香港中文大学攻读信息工程博士学位。
 tags:
   - zh
   - education
   - profile
   - 教育时间线
 timestamp: '2026-05-06T23:05:52+08:00'
-modified: '2026-12-26T17:49:23.251Z'
-content_hash: 'sha256:001d604a49ccb1b9b5dc1183b69e83337fee136216caacf3975f8493e7c30bf6'
-reviewed_at: '2026-12-26T17:49:25.391Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.221Z'
+content_hash: 'sha256:b63c7a9636abb763f5891fdbc92c1fc59a2998aa4b2335fbdfb802547f2b4f5c'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 name: 教育经历
 language: zh
-summary: 乔鑫宝的教育经历、学业成绩及部分课程。
+summary: 乔鑫宝在山东大学学习通信工程，在浙江大学获人工智能工学硕士学位，现于香港中文大学攻读信息工程博士学位。
 occupation: 教育时间线
 show_summary: false
 translation_of: Education

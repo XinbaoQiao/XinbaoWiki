@@ -2,22 +2,22 @@
 type: Research topic
 title: Distributed Learning
 description: >-
-  Coordination of training across devices with separate data and computing
-  resources.
+  Devices train together by exchanging updates through a server or directly with
+  neighbors. The network determines when each update reaches other devices.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-27T11:36:31.697Z'
-content_hash: 'sha256:ceb7707ec64db895cb6d617c648176ed32a7c513dab62ab22d62bdd60e8acdec'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.633Z'
+content_hash: 'sha256:a5ce4484268d49ed78232bb67889b29fbe4295b65e8e249bbab41bfeb9949b91'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: Distributed Learning
 summary: >-
-  Coordination of training across devices with separate data and computing
-  resources.
+  Devices train together by exchanging updates through a server or directly with
+  neighbors. The network determines when each update reaches other devices.
 occupation: Research topic
 image: /topics/distributed-learning.webp?v=7c257b8025a1
 image_alt: Laptops on five islands exchange messages across dashed lines.
@@ -38,7 +38,7 @@ If everyone will use one shared model, the quality of that model matters. If eac
 
 ## Representative research
 
-In a study of decentralized barycenters, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors examined how neighboring devices estimate a [[Distributed_Wasserstein_Barycenter|shared distribution]]. They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [[Collaborative_Evaluation|collaborative evaluation]].
+[[Xinbao_Qiao|Xinbao Qiao]] and colleagues developed ITG to compute a [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenter]] using local optimal transport and neighbor averaging. Their analysis distinguishes the quality of the network average from agreement among nodes. In [[Collaborative_Evaluation|collaborative evaluation]], disagreement matters when each site uses its local estimate as a reference.
 
 | Paper | Conference |
 | --- | --- |

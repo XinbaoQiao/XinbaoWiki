@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Hessian-Free Online Certified Unlearning
-description: 研究者利用训练轨迹预先算出每条记录的修正量，处理删除请求时就无需再读取训练集。
+description: 利用训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需构造或求逆完整 Hessian 矩阵的在线认证遗忘。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T06:42:57.127Z'
-content_hash: 'sha256:0d3e5e2a5e27ac862112f4e6a7ea1bd1c5ec75eb44a84c9d112481010680c1c4'
-reviewed_at: '2026-12-27T06:43:39.320Z'
+modified: '2026-12-27T14:25:16.645Z'
+content_hash: 'sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Hessian-Free Online Certified Unlearning
 language: zh
-summary: 研究者利用训练轨迹预先算出每条记录的修正量，处理删除请求时就无需再读取训练集。
+summary: 利用训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需构造或求逆完整 Hessian 矩阵的在线认证遗忘。
 dates: 2025年4月24日至28日
 authors:
   - Xinbao Qiao
@@ -38,7 +38,8 @@ links:
     url: 'https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning'
 paper_highlight:
   tldr: >-
-    模型训练完成后，研究者根据训练轨迹为每条记录预先计算修正向量。收到删除请求时，系统只需合并相应的修正量，再按误差界加入噪声。这样能缩短响应时间，代价是需要为每条记录存储一个向量。
+    传统二阶认证遗忘方法需要处理大规模 Hessian
+    矩阵。本文沿训练轨迹预计算每条样本的参数修正向量。收到删除请求后，算法合并相关向量，并根据近似误差上界加入噪声，在给定假设下为连续删除提供认证保证。
   image: /papers/hessian-free/overview.webp
   image_alt: 左侧根据训练终点估计样本的影响，右侧沿训练轨迹追踪一次变化如何传递到后续的模型更新。
   width: 1441
@@ -64,7 +65,7 @@ paper_highlight:
 research_parent: Machine_Unlearning_zh
 translation_of: Hessian_Free_Online_Certified_Unlearning
 ---
-每收到一条删除请求就重新训练一次模型，累计开销可能远超最初的训练成本。研究者利用模型的更新历史，预先为每条记录算出一份修正量。此后处理删除请求时，系统无需再次读取训练集。
+在线认证遗忘需要连续处理删除请求，并限制更新模型与重训练模型之间的分布差异。本文利用训练轨迹和 Hessian–向量积，预先估计每条记录对最终参数的影响。删除时只需合并相应的修正量并加入校准噪声，无需构造或求逆完整的 Hessian 矩阵。
 
 *作者*　**[[Xinbao_Qiao|乔鑫宝]]**、张萌、唐茗、魏尔敏。
 

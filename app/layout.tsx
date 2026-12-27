@@ -24,7 +24,7 @@ const sitePaletteIcons = {
   charcoal: pathWithBasePath('/site-icons/xinbaopedia-charcoal.webp')
 };
 
-const siteDescription = "Explore Xinbao Qiao's research, publications, and academic journey through a connected bilingual wiki.";
+const siteDescription = "Xinbao Qiao’s research on AI and networks, data-centric machine learning and trustworthy AI, with publications and a bilingual academic profile.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://xinbaopedia.top'),

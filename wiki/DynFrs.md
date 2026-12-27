@@ -2,8 +2,8 @@
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 description: >-
-  After a record is deleted, DynFrs can defer rebuilding affected branches of a
-  random forest until a prediction needs them.
+  DynFrs accelerates exact unlearning in random forests by restricting each
+  example to a subset of trees and rebuilding subtrees on demand.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:42:57.121Z'
-content_hash: 'sha256:e8cabb7083ec86d5754f3f31aab2d2b319d9bdaf535a3c6f9f43cca98248de06'
-reviewed_at: '2026-12-27T06:43:39.315Z'
+modified: '2026-12-27T14:25:16.638Z'
+content_hash: 'sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 summary: >-
-  After a record is deleted, DynFrs can defer rebuilding affected branches of a
-  random forest until a prediction needs them.
+  DynFrs accelerates exact unlearning in random forests by restricting each
+  example to a subset of trees and rebuilding subtrees on demand.
 dates: 24-28 April 2025
 authors:
   - Shurong Wang
@@ -42,10 +42,10 @@ links:
     url: 'https://github.com/shurongwang/DynFrs'
 paper_highlight:
   tldr: >-
-    A deletion can change the branching decisions of a random forest. DynFrs
-    assigns each record to a limited set of trees and marks affected branches
-    for repair. Deferring work until a query reaches a branch can make deletions
-    faster while shifting some cost to prediction.
+    DynFrs assigns each training record to a fixed fraction of the trees,
+    limiting the scope of each deletion. Lazy reconstruction combines successive
+    edits to a subtree into a single repair at query time while preserving the
+    distributional guarantee of exact unlearning.
   image: /papers/dynfrs/overview.webp
   image_alt: >-
     A deletion marks the affected part of a tree. A later query triggers
@@ -74,7 +74,7 @@ paper_highlight:
       height: 702
 research_parent: Machine_Unlearning
 ---
-Deleting a training record can change the first decision in a tree and every branch below it. **DynFrs** limits how many trees see each record. In a stream of updates and predictions, it can also wait to rebuild an affected branch until a prediction needs it.
+Deleting a training record can change a split near the root of a decision tree and require rebuilding the entire subtree. **DynFrs** limits how many trees train on each record and combines successive edits to a subtree into one repair on demand. The updated forest has the same distribution as a forest retrained on the remaining data.
 
 *Authors*  Shurong Wang, Zhuoyang Shen, **[[Xinbao_Qiao|Xinbao Qiao]]**, Tongning Zhang, Meng Zhang.
 

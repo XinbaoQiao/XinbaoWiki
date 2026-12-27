@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-27T05:10:05.885Z'
-content_hash: 'sha256:71c36f14b9abdac8f905ea0f485cdfa4faa4e55ebfadaebd99ae882d91002bc6'
-reviewed_at: '2026-12-27T05:12:58.976Z'
+modified: '2026-12-27T14:30:34.052Z'
+content_hash: 'sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985'
+reviewed_at: '2026-12-27T14:30:38.507Z'
 review_due: '2027-03-27'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:12:58.976Z'
+  reviewedAt: '2026-12-27T14:30:38.507Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -52,7 +52,7 @@ source_ids:
   - src-faaafad831fbefc5
 source_path: wiki/CV_zh.md
 ---
-乔鑫宝是香港中文大学信息工程系博士生。他的研究旨在让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
+乔鑫宝是香港中文大学信息工程系博士生。他研究分布式学习、单条训练记录对模型预测的影响，以及语言模型判断的可靠性。
 
 下载英文简历 [résumé](/files/XinbaoQiao_CV.pdf)（PDF）。
 
@@ -79,16 +79,16 @@ source_path: wiki/CV_zh.md
 
 ## 研究经历
 
-- **香港中文大学博士研究**，香港，2026 年 8 月至今。研究各设备如何在保留本地数据的前提下协同学习。
-  - 论文 #1：通过相邻站点交换代表点，共同估计数据分布。
-  - 论文 #8：设计去中心化分类方法 DeCenter，用 Wasserstein 重心为每个类别学习多个原型。
-- **[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)全职科研实习**，重庆，2025 年 6 月至 12 月。研究合成数据筛选偏差和语言模型判断的可靠性。
-  - 论文 #4：分析样本选择偏差在多轮合成数据训练中的累积过程。
-  - 论文 #3：通过三项实验比较证据数量对人和语言模型判断的影响。
-- **浙江大学硕士研究**，浙江，2023 年 3 月至 2025 年 12 月。研究如何衡量、调整和消除单条训练样本对模型的影响。
-  - 论文 #5：设计样本加权方法，兼顾模型准确率与公平性或鲁棒性。
-  - 论文 #6：利用训练轨迹为每条记录预先计算修正量，加快删除请求的处理。
-  - 论文 #7：为随机森林设计精确遗忘方法，只更新受删除请求影响的树。
+- **香港中文大学博士研究**，香港，2026 年 8 月至今。研究分布估计与多原型分类中的去中心化最优传输方法。
+  - 论文 #1：分析去中心化重心估计中通信轮数对节点一致性及驻点保证的影响。
+  - 论文 #8：将去中心化分类建模为最优传输问题，学习刻画类内差异的多个原型。
+- **[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)全职科研实习**，重庆，2025 年 6 月至 12 月。研究递归训练中的样本选择偏差与语言模型中的虚假关联推断。
+  - 论文 #4：刻画有偏参照下反复筛选合成样本导致的多样性衰减。
+  - 论文 #3：改编三项认知心理学实验，比较人类与语言模型的错误推断。
+- **浙江大学硕士研究**，浙江，2023 年 3 月至 2025 年 12 月。研究面向认证数据删除和模型行为修正的机器遗忘方法。
+  - 论文 #5：估计单条样本对预测效用、公平性和对抗鲁棒性的影响。
+  - 论文 #6：分析连续删除请求下基于训练轨迹的参数修正误差及认证条件。
+  - 论文 #7：分析动态随机森林中删除延迟与预测延迟之间的权衡。
 
 ## 开源贡献与学术服务
 
@@ -105,40 +105,40 @@ source_path: wiki/CV_zh.md
 
 - **Paper #1: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
   **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
-  各站点通过移动代表点并与邻居交换位置信息，在保留本地数据的同时估计共同的 Wasserstein 重心。\
+  提出 ITG 算法，交替执行局部最优传输和邻居平均，优化 Wasserstein 重心的支撑点位置。\
   ICLR 2027。\
   链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #2: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
   Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。\
-  在五个语言模型的实验中，错误的解释有时会让带有偏见的建议更有说服力。\
+  提出 EviCon 量化有益与有害从众，并设计 ARBITER 分开评估同伴答案和证据，减少错误传播。\
   ICLR 2027。\
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
 - **Paper #3: [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
-  两家公司的正面报道占比相同时，多数受测模型更愿意投资报道较多的公司。\
+  通过三项人机对照实验揭示语言模型更易推断虚假关联的倾向，并检验频次敏感特征对判断的影响。\
   NeurIPS 2026，已录用。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
 - **Paper #4: [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)**。\
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
-  用有偏的参考样本筛选合成数据，可能让少见类别在多轮训练中更快消失。\
+  揭示局部筛选偏差加速递归训练中模型坍缩的机制，构建跨站点 Wasserstein 参考分布以缓解多样性流失。\
   ICML 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
 - **Paper #5: [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
-  在所测任务中，降低样本权重通常比直接删除相同样本保留了更高的准确率。\
+  将二元样本删除推广为连续重加权，通过凸二次规划在预估效用损失约束下优化公平性或鲁棒性。\
   AAAI 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
 - **Paper #6: [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning_zh.md)**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
-  预先存储每条记录的修正量可以缩短认证遗忘的响应时间，但需要额外的存储空间。\
+  沿训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需 Hessian 矩阵求逆的在线认证遗忘。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
 - **Paper #7: [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs_zh.md)**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
-  推迟决策树分支的重建可以减少重复计算，部分删除成本会转移到后续预测。\
+  限制每条样本参与训练的决策树数量，并按需重建受影响的子树，加速随机森林的精确遗忘。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**。\
   **乔鑫宝**、闫文静†、张颖珺。\
-  各节点使用同一个冻结的预训练编码器，仅与邻居通信，为每个类别共同学习多个原型，训练数据保留在本地。\
+  基于冻结编码器的特征和 Wasserstein 重心实现去中心化多原型分类，各节点保留本地数据，仅与邻居通信。\
   在审。

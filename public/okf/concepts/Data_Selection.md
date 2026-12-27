@@ -2,17 +2,17 @@
 type: Research topic
 title: Data Selection
 description: >-
-  The effects of sample selection and weighting on data coverage and model
-  performance.
+  Selection determines which examples enter training. Weighting sets how
+  strongly each example contributes.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.689Z'
-content_hash: 'sha256:893e8a517242ccb152a38e90d9bd2836dc4694152326fdddd0679689447c0e38'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.627Z'
+content_hash: 'sha256:014e320b7d71b2ae8d6a9f186dcbdee6d56f5a6f1744ec328306359c1942eccb'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -44,7 +44,7 @@ A hard filter keeps or discards an example. A weighting rule can give less influ
 
 ## Representative research
 
-[Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors studied how repeated filtering can narrow the range of examples a generator produces. In soft-weighted unlearning, they examined how changing sample weights affects fairness and robustness. Lowering a weight alone cannot certify deletion.
+[Xinbao Qiao](./Xinbao_Qiao.md) and collaborators studied the effects of both selection and weighting. They showed how biased filtering can accelerate model collapse during recursive training. For fairness and robustness objectives, they formulated reweighting as a convex quadratic program with a constraint on estimated utility loss.
 
 | Paper | Conference |
 | --- | --- |

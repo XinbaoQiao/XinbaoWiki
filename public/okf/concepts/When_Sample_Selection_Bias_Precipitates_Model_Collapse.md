@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  Filtering out rare examples over successive rounds of training on synthetic
-  data can accelerate model collapse.
+  Biased local verification can accelerate model collapse. Shared Wasserstein
+  reference distributions help preserve diversity across generations.
 tags:
   - en
   - publication
@@ -12,9 +12,9 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-27T06:48:21.939Z'
-content_hash: 'sha256:83237f5948e1d4182f8c68f56c9b5dccddb5c68e6c7bb00a0ea8344542a4be6c'
-reviewed_at: '2026-12-27T06:48:45.821Z'
+modified: '2026-12-27T14:25:16.731Z'
+content_hash: 'sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 language: en
 lifecycle:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T06:48:45.821Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
@@ -36,7 +36,7 @@ source_ids:
   - src-94b169d5c233e588
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md
 ---
-A filter may reject an accurate image simply because it looks unfamiliar. If each generation of a model learns from the images that pass the filter, a group that was rare to begin with can disappear. In the authors’ experiments, filtering against a biased reference set sometimes accelerated [model collapse](./Model_Collapse.md).
+When data distributions differ across sites, local filters can repeatedly discard samples from the tails of the global distribution and accelerate [model collapse](./Model_Collapse.md). The authors analyze how this bias compounds during recursive training and construct shared Wasserstein reference distributions without pooling raw data. In image experiments, these references helped preserve diversity across generations.
 
 *Authors*  **[Xinbao Qiao](./Xinbao_Qiao.md)**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.
 

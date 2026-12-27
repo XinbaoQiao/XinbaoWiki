@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 合成数据与模型坍缩
-description: 生成样本的筛选与反复使用对后续模型输出多样性的影响。
+description: 训练集反复使用经过筛选的生成样本时，一代中遗漏的类别可能在后续几代中逐渐消失。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.741Z'
-content_hash: 'sha256:05dc5cb75721d45a2876f88e7c96225a45f39c0461b543517f1177c20a550533'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.724Z'
+content_hash: 'sha256:1fd313ce857339ce43ef0a88b986906ba9ad7d73768edbbc6f13c5520c0a88d3'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: 合成数据与模型坍缩
 language: zh
-summary: 生成样本的筛选与反复使用对后续模型输出多样性的影响。
+summary: 训练集反复使用经过筛选的生成样本时，一代中遗漏的类别可能在后续几代中逐渐消失。
 aliases:
   - Synthetic Data and Model Collapse
 occupation: 研究专题
@@ -43,7 +43,7 @@ translation_of: Synthetic_Data_and_Model_Collapse
 
 ## 代表性研究
 
-[[Xinbao_Qiao|乔鑫宝]]与合作者在合成数据验证中考察了[[Sample_Selection_Bias|样本选择偏差]]。他们研究本地筛选器如何反复排除陌生样本，以及[[Collaborative_Evaluation|其他地点的观测]]能否弥补验证者的经验空白。
+[[Xinbao_Qiao|乔鑫宝]]与合作者分析了[[Sample_Selection_Bias|选择偏差]]在递归训练中的累积效应。在各站点类别比例不同的图像实验中，部分局部筛选方法比随机抽样更快地损失多样性。团队基于多个站点的观测构建[[Collaborative_Evaluation|共同的 Wasserstein 参考分布]]，缓解了这一现象。
 
 | 论文 | 会议 |
 | --- | --- |

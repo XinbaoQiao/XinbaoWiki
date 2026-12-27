@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
-description: 两家公司的正面报道占比相同时，多数受测语言模型更愿意投资报道较多的公司。
+description: 三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。
 tags:
   - zh
   - publication
@@ -10,9 +10,9 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-27T06:42:57.130Z'
-content_hash: 'sha256:aaf64984afcaa762ea09aad9a3f96997d98ac47e19ccfec43bb0aff4b80bf5b3'
-reviewed_at: '2026-12-27T06:43:39.322Z'
+modified: '2026-12-27T14:25:16.649Z'
+content_hash: 'sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T06:43:39.322Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
@@ -37,7 +37,7 @@ source_ids:
 source_path: >-
   wiki/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md
 ---
-甲公司的 24 条报道中有 16 条是正面的，乙公司的 12 条报道中有 8 条是正面的。两家公司的正面报道都占三分之二，多数受测语言模型却更愿意投资报道较多的甲公司。[^paper]
+**错觉模式感知**指在缺乏统计依据时仍从观测中推断出关联。本文将三项认知心理学实验用于九个大语言模型，并与人类参与者对照。受测模型在多项任务中表现出更强的错觉模式感知倾向。研究者进一步用稀疏自编码器识别相关特征，并通过干预检验这些特征对模型判断的影响。[^paper]
 
 *作者*　麦佩华\*、邵卓妍\*、**[乔鑫宝](./Qiao_Xinbao_zh.md)**\*、张萌、周欣悅、庞严。
 
@@ -45,7 +45,7 @@ source_path: >-
 
 ## 概述
 
-研究者改编了三项心理学实验，比较人类参与者和九个语言模型的判断。在社群评价和投资选择任务中，研究者改变各个社群或公司的报道数量，保持正面报道的比例相同。第三项任务考察参与者在信息含糊时，多大程度上会认定事件之间存在因果联系。
+研究者在社群评价和投资选择任务中改变报道总数，保持正面报道的比例相同。例如，甲公司有 24 条报道，其中 16 条正面，乙公司有 12 条报道，其中 8 条正面。两家公司的正面报道都占三分之二。第三项任务考察参与者在信息含糊时推断事件之间存在因果关系的倾向。
 
 ## 结果
 
@@ -60,6 +60,6 @@ source_path: >-
 
 ## 相关研究
 
-这项[语言模型可靠性](./LLM_Reliability_zh.md)研究关注初次判断所依据的信息。[EviCon](./EviCon_zh.md) 进一步考察模型听取同伴建议后会怎样修改答案。
+这项[语言模型可靠性](./LLM_Reliability_zh.md)研究在正面报道占比不变时改变报道总量，检验重复接触对初次判断的影响。[EviCon](./EviCon_zh.md) 则从模型已经给出答案的时刻开始，检验同伴的建议能否纠正错误，又会引入哪些新错误。
 
 [^paper]: [论文原文](https://arxiv.org/abs/2610.07791)第 3.1 节、表 1 和表 4。内部特征的干预结果对应社群评价任务。

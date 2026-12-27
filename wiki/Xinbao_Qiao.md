@@ -11,9 +11,9 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.753Z'
-content_hash: 'sha256:fbc0c8700d1fa541d361dddafc982b384d88081aafee1571af92d41407fccf1f'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.732Z'
+content_hash: 'sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Xinbao Qiao
 summary: >-
@@ -65,13 +65,13 @@ links:
 nationality: Chinese
 show_summary: false
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. His [[Research|research]] aims to make advanced AI accessible to people and institutions with limited resources.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]]. His [[Research|research]] aims to help institutions with limited data and computing resources train reliable models. He studies how sites learn together, how individual records influence predictions and why language models make errors of judgment.
 
-[[AI_and_Networks|AI and Networks]]. Network design and machine learning influence each other. **AI for Networks** uses learning and optimization to allocate resources as demand changes. **Networks for AI** studies how devices can train and run models together when communication, computing power and access to data are limited.
+[[AI_and_Networks|AI and Networks]]. **AI for Networks** uses traffic forecasts to guide routing and resource allocation as demand shifts. **Networks for AI** studies which information devices need to exchange to train a model or make predictions together.
 
-[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]. Training data shape what a model learns and retains. **Data Acquisition** examines the quality of synthetic data and its effects on privacy and generalization. **Data Use** covers data modeling, collaborative optimization and learning system design. **Data Deletion** examines how to measure and remove the influence of individual records.
+[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]. **Data Acquisition** examines whether synthetic examples can fill gaps in observed data. **Data Use** traces changes in predictions to the selection and weighting of training examples. **Data Deletion** studies how to remove a record’s influence and verify the result against a model trained without it.
 
-[[Trustworthy_AI|Trustworthy AI]]. Trust in a model depends on the ability to assess, explain and correct its decisions. **Reliability** measures performance across groups and conditions. **Interpretability** traces predictions to evidence and training examples. **Controllability** targets specific behaviors while preserving other capabilities.
+[[Trustworthy_AI|Trustworthy AI]]. **Reliability** examines when models make mistakes, such as abandoning a correct answer after receiving poor advice. **Interpretability** traces a decision to the evidence and training examples that influenced it. **Controllability** studies how to correct a particular behavior while preserving other abilities, such as learning from sound advice.
 
 ## Education
 
@@ -85,15 +85,15 @@ From 2018 to 2022, he studied at [[Shandong_University|Shandong University]], ea
 
 ### Doctoral research at CUHK (2026–present)
 
-At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Xinbao Qiao studies how devices can jointly train, evaluate and maintain models while keeping data local. One example is estimating a [[Distributed_Wasserstein_Barycenter|shared distribution]] from the information neighboring devices exchange.
+At [[The_Chinese_University_of_Hong_Kong|The Chinese University of Hong Kong]], Xinbao Qiao studies communication and optimization in decentralized learning. He and his collaborators developed a method for computing [[Distributed_Wasserstein_Barycenter|free-support Wasserstein barycenters]] through neighbor exchanges and analyzed how communication affects agreement among nodes.
 
 ### Research internship at NUSRI-CQ (2025)
 
-From June to December 2025, Xinbao Qiao was a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]]. He studied language model reliability and the evaluation of synthetic data, including how selection bias accumulates over successive rounds of training when real data are scarce or spread across sites.
+From June to December 2025, Xinbao Qiao was a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]]. He studied how sample selection bias accumulates in recursive training and compared the susceptibility of humans and language models to spurious inference.
 
 ### Master’s research at Zhejiang University (2023–2025)
 
-From March 2023 to December 2025, Xinbao Qiao studied data-centric machine learning systems at [[Zhejiang_University|Zhejiang University]] under [[Meng_Zhang|Meng Zhang]]. He traced model predictions to individual training examples and studied how changing their influence affects fairness, robustness, privacy and model utility.
+From March 2023 to December 2025, Xinbao Qiao worked with [[Meng_Zhang|Meng Zhang]] at [[Zhejiang_University|Zhejiang University]]. He studied the influence of training examples on predictions and developed methods for data removal and for reweighting samples to improve fairness or adversarial robustness.
 
 ## Academic service
 

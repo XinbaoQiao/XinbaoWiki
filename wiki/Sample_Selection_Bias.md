@@ -2,27 +2,27 @@
 type: Research concept
 title: Sample Selection Bias
 description: >-
-  Differences between the selected sample and the target population in training
-  or evaluation.
+  When selection favors some cases over others, a training or evaluation set can
+  misrepresent the population the model will encounter.
 tags:
   - en
   - research
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.910Z'
-content_hash: 'sha256:6dc15076f26ba887d9f3a0209ecbf0f8196ce1096174051753df46c4f7df0f13'
-reviewed_at: '2026-12-26T16:39:03.902Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.316Z'
+content_hash: 'sha256:280218f222678cf64c55b640c7f8c59f329a0b85c5be97813bc537ff0f611532'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 name: Sample Selection Bias
 summary: >-
-  Differences between the selected sample and the target population in training
-  or evaluation.
+  When selection favors some cases over others, a training or evaluation set can
+  misrepresent the population the model will encounter.
 occupation: Research concept
 research_parent: Data_Selection
 show_summary: false
 ---
-**Sample Selection Bias** occurs when the data chosen for training or evaluation are not representative of the population or target distribution the model is expected to handle. Selection bias can compound when a model is repeatedly trained on generated or locally filtered data.
+**Sample selection bias** arises when the process that selects observations systematically changes the mix of cases relative to the target population. A filter that favors familiar images can exclude a class even as the number of accepted examples grows.
 
 ## Sample representativeness
 

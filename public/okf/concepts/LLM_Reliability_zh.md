@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 大语言模型可靠性
-description: 语言模型的回答依据、改答行为与基准评测的有效性。
+description: 语言模型可靠性研究考察模型能否依据证据作出判断、识别不确定性并抵抗误导性信息。
 tags:
   - zh
   - research
@@ -9,9 +9,9 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.716Z'
-content_hash: 'sha256:659371b68bf1e49ab0f6da218bfccc3e9dd1f31f01cef9803115241f8c9823fd'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.703Z'
+content_hash: 'sha256:950b8e30d326cb56d9832015801aa66dedbf6b1874d52b41685d2bc69e1653a8'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: zh
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -37,7 +37,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/LLM_Reliability_zh.md
 ---
-**大语言模型可靠性**关注模型的回答在什么条件下值得信任。正确答案可能来自猜测，听起来有说服力的解释也可能缺少依据。遇到陌生问题或相互冲突的建议时，尤其需要分清答案背后的证据。
+**大语言模型可靠性**研究模型在证据不完整、输入分布变化或外部信息相互矛盾时的判断表现。独立推断中的偏差和交互过程中传播的错误可能导致相同的最终答案，需要分别评估。
 
 ## 证据与答案修正
 
@@ -49,10 +49,10 @@ TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出
 
 ## 代表性研究
 
-在[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)实习期间，[乔鑫宝](./Qiao_Xinbao_zh.md)研究了语言模型可靠性和[合成数据评估](./Synthetic_Data_and_Model_Collapse_zh.md)。其中两项研究分别考察了不同的错误来源。
+[乔鑫宝](./Qiao_Xinbao_zh.md)在[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)实习期间研究了语言模型可靠性和[合成数据评估](./Synthetic_Data_and_Model_Collapse_zh.md)。他与合作者对语言模型的研究涵盖独立推断与多智能体协作。
 
-- **初次判断** 研究者保持各群体的正面报道比例相同，改变报道数量，观察模型对各群体的偏好。
-- **后续改判** 研究者改变同伴建议所附的依据，分别统计模型改正的错误和新增的错误。
+- **独立推断**。三项人机对照实验揭示了语言模型推断虚假关联的倾向。研究者通过稀疏自编码器和特征干预，检验与出现频次相关的内部表征对判断的影响。
+- **多智能体协作**。EviCon 分别量化同伴建议引发的纠错与误导。ARBITER 独立评估答案和证据，在五个模型的实验中减少了有害从众。
 
 | 论文 | 会议 |
 | --- | --- |

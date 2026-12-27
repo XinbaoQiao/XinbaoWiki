@@ -2,8 +2,9 @@
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 description: >-
-  When two companies had the same share of positive reports, most of the models
-  tested favored the one with more coverage.
+  In three experiments comparing humans and nine language models, the models
+  often inferred stronger spurious associations. Sparse autoencoders revealed
+  features linked to frequency bias.
 tags:
   - en
   - publication
@@ -12,14 +13,15 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-27T06:42:57.131Z'
-content_hash: 'sha256:3c39a1c80fe7bac7b5d86187183329646f5f84ed34beb430229df557b3d02167'
-reviewed_at: '2026-12-27T06:43:39.321Z'
+modified: '2026-12-27T14:25:16.651Z'
+content_hash: 'sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 summary: >-
-  When two companies had the same share of positive reports, most of the models
-  tested favored the one with more coverage.
+  In three experiments comparing humans and nine language models, the models
+  often inferred stronger spurious associations. Sparse autoencoders revealed
+  features linked to frequency bias.
 occupation: NeurIPS 2026 paper
 dates: 6-12 December 2026
 authors:
@@ -47,10 +49,10 @@ links:
     url: 'https://github.com/NusIoraPrivacy/illusory'
 paper_highlight:
   tldr: >-
-    Two companies received the same proportion of favorable coverage, but one
-    appeared in twice as many reports. Across nine language models, the company
-    with fewer reports received 31% of choices on average, compared with 40%
-    among human participants.
+    Across three experiments, nine language models often inferred stronger
+    spurious associations than human participants. Most models favored the
+    company with more coverage despite equal proportions of positive reports.
+    Sparse autoencoders identified features associated with frequency bias.
   image: /papers/illusory-pattern/overview.webp
   image_alt: >-
     The three tasks compare judgments about communities, companies and possible
@@ -73,7 +75,7 @@ paper_highlight:
       height: 617
 research_parent: LLM_Reliability
 ---
-One company received 16 favorable reports out of 24. The other received 8 out of 12. Both shares were two thirds, yet most of the language models in the study preferred the company they read about more often.[^paper]
+**Illusory pattern perception** occurs when an observer infers a relationship that the evidence does not support. Across three adapted psychology tasks, nine language models often exhibited this bias more strongly than human participants. The authors used sparse autoencoders to identify associated features and tested their influence by intervening on model activations.[^paper]
 
 *Authors*  Peihua Mai\*, Zhuoyan Shao\*, **[[Xinbao_Qiao|Xinbao Qiao]]**\*, Meng Zhang, Xinyue Zhou, Yan Pang.
 
@@ -81,7 +83,7 @@ One company received 16 favorable reports out of 24. The other received 8 out of
 
 ## Overview
 
-The authors adapted three psychology experiments to compare human judgments with those of nine language models. In the community and investment tasks, they varied the number of reports about each group while holding the share of positive reports constant. A third task measured how readily participants inferred a causal link between events from ambiguous accounts.
+In the community and investment tasks, the researchers varied the number of reports while holding the proportion of favorable reports constant. For example, 16 of 24 reports about one company and 8 of 12 about the other were favorable. Both proportions were two thirds. A third task measured how readily participants inferred a causal link between events from ambiguous accounts.
 
 ## Results
 
@@ -96,6 +98,6 @@ The authors used sparse autoencoders to identify patterns of internal activity a
 
 ## Related research
 
-The study examines the evidence behind an initial judgment. [[EviCon]] extends this line of work on [[LLM_Reliability|language model reliability]] to judgments revised after advice from a peer.
+This study of [[LLM_Reliability|language model reliability]] varied exposure while keeping the proportion of positive reports fixed. [[EviCon]] starts one step later, after a model has answered, and measures the mistakes that peer advice corrects or introduces.
 
 [^paper]: [Full paper](https://arxiv.org/abs/2610.07791), Section 3.1 and Tables 1 and 4. The intervention results concern the community task.

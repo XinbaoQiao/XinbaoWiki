@@ -1,16 +1,16 @@
 ---
 type: 公立研究型大学
 title: 香港中文大学
-description: 乔鑫宝当前博士阶段所在机构。
+description: 乔鑫宝在香港中文大学信息工程系攻读博士学位，研究分布式学习中设备之间的信息交换。
 tags:
   - zh
   - institution
   - education
   - 公立研究型大学
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.745Z'
-content_hash: 'sha256:651d8195cfffddfc8593bc9d653428dc5bdbc6f44c96bfcf83b36f6669eda2e6'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.325Z'
+content_hash: 'sha256:719016120a6174e31745a7c20152817817457b729f393f8394217f883cc3c9a7'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -42,7 +42,7 @@ source_path: wiki/The_Chinese_University_of_Hong_Kong_zh.md
 
 ## 学术背景
 
-CUHK 信息工程系成立于 1989 年，并在官方介绍中称其为香港首个且唯一同类学系。[^cuhk-ie] 该系范围包括信息的生成、传输、存储和处理及其真实应用。
+香港中文大学信息工程系成立于 1989 年，研究信息的生成、传输、存储和处理。[^cuhk-ie]
 
 ## 博士研究
 

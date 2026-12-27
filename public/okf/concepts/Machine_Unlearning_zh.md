@@ -1,7 +1,7 @@
 ---
 type: 研究专题
 title: 机器遗忘
-description: 训练记录影响的消除、遗忘效果的验证与模型更新的计算成本。
+description: 机器遗忘更新已训练的模型，以消除指定记录的影响。用剩余数据重新训练的模型提供了检验基准。
 tags:
   - zh
   - research
@@ -9,18 +9,18 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.561Z'
-content_hash: 'sha256:f92009f99520f15662a494e75610e3e26cbe54f10a260ee3e74dabada6d1e494'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T14:25:16.705Z'
+content_hash: 'sha256:1738243bfec6de2d7ded43cf7c297ea5d41ced9a8287f2e2c18b97562e4bd58f'
+reviewed_at: '2026-12-27T14:25:37.748Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -43,9 +43,9 @@ source_path: wiki/Machine_Unlearning_zh.md
 
 ## 代表性研究
 
-**删除指定记录**。在线认证遗忘利用训练轨迹预先计算参数修正量。DynFrs 则限制一条记录在随机森林中影响的树的数量，按需重建受影响的分支。
+**删除指定记录**。在线认证遗忘方法沿训练轨迹预计算样本级修正量，并根据近似误差上界校准噪声。对于随机森林，DynFrs 通过限制每条样本参与训练的树数和按需重建子树，降低精确遗忘的计算开销。
 
-**调整模型行为**。软加权遗忘通过调节每条样本的贡献，改善模型的[公平性或鲁棒性](./Fairness_and_Robustness_zh.md)。降低一条记录的权重后，它仍可能影响模型。
+**调整样本权重**。若目标是改善[公平性或鲁棒性](./Fairness_and_Robustness_zh.md)，可以按样本的作用提高或降低它的权重。软加权遗忘在所测任务中通常比直接删除保留了更多预测能力。权重降低后，记录仍可能影响模型。
 
 | 论文 | 会议 |
 | --- | --- |

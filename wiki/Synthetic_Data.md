@@ -1,7 +1,9 @@
 ---
 type: Research concept
 title: Synthetic data and its uses
-description: 'Generated data used for training, evaluation, and collaboration.'
+description: >-
+  Generated examples can supplement observed data. A collection of plausible
+  examples may still omit rare cases.
 tags:
   - en
   - research
@@ -9,12 +11,14 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.744Z'
-content_hash: 'sha256:9ad2e01f989352f9d0465736ad683b6305d48f84d1d6b955b74c15c968938249'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.324Z'
+content_hash: 'sha256:8189dbc50697833d6de690d32b1651a4f288a7dd96d05c89f4569cb9b9db2854'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: Synthetic data and its uses
-summary: 'Generated data used for training, evaluation, and collaboration.'
+summary: >-
+  Generated examples can supplement observed data. A collection of plausible
+  examples may still omit rare cases.
 occupation: Research concept
 research_parent: Synthetic_Data_and_Model_Collapse
 show_summary: false
@@ -23,11 +27,11 @@ show_summary: false
 
 ## Uses of generated examples
 
-Generated examples can supplement a small training set or supply test cases that are difficult to collect. In [[Xinbao_Qiao|Xinbao Qiao]]’s [[Synthetic_Data_and_Model_Collapse|synthetic data research]], [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|the selection of examples for reuse]] also affects the distribution learned by later models.
+Suppose an underwater survey captures just a few fish species. A generator might supply images of other species, only for a filter trained on the survey to reject them. In his work on [[Synthetic_Data_and_Model_Collapse|synthetic data]], [[Xinbao_Qiao|Xinbao Qiao]] studied how such [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|filtering decisions]] affect later generations.
 
 ## Distribution coverage across sites
 
-In recursive training, [[Data_Selection|selection]] based on a small local sample can repeatedly exclude valid but unfamiliar cases. This loss of coverage can contribute to [[Model_Collapse|model collapse]]. [[Collaborative_Evaluation|Collaborative evaluation]] draws on records from multiple sites to give the filter a broader reference.
+Repeated [[Data_Selection|selection]] against a narrow local reference can push rare classes out of the training data and accelerate [[Model_Collapse|model collapse]]. [[Collaborative_Evaluation|Collaborative evaluation]] gives the filter evidence from other sites against which to check unfamiliar examples.
 
 ## See also
 

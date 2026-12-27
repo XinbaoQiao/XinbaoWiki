@@ -1,25 +1,27 @@
 ---
 type: Model family
 title: Random Forest
-description: Randomized tree ensembles and their efficient maintenance in DynFrs.
+description: >-
+  A random forest combines the predictions of many trees. Only trees trained on
+  a withdrawn record may need repair.
 tags:
   - en
   - research
   - model
   - model-family
 timestamp: '2026-05-05T19:52:29+08:00'
-modified: '2026-12-26T16:36:32.713Z'
-content_hash: 'sha256:222c9bf20809360a82b862eb51787928b53f012b7c2d4281d016e39a3ea60013'
-reviewed_at: '2026-12-26T16:39:03.900Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.308Z'
+content_hash: 'sha256:535119c21c97c4cd2b88b7be3ae623bdb5b9d99601231d3977a776c127d29c6a'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T16:39:03.900Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -28,7 +30,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Random_Forest.md
 ---
-**Random Forest** refers to an ensemble of decision trees trained with randomization over samples, features, or split choices. The method is widely used because it is strong on tabular data, relatively robust, and easier to inspect than many neural models.[^breiman]
+A **random forest** combines predictions from many decision trees. The trees can use different random samples of records or features during training. At prediction time, an input follows a path to a leaf in each tree, and the forest combines the resulting predictions.[^breiman]
 
 ## Scope of forest updates
 
@@ -36,7 +38,7 @@ Deleting one record changes the statistics of the leaves it reached. A change to
 
 ## Deferred updates in DynFrs
 
-DynFrs uses lazy tags to mark affected subtrees and rebuilds them when a prediction next traverses the affected path. This approach to [machine unlearning](./Machine_Unlearning.md) shifts part of the work from deletion to prediction. For models serving requests [over a network](./AI_and_Networks.md), both latencies affect response time.
+DynFrs marks branches affected by a deletion. Several edits to a branch can share one rebuild when a prediction next reaches it. This form of [machine unlearning](./Machine_Unlearning.md) shifts some work to prediction time. For a service accessed over a [network](./AI_and_Networks.md), both deletion latency and the wait for the next prediction matter.
 
 ## See also
 

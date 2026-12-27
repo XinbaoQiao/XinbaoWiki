@@ -2,8 +2,8 @@
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 description: >-
-  After a record is deleted, DynFrs can defer rebuilding affected branches of a
-  random forest until a prediction needs them.
+  DynFrs accelerates exact unlearning in random forests by restricting each
+  example to a subset of trees and rebuilding subtrees on demand.
 tags:
   - en
   - publication
@@ -11,9 +11,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:42:57.121Z'
-content_hash: 'sha256:e8cabb7083ec86d5754f3f31aab2d2b319d9bdaf535a3c6f9f43cca98248de06'
-reviewed_at: '2026-12-27T06:43:39.315Z'
+modified: '2026-12-27T14:25:16.638Z'
+content_hash: 'sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T06:43:39.315Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -35,7 +35,7 @@ source_ids:
   - src-da17eb3884244bd3
 source_path: wiki/DynFrs.md
 ---
-Deleting a training record can change the first decision in a tree and every branch below it. **DynFrs** limits how many trees see each record. In a stream of updates and predictions, it can also wait to rebuild an affected branch until a prediction needs it.
+Deleting a training record can change a split near the root of a decision tree and require rebuilding the entire subtree. **DynFrs** limits how many trees train on each record and combines successive edits to a subtree into one repair on demand. The updated forest has the same distribution as a forest retrained on the remaining data.
 
 *Authors*  Shurong Wang, Zhuoyang Shen, **[Xinbao Qiao](./Xinbao_Qiao.md)**, Tongning Zhang, Meng Zhang.
 

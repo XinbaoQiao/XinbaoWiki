@@ -1,19 +1,23 @@
 ---
 type: Research area
 title: Data-Centric Machine Learning
-description: 'The effects of data acquisition, use and deletion on model behavior.'
+description: >-
+  From synthetic data generation to data deletion, Xinbao Qiao studies how
+  individual examples affect predictions and how to remove their influence.
 tags:
   - en
   - research
   - area
   - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.686Z'
-content_hash: 'sha256:8d8dd9a98c97a9a2fba119fac31b10049704137501be8184aadfc845c2f110b4'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:27:50.891Z'
+content_hash: 'sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4'
+reviewed_at: '2026-12-27T14:27:55.210Z'
 review_due: '2027-06-25'
 name: Data-Centric Machine Learning
-summary: 'The effects of data acquisition, use and deletion on model behavior.'
+summary: >-
+  From synthetic data generation to data deletion, Xinbao Qiao studies how
+  individual examples affect predictions and how to remove their influence.
 aliases:
   - Data-Centric Machine Learning
   - Data lifecycle
@@ -30,19 +34,19 @@ research_parent: Research
 short_title: Data-Centric Machine Learning
 show_summary: false
 ---
-**Data-Centric Machine Learning** studies how decisions about training data affect a model’s behavior. [[Xinbao_Qiao|Xinbao Qiao]] examines how examples enter a training set, how they shape predictions and what it takes to remove their influence.
+**Data-Centric Machine Learning** studies how the quality and composition of training data shape model behavior. [[Xinbao_Qiao|Xinbao Qiao]] examines the acquisition, use and deletion of training data. His work addresses selection bias and methods for measuring, modifying or removing an individual example’s influence on a trained model.
 
 ## Data Acquisition
 
-[[Synthetic_Data|Synthetic data generation]] can supplement scarce observations, but the quality of generated examples matters for privacy and generalization. A filter trained on local records may reject a valid example of a rare event. [[Collaborative_Evaluation|Evidence from other sites]] can help distinguish unfamiliar cases from errors. Repeatedly excluding rare cases narrows the range of examples available for later training and can contribute to [[Synthetic_Data_and_Model_Collapse|model collapse]].
+[[Synthetic_Data|Synthetic data generation]] can supplement underrepresented classes in a training set. A filter trained or calibrated on local records alone may reject valid examples that are rare at that site. This bias can accumulate over successive generations of training and accelerate [[Synthetic_Data_and_Model_Collapse|model collapse]]. [[Collaborative_Evaluation|Collaborative evaluation]] combines observations from several sites into a shared reference distribution to reduce local selection bias.
 
 ## Data Use
 
-[[Data_Selection|Selection and weighting]] determine which records enter training and how much each contributes. In a distributed system, [[AI_and_Networks|network conditions]] also limit the information devices can share and how often they can exchange updates. These constraints shape the design of collaborative learning algorithms.
+[[Data_Selection|Selection and weighting]] determine how strongly each example influences training. Removing a record may narrow the gap in errors between groups at the cost of lower overall accuracy. Giving it less weight can retain some of its predictive value. Across sites, these decisions also depend on [[AI_and_Networks|what devices can share]].
 
 ## Data Deletion
 
-Deleting a record from storage leaves the trained model unchanged. [[Machine_Unlearning|Machine unlearning]] aims to remove its influence without retraining the entire model. Research on certified removal and random forests examines the cost and guarantees of these updates. Soft-weighted unlearning examines how retaining part of a record’s influence affects fairness and robustness.
+[[Machine_Unlearning|Machine unlearning]] aims to remove the influence of specified records, using a model retrained without them as the reference. DynFrs achieves exact unlearning in random forests by limiting each record to a subset of trees and rebuilding subtrees on demand. For models trained by gradient methods, online certified unlearning uses corrections computed along the training trajectory and noise calibrated to an error bound.
 
 ## Publications
 

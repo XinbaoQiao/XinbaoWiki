@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.677Z'
-content_hash: 'sha256:18adf14f309c24a1aada009850d8a62ca6c02dd5728058f42ee73051268fab2e'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.188Z'
+content_hash: 'sha256:7cd886fcf43b6eded0be0e904ca1e83b0ce5c636183db95fa382a32f2c7a166a'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -31,11 +31,11 @@ source_ids:
   - src-e105b35a946250a9
 source_path: wiki/Angela_Yingjun_Zhang_zh.md
 ---
-**张颖珺**是香港中文大学信息工程系教授，IEEE Fellow。[^cuhk-profile] 其官方主页将研究置于无线通信与网络方向，重点包括 5G/6G 无线通信系统中的优化与学习。[^cuhk-about]
+**张颖珺**是香港中文大学信息工程系教授。[^cuhk-profile] 她研究无线通信与网络，主要方向包括 5G 和 6G 系统中的优化与机器学习。[^cuhk-about]
 
 ## 传记
 
-张颖珺是[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系教师。其官方简介记录她于 2004 年获得香港科技大学电子与计算机工程系博士学位，并为 IEEE 和 IET Fellow。页面还记录其在 IEEE 通信相关会议和期刊中的服务角色。
+张颖珺于 2004 年在香港科技大学获博士学位，现任教于[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)。她是 IEEE 和 IET 会士，曾参与 IEEE 通信领域的会议组织和期刊编辑工作。
 
 ## 研究
 

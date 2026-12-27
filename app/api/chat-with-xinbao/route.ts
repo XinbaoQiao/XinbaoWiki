@@ -22,7 +22,7 @@ export const runtime = 'nodejs';
 
 const MODEL = 'deepseek-v4.1-flash';
 const DEFAULT_BASE_URL = 'https://api.openlux.ai/v1';
-const CHAT_BACKEND_VERSION = 'xinbao-chat-api-v11';
+const CHAT_BACKEND_VERSION = 'xinbao-chat-api-v12';
 const DAILY_LIMIT = 10;
 const COOLDOWN_SECONDS = 4;
 const HOURLY_IP_LIMIT = 80;
@@ -63,7 +63,15 @@ function softGroundedFallbackReply(language: ChatLanguage) {
 }
 type ChatResponseMode = 'model-grounded' | 'model-conversational' | 'deterministic-abstention';
 type ProviderReservationPolicy = 'release' | 'retain';
-type ParsedChatBody = { message?: unknown; language?: ChatLanguage; conversationId?: unknown; followUpSlug?: string; followUpFocus?: string; followUpSlugs?: string[] };
+type ParsedChatBody = {
+  message?: unknown;
+  language?: ChatLanguage;
+  conversationId?: unknown;
+  followUpSlug?: string;
+  followUpFocus?: string;
+  followUpSlugs?: string[];
+  followUpChunks?: string[];
+};
 type CompletionResponse = {
   choices?: Array<{ message?: { content?: unknown } }>;
   usage?: ProviderUsage;
@@ -373,6 +381,8 @@ async function parseBody(request: NextRequest) {
       language: body.language === 'en' || body.language === 'zh' ? body.language : undefined,
       conversationId: body.conversationId,
       followUpFocus: typeof body.followUpFocus === 'string' && body.followUpFocus.length <= 16 ? body.followUpFocus : undefined,
+      followUpChunks: Array.isArray(body.followUpChunks) && body.followUpChunks.length <= 6 &&
+        body.followUpChunks.every(id => typeof id === 'string' && id.length <= 256 && id.includes('#')) ? body.followUpChunks : undefined,
       followUpSlugs: Array.isArray(body.followUpSlugs) && body.followUpSlugs.length <= 4 &&
         body.followUpSlugs.every(s => typeof s === 'string' && s.length <= 200) ? body.followUpSlugs : undefined,
       followUpSlug: typeof body.followUpSlug === 'string' && body.followUpSlug.length <= 200 ? body.followUpSlug : undefined,
@@ -738,6 +748,7 @@ export async function POST(request: NextRequest) {
       followUpSlug: body.followUpSlug,
       followUpSlugs: body.followUpSlugs,
       followUpFocus: body.followUpFocus,
+      followUpChunks: body.followUpChunks,
       contextSlug: contextSlugFromPagePath(pagePath)
     });
   } catch {
@@ -968,7 +979,8 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      const reply = withXinbaoSignature(conversationalResult.reply, language, 'casual');
+      const greeting = /^(?:hi|hello|hey|你好|您好|嗨|哈喽)[！!。.\s]*$/iu.test(message);
+      const reply = withXinbaoSignature(conversationalResult.reply, language, greeting ? 'casual' : 'plain');
       await observe('ok-conversational', { providerAttempts, usage: accumulatedUsage, reply });
       return jsonResponse(
         {
@@ -991,6 +1003,7 @@ export async function POST(request: NextRequest) {
       requestCompletion,
       signal: providerAbort.signal,
       sources: retrieval.sources,
+      passages: retrieval.passages,
       comparisons: retrieval.comparisons,
       requiredSlugs: retrieval.requiredSlugs,
       overviewFallback: retrieval.overviewFallback,

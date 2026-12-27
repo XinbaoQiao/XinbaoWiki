@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 递归合成数据训练
-description: 反复使用前代模型生成的数据进行训练。
+description: 一代模型的输出成为下一代的训练样本，生成和筛选中的偏差也可能随之传递。
 tags:
   - zh
   - research
@@ -9,19 +9,19 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.730Z'
-content_hash: 'sha256:41e181c2c30828cc98da00dcc7ed453e560f95351280d0ab54db427b8a253941'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.309Z'
+content_hash: 'sha256:1849108ea4fbcf8f5f18252ef16b6ff87b8f4ec7c3a755052a0c038a837e8bdc'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 递归合成数据训练
 language: zh
-summary: 反复使用前代模型生成的数据进行训练。
+summary: 一代模型的输出成为下一代的训练样本，生成和筛选中的偏差也可能随之传递。
 occupation: 研究概念
 research_parent: Synthetic_Data_and_Model_Collapse_zh
 show_summary: false
 translation_of: Recursive_Synthetic_Data_Training
 ---
-**递归合成数据训练** 是指某一代模型生成的数据进入后一代模型训练集的过程。它可能是有意设计的，例如自训练或合成数据自举；也可能是偶然发生的，例如生成内容进入未来训练语料。[^recursive]
+在**递归合成数据训练**中，一代模型生成的样本会进入下一代模型的训练集。研究者可以主动选取这些样本做自训练。生成的文章被收进后续训练语料时，同样的过程也可能在无意间发生。[^recursive]
 
 ## 代际分布偏移
 

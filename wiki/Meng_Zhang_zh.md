@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.719Z'
-content_hash: 'sha256:1c63a57a601c86cecba51c20f62714db5fe791e0f88b7dbdb8f4345ee6b10934'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.294Z'
+content_hash: 'sha256:cc0b035e827935d7829d1582ff58d338ae9458f12ff2576dcfb3c1ce50365773'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 张萌
 language: zh
@@ -31,7 +31,7 @@ translation_of: Meng_Zhang
 
 ## 传记
 
-浙江大学个人主页列出张萌为博士生导师，所属单位包括浙江大学-伊利诺伊大学厄巴纳香槟校区联合学院和国际联合学院。
+张萌在浙江大学担任博士生导师，任职于浙江大学与伊利诺伊大学厄巴纳香槟校区合办的联合学院及国际联合学院。
 
 ## 研究
 

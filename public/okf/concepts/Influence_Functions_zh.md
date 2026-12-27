@@ -1,25 +1,25 @@
 ---
 type: 研究概念
 title: 影响函数
-description: 估计训练样本对已训练模型影响的方法。
+description: 小幅提高某条训练记录的权重时，影响函数可以估计模型参数或某次预测会改变多少。
 tags:
   - zh
   - research
   - concept
   - 研究概念
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.555Z'
-content_hash: 'sha256:6b1df86826fed023dc82fb12081a959d19853ef385b850179c822326915fa629'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.247Z'
+content_hash: 'sha256:f140316910b6900c74b9f8d8b08e171c12c0d37e222a50b65f4f7fc3d7029aa1'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -28,7 +28,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Influence_Functions_zh.md
 ---
-**影响函数** 是估计某个训练样本如何影响拟合模型或下游预测的分析工具。在现代机器学习中，它经常作为近似方法使用：与其在每次改变样本后重新训练，不如通过梯度和曲率信息估计影响。[^influence]
+假设要找出哪些训练记录最影响一次错误预测。逐条改动记录再重新训练，计算代价很高。**影响函数**利用损失函数的梯度和曲率，估计稍微调高或调低一条记录的权重会怎样改变预测。[^influence]
 
 ## 训练样本对预测的影响
 

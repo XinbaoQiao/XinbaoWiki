@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 合成数据的定义与用途
-description: 用于训练、评估与协作的生成数据。
+description: 模型或模拟器生成的样本可以补充实测数据。核验时还要看整批样本能否覆盖少见情形。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.743Z'
-content_hash: 'sha256:c512d137e8ff9a754060ca5dd4a0cb4fe5932c614e439c1a3ebbe0eb214cf5b7'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.323Z'
+content_hash: 'sha256:047940d894dd149671afabe7ffd5db17255d026d2122fd0f04582357724fdbe1'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 合成数据的定义与用途
 language: zh
-summary: 用于训练、评估与协作的生成数据。
+summary: 模型或模拟器生成的样本可以补充实测数据。核验时还要看整批样本能否覆盖少见情形。
 occupation: 研究概念
 research_parent: Synthetic_Data_and_Model_Collapse_zh
 show_summary: false
@@ -25,11 +25,11 @@ translation_of: Synthetic_Data
 
 ## 合成样本的用途
 
-生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。[[Xinbao_Qiao|乔鑫宝]]参与的[[Synthetic_Data_and_Model_Collapse|合成数据研究]]还考察了[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本的取舍]]对后续模型所学分布的影响。
+假设一组水下照片只拍到少数几种鱼。生成模型可以补充其他鱼类的图像，但筛选器若只认得原来那几种鱼，就可能把新样本删掉。[[Xinbao_Qiao|乔鑫宝]]参与的[[Synthetic_Data_and_Model_Collapse|合成数据研究]]考察了这种[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|筛选偏差]]在多轮训练中的后果。
 
 ## 跨机构的数据覆盖
 
-在递归训练中，依据少量本地记录进行[[Data_Selection|样本选择]]，可能反复排除当地少见的有效样本。覆盖范围逐渐缩小，可能加剧[[Model_Collapse|模型坍缩]]。[[Collaborative_Evaluation|协作评估]]利用多个站点的记录，为筛选器提供更广的参照。
+用覆盖面偏窄的本地记录做[[Data_Selection|样本选择]]，可能让少见类别在一轮轮训练中逐渐消失，加剧[[Model_Collapse|模型坍缩]]。[[Collaborative_Evaluation|协作评估]]让筛选器有机会用其他站点的观测核验这些样本。
 
 ## 参见
 

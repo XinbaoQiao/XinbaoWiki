@@ -2,17 +2,17 @@
 type: Research topic
 title: Fairness and Robustness
 description: >-
-  Disparities in prediction errors across groups and the stability of
-  predictions under changing conditions.
+  Error rates across groups reveal disparities that overall accuracy can hide.
+  Changes to inputs or labels test how well predictions hold up.
 tags:
   - en
   - research
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.706Z'
-content_hash: 'sha256:ee892ca063898ab960745a69327f53b7efa6323c46776dffe237cfae611d42e6'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.644Z'
+content_hash: 'sha256:659651561e3caa436f2ff14d55afbc38c84a92aadd8341b1694da338eac75598'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -43,7 +43,7 @@ A test might vary the quality of the input, introduce errors in training labels 
 
 ## Representative research
 
-In their study of soft-weighted unlearning, [Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors examined how [changing training weights](./Data_Selection.md) affects group disparities, robustness and overall utility. This [data-centric approach](./Data_Centric_Machine_Learning.md) extends [machine unlearning](./Machine_Unlearning.md) to settings where an example’s influence should change by degrees.
+[Xinbao Qiao](./Xinbao_Qiao.md) and colleagues proposed soft-weighted [unlearning](./Machine_Unlearning.md), a [data-centric approach](./Data_Centric_Machine_Learning.md) that optimizes [sample weights](./Data_Selection.md) through a convex quadratic program. The method targets fairness or adversarial robustness subject to a bound on estimated utility loss. It typically preserved more predictive utility than binary deletion in the reported experiments.
 
 | Paper | Conference |
 | --- | --- |

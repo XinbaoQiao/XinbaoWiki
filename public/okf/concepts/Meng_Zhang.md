@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-27T11:36:31.720Z'
-content_hash: 'sha256:8354dd158022295199bca02a6540801b0308ecbae26e64f77a6c283bb4afada5'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:46:13.901Z'
+content_hash: 'sha256:1287d2f8ed8deb8e986c692958f2e8ea4426a85b09da0f85da6bbf27d38ce695'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -33,7 +33,7 @@ source_path: wiki/Meng_Zhang.md
 
 ## Biography
 
-Zhejiang University lists Zhang as a doctoral supervisor and a member of the Zhejiang University–University of Illinois Urbana-Champaign Institute and the International Joint College.
+Zhang is a doctoral supervisor at Zhejiang University, affiliated with the Zhejiang University–University of Illinois Urbana-Champaign Institute and the International Joint College.
 
 ## Research
 

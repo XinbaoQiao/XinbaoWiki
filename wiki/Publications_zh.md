@@ -8,10 +8,10 @@ tags:
   - index
   - 论文列表
 timestamp: '2026-06-01T22:04:00+08:00'
-modified: '2026-12-26T20:18:55.567Z'
-content_hash: 'sha256:e26011dd1f543144c18362a438e7ef4f4f1b43baf97c0ebc6d9f8374fd85f36d'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T14:25:16.711Z'
+content_hash: 'sha256:47222fd708b145af4248d2c59fd99d8ab34dbc878aa41f388e0ce9acd9558ad4'
+reviewed_at: '2026-12-27T14:25:37.748Z'
+review_due: '2027-03-27'
 name: 论文
 language: zh
 summary: 乔鑫宝的论文索引。
@@ -23,12 +23,12 @@ translation_of: Publications
 
 | 论文 | 会议 |
 |---|---|
-| **[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**<br />**乔鑫宝**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。<br />*各站点只与邻居交换少量代表点的位置，就能共同估计分布的形状。*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) · [Code](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
-| **[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**<br />Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。<br />*在五个语言模型的实验中，同伴提供的依据会影响模型改正错误或放弃正确答案的概率。*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
-| **[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**<br />麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅、庞严。<br />*两家公司的正面报道占比相同，受测语言模型总体上更偏好报道较多的一家。*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026)，<br /> 2026年12月6日至12日，<br /> 澳大利亚悉尼（主会场）。 |
-| **[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**<br />**乔鑫宝**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。<br />*只用少量本地数据反复筛选，可能比随机抽样更快地淘汰罕见但有效的样本。*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026)，<br /> 2026年7月6日至11日，<br /> 韩国首尔。 |
-| **[[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**<br />**乔鑫宝**、丁宁宁、程雨诗、张萌。<br />*调节训练样本的权重，有助于在控制准确率损失的同时缩小群体差距，或提高模型抵抗对抗扰动的能力。*<br />[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7) · [arXiv](https://arxiv.org/abs/2505.18783) · [Publisher](https://ojs.aaai.org/index.php/AAAI/article/view/39681) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/)，<br /> 2026年1月20日至27日，<br /> 新加坡。 |
-| **[[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**<br />**乔鑫宝**、张萌、唐茗、魏尔敏。<br />*根据训练轨迹预先算好每条记录的修正向量，后续处理删除请求时就无需重读训练集。*<br />[OpenReview](https://openreview.net/forum?id=C3TrHWanh5) · [arXiv](https://arxiv.org/abs/2404.01712) · [Code](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning) | [ICLR 2025](https://iclr.cc/Conferences/2025)，<br /> 2025年4月24日至28日，<br /> 新加坡。 |
-| **[[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**<br />汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌。<br />*DynFrs 限制每条记录影响的树的数量，等预测用到受影响的分支时再重建。*<br />[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e) · [arXiv](https://arxiv.org/abs/2410.01588) · [Code](https://github.com/shurongwang/DynFrs) | [ICLR 2025](https://iclr.cc/Conferences/2025)，<br /> 2025年4月24日至28日，<br /> 新加坡。 |
+| **[[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**<br />**乔鑫宝**、侯博凯、麦佩华、李文倩、闫文静、张颖珺。<br />*提出 Interpolation-Then-Gossip，在连通无向图上分布式优化 Wasserstein 重心的支撑点位置，刻画通信轮数对节点一致性和收敛性的影响。*<br />[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT) · [Code](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
+| **[[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**<br />Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。<br />*提出 EviCon 评估证据质量对大语言模型多智能体系统中有益与有害从众的影响，并设计 ARBITER 降低错误建议的误导作用。*<br />[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6) | [ICLR 2027](https://iclr.cc/Conferences/2027)，<br /> 2027年4月26日至30日，<br /> 美国加州旧金山。 |
+| **[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**<br />麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅、庞严。<br />*通过三项人机对照实验刻画大语言模型的错觉模式感知，并利用稀疏自编码器及特征干预分析虚假关联推断的形成机制。*<br />[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc) · [arXiv](https://arxiv.org/abs/2610.07791) · [Code](https://github.com/NusIoraPrivacy/illusory) | [NeurIPS 2026](https://neurips.cc/Conferences/2026)，<br /> 2026年12月6日至12日，<br /> 澳大利亚悉尼（主会场）。 |
+| **[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**<br />**乔鑫宝**、杜相龙、刘巍、张婧琦、麦佩华、张萌、庞严。<br />*刻画有偏筛选在递归训练中加速模型坍缩的条件，提出基于 Wasserstein 参考分布的协作筛选方法，缓解尾部样本流失。*<br />[OpenReview](https://openreview.net/forum?id=FFXvnzM254) · [arXiv](https://arxiv.org/abs/2606.13732) · [Code](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse) | [ICML 2026](https://icml.cc/Conferences/2026)，<br /> 2026年7月6日至11日，<br /> 韩国首尔。 |
+| **[[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**<br />**乔鑫宝**、丁宁宁、程雨诗、张萌。<br />*提出软加权遗忘，将样本影响的调整建模为凸二次规划，在约束预估效用损失的同时改善公平性或对抗鲁棒性。*<br />[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7) · [arXiv](https://arxiv.org/abs/2505.18783) · [Publisher](https://ojs.aaai.org/index.php/AAAI/article/view/39681) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/)，<br /> 2026年1月20日至27日，<br /> 新加坡。 |
+| **[[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**<br />**乔鑫宝**、张萌、唐茗、魏尔敏。<br />*利用训练轨迹和 Hessian–向量积预计算样本级修正量，将在线认证遗忘的主要计算简化为向量求和与噪声校准。*<br />[OpenReview](https://openreview.net/forum?id=C3TrHWanh5) · [arXiv](https://arxiv.org/abs/2404.01712) · [Code](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning) | [ICLR 2025](https://iclr.cc/Conferences/2025)，<br /> 2025年4月24日至28日，<br /> 新加坡。 |
+| **[[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**<br />汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌。<br />*提出随机森林精确遗忘框架 DynFrs，结合受限采样与子树延迟重建，减少连续增删训练记录时的重复计算。*<br />[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e) · [arXiv](https://arxiv.org/abs/2410.01588) · [Code](https://github.com/shurongwang/DynFrs) | [ICLR 2025](https://iclr.cc/Conferences/2025)，<br /> 2025年4月24日至28日，<br /> 新加坡。 |
 
 \* 共同第一作者。

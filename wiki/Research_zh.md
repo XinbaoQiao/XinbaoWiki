@@ -1,24 +1,20 @@
 ---
 type: 研究概览
 title: 研究
-description: >-
-  乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI
-  三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+description: 乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。
 tags:
   - zh
   - research
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.733Z'
-content_hash: 'sha256:73a680275a6227fd6dac355c2d623959485a9b30e25125b5c6eb3e787c2d279d'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.716Z'
+content_hash: 'sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: 研究
 language: zh
-summary: >-
-  乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI
-  三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+summary: 乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。
 occupation: 研究概览
 research_guide:
   areas:
@@ -27,14 +23,14 @@ research_guide:
       subareas:
         - id: ai-for-networks
           label: 用 AI 优化网络
-          overview: 机器学习与优化方法可以改进路由选择、任务调度和资源分配。网络运营者可以根据流量预测提前调整传输路径，减少链路拥塞。
+          overview: 网络流量预测为路由和资源分配提供依据。研究重点是预测误差如何影响拥塞、端到端时延和网络资源利用率。
           image: /topics/network-routing.webp?v=15a126d74784
           problems: []
           alt: 两条线路连接相同的端点，数据包沿负载较低的下方线路传输。
           example: 流量变化下的路由与资源分配
         - id: networks-for-ai
           label: 用网络支撑 AI
-          overview: 网络拓扑与通信协议影响分布式训练和推理。算力和带宽有限的设备可以有选择地与相邻节点交换信息，共同完成学习任务。
+          overview: 分布式学习与推理依赖设备间的通信。网络拓扑、消息内容和通信频率共同决定协作成本，也影响各节点学习结果的一致性。
           image: Distributed_Learning
           problems:
             - Distributed_Learning
@@ -44,20 +40,20 @@ research_guide:
       subareas:
         - id: data-acquisition
           label: 数据获取
-          overview: 数据来源和验证方法影响训练集的质量与覆盖范围。合成数据可以补充实测样本，但多轮筛选也可能误删罕见而有效的样本。
+          overview: 合成数据可以补充稀缺的真实样本。参考数据的代表性决定了筛选器能否区分生成错误和真实分布中的少见样本。
           image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
             - Synthetic_Data_and_Model_Collapse
         - id: data-use
           label: 数据使用
-          overview: 数据建模、样本选择与协同优化决定每条记录对训练的贡献。改变样本权重可能同时影响总体准确率和不同群体的预测误差。
+          overview: 样本选择与加权决定各类数据在训练中的作用。估计单个样本对准确率和群体误差的影响，有助于识别这两项目标之间的冲突。
           image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
           label: 数据删除
-          overview: 删除原始记录后，训练样本仍可能影响模型的预测。机器遗忘研究消除这种影响的方法，兼顾删除保证、模型效用与更新成本。
+          overview: 机器遗忘旨在消除指定记录对已训练模型的影响。用剩余数据重新训练得到的模型是评估遗忘效果的基准。
           image: Machine_Unlearning
           problems:
             - Machine_Unlearning
@@ -66,20 +62,20 @@ research_guide:
       subareas:
         - id: reliability
           label: 可靠性
-          overview: 可靠性研究考察证据不足、数据分布变化或用户群体不同时，模型能否保持判断的准确性。比较不同条件下的错误，有助于发现平均准确率掩盖的风险。
+          overview: 可靠性研究考察模型在数据分布变化、证据不完整或同伴建议有误时的判断表现，区分独立推断中的错误与交互中传播的错误。
           image: LLM_Reliability
           problems:
             - LLM_Reliability
             - Fairness_and_Robustness
         - id: interpretability
           label: 可解释性
-          overview: 可解释性研究追溯影响模型判断的输入特征和训练样本。改变其中一项因素，再观察预测的变化，可以检验模型是否依赖这项信息。
+          overview: 可解释性研究追溯影响模型判断的训练样本、输入证据和内部表征。通过干预这些因素，可以检验解释能否预测模型行为的变化。
           image: Data_Selection
           problems: []
           example: 训练数据归因与解释验证
         - id: controllability
           label: 可控性
-          overview: 可控性研究考察模型能否按预期改变特定行为。评估干预效果时，既要检验目标行为的变化，也要检查模型在其他任务和人群中的表现。
+          overview: 可控性研究通过调整训练数据的影响或模型采纳建议的方式，纠正特定行为，并检验干预对其他能力的影响。
           image: Fairness_and_Robustness
           problems: []
           example: 模型行为的定向调整与效果评估
@@ -119,7 +115,7 @@ research_guide:
         steps:
           - image: Distributed_Wasserstein_Barycenter
             title: 共同参考分布
-            text: 两地的调查记录合在一起，为识别这种鱼提供了依据。
+            text: 两地分别提供鱼类分布信息，筛选器就能识别本地少见、外地常见的鱼。
           - image: Data_Selection
             title: 样本核验
             text: 扩大参考范围有助于减少误删。单张图片中的细节仍需核验。
@@ -220,32 +216,32 @@ research_guide:
   papers:
     When_Sample_Selection_Bias_Precipitates_Model_Collapse:
       label: 选择偏差与模型坍缩
-      text: 当真实参考样本有限时，筛选器可能反复拒绝有效的少数样本。论文比较了仅依赖本地数据和引入多方参考分布时的训练结果。
+      text: 局部参考数据的偏差可在递归训练中加速模型坍缩。利用多个站点的分布构建 Wasserstein 参考分布，能缓解实验中观察到的多样性流失。
     Decentralized_Free_Support_Wasserstein_Barycenter:
       label: 分布式重心估计
-      text: 即使全网的平均估计已接近目标，各节点的结果仍可能相差很大。论文分别考察了估计质量和节点间的分歧。
+      text: ITG 交替执行本地最优传输和邻居平均，在不汇集原始数据的条件下优化 Wasserstein 重心的支撑点位置。
     DynFrs:
       label: 随机森林中的延迟更新
-      text: DynFrs 标记受删除影响的部分，把一些重新计算推迟到预测真正需要这些结果时。
+      text: DynFrs 将每条记录的影响限制在部分决策树中，按需重建受影响的子树，减少精确遗忘所需的重复计算。
     Hessian_Free_Online_Certified_Unlearning:
       label: 连续删除请求的认证
-      text: 训练后预先计算每条记录的修正量。收到请求时，合并相应的修正量，再按误差界加入噪声。
+      text: 基于训练轨迹预计算样本级修正量，再根据近似误差上界校准噪声，可在连续处理删除请求时提供认证保证。
     Soft_Weighted_Machine_Unlearning:
       label: 样本权重、公平性与鲁棒性
-      text: 降低权重可以减弱某些样本的作用。论文衡量这种调整对公平性、鲁棒性和模型效用的影响。降低权重本身不构成删除证明。
+      text: 软加权遗忘将样本去留的二元选择推广为连续权重优化，在限制预估效用损失的同时改善公平性或对抗鲁棒性。
     Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models:
       label: 信息数量与判断偏差
-      text: 两家公司的正面报道比例相同，多数受测模型仍偏好报道较多的一家。
+      text: 三项人机对照实验揭示了语言模型从频次差异推断虚假关联的倾向。研究者进一步用特征干预检验了相关内部表征对判断的影响。
     EviCon:
       label: 证据质量与从众行为
-      text: 模型听取建议后可能改对，也可能把正确答案改错。两组模型即使最终一致率相同，这两类变化的比例也可能不同。
+      text: EviCon 分别衡量同伴建议带来的纠错和误导。ARBITER 将答案与证据分开评估，在五个模型的实验中减少了有害从众。
 show_summary: false
 translation_of: Research
 ---
-[[Xinbao_Qiao|乔鑫宝]]研究如何让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
+[[Xinbao_Qiao|乔鑫宝]]研究数据和算力受限条件下的协同学习。各参与方掌握的样本不同，能够交换的信息也有限。他的研究考察通信方式对分布式优化的影响、训练样本对预测的作用，以及多智能体协作中判断错误的传播。
 
 ## 研究方向
 
-1. **[[AI_and_Networks|AI 与网络]]** 研究如何用学习算法让网络适应需求变化，以及如何设计网络，让多台设备协同训练模型、完成推理。
-2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究数据的获取、使用与删除如何影响模型学到的规律，以及单条记录对预测的影响有多大。
-3. **[[Trustworthy_AI|可信 AI]]** 研究模型出错的条件、影响判断的证据，以及纠正特定错误时保留其他能力的方法。
+1. **[[AI_and_Networks|AI 与网络]]** 研究机器学习在网络优化中的应用，以及支撑分布式训练与推理的通信机制。
+2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究训练数据的获取、选择与删除，以及这些操作对模型行为的影响。
+3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、决策依据的可解释性和模型行为的可控性。

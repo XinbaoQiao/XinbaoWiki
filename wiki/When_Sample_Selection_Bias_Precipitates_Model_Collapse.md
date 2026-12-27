@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  Filtering out rare examples over successive rounds of training on synthetic
-  data can accelerate model collapse.
+  Biased local verification can accelerate model collapse. Shared Wasserstein
+  reference distributions help preserve diversity across generations.
 tags:
   - en
   - publication
@@ -12,14 +12,14 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-27T06:48:21.939Z'
-content_hash: 'sha256:83237f5948e1d4182f8c68f56c9b5dccddb5c68e6c7bb00a0ea8344542a4be6c'
-reviewed_at: '2026-12-27T06:48:45.821Z'
+modified: '2026-12-27T14:25:16.731Z'
+content_hash: 'sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 name: When Sample Selection Bias Precipitates Model Collapse
 summary: >-
-  Filtering out rare examples over successive rounds of training on synthetic
-  data can accelerate model collapse.
+  Biased local verification can accelerate model collapse. Shared Wasserstein
+  reference distributions help preserve diversity across generations.
 occupation: ICML 2026 paper
 dates: 6-11 July 2026
 authors:
@@ -47,10 +47,11 @@ links:
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:
   tldr: >-
-    A filter trained on a limited set of real examples can reject valid samples
-    that are rare locally. When each new model learns from the survivors, entire
-    categories can disappear. Using evidence from several sites helped preserve
-    diversity in the image experiments.
+    Filtering synthetic data against a biased local reference can repeatedly
+    exclude rare but valid samples. The paper characterizes the resulting loss
+    of diversity in a Gaussian model and constructs Wasserstein reference
+    distributions across sites. In image experiments, these shared references
+    mitigated diversity loss during recursive training.
   image: /papers/model-collapse/overview.webp
   image_alt: >-
     Each site contributes information about its local distribution. The shared
@@ -81,7 +82,7 @@ paper_highlight:
       height: 658
 research_parent: Synthetic_Data_and_Model_Collapse
 ---
-A filter may reject an accurate image simply because it looks unfamiliar. If each generation of a model learns from the images that pass the filter, a group that was rare to begin with can disappear. In the authors’ experiments, filtering against a biased reference set sometimes accelerated [[Model_Collapse|model collapse]].
+When data distributions differ across sites, local filters can repeatedly discard samples from the tails of the global distribution and accelerate [[Model_Collapse|model collapse]]. The authors analyze how this bias compounds during recursive training and construct shared Wasserstein reference distributions without pooling raw data. In image experiments, these references helped preserve diversity across generations.
 
 *Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang, Yan Pang.
 

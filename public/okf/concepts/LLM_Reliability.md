@@ -1,7 +1,9 @@
 ---
 type: Research topic
 title: Language model reliability
-description: 'Evidence behind language model answers, revisions and benchmark scores.'
+description: >-
+  Language model reliability concerns the ability to ground judgments in
+  evidence, recognize uncertainty and resist misleading information.
 tags:
   - en
   - research
@@ -9,9 +11,9 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.716Z'
-content_hash: 'sha256:c14012fd584c36c7fc3e445ed78e7ea613c0c647bc26848381e0cc1fb530fa6a'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.703Z'
+content_hash: 'sha256:5629800fa53d9bbe3cf314c3ce0ac77381e997d724625b56ccf1f930c9b82ce7'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: en
 aliases:
@@ -22,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -37,7 +39,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/LLM_Reliability.md
 ---
-**Language model reliability** concerns when a model’s answers deserve confidence. A correct answer can come from a guess, and a persuasive explanation can rest on weak evidence. The distinction becomes important when a model faces an unfamiliar question or receives conflicting advice.
+**Language model reliability** concerns the quality of judgments under incomplete evidence, distribution shifts and conflicting information. Bias in independent reasoning and errors transmitted through interaction can lead to the same final answer and require separate evaluation.
 
 ## Evidence and answer revision
 
@@ -49,10 +51,10 @@ TruthfulQA tests whether models reproduce common misconceptions. Separate work s
 
 ## Representative research
 
-[Xinbao Qiao](./Xinbao_Qiao.md) worked on language model reliability and [synthetic data evaluation](./Synthetic_Data_and_Model_Collapse.md) during his research internship at [NUSRI-CQ](./NUSRI_CQ.md). Two studies examine different sources of error.
+During his internship at [NUSRI-CQ](./NUSRI_CQ.md), [Xinbao Qiao](./Xinbao_Qiao.md) studied language model reliability and [synthetic data evaluation](./Synthetic_Data_and_Model_Collapse.md). His work with collaborators examines both individual inference and decisions made with peer advice.
 
-- **Initial judgments** The researchers varied the number of reports about each group while holding the proportion of favorable reports constant.
-- **Revised judgments** The researchers varied the quality of a peer’s evidence and tracked corrections and new errors separately.
+- **Individual inference.** Three experiments compared spurious inference in humans and language models. The authors used sparse autoencoders and feature interventions to test how frequency-sensitive representations affect judgments.
+- **Multi-agent collaboration.** EviCon measures how often peer advice corrects an error or introduces one. ARBITER evaluates answers and evidence separately and reduced harmful conformity in experiments on five models.
 
 | Paper | Conference |
 | --- | --- |

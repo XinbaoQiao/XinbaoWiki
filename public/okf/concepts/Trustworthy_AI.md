@@ -1,7 +1,9 @@
 ---
 type: Research area
 title: Trustworthy AI
-description: 'Reliability, interpretability and controllability of AI systems.'
+description: >-
+  Xinbao Qiao studies biases in language model judgments, error propagation
+  among agents and interventions that correct specific behaviors.
 tags:
   - en
   - research
@@ -9,9 +11,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.748Z'
-content_hash: 'sha256:094336cb32cabda9d73a85f0778dcac0440666666697ad068707310cfd5b6cdb'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.727Z'
+content_hash: 'sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -19,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -32,18 +34,18 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Trustworthy_AI.md
 ---
-**Trustworthy AI** studies the reliability, interpretability and controllability of AI systems. [Xinbao Qiao](./Xinbao_Qiao.md) examines how models respond to changing evidence, which factors shape their judgments and how targeted interventions affect other capabilities.
+**Trustworthy AI** examines the reliability, interpretability and controllability of AI systems. [Xinbao Qiao](./Xinbao_Qiao.md) studies how language models judge incomplete or conflicting evidence and how agents propagate or correct one another’s errors.
 
 ## Reliability
 
-Reliability concerns the accuracy of a model’s judgments as the evidence, user population or setting changes. Models with similar overall accuracy can make very different errors under particular conditions.
+Similar overall accuracy can conceal different errors. Researchers can hold a question fixed and vary the advice a model receives, or hold the model fixed and compare error rates across groups.
 
 1. **[Language model reliability](./LLM_Reliability.md)** A model may infer a pattern from noise or abandon a correct answer after receiving poor advice.
 2. **[Fairness and robustness](./Fairness_and_Robustness.md)** Comparisons across groups and test conditions reveal disparities in errors and sensitivity to changes in the data.
 
 ## Interpretability
 
-[Interpretability](./Interpretability.md) studies the evidence behind a prediction. Training data attribution identifies examples that may have influenced it. Researchers can then adjust the weights of those examples and test whether the prediction changes as the explanation suggests.
+[Interpretability](./Interpretability.md) gives researchers a way to test an account of a decision. If a training example appears responsible for a mistake, they can reduce its weight and check whether the prediction changes in the expected direction.
 
 ## Controllability
 
@@ -51,7 +53,7 @@ Controllability concerns the ability to change a specific behavior while preserv
 
 ## Publications
 
-[Xinbao Qiao](./Xinbao_Qiao.md)’s studies of language models examine the evidence behind an initial judgment and the advice that changes it. His work on training data examines whether adjusting sample weights can narrow group disparities or improve robustness while preserving accuracy.
+[Xinbao Qiao](./Xinbao_Qiao.md) and collaborators compared spurious inference in humans and language models and tested the influence of frequency-sensitive features through interventions. In multi-agent systems, their EviCon framework measures how often peer advice corrects an error or introduces one.
 
 | Paper | Conference |
 | --- | --- |

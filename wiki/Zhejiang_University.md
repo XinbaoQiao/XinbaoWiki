@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-27T11:36:31.755Z'
-content_hash: 'sha256:119a1759d510aaf29f66f9256649cb63a70ee77812769a7aac51dff3348e664f'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.334Z'
+content_hash: 'sha256:eac8a83935b835e66a68a518490f116101a9e9bbdd25b9c1f38c5de37ec9f344'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: Zhejiang University
 summary: >-
@@ -47,11 +47,11 @@ He earned a Master of Engineering in Artificial Intelligence in 2025. His adviso
 
 ## Academic context
 
-Zhejiang University traces its institutional origin to Qiushi Academy, founded in 1897, and is headquartered in Hangzhou.[^zju-about] Public descriptions of ZJU emphasize its comprehensive structure and research strength across engineering, computer science, medicine, agriculture, and interdisciplinary innovation.
+Zhejiang University is based in Hangzhou and traces its origins to Qiushi Academy, founded in 1897.[^zju-about]
 
 ## Master’s research
 
-At Zhejiang University, [[Xinbao_Qiao|Xinbao Qiao]] worked with [[Meng_Zhang|Meng Zhang]] on [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]], [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]], and related data influence studies. His work during this period also included [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]], which studies exact unlearning for tree ensembles under practical latency constraints.
+At Zhejiang University, [[Xinbao_Qiao|Xinbao Qiao]] and [[Meng_Zhang|Meng Zhang]] studied two ways to process deletion requests. [[Hessian_Free_Online_Certified_Unlearning|Online certified unlearning]] precomputes a parameter correction for each record. [[DynFrs]] repairs affected branches of a random forest. Their work on [[Soft_Weighted_Machine_Unlearning|soft-weighted unlearning]] examined how changing sample weights affects fairness and robustness.
 
 ## See also
 

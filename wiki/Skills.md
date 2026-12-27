@@ -2,22 +2,22 @@
 type: Technical skills
 title: Skills
 description: >-
-  Programming languages, machine learning frameworks, research tools and
-  language proficiency.
+  Xinbao Qiao’s programming languages, machine learning frameworks, research
+  tools and language proficiency.
 tags:
   - en
   - skills
   - profile
   - technical-skills
 timestamp: '2026-05-05T00:55:59+08:00'
-modified: '2026-12-26T15:56:41.503Z'
-content_hash: 'sha256:24503cc0d3454d3f6242f1b9fac900e130c5b1deca4d7fe0841518dafa5f0e17'
-reviewed_at: '2026-12-26T15:57:34.897Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.319Z'
+content_hash: 'sha256:b566c934b95747576aed376f2e4cbac1501d467d8930605aa27e0647b7079c10'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 name: Skills
 summary: >-
-  Programming languages, machine learning frameworks, research tools and
-  language proficiency.
+  Xinbao Qiao’s programming languages, machine learning frameworks, research
+  tools and language proficiency.
 occupation: Technical skills
 show_summary: false
 ---

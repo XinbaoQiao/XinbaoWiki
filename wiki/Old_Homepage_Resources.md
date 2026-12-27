@@ -1,19 +1,23 @@
 ---
 type: Resource inventory
 title: Portraits and conference images
-description: Portraits and conference images in Xinbao Qiao’s profile.
+description: >-
+  A studio portrait of Xinbao Qiao, a photograph from ICLR 2025 and an
+  AI-generated illustration of ICML 2026.
 tags:
   - en
   - resource
   - archive
   - resource-inventory
 timestamp: '2026-05-05T01:10:50+08:00'
-modified: '2026-12-26T15:55:35.532Z'
-content_hash: 'sha256:2dae8550acec256ab6126f0304834116882cd036b81f03e63624aa08b00542c6'
-reviewed_at: '2026-12-26T15:56:28.043Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T13:43:31.302Z'
+content_hash: 'sha256:3fe3c8fcce5d44c7e4c9ad7dd1e6229278933b71d10e9af99ed33c9aea3ed74e'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-12-27'
 name: Portraits and conference images
-summary: Portraits and conference images in Xinbao Qiao’s profile.
+summary: >-
+  A studio portrait of Xinbao Qiao, a photograph from ICLR 2025 and an
+  AI-generated illustration of ICML 2026.
 occupation: Resource inventory
 show_summary: false
 ---

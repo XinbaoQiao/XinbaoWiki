@@ -1,7 +1,9 @@
 ---
 type: Research concept
 title: Interpretability
-description: Understanding model behavior and the influence of training data.
+description: >-
+  An explanation can be tested by changing a feature or training example and
+  checking whether the prediction changes as expected.
 tags:
   - en
   - research
@@ -9,9 +11,9 @@ tags:
   - research-concept
   - llm
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T11:36:31.715Z'
-content_hash: 'sha256:24d2c452011719864363c946b08fa2b7708ce7d69ceade537217367f39e6abd5'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.265Z'
+content_hash: 'sha256:bba20e4e3e9a0e0310e79ae9f39b63858e1bd5b917a05b0560bc426f3ecf152f'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -19,7 +21,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -29,7 +31,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Interpretability.md
 ---
-**Interpretability** refers to methods that help people understand why a model behaves the way it does. [Xinbao Qiao](./Xinbao_Qiao.md) studies how to trace errors in a model’s predictions to the training examples that influenced them.
+**Interpretability** concerns the evidence behind a model’s decisions. [Xinbao Qiao](./Xinbao_Qiao.md) studies two sources of information about a prediction. One is the set of examples used during training. The other is the set of internal features active as the model processes an input.
 
 ## Training data attribution
 
@@ -39,4 +41,4 @@ Data attribution relates a prediction to the training examples that influenced i
 
 One test of an attribution is to change the weight of a record and compare the observed effect with an estimate from [influence functions](./Influence_Functions.md). His work on [certified removal](./Hessian_Free_Online_Certified_Unlearning.md) and [sample reweighting](./Soft_Weighted_Machine_Unlearning.md) examines changes to model parameters or predictions after such interventions.
 
-A separate study of [illusory pattern perception](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) used sparse autoencoders to identify internal features associated with unsupported inferences. When the authors intervened on a set of features in three models, all three chose the less frequently described community more often. The intervention tested the effect of those features as a group.
+In the community judgment task in the [illusory pattern perception study](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md), the researchers used sparse autoencoders to identify internal features associated with the models’ choices. After an intervention on a group of features, all three open models chose the less frequently described community more often. The experiment tested the group’s effect and leaves each feature’s contribution unresolved.

@@ -98,14 +98,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
     dateTime: '2026-12-17',
     en: {
       headline: 'Two papers accepted at ICLR 2027',
-      detail: 'One study shows how neighboring devices can estimate a shared distribution. The other examines when peer advice helps language models correct mistakes and when it leads them astray.',
+      detail: 'The papers introduce a decentralized solver for free-support Wasserstein barycenters and EviCon, a framework for measuring beneficial and harmful conformity among language model agents.',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
       headline: '两篇论文获 ICLR 2027 录用',
-      detail: '一项研究提出了相邻设备共同估计数据分布的方法。另一项研究分析了同伴的建议在什么情况下能帮助语言模型纠错，又在什么情况下会误导模型。',
+      detail: '两篇论文分别提出了自由支撑 Wasserstein 重心的去中心化求解算法，以及量化语言模型智能体有益与有害从众行为的 EviCon 评估框架。',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
       papers: [dwbFirstPage, eviconFirstPage]

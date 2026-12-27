@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: 删除训练记录后，DynFrs 可以等到预测需要时再重建随机森林中受影响的分支。
+description: DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。
 tags:
   - zh
   - publication
@@ -9,9 +9,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T06:42:57.120Z'
-content_hash: 'sha256:f49a0666adff1dd8b44df7b00ec9ad18da92a4b76e89b46483dae184b5315e7b'
-reviewed_at: '2026-12-27T06:43:39.316Z'
+modified: '2026-12-27T14:25:16.636Z'
+content_hash: 'sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T06:43:39.316Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -33,7 +33,7 @@ source_ids:
   - src-da17eb3884244bd3
 source_path: wiki/DynFrs_zh.md
 ---
-删除一条训练记录，可能改变一棵树的第一次判断，连带影响下面的所有分支。**DynFrs** 让每条记录只参与部分树的训练。更新和预测交替到来时，系统可以等预测经过某个分支时再重建它。
+在随机森林中，删除一条记录可能改变多个节点的分裂规则，导致大范围的子树重建。**DynFrs** 限制每条样本参与训练的树数，并将同一子树上的多次更新合并到一次按需重建中。该框架在降低更新成本的同时，保证删除后的森林与在剩余数据上重新训练的森林同分布。
 
 *作者*　汪树荣、沈卓洋、**[乔鑫宝](./Qiao_Xinbao_zh.md)**、Tongning Zhang、张萌。
 

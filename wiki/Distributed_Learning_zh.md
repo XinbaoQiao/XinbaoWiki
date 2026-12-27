@@ -1,20 +1,20 @@
 ---
 type: 研究专题
 title: 分布式学习
-description: 数据与计算资源分散在多台设备时的协同训练。
+description: 设备通过服务器或直接与邻居交换更新，共同训练模型。通信方式决定各台设备能用上哪些信息。
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-27T11:36:31.696Z'
-content_hash: 'sha256:2679e521ed27c215993ba1728c17acbaf9eedf9657763788d0025898c042f17d'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.632Z'
+content_hash: 'sha256:3bdaeba4ea4a386da3798779168c808a3390e0e746f7a4b45183043246f990ec'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: 分布式学习
 language: zh
-summary: 数据与计算资源分散在多台设备时的协同训练。
+summary: 设备通过服务器或直接与邻居交换更新，共同训练模型。通信方式决定各台设备能用上哪些信息。
 occupation: 研究专题
 image: /topics/distributed-learning.webp?v=7c257b8025a1
 image_alt: 五座小岛各有一台电脑，虚线上的信封代表节点交换的消息。
@@ -36,7 +36,7 @@ translation_of: Distributed_Learning
 
 ## 代表性研究
 
-在去中心化重心计算研究中，[[Xinbao_Qiao|乔鑫宝]]等人考察了相邻设备如何估计[[Distributed_Wasserstein_Barycenter|共同的参考分布]]。研究分别衡量了平均估计的质量和设备间的分歧。各方用自己的估计参与[[Collaborative_Evaluation|协作评估]]时，后一项尤其重要。
+[[Xinbao_Qiao|乔鑫宝]]与合作者提出 ITG 算法，通过局部最优传输和邻居平均求解[[Distributed_Wasserstein_Barycenter|分布式 Wasserstein 重心]]。研究区分了全网平均估计的质量与节点之间的一致性。对于依赖本地估计的[[Collaborative_Evaluation|协作评估]]，节点间的分歧会直接影响各方采用的评估标准。
 
 | 论文 | 会议 |
 | --- | --- |

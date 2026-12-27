@@ -2,24 +2,24 @@
 type: Research overview
 title: Research
 description: >-
-  Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning
-  and Trustworthy AI. His goal is to make advanced AI accessible to people and
-  institutions with limited resources while maintaining reliability at scale.
+  Xinbao Qiao studies distributed optimization, the influence of training data
+  and the reliability of language models across AI and Networks, Data-Centric
+  Machine Learning and Trustworthy AI.
 tags:
   - en
   - research
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.735Z'
-content_hash: 'sha256:91627f47088975fb23b2d680106a613c7f05451fb5a87ef846977545d095c112'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.718Z'
+content_hash: 'sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Research
 summary: >-
-  Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning
-  and Trustworthy AI. His goal is to make advanced AI accessible to people and
-  institutions with limited resources while maintaining reliability at scale.
+  Xinbao Qiao studies distributed optimization, the influence of training data
+  and the reliability of language models across AI and Networks, Data-Centric
+  Machine Learning and Trustworthy AI.
 occupation: Research overview
 research_guide:
   areas:
@@ -29,9 +29,9 @@ research_guide:
         - id: ai-for-networks
           label: AI for Networks
           overview: >-
-            Learning and optimization guide routing, scheduling and resource
-            allocation. Traffic forecasts help network operators reroute packets
-            before a link becomes congested.
+            Traffic forecasts inform routing and resource allocation. The
+            practical value of a forecast depends on how its errors affect
+            congestion, end-to-end delay and network utilization.
           image: /topics/network-routing.webp?v=15a126d74784
           problems: []
           alt: >-
@@ -41,10 +41,9 @@ research_guide:
         - id: networks-for-ai
           label: Networks for AI
           overview: >-
-            Network topology and communication protocols shape distributed
-            training and inference. Devices with limited bandwidth and
-            computation can cooperate by exchanging selected information with
-            their neighbors.
+            Distributed training and inference depend on communication among
+            devices. Network topology, message content and exchange frequency
+            affect both communication costs and agreement among nodes.
           image: Distributed_Learning
           problems:
             - Distributed_Learning
@@ -55,9 +54,9 @@ research_guide:
         - id: data-acquisition
           label: Data Acquisition
           overview: >-
-            Data sources and verification methods shape the quality and coverage
-            of a training set. Synthetic data can supplement observations, but
-            repeated filtering may exclude valid rare cases.
+            Synthetic data can supplement scarce observations. A representative
+            reference helps distinguish generation errors from valid examples
+            that are rare in the observed data.
           image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
@@ -65,19 +64,19 @@ research_guide:
         - id: data-use
           label: Data Use
           overview: >-
-            Data modeling, sample selection and collaborative optimization
-            determine how much each observation contributes to training.
-            Changing the weights of examples can affect overall accuracy and the
-            distribution of errors across groups.
+            Sample selection and weighting determine which observations shape a
+            model. Estimating each example’s influence on accuracy and
+            group-specific errors reveals potential conflicts between these
+            objectives.
           image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
           label: Data Deletion
           overview: >-
-            A record can influence predictions even after it is deleted from
-            storage. Machine unlearning seeks to remove that influence while
-            balancing removal guarantees, model utility and update costs.
+            Machine unlearning aims to remove the influence of specified records
+            from a trained model. Retraining on the remaining data provides a
+            reference for assessing the update.
           image: Machine_Unlearning
           problems:
             - Machine_Unlearning
@@ -87,9 +86,10 @@ research_guide:
         - id: reliability
           label: Reliability
           overview: >-
-            Reliability concerns the accuracy of model judgments when evidence
-            is limited or conditions change. Comparing errors across groups and
-            settings can reveal failures that average accuracy conceals.
+            Reliability studies examine model judgments under distribution
+            shifts, incomplete evidence and misleading advice. They distinguish
+            errors in independent reasoning from those transmitted through
+            interaction.
           image: LLM_Reliability
           problems:
             - LLM_Reliability
@@ -97,19 +97,18 @@ research_guide:
         - id: interpretability
           label: Interpretability
           overview: >-
-            Interpretability concerns the input features and training examples
-            behind a prediction. Varying one factor at a time can test whether
-            the model relies on the evidence an explanation identifies.
+            Interpretability research traces a prediction to training examples,
+            input evidence or internal representations. Interventions test
+            whether an explanation predicts changes in model behavior.
           image: Data_Selection
           problems: []
           example: Training data attribution and tests of explanations
         - id: controllability
           label: Controllability
           overview: >-
-            Controllability concerns the ability to change a particular behavior
-            while preserving others. Assessing an intervention involves
-            measuring the intended change and its effects on other tasks and
-            populations.
+            Controllability research examines how changing the influence of
+            training data or the use of peer advice affects a targeted behavior
+            and other model capabilities.
           image: Fairness_and_Robustness
           problems: []
           example: Targeted changes to model behavior and their effects
@@ -157,7 +156,9 @@ research_guide:
         steps:
           - image: Distributed_Wasserstein_Barycenter
             title: Shared reference distribution
-            text: Surveys from both coasts give the filter evidence of the species.
+            text: >-
+              Information about the species on each coast helps the filter
+              recognize fish seldom seen locally.
           - image: Data_Selection
             title: Sample verification
             text: >-
@@ -275,48 +276,51 @@ research_guide:
     When_Sample_Selection_Bias_Precipitates_Model_Collapse:
       label: Selection bias and model collapse
       text: >-
-        When real reference data are scarce, a filter can repeatedly reject
-        valid rare examples. The study compares local verification with
-        verification using a shared reference.
+        Biased local references can accelerate model collapse during recursive
+        training. A Wasserstein reference built from multiple sites reduced
+        diversity loss in image experiments.
     Decentralized_Free_Support_Wasserstein_Barycenter:
       label: Distributed barycenter estimation
       text: >-
-        An accurate network average can hide considerable disagreement between
-        sites. The study measures both the quality of the average and how
-        closely the local estimates agree.
+        ITG alternates local optimal transport with averaging among neighbors to
+        optimize the locations of Wasserstein barycenter support points without
+        pooling raw data.
     DynFrs:
       label: Deferred updates in random forests
       text: >-
-        DynFrs marks affected parts of the forest and postpones some
-        recomputation until a prediction needs the result.
+        DynFrs restricts each record to a subset of trees and rebuilds affected
+        subtrees on demand, reducing redundant computation during exact
+        unlearning.
     Hessian_Free_Online_Certified_Unlearning:
       label: Certification of successive deletions
       text: >-
-        After training, the method prepares a correction for each record. It
-        combines the requested corrections and adds noise calibrated to the
-        error bound.
+        Precomputing per-example corrections along the training trajectory and
+        calibrating noise to a bound on approximation error enables certified
+        removal across successive requests.
     Soft_Weighted_Machine_Unlearning:
       label: 'Sample weights, fairness and robustness'
       text: >-
-        The study measures how partial changes to sample weights affect
-        fairness, robustness and utility. Lowering a weight alone does not
-        certify deletion.
+        Soft-weighted unlearning optimizes continuous sample weights to improve
+        fairness or adversarial robustness subject to a bound on estimated
+        utility loss.
     Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models:
       label: Exposure and judgment
       text: >-
-        Most models preferred the company with more coverage even when both
-        companies had the same proportion of favorable reports.
+        Three experiments compared spurious inference in humans and language
+        models. Interventions on frequency-sensitive features changed model
+        judgments in a community evaluation task.
     EviCon:
       label: Evidence quality and conformity
       text: >-
-        Advice can correct an error or displace a correct answer. Identical
-        final agreement rates can hide different proportions of these changes.
+        EviCon measures how often peer advice corrects errors or introduces
+        them. ARBITER evaluates answers and evidence separately and reduced
+        harmful conformity in tests on five models.
 show_summary: false
 ---
-[[Xinbao_Qiao|Xinbao Qiao]] studies how to make AI accessible to people and institutions with limited resources while keeping systems reliable at scale.
+[[Xinbao_Qiao|Xinbao Qiao]] studies collaborative learning under data and computing constraints. Participants often observe different samples and can exchange only limited information. His research examines how communication affects distributed optimization, how training examples influence predictions and how errors propagate among language model agents.
 
 ## Research areas
 
-1. **[[AI_and_Networks|AI and Networks]]** Learning algorithms help networks adapt to changing demand. Network design determines how devices share the work of training and running models.
-2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** The way data are collected, used and deleted shapes what a model learns and how strongly individual records influence its predictions.
-3. **[[Trustworthy_AI|Trustworthy AI]]** Research on model behavior examines when predictions fail, which evidence shapes them and how to correct errors while preserving other capabilities.
+1. **[[AI_and_Networks|AI and Networks]]** covers machine learning for network optimization and communication for distributed training and inference.
+2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** examines how the acquisition, selection and removal of training data affect model behavior.
+3. **[[Trustworthy_AI|Trustworthy AI]]** examines the reliability of model judgments, the evidence behind them and the extent to which targeted interventions can change them.

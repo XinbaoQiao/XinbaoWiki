@@ -1,16 +1,18 @@
 ---
 type: Public research university
 title: The Chinese University of Hong Kong
-description: Current doctoral institution of Xinbao Qiao.
+description: >-
+  Xinbao Qiao is a doctoral student in Information Engineering at CUHK, where he
+  studies communication in distributed learning.
 tags:
   - en
   - institution
   - education
   - public-research-university
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.746Z'
-content_hash: 'sha256:4a22f888c198febd461107ca926d3a213c1c0bb4bf5aa4fb72b8755c2e98059a'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.326Z'
+content_hash: 'sha256:ed61614714f0a6b6603981bf79f88483cc790eed8d02f5ae54a2caf56ecaf46f'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -18,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -42,7 +44,7 @@ His doctoral advisor is [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md). The C
 
 ## Academic context
 
-The Department of Information Engineering was established in 1989 and describes itself as the first and only academic department of its kind in Hong Kong.[^cuhk-ie] Its stated scope includes the generation, transmission, storage, and processing of information in real-world applications.
+Founded in 1989, the Department of Information Engineering studies how information is generated, transmitted, stored and processed.[^cuhk-ie]
 
 ## Doctoral research
 

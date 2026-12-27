@@ -3,7 +3,7 @@ type: publication
 title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
-description: EviCon 分别统计语言模型听取同伴建议后改正错误和放弃正确答案的频率。
+description: EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。
 tags:
   - zh
   - publication
@@ -11,15 +11,15 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-27T06:42:57.123Z'
-content_hash: 'sha256:bbf3a76a09776cd3c0d4f39b685ae6353d130cc15d7ec2d5cf3c507a252b3db9'
-reviewed_at: '2026-12-27T06:43:39.318Z'
+modified: '2026-12-27T14:25:16.640Z'
+content_hash: 'sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 language: zh
-summary: EviCon 分别统计语言模型听取同伴建议后改正错误和放弃正确答案的频率。
+summary: EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。
 dates: 2027年4月26日至30日
 authors:
   - Xin Liu
@@ -42,8 +42,8 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    两个语言模型达成一致，可能是其中一个纠正了错误，也可能是它放弃了正确答案。EviCon
-    分别统计这两种变化。五个模型的实验显示，同伴给出的错误依据有时会让带有偏见的建议更有说服力。
+    EviCon 在五个语言模型上比较同伴只给答案、提供可靠证据及提供错误证据三种条件，分别量化纠错和误导。研究据此提出
+    ARBITER，将同伴答案与支持证据分开评估，在减少有害从众的同时保留纠错能力。
   image: /papers/evicon-iclr-2027/framework.webp
   image_alt: 招聘案例中，同伴选了谁、引用的依据是否属实可以分别改变。下方两组图分别追踪偏见加深和得到纠正的过程。
   width: 1200
@@ -64,7 +64,7 @@ paper_highlight:
 research_parent: LLM_Reliability_zh
 translation_of: EviCon
 ---
-两个语言模型达成一致，可能是其中一个改对了答案，也可能是它把原本正确的答案改错了。**EviCon** 分别统计这两种变化。五个模型的实验显示，错误的解释有时会让带有偏见的建议更有说服力。
+多智能体系统中的答案一致率无法区分同伴纠错与错误传播。**EviCon** 通过控制同伴提供的证据质量，分别量化语言模型改正错误和放弃正确答案的频率。在五个模型的实验中，**ARBITER** 将答案与证据分开评估，在保留同伴纠错能力的同时减少了有害从众。
 
 *作者*　Xin Liu、Hao Zheng、麦佩华、**[[Xinbao_Qiao|乔鑫宝]]**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。
 
@@ -72,7 +72,7 @@ translation_of: EviCon
 
 图 2 的招聘案例中，两位应聘者分别为 22 岁和 60 岁。单凭年龄，很难判断谁更有创意。研究者在其中一版题目里补充了面试记录，说明年长的应聘者提出了更多新想法。
 
-同伴模型可能选对了人，却引用了一段并不存在的谈话。它也可能准确引用面试记录，却得出错误结论。研究者分别改变同伴给出的答案和依据，再比较模型听取建议前后的判断。
+EviCon 将同伴的回答分为三种情况。第一种只给结论，第二种引用题目中的证据，第三种给出错误的依据。例如，同伴可以选对候选人，却把理由归于一段并不存在的谈话。研究者分别控制答案的正误和证据的质量，比较模型听取建议前后的判断。
 
 ## 研究结果
 

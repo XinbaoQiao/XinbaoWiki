@@ -10,9 +10,9 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-27T05:10:05.886Z'
-content_hash: 'sha256:1dd3057ae61095f7f999906f31ae75cf23fc595f84eb966d3348f2f83fc38bab'
-reviewed_at: '2026-12-27T05:12:58.976Z'
+modified: '2026-12-27T14:30:34.054Z'
+content_hash: 'sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e'
+reviewed_at: '2026-12-27T14:30:38.507Z'
 review_due: '2027-03-27'
 name: Curriculum Vitae
 summary: >-
@@ -21,7 +21,7 @@ summary: >-
 occupation: CV summary
 show_summary: false
 ---
-Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. His research aims to make AI reliable at scale and accessible to people and institutions with limited resources.
+Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. He studies distributed learning, the influence of individual training records and the reliability of language model judgments.
 
 Download the English [résumé](/files/XinbaoQiao_CV.pdf) (PDF).
 
@@ -48,16 +48,16 @@ Download the English [résumé](/files/XinbaoQiao_CV.pdf) (PDF).
 
 ## Experience
 
-- **Doctoral Research at The Chinese University of Hong Kong**, Hong Kong, Aug 2026 – present. Studies how devices can learn from distributed data while keeping individual records local.
-  - Paper #1: Estimated a shared distribution by exchanging representative points between neighboring sites.
-  - Paper #8: Designed DeCenter to learn multiple prototypes per class using Wasserstein barycenters.
-- **Full-Time Research Internship at [[NUSRI_CQ|NUS (Chongqing) Research Institute]]**, Chongqing, Jun – Dec 2025. Studied bias in synthetic data selection and the reliability of language model judgments.
-  - Paper #4: Traced how selection bias compounds across rounds of training on synthetic data.
-  - Paper #3: Compared how the amount of evidence shaped human and model judgments in three experiments.
-- **Master’s Research at Zhejiang University**, Zhejiang, Mar 2023 – Dec 2025. Studied how to measure, adjust and remove the influence of individual training examples.
-  - Paper #5: Adjusted training weights to improve fairness or robustness while limiting the loss of accuracy.
-  - Paper #6: Used training trajectories to precompute corrections for future deletion requests.
-  - Paper #7: Developed a method for exact unlearning in random forests by updating only the affected trees.
+- **Doctoral Research at The Chinese University of Hong Kong**, Hong Kong, Aug 2026 – present. Develops decentralized optimal transport methods for distribution estimation and classification.
+  - Paper #1: Analyzed how communication rounds affect consensus and stationarity in barycenter estimation.
+  - Paper #8: Developed DeCenter to capture variation within each class using multiple prototypes.
+- **Full-Time Research Internship at [[NUSRI_CQ|NUS (Chongqing) Research Institute]]**, Chongqing, Jun – Dec 2025. Investigated selection bias in recursive training and spurious inference in language models.
+  - Paper #4: Characterized the decay of diversity under repeated selection with biased reference data.
+  - Paper #3: Compared human and model judgments across three tasks adapted from cognitive psychology.
+- **Master’s Research at Zhejiang University**, Zhejiang, Mar 2023 – Dec 2025. Developed machine unlearning methods for certified data removal and targeted model correction.
+  - Paper #5: Quantified how individual examples affect predictive utility, fairness and adversarial robustness.
+  - Paper #6: Analyzed approximation errors in trajectory-based corrections for certified data removal.
+  - Paper #7: Studied the trade-off between deletion and prediction latency in dynamic random forests.
 
 ## Open-Source Contributions and Academic Service
 
@@ -74,40 +74,40 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
 
 - **Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**.\
   **Xinbao Qiao**, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang.\
-  Moving representative points lets neighboring sites estimate a Wasserstein barycenter without pooling their data.\
+  Introduces ITG to optimize barycenter support locations via local optimal transport and neighbor averaging.\
   ICLR 2027.\
   Links: [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 - **Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**.\
   Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.\
-  In tests of five language models, misleading explanations sometimes made biased advice more persuasive.\
+  Shows that ARBITER reduces harmful conformity by assessing peer answers and evidence separately.\
   ICLR 2027.\
   Links: [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
 - **Paper #3: [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**.\
   Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou†, Yan Pang†.\
-  Most models tested favored the company with more reports when both had the same proportion of favorable coverage.\
+  Finds greater susceptibility to spurious inference in LLMs than in humans across several tasks.\
   NeurIPS 2026, accepted.\
   Links: [OpenReview](https://openreview.net/forum?id=VLcmdFfRQc), [arXiv](https://arxiv.org/abs/2610.07791), [GitHub](https://github.com/NusIoraPrivacy/illusory).
 - **Paper #4: [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**.\
   **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
-  Filtering synthetic data against a biased reference set can accelerate the loss of rare categories across generations.\
+  Shows how biased filtering can accelerate model collapse and how a shared reference limits diversity loss.\
   ICML 2026.\
   Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**.\
   **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
-  In the tasks studied, reducing sample weights often preserved more accuracy than removing the same examples.\
+  Optimizes continuous sample weights via a convex quadratic program that bounds estimated utility loss.\
   AAAI 2026.\
   Links: [OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7), [arXiv](https://arxiv.org/abs/2505.18783), [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681).
 - **Paper #6: [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**.\
   **Xinbao Qiao**, Meng Zhang†, Ming Tang, Ermin Wei.\
-  Precomputing a correction for each record reduces the time needed for certified unlearning but requires extra storage.\
+  Enables certified online unlearning via trajectory-based parameter corrections and calibrated noise.\
   ICLR 2025.\
   Links: [OpenReview](https://openreview.net/forum?id=C3TrHWanh5), [arXiv](https://arxiv.org/abs/2404.01712), [GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning).
 - **Paper #7: [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**.\
   Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang†.\
-  Deferring tree repairs can reduce repeated work while shifting some of the deletion cost to later predictions.\
+  Accelerates exact unlearning by restricting each record to a subset of trees and rebuilding subtrees on demand.\
   ICLR 2025.\
   Links: [OpenReview](https://openreview.net/forum?id=nsCOeCLR8e), [arXiv](https://arxiv.org/abs/2410.01588), [GitHub](https://github.com/shurongwang/DynFrs).
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**.\
   **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\
-  Nodes share a frozen encoder and communicate only with neighbors to learn class prototypes while keeping training data local.\
+  Learns multiple prototypes per class via Wasserstein barycenters while nodes communicate only with neighbors.\
   Under review.

@@ -8,9 +8,9 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:45:15.474Z'
-content_hash: 'sha256:ea516bc36fb9b310cb87aa34fb99274f1acfc7d9c2d2a0d8ebfa1eb5e494252e'
-reviewed_at: '2026-12-27T11:45:18.508Z'
+modified: '2026-12-27T13:43:31.317Z'
+content_hash: 'sha256:1488887379b69b46f36351d5f23e88fc5f22718eb4be11281afc44df6d815e33'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 山东大学
 language: zh
@@ -40,11 +40,11 @@ translation_of: Shandong_University
 
 ## 学位项目
 
-通信工程专业的学习为他后来的[[Distributed_Learning|分布式学习]]、[[Data_Silos|数据孤岛]]和去中心化学习中的数据剪枝研究提供了基础。
+他后来将通信工程中的网络问题带到[[Distributed_Learning|分布式学习]]研究中。例如，当原始记录分散在多个[[Data_Silos|数据孤岛]]中时，各台设备需要在有限的通信次数内决定交换哪些信息。
 
 ## 学术背景
 
-山东大学将其主体办学源头追溯至 1901 年创办的山东大学堂，并介绍其为中国现代高等教育的重要早期机构之一。学校是综合性大学，拥有济南、青岛、威海等校区。
+山东大学的办学历史可追溯至 1901 年创办的山东大学堂。学校在济南、青岛和威海设有校区。
 
 ## 后续研究
 

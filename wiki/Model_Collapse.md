@@ -1,7 +1,9 @@
 ---
 type: Research concept
 title: Model Collapse
-description: Distributional degradation during recursive model training.
+description: >-
+  Successive models trained on earlier outputs may lose the ability to reproduce
+  rare cases.
 tags:
   - en
   - research
@@ -9,17 +11,19 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.721Z'
-content_hash: 'sha256:0c527a365f3ab59aefc4640452a6cf5e3a91f53249525b8765a3322352ec14f5'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.298Z'
+content_hash: 'sha256:fee8464d1542f29a8e4f6e8fc4a01bbdfcdd2af7212ee49db660764eb4a89c47'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: Model Collapse
-summary: Distributional degradation during recursive model training.
+summary: >-
+  Successive models trained on earlier outputs may lose the ability to reproduce
+  rare cases.
 occupation: Research concept
 research_parent: Synthetic_Data_and_Model_Collapse
 show_summary: false
 ---
-**Model Collapse** is a degenerative process in which a model trained recursively on generated or biased data loses information about the original data distribution. Collapse can appear as mode loss, reduced diversity, distorted class proportions, or worsening sample quality over generations.[^collapse]
+A generator can produce convincing images while depicting an increasingly narrow range of subjects. **Model collapse** is the progressive loss of information about the original distribution as models train on earlier outputs. Class proportions can drift, and individual examples can also deteriorate.[^collapse]
 
 ## Loss of rare events
 

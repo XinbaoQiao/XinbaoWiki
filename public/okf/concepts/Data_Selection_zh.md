@@ -1,16 +1,16 @@
 ---
 type: 研究专题
 title: 数据选择
-description: 样本选择和权重分配对数据覆盖范围与模型表现的影响。
+description: 筛选决定哪些记录进入训练集，加权决定模型在多大程度上从每条记录中学习。
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.687Z'
-content_hash: 'sha256:e04925f46084f3b732a4f12951d62d3d60f5b3b3c8666cb94edd56d870591b06'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.626Z'
+content_hash: 'sha256:8f010e525f0dbbeb37e0e7ec16c36b859167a866924651b54755465f08321943'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -42,7 +42,7 @@ source_path: wiki/Data_Selection_zh.md
 
 ## 代表性研究
 
-[乔鑫宝](./Qiao_Xinbao_zh.md)等人研究了反复筛选如何缩小生成模型能再现的样本范围。在软加权机器遗忘中，他们考察了权重变化对公平性与鲁棒性的影响。仅仅降低权重无法证明一条记录已被删除。
+[乔鑫宝](./Qiao_Xinbao_zh.md)与合作者研究了筛选和加权对模型行为的不同影响。在合成数据递归训练中，有偏筛选可能加速模型坍缩。在公平性和鲁棒性研究中，团队将样本权重设为连续变量，通过凸二次规划限制预估效用损失。
 
 | 论文 | 会议 |
 | --- | --- |

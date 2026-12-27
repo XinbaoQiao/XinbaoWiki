@@ -2,17 +2,17 @@
 type: Project overview
 title: Research projects
 description: >-
-  Projects on distributed estimation, synthetic data verification, training data
-  removal and reweighting, and language model judgments.
+  Research projects on distributed learning, synthetic data, machine unlearning
+  and language model reliability.
 tags:
   - en
   - project
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.726Z'
-content_hash: 'sha256:9f1af6ab6de5ecc4b68f14f290c52f84d5d4d7fc7d13f16fc295c4b19b1cdc5b'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.710Z'
+content_hash: 'sha256:46d83aa92f53c0d853670c9533ba491dba4bbc116f7b583d667055494727ac6a'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -36,11 +36,11 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Projects.md
 ---
-[Xinbao Qiao](./Xinbao_Qiao.md) and his collaborators study distributed estimation over networks, the verification of synthetic data, the removal and reweighting of training examples, and the reliability of language model judgments.
+[Xinbao Qiao](./Xinbao_Qiao.md) and his collaborators study distributed learning, the selection and removal of training data, and the reliability of language model judgments.
 
 ## Decentralized Wasserstein barycenter estimation
 
-Since 2024, he has studied the role of communication in networked learning. Sites estimate a [reference distribution](./Distributed_Wasserstein_Barycenter.md) by exchanging the positions of representative points with their neighbors. Each site keeps its observations local. The study measures the accuracy of the network average separately from the agreement among sites. [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
+Since 2024, the team has studied how to estimate a [Wasserstein barycenter](./Distributed_Wasserstein_Barycenter.md) when observations remain distributed across sites. Its Interpolation-Then-Gossip algorithm combines local optimal transport with neighbor averaging to optimize support locations. The analysis distinguishes the transport cost of the average estimate from disagreement among nodes and bounds the latter as a function of communication rounds. [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
 | Paper | Conference |
 | --- | --- |
@@ -48,7 +48,7 @@ Since 2024, he has studied the role of communication in networked learning. Site
 
 ## Synthetic data verification in recursive training
 
-In 2025 and 2026, the team studied the verification of synthetic data across sites. When [generated examples](./Synthetic_Data_and_Model_Collapse.md) return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [verification across sites](./Collaborative_Evaluation.md) and traces which rare cases survive.
+In 2025 and 2026, the team studied how selection bias accumulates during [recursive training on synthetic data](./Synthetic_Data_and_Model_Collapse.md). An analysis under Gaussian assumptions characterized the loss of diversity under biased selection. In image experiments with different class proportions across sites, a [shared reference distribution](./Collaborative_Evaluation.md) constructed from multiple sites mitigated this loss.
 
 | Paper | Conference |
 | --- | --- |
@@ -56,7 +56,7 @@ In 2025 and 2026, the team studied the verification of synthetic data across sit
 
 ## Training data removal and reweighting
 
-From 2023 to 2026, he studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [deletion requests](./Machine_Unlearning.md). Soft-weighted unlearning adjusts sample weights to improve [fairness or robustness](./Fairness_and_Robustness.md). The optimization limits the estimated loss in predictive performance. Measuring the actual loss requires held-out data.
+Between 2023 and 2026, the team developed methods for [removing individual training examples](./Machine_Unlearning.md) and for modifying their influence. Precomputed parameter corrections enable certified online removal, while selective subtree reconstruction supports exact unlearning in random forests. To improve [fairness or adversarial robustness](./Fairness_and_Robustness.md), the team optimized continuous sample weights under a constraint on estimated utility loss.
 
 | Paper | Conference |
 | --- | --- |
@@ -66,7 +66,7 @@ From 2023 to 2026, he studied how to remove or adjust the influence of training 
 
 ## Evidence and judgment in language models
 
-The [language model reliability](./LLM_Reliability.md) project separates initial judgments from later revisions. One study varied how often a group was mentioned while keeping the proportion of favorable reports constant. Another varied the evidence behind a peer’s advice and tracked both corrections and losses of correct answers.
+The [language model reliability](./LLM_Reliability.md) project studies errors in individual judgments and their propagation among agents. The team combined human–model comparisons with interventions on internal model features to study how frequency affects perceived associations. For multi-agent decisions, the team developed EviCon to measure the benefits and harms of peer advice and ARBITER to reduce harmful conformity.
 
 | Paper | Conference |
 | --- | --- |

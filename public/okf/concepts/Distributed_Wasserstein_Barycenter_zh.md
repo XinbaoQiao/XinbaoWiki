@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 分布式 Wasserstein 重心
-description: 基于局部观测的共同分布估计与节点达成一致所需的通信开销。
+description: 各站点保留本地观测，通过交换估计结果，寻找一个到各地分布的加权运输代价最小的共同分布。
 tags:
   - zh
   - research
@@ -9,9 +9,9 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.698Z'
-content_hash: 'sha256:be4d644541b4eea9f5506d3d1b97a36350ed95f4b575a2fb6839f0be04454c69'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.634Z'
+content_hash: 'sha256:2da632376ee74602674430055986e65d41d92336a1cd7bdbaffbc513f47c3a2b'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: zh
 aliases:
@@ -23,7 +23,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -45,7 +45,7 @@ source_path: wiki/Distributed_Wasserstein_Barycenter_zh.md
 
 ## 通信开销与节点一致性
 
-原始观测留在本地时，各方可以交换保留分布几何特征的摘要。通信开销取决于摘要的大小和交换次数。估计精度衡量结果与目标分布的接近程度，节点一致性衡量各方估计之间的差异。各方可能得出相近的结果，却共同偏离目标。
+各站点可以用少量代表点描述自己的估计，再与相邻站点交换这些点的位置。点越多、交换越频繁，通信开销通常越大。评价结果时要分清两件事。各站点能否得到相近的结果，关系到它们能否协同行动。即使它们完全一致，也可能一起偏离目标。
 
 ## 数学定义
 
@@ -60,7 +60,7 @@ $$
 
 ## 代表性研究
 
-[乔鑫宝](./Qiao_Xinbao_zh.md)等人在去中心化重心计算中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
+[乔鑫宝](./Qiao_Xinbao_zh.md)等人提出去中心化自由支撑重心算法 ITG，固定支撑点质量，通过本地最优传输和邻居平均更新位置。对于每次迭代通信轮数固定的情形，论文给出了节点间分歧的上界。该上界本身不保证算法收敛到驻点。
 
 在另一项合成数据验证研究中，研究者用共同参照开展[协作评估](./Collaborative_Evaluation_zh.md)，帮助判断在一地较少见的样本。
 

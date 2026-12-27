@@ -1,25 +1,27 @@
 ---
 type: Research concept
 title: Influence Functions
-description: Methods for estimating how training examples affect learned models.
+description: >-
+  An influence function estimates how a small change in the weight of one
+  training example affects a fitted model or a prediction.
 tags:
   - en
   - research
   - concept
   - research-concept
 timestamp: '2026-05-05T19:52:29+08:00'
-modified: '2026-12-26T20:18:55.556Z'
-content_hash: 'sha256:2041b41518a7837acc61e9455ca860aa91d32e6fe0f86d6a962a75b77409e7c9'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T13:43:31.248Z'
+content_hash: 'sha256:2df838224fccb2d64782468571e2a3e3deb4e8e1d30f19dcb7e0711be29a9dff'
+reviewed_at: '2026-12-27T13:46:48.511Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -28,7 +30,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Influence_Functions.md
 ---
-**Influence Functions** are analytical tools for estimating how a training point affects a fitted model or a downstream prediction. In modern machine learning they are often used as approximations: instead of retraining after changing one point, the method estimates the effect through gradients and curvature information.[^influence]
+To trace a mistaken prediction to its training data, one could change the weight of each example in turn and retrain the model each time. **Influence functions** use the gradient and curvature of the loss to estimate the effect of a small weight change without all those training runs.[^influence]
 
 ## Sample influence on predictions
 

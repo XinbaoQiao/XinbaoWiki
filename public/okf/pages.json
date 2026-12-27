@@ -5,7 +5,7 @@
     {
       "slug": "AI_and_Networks",
       "title": "AI and Networks",
-      "summary": "Learning and optimization for network control, and network design for distributed learning and inference.",
+      "summary": "AI and Networks studies machine learning for network optimization and communication for distributed training and inference.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -16,9 +16,9 @@
         "research-area"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.676Z",
-      "contentHash": "sha256:c9a67d69120c9f6683f6d9b63514df05f3a398bc6b4b7b61e3d145fbb429f785",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.616Z",
+      "contentHash": "sha256:ff7a220b43989c2196af40087316e61ca59193cd0dce53b4c08eae131e149fb2",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-5ffca2a581311c27",
@@ -37,7 +37,7 @@
       "retrieval": {
         "documentId": "wiki:AI_and_Networks",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c9a67d69120c9f6683f6d9b63514df05f3a398bc6b4b7b61e3d145fbb429f785",
+        "contentHash": "sha256:ff7a220b43989c2196af40087316e61ca59193cd0dce53b4c08eae131e149fb2",
         "textFields": [
           "title",
           "aliases",
@@ -68,9 +68,9 @@
         "academic-advisor"
       ],
       "timestamp": "2026-05-05T21:15:18+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.678Z",
-      "contentHash": "sha256:4074e0c6459f802d3f1da7f18388be63def634f42fd41a6f2325bc15eb3de65c",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.190Z",
+      "contentHash": "sha256:fdec47f45d50fc5c524050ef62d367775436cb41b595474b2965eaf9396810be",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-05cf85aef2ce8d53",
@@ -90,7 +90,7 @@
       "retrieval": {
         "documentId": "wiki:Angela_Yingjun_Zhang",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4074e0c6459f802d3f1da7f18388be63def634f42fd41a6f2325bc15eb3de65c",
+        "contentHash": "sha256:fdec47f45d50fc5c524050ef62d367775436cb41b595474b2965eaf9396810be",
         "textFields": [
           "title",
           "aliases",
@@ -111,7 +111,7 @@
     {
       "slug": "Soft_Weighted_Machine_Unlearning",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
-      "summary": "Soft-weighted unlearning adjusts how much each training example contributes to improve fairness or robustness.",
+      "summary": "Soft-weighted unlearning optimizes continuous sample weights to improve fairness or adversarial robustness while bounding estimated utility loss.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -123,9 +123,9 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-12-27T06:48:21.933Z",
-      "contentHash": "sha256:4875c82ee688e3265feea85aeb30a3042c6253d8655b607e683f249dd540a9ee",
-      "reviewedAt": "2026-12-27T06:48:45.818Z",
+      "modifiedAt": "2026-12-27T14:25:16.723Z",
+      "contentHash": "sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-0642a11373a83c47",
@@ -142,7 +142,7 @@
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4875c82ee688e3265feea85aeb30a3042c6253d8655b607e683f249dd540a9ee",
+        "contentHash": "sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646",
         "textFields": [
           "title",
           "aliases",
@@ -163,7 +163,7 @@
     {
       "slug": "Certified_Data_Removal",
       "title": "Certified Data Removal",
-      "summary": "Deletion guarantees in machine unlearning.",
+      "summary": "A removal certificate bounds the difference between an updated model and a model retrained without the specified records.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -174,9 +174,9 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T19:52:29+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.680Z",
-      "contentHash": "sha256:3e8220d0fcedd546c206b752e1f6749fdce9bec32d58dadc5915ee276d8e26f8",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.193Z",
+      "contentHash": "sha256:47f6c4bb4a06875e3e10548c35b07080cf155cd424dad5d15dce4c4ca4b463e0",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -184,7 +184,7 @@
       "retrieval": {
         "documentId": "wiki:Certified_Data_Removal",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3e8220d0fcedd546c206b752e1f6749fdce9bec32d58dadc5915ee276d8e26f8",
+        "contentHash": "sha256:47f6c4bb4a06875e3e10548c35b07080cf155cd424dad5d15dce4c4ca4b463e0",
         "textFields": [
           "title",
           "aliases",
@@ -205,7 +205,7 @@
     {
       "slug": "Collaborative_Evaluation",
       "title": "Collaborative Evaluation",
-      "summary": "Joint assessment of models, predictions and samples by participants with different observations and evaluation criteria.",
+      "summary": "Evidence from several sites can help distinguish a generation error from a valid example that one site rarely sees.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -215,9 +215,9 @@
         "research-concept"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.682Z",
-      "contentHash": "sha256:42e45a597998c106c2050cd5112af606a1c0b3a747a2421acf3839fd47726063",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.622Z",
+      "contentHash": "sha256:84420d0338b41d1c918102b4500fe945ad4128214ff7b0a9af802a708893d9a0",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-766234e11681dad2"
@@ -229,7 +229,7 @@
       "retrieval": {
         "documentId": "wiki:Collaborative_Evaluation",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:42e45a597998c106c2050cd5112af606a1c0b3a747a2421acf3839fd47726063",
+        "contentHash": "sha256:84420d0338b41d1c918102b4500fe945ad4128214ff7b0a9af802a708893d9a0",
         "textFields": [
           "title",
           "aliases",
@@ -260,9 +260,9 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-27T05:10:05.886Z",
-      "contentHash": "sha256:1dd3057ae61095f7f999906f31ae75cf23fc595f84eb966d3348f2f83fc38bab",
-      "reviewedAt": "2026-12-27T05:12:58.976Z",
+      "modifiedAt": "2026-12-27T14:30:34.054Z",
+      "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
+      "reviewedAt": "2026-12-27T14:30:38.507Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -320,7 +320,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1dd3057ae61095f7f999906f31ae75cf23fc595f84eb966d3348f2f83fc38bab",
+        "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
         "textFields": [
           "title",
           "aliases",
@@ -341,7 +341,7 @@
     {
       "slug": "Data_Selection",
       "title": "Data Selection",
-      "summary": "The effects of sample selection and weighting on data coverage and model performance.",
+      "summary": "Selection determines which examples enter training. Weighting sets how strongly each example contributes.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -351,9 +351,9 @@
         "research-topic"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.689Z",
-      "contentHash": "sha256:893e8a517242ccb152a38e90d9bd2836dc4694152326fdddd0679689447c0e38",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.627Z",
+      "contentHash": "sha256:014e320b7d71b2ae8d6a9f186dcbdee6d56f5a6f1744ec328306359c1942eccb",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-766234e11681dad2",
@@ -367,7 +367,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Selection",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:893e8a517242ccb152a38e90d9bd2836dc4694152326fdddd0679689447c0e38",
+        "contentHash": "sha256:014e320b7d71b2ae8d6a9f186dcbdee6d56f5a6f1744ec328306359c1942eccb",
         "textFields": [
           "title",
           "aliases",
@@ -388,7 +388,7 @@
     {
       "slug": "Data_Silos",
       "title": "Data Silos",
-      "summary": "Learning and evaluation across institutions with limited data sharing.",
+      "summary": "Sites can exchange information about their data distributions to identify gaps in local records.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -398,17 +398,17 @@
         "research-concept"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-26T16:36:32.668Z",
-      "contentHash": "sha256:c3b8e54d074b87e38eb6eb01f56afd1fe7b24e70cf8c3ba6a95d2d9e74028726",
-      "reviewedAt": "2026-12-26T16:39:03.886Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.208Z",
+      "contentHash": "sha256:e96c1be0fb914bf0c9cbb981f1b2ec49effc2c8f81ea1b064afbbaf51f428436",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Data_Silos",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c3b8e54d074b87e38eb6eb01f56afd1fe7b24e70cf8c3ba6a95d2d9e74028726",
+        "contentHash": "sha256:e96c1be0fb914bf0c9cbb981f1b2ec49effc2c8f81ea1b064afbbaf51f428436",
         "textFields": [
           "title",
           "aliases",
@@ -429,7 +429,7 @@
     {
       "slug": "Data_Centric_Machine_Learning",
       "title": "Data-Centric Machine Learning",
-      "summary": "The effects of data acquisition, use and deletion on model behavior.",
+      "summary": "From synthetic data generation to data deletion, Xinbao Qiao studies how individual examples affect predictions and how to remove their influence.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -439,9 +439,9 @@
         "research-area"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.686Z",
-      "contentHash": "sha256:8d8dd9a98c97a9a2fba119fac31b10049704137501be8184aadfc845c2f110b4",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:27:50.891Z",
+      "contentHash": "sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4",
+      "reviewedAt": "2026-12-27T14:27:55.210Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -457,7 +457,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8d8dd9a98c97a9a2fba119fac31b10049704137501be8184aadfc845c2f110b4",
+        "contentHash": "sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4",
         "textFields": [
           "title",
           "aliases",
@@ -478,7 +478,7 @@
     {
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
-      "summary": "Neighboring sites exchange the positions of a few points to estimate a shared distribution while keeping their data local.",
+      "summary": "Interpolation-Then-Gossip combines local optimal transport with neighbor averaging to learn Wasserstein barycenter support locations.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -489,9 +489,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-27T06:42:57.117Z",
-      "contentHash": "sha256:200462fbdec09639c5ae6b1f556151cc9db28f31809b3252fc80849baaa63500",
-      "reviewedAt": "2026-12-27T06:43:39.312Z",
+      "modifiedAt": "2026-12-27T14:25:16.631Z",
+      "contentHash": "sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
@@ -507,7 +507,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:200462fbdec09639c5ae6b1f556151cc9db28f31809b3252fc80849baaa63500",
+        "contentHash": "sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562",
         "textFields": [
           "title",
           "aliases",
@@ -528,7 +528,7 @@
     {
       "slug": "Distributed_Learning",
       "title": "Distributed Learning",
-      "summary": "Coordination of training across devices with separate data and computing resources.",
+      "summary": "Devices train together by exchanging updates through a server or directly with neighbors. The network determines when each update reaches other devices.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -538,9 +538,9 @@
         "research-topic"
       ],
       "timestamp": "2026-05-06T06:22:22+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.697Z",
-      "contentHash": "sha256:ceb7707ec64db895cb6d617c648176ed32a7c513dab62ab22d62bdd60e8acdec",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.633Z",
+      "contentHash": "sha256:a5ce4484268d49ed78232bb67889b29fbe4295b65e8e249bbab41bfeb9949b91",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-ea6243f5808c707b"
@@ -552,7 +552,7 @@
       "retrieval": {
         "documentId": "wiki:Distributed_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ceb7707ec64db895cb6d617c648176ed32a7c513dab62ab22d62bdd60e8acdec",
+        "contentHash": "sha256:a5ce4484268d49ed78232bb67889b29fbe4295b65e8e249bbab41bfeb9949b91",
         "textFields": [
           "title",
           "aliases",
@@ -573,7 +573,7 @@
     {
       "slug": "Distributed_Wasserstein_Barycenter",
       "title": "Distributed Wasserstein barycenters",
-      "summary": "Estimation of a shared distribution from local observations and the communication cost of reaching consensus.",
+      "summary": "Each site keeps its observations local. Together the sites seek a distribution that minimizes the weighted cost of transporting mass to their local distributions.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -584,9 +584,9 @@
         "research-concept"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.699Z",
-      "contentHash": "sha256:511c3fc6a0aa59f20111ce73b43ace4bdd6fe307673db90a74468f6bd1241513",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.635Z",
+      "contentHash": "sha256:6e499c4b416473a48daf449814b958f23d85297387676fd2a9355551d128021f",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-0d6548913a8c228f",
@@ -607,7 +607,7 @@
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:511c3fc6a0aa59f20111ce73b43ace4bdd6fe307673db90a74468f6bd1241513",
+        "contentHash": "sha256:6e499c4b416473a48daf449814b958f23d85297387676fd2a9355551d128021f",
         "textFields": [
           "title",
           "aliases",
@@ -628,7 +628,7 @@
     {
       "slug": "DynFrs",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
-      "summary": "After a record is deleted, DynFrs can defer rebuilding affected branches of a random forest until a prediction needs them.",
+      "summary": "DynFrs accelerates exact unlearning in random forests by restricting each example to a subset of trees and rebuilding subtrees on demand.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -639,9 +639,9 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.121Z",
-      "contentHash": "sha256:e8cabb7083ec86d5754f3f31aab2d2b319d9bdaf535a3c6f9f43cca98248de06",
-      "reviewedAt": "2026-12-27T06:43:39.315Z",
+      "modifiedAt": "2026-12-27T14:25:16.638Z",
+      "contentHash": "sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-19cdc04d387acf77",
@@ -658,7 +658,7 @@
       "retrieval": {
         "documentId": "wiki:DynFrs",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e8cabb7083ec86d5754f3f31aab2d2b319d9bdaf535a3c6f9f43cca98248de06",
+        "contentHash": "sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84",
         "textFields": [
           "title",
           "aliases",
@@ -679,7 +679,7 @@
     {
       "slug": "Education",
       "title": "Education",
-      "summary": "Xinbao Qiao’s degrees, academic record, and selected coursework.",
+      "summary": "Xinbao Qiao studied communication engineering at Shandong University and artificial intelligence at Zhejiang University. He is pursuing a PhD in Information Engineering at CUHK.",
       "language": "en",
       "type": "Education timeline",
       "tags": [
@@ -689,17 +689,17 @@
         "education-timeline"
       ],
       "timestamp": "2026-05-06T23:05:52+08:00",
-      "modifiedAt": "2026-12-26T17:49:23.252Z",
-      "contentHash": "sha256:72975d002688e495e8248e8e8b8d34d961c4e1caf529df198b487c0e15835cc8",
-      "reviewedAt": "2026-12-26T17:49:25.391Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.222Z",
+      "contentHash": "sha256:f36e33fbedfa069813033bba0251d62c05f0d6cb686e1d9d836a2b2d260b121e",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Education",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:72975d002688e495e8248e8e8b8d34d961c4e1caf529df198b487c0e15835cc8",
+        "contentHash": "sha256:f36e33fbedfa069813033bba0251d62c05f0d6cb686e1d9d836a2b2d260b121e",
         "textFields": [
           "title",
           "aliases",
@@ -720,7 +720,7 @@
     {
       "slug": "EviCon",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
-      "summary": "EviCon measures how often peer advice leads language models to correct a mistake or abandon a correct answer.",
+      "summary": "EviCon separates peer-assisted correction from harmful conformity. ARBITER reduces susceptibility to misleading advice by evaluating answers and evidence independently.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -731,9 +731,9 @@
         "llm"
       ],
       "timestamp": "2026-12-17T00:00:00+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.124Z",
-      "contentHash": "sha256:9829f79e6188e9821443455358575e18c3c76129efaa480569d7664e97dd423d",
-      "reviewedAt": "2026-12-27T06:43:39.317Z",
+      "modifiedAt": "2026-12-27T14:25:16.641Z",
+      "contentHash": "sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-9add4ecb1d909f27",
@@ -748,7 +748,7 @@
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9829f79e6188e9821443455358575e18c3c76129efaa480569d7664e97dd423d",
+        "contentHash": "sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b",
         "textFields": [
           "title",
           "aliases",
@@ -779,9 +779,9 @@
         "research-experience"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.705Z",
-      "contentHash": "sha256:c21d32aa4fdd574c41b74b96dad9e63a0b7b6d9586945554b1d2e685426c7499",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.643Z",
+      "contentHash": "sha256:b18939ffb5bfc202598063793161701460126aa09ad2772862b6f88172eb227e",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -789,7 +789,7 @@
       "retrieval": {
         "documentId": "wiki:Experience",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c21d32aa4fdd574c41b74b96dad9e63a0b7b6d9586945554b1d2e685426c7499",
+        "contentHash": "sha256:b18939ffb5bfc202598063793161701460126aa09ad2772862b6f88172eb227e",
         "textFields": [
           "title",
           "aliases",
@@ -810,7 +810,7 @@
     {
       "slug": "Fairness_and_Robustness",
       "title": "Fairness and Robustness",
-      "summary": "Disparities in prediction errors across groups and the stability of predictions under changing conditions.",
+      "summary": "Error rates across groups reveal disparities that overall accuracy can hide. Changes to inputs or labels test how well predictions hold up.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -820,9 +820,9 @@
         "research-topic"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.706Z",
-      "contentHash": "sha256:ee892ca063898ab960745a69327f53b7efa6323c46776dffe237cfae611d42e6",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.644Z",
+      "contentHash": "sha256:659651561e3caa436f2ff14d55afbc38c84a92aadd8341b1694da338eac75598",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-998b6c4324199ad3"
@@ -834,7 +834,7 @@
       "retrieval": {
         "documentId": "wiki:Fairness_and_Robustness",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ee892ca063898ab960745a69327f53b7efa6323c46776dffe237cfae611d42e6",
+        "contentHash": "sha256:659651561e3caa436f2ff14d55afbc38c84a92aadd8341b1694da338eac75598",
         "textFields": [
           "title",
           "aliases",
@@ -855,7 +855,7 @@
     {
       "slug": "Hessian_Free_Online_Certified_Unlearning",
       "title": "Hessian-Free Online Certified Unlearning",
-      "summary": "Corrections computed from a model’s training history let it process deletion requests without rereading the training data.",
+      "summary": "Trajectory-based corrections and calibrated noise enable certified online unlearning without constructing or inverting the full Hessian.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -866,9 +866,9 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T21:39:01+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.128Z",
-      "contentHash": "sha256:00333b99485641fcca591c8a07c7f89d2dd60e9c92ef82623f1faabd0170f09a",
-      "reviewedAt": "2026-12-27T06:43:39.319Z",
+      "modifiedAt": "2026-12-27T14:25:16.647Z",
+      "contentHash": "sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -885,7 +885,7 @@
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:00333b99485641fcca591c8a07c7f89d2dd60e9c92ef82623f1faabd0170f09a",
+        "contentHash": "sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404",
         "textFields": [
           "title",
           "aliases",
@@ -906,7 +906,7 @@
     {
       "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
-      "summary": "When two companies had the same share of positive reports, most of the models tested favored the one with more coverage.",
+      "summary": "In three experiments comparing humans and nine language models, the models often inferred stronger spurious associations. Sparse autoencoders revealed features linked to frequency bias.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -918,9 +918,9 @@
         "llm-reliability"
       ],
       "timestamp": "2026-09-25T13:49:35+09:00",
-      "modifiedAt": "2026-12-27T06:42:57.131Z",
-      "contentHash": "sha256:3c39a1c80fe7bac7b5d86187183329646f5f84ed34beb430229df557b3d02167",
-      "reviewedAt": "2026-12-27T06:43:39.321Z",
+      "modifiedAt": "2026-12-27T14:25:16.651Z",
+      "contentHash": "sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-19ed8d8ac2a744f7",
@@ -938,7 +938,7 @@
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3c39a1c80fe7bac7b5d86187183329646f5f84ed34beb430229df557b3d02167",
+        "contentHash": "sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf",
         "textFields": [
           "title",
           "aliases",
@@ -959,7 +959,7 @@
     {
       "slug": "Influence_Functions",
       "title": "Influence Functions",
-      "summary": "Methods for estimating how training examples affect learned models.",
+      "summary": "An influence function estimates how a small change in the weight of one training example affects a fitted model or a prediction.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -969,17 +969,17 @@
         "research-concept"
       ],
       "timestamp": "2026-05-05T19:52:29+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.556Z",
-      "contentHash": "sha256:2041b41518a7837acc61e9455ca860aa91d32e6fe0f86d6a962a75b77409e7c9",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.248Z",
+      "contentHash": "sha256:2df838224fccb2d64782468571e2a3e3deb4e8e1d30f19dcb7e0711be29a9dff",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Influence_Functions",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2041b41518a7837acc61e9455ca860aa91d32e6fe0f86d6a962a75b77409e7c9",
+        "contentHash": "sha256:2df838224fccb2d64782468571e2a3e3deb4e8e1d30f19dcb7e0711be29a9dff",
         "textFields": [
           "title",
           "aliases",
@@ -1000,7 +1000,7 @@
     {
       "slug": "Interpretability",
       "title": "Interpretability",
-      "summary": "Understanding model behavior and the influence of training data.",
+      "summary": "An explanation can be tested by changing a feature or training example and checking whether the prediction changes as expected.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -1011,9 +1011,9 @@
         "llm"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.715Z",
-      "contentHash": "sha256:24d2c452011719864363c946b08fa2b7708ce7d69ceade537217367f39e6abd5",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.265Z",
+      "contentHash": "sha256:bba20e4e3e9a0e0310e79ae9f39b63858e1bd5b917a05b0560bc426f3ecf152f",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -1021,7 +1021,7 @@
       "retrieval": {
         "documentId": "wiki:Interpretability",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:24d2c452011719864363c946b08fa2b7708ce7d69ceade537217367f39e6abd5",
+        "contentHash": "sha256:bba20e4e3e9a0e0310e79ae9f39b63858e1bd5b917a05b0560bc426f3ecf152f",
         "textFields": [
           "title",
           "aliases",
@@ -1042,7 +1042,7 @@
     {
       "slug": "LLM_Reliability",
       "title": "Language model reliability",
-      "summary": "Evidence behind language model answers, revisions and benchmark scores.",
+      "summary": "Language model reliability concerns the ability to ground judgments in evidence, recognize uncertainty and resist misleading information.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -1053,9 +1053,9 @@
         "research-topic"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.716Z",
-      "contentHash": "sha256:c14012fd584c36c7fc3e445ed78e7ea613c0c647bc26848381e0cc1fb530fa6a",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.703Z",
+      "contentHash": "sha256:5629800fa53d9bbe3cf314c3ce0ac77381e997d724625b56ccf1f930c9b82ce7",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-11be10768dbb7de0",
@@ -1079,7 +1079,7 @@
       "retrieval": {
         "documentId": "wiki:LLM_Reliability",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c14012fd584c36c7fc3e445ed78e7ea613c0c647bc26848381e0cc1fb530fa6a",
+        "contentHash": "sha256:5629800fa53d9bbe3cf314c3ce0ac77381e997d724625b56ccf1f930c9b82ce7",
         "textFields": [
           "title",
           "aliases",
@@ -1141,7 +1141,7 @@
     {
       "slug": "Machine_Unlearning",
       "title": "Machine Unlearning",
-      "summary": "Removal of training records’ influence, verification against retraining and the cost of model updates.",
+      "summary": "Machine unlearning aims to remove a record’s influence from a trained model. Retraining on the remaining data provides a benchmark.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -1152,10 +1152,10 @@
         "research-topic"
       ],
       "timestamp": "2026-05-05T22:09:30+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.562Z",
-      "contentHash": "sha256:f58402eb674a0445b7fe945bb849972956849f71a4cca2d4c95dd9dc08d10634",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T14:25:16.705Z",
+      "contentHash": "sha256:12305b0ca515ef4a77a203ce2ef51e9a78c9b4c5f0ef00b217ad31cfd3e712b1",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-998b6c4324199ad3"
@@ -1168,7 +1168,7 @@
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f58402eb674a0445b7fe945bb849972956849f71a4cca2d4c95dd9dc08d10634",
+        "contentHash": "sha256:12305b0ca515ef4a77a203ce2ef51e9a78c9b4c5f0ef00b217ad31cfd3e712b1",
         "textFields": [
           "title",
           "aliases",
@@ -1199,9 +1199,9 @@
         "academic-advisor"
       ],
       "timestamp": "2026-05-05T21:15:18+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.720Z",
-      "contentHash": "sha256:8354dd158022295199bca02a6540801b0308ecbae26e64f77a6c283bb4afada5",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:46:13.901Z",
+      "contentHash": "sha256:1287d2f8ed8deb8e986c692958f2e8ea4426a85b09da0f85da6bbf27d38ce695",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-716564daa4b6397f"
@@ -1215,7 +1215,7 @@
       "retrieval": {
         "documentId": "wiki:Meng_Zhang",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8354dd158022295199bca02a6540801b0308ecbae26e64f77a6c283bb4afada5",
+        "contentHash": "sha256:1287d2f8ed8deb8e986c692958f2e8ea4426a85b09da0f85da6bbf27d38ce695",
         "textFields": [
           "title",
           "aliases",
@@ -1236,7 +1236,7 @@
     {
       "slug": "Model_Collapse",
       "title": "Model Collapse",
-      "summary": "Distributional degradation during recursive model training.",
+      "summary": "Successive models trained on earlier outputs may lose the ability to reproduce rare cases.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -1247,9 +1247,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.721Z",
-      "contentHash": "sha256:0c527a365f3ab59aefc4640452a6cf5e3a91f53249525b8765a3322352ec14f5",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.298Z",
+      "contentHash": "sha256:fee8464d1542f29a8e4f6e8fc4a01bbdfcdd2af7212ee49db660764eb4a89c47",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -1263,7 +1263,7 @@
       "retrieval": {
         "documentId": "wiki:Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0c527a365f3ab59aefc4640452a6cf5e3a91f53249525b8765a3322352ec14f5",
+        "contentHash": "sha256:fee8464d1542f29a8e4f6e8fc4a01bbdfcdd2af7212ee49db660764eb4a89c47",
         "textFields": [
           "title",
           "aliases",
@@ -1284,7 +1284,7 @@
     {
       "slug": "NUSRI_CQ",
       "title": "NUSRI-CQ",
-      "summary": "Research internship institution of Xinbao Qiao.",
+      "summary": "During his internship at NUSRI-CQ, Xinbao Qiao studied synthetic data selection and biases in language model judgments.",
       "language": "en",
       "type": "Research institute",
       "tags": [
@@ -1294,9 +1294,9 @@
         "research-institute"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:45:15.464Z",
-      "contentHash": "sha256:32c2ad58941f23ffb17405868b6c721ed00ca85d8933c994543a26d28a63d243",
-      "reviewedAt": "2026-12-27T11:45:18.508Z",
+      "modifiedAt": "2026-12-27T13:46:13.903Z",
+      "contentHash": "sha256:4b132a08151aee16c3ca3324e81f10d9874293ab846afd782160e32c236144ac",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-17dc8cb17c9da923",
@@ -1315,7 +1315,7 @@
       "retrieval": {
         "documentId": "wiki:NUSRI_CQ",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:32c2ad58941f23ffb17405868b6c721ed00ca85d8933c994543a26d28a63d243",
+        "contentHash": "sha256:4b132a08151aee16c3ca3324e81f10d9874293ab846afd782160e32c236144ac",
         "textFields": [
           "title",
           "aliases",
@@ -1336,7 +1336,7 @@
     {
       "slug": "Old_Homepage_Resources",
       "title": "Portraits and conference images",
-      "summary": "Portraits and conference images in Xinbao Qiao’s profile.",
+      "summary": "A studio portrait of Xinbao Qiao, a photograph from ICLR 2025 and an AI-generated illustration of ICML 2026.",
       "language": "en",
       "type": "Resource inventory",
       "tags": [
@@ -1346,17 +1346,17 @@
         "resource-inventory"
       ],
       "timestamp": "2026-05-05T01:10:50+08:00",
-      "modifiedAt": "2026-12-26T15:55:35.532Z",
-      "contentHash": "sha256:2dae8550acec256ab6126f0304834116882cd036b81f03e63624aa08b00542c6",
-      "reviewedAt": "2026-12-26T15:56:28.043Z",
-      "reviewDue": "2027-12-26",
+      "modifiedAt": "2026-12-27T13:43:31.302Z",
+      "contentHash": "sha256:3fe3c8fcce5d44c7e4c9ad7dd1e6229278933b71d10e9af99ed33c9aea3ed74e",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-12-27",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Old_Homepage_Resources",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2dae8550acec256ab6126f0304834116882cd036b81f03e63624aa08b00542c6",
+        "contentHash": "sha256:3fe3c8fcce5d44c7e4c9ad7dd1e6229278933b71d10e9af99ed33c9aea3ed74e",
         "textFields": [
           "title",
           "aliases",
@@ -1387,10 +1387,10 @@
         "publication-list"
       ],
       "timestamp": "2026-06-01T22:00:31+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.568Z",
-      "contentHash": "sha256:bf1e2d38fea6dd2e05e949002970b45377d114875d850afc2ff79c4150defefa",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-03-26",
+      "modifiedAt": "2026-12-27T14:25:16.712Z",
+      "contentHash": "sha256:3ff801667d4eb606e06ed006b1fa68cd0b61965d6ec1ea969e803ff88926e7c0",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
+      "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -1445,7 +1445,7 @@
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bf1e2d38fea6dd2e05e949002970b45377d114875d850afc2ff79c4150defefa",
+        "contentHash": "sha256:3ff801667d4eb606e06ed006b1fa68cd0b61965d6ec1ea969e803ff88926e7c0",
         "textFields": [
           "title",
           "aliases",
@@ -1466,7 +1466,7 @@
     {
       "slug": "Random_Forest",
       "title": "Random Forest",
-      "summary": "Randomized tree ensembles and their efficient maintenance in DynFrs.",
+      "summary": "A random forest combines the predictions of many trees. Only trees trained on a withdrawn record may need repair.",
       "language": "en",
       "type": "Model family",
       "tags": [
@@ -1476,17 +1476,17 @@
         "model-family"
       ],
       "timestamp": "2026-05-05T19:52:29+08:00",
-      "modifiedAt": "2026-12-26T16:36:32.713Z",
-      "contentHash": "sha256:222c9bf20809360a82b862eb51787928b53f012b7c2d4281d016e39a3ea60013",
-      "reviewedAt": "2026-12-26T16:39:03.900Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.308Z",
+      "contentHash": "sha256:535119c21c97c4cd2b88b7be3ae623bdb5b9d99601231d3977a776c127d29c6a",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Random_Forest",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:222c9bf20809360a82b862eb51787928b53f012b7c2d4281d016e39a3ea60013",
+        "contentHash": "sha256:535119c21c97c4cd2b88b7be3ae623bdb5b9d99601231d3977a776c127d29c6a",
         "textFields": [
           "title",
           "aliases",
@@ -1507,7 +1507,7 @@
     {
       "slug": "Recursive_Synthetic_Data_Training",
       "title": "Recursive Synthetic Data Training",
-      "summary": "Repeated training on data generated by earlier models.",
+      "summary": "When one model’s outputs enter the next model’s training set, errors in generation or filtering can carry over.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -1518,10 +1518,10 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-26T16:39:00.904Z",
-      "contentHash": "sha256:ebbe797e67dd9c249fd2283aa58de17b8e7750b6ed877118386f569b2b029d6c",
-      "reviewedAt": "2026-12-26T16:39:03.900Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.310Z",
+      "contentHash": "sha256:d77e1e3059e0fbe9187de6aaeb152724692556bbc4be83002c9da61fd98874fb",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
       ],
@@ -1534,7 +1534,7 @@
       "retrieval": {
         "documentId": "wiki:Recursive_Synthetic_Data_Training",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ebbe797e67dd9c249fd2283aa58de17b8e7750b6ed877118386f569b2b029d6c",
+        "contentHash": "sha256:d77e1e3059e0fbe9187de6aaeb152724692556bbc4be83002c9da61fd98874fb",
         "textFields": [
           "title",
           "aliases",
@@ -1555,7 +1555,7 @@
     {
       "slug": "Research",
       "title": "Research",
-      "summary": "Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning and Trustworthy AI. His goal is to make advanced AI accessible to people and institutions with limited resources while maintaining reliability at scale.",
+      "summary": "Xinbao Qiao studies distributed optimization, the influence of training data and the reliability of language models across AI and Networks, Data-Centric Machine Learning and Trustworthy AI.",
       "language": "en",
       "type": "Research overview",
       "tags": [
@@ -1565,9 +1565,9 @@
         "research-overview"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.735Z",
-      "contentHash": "sha256:91627f47088975fb23b2d680106a613c7f05451fb5a87ef846977545d095c112",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.718Z",
+      "contentHash": "sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -1575,7 +1575,7 @@
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:91627f47088975fb23b2d680106a613c7f05451fb5a87ef846977545d095c112",
+        "contentHash": "sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012",
         "textFields": [
           "title",
           "aliases",
@@ -1596,7 +1596,7 @@
     {
       "slug": "Projects",
       "title": "Research projects",
-      "summary": "Projects on distributed estimation, synthetic data verification, training data removal and reweighting, and language model judgments.",
+      "summary": "Research projects on distributed learning, synthetic data, machine unlearning and language model reliability.",
       "language": "en",
       "type": "Project overview",
       "tags": [
@@ -1606,9 +1606,9 @@
         "project-overview"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.726Z",
-      "contentHash": "sha256:9f1af6ab6de5ecc4b68f14f290c52f84d5d4d7fc7d13f16fc295c4b19b1cdc5b",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.710Z",
+      "contentHash": "sha256:46d83aa92f53c0d853670c9533ba491dba4bbc116f7b583d667055494727ac6a",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -1630,7 +1630,7 @@
       "retrieval": {
         "documentId": "wiki:Projects",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9f1af6ab6de5ecc4b68f14f290c52f84d5d4d7fc7d13f16fc295c4b19b1cdc5b",
+        "contentHash": "sha256:46d83aa92f53c0d853670c9533ba491dba4bbc116f7b583d667055494727ac6a",
         "textFields": [
           "title",
           "aliases",
@@ -1651,7 +1651,7 @@
     {
       "slug": "Sample_Selection_Bias",
       "title": "Sample Selection Bias",
-      "summary": "Differences between the selected sample and the target population in training or evaluation.",
+      "summary": "When selection favors some cases over others, a training or evaluation set can misrepresent the population the model will encounter.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -1661,17 +1661,17 @@
         "research-concept"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-26T16:39:00.910Z",
-      "contentHash": "sha256:6dc15076f26ba887d9f3a0209ecbf0f8196ce1096174051753df46c4f7df0f13",
-      "reviewedAt": "2026-12-26T16:39:03.902Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.316Z",
+      "contentHash": "sha256:280218f222678cf64c55b640c7f8c59f329a0b85c5be97813bc537ff0f611532",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Sample_Selection_Bias",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6dc15076f26ba887d9f3a0209ecbf0f8196ce1096174051753df46c4f7df0f13",
+        "contentHash": "sha256:280218f222678cf64c55b640c7f8c59f329a0b85c5be97813bc537ff0f611532",
         "textFields": [
           "title",
           "aliases",
@@ -1702,9 +1702,9 @@
         "public-research-university"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.738Z",
-      "contentHash": "sha256:40c06fbb7813ee3b39458d2e6ee1a88dd325496c4299df4e57a44b2fd4e6f9f6",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:46:13.915Z",
+      "contentHash": "sha256:479da55ae658ece855c90ae944fd7b4ab00b9047a04d5621e3840eb3ab1dc5f8",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-2698bddf338b56e5",
@@ -1720,7 +1720,7 @@
       "retrieval": {
         "documentId": "wiki:Shandong_University",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:40c06fbb7813ee3b39458d2e6ee1a88dd325496c4299df4e57a44b2fd4e6f9f6",
+        "contentHash": "sha256:479da55ae658ece855c90ae944fd7b4ab00b9047a04d5621e3840eb3ab1dc5f8",
         "textFields": [
           "title",
           "aliases",
@@ -1782,7 +1782,7 @@
     {
       "slug": "Skills",
       "title": "Skills",
-      "summary": "Programming languages, machine learning frameworks, research tools and language proficiency.",
+      "summary": "Xinbao Qiao’s programming languages, machine learning frameworks, research tools and language proficiency.",
       "language": "en",
       "type": "Technical skills",
       "tags": [
@@ -1792,17 +1792,17 @@
         "technical-skills"
       ],
       "timestamp": "2026-05-05T00:55:59+08:00",
-      "modifiedAt": "2026-12-26T15:56:41.503Z",
-      "contentHash": "sha256:24503cc0d3454d3f6242f1b9fac900e130c5b1deca4d7fe0841518dafa5f0e17",
-      "reviewedAt": "2026-12-26T15:57:34.897Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.319Z",
+      "contentHash": "sha256:b566c934b95747576aed376f2e4cbac1501d467d8930605aa27e0647b7079c10",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Skills",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:24503cc0d3454d3f6242f1b9fac900e130c5b1deca4d7fe0841518dafa5f0e17",
+        "contentHash": "sha256:b566c934b95747576aed376f2e4cbac1501d467d8930605aa27e0647b7079c10",
         "textFields": [
           "title",
           "aliases",
@@ -1823,7 +1823,7 @@
     {
       "slug": "Synthetic_Data",
       "title": "Synthetic data and its uses",
-      "summary": "Generated data used for training, evaluation, and collaboration.",
+      "summary": "Generated examples can supplement observed data. A collection of plausible examples may still omit rare cases.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -1834,9 +1834,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.744Z",
-      "contentHash": "sha256:9ad2e01f989352f9d0465736ad683b6305d48f84d1d6b955b74c15c968938249",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.324Z",
+      "contentHash": "sha256:8189dbc50697833d6de690d32b1651a4f288a7dd96d05c89f4569cb9b9db2854",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -1844,7 +1844,7 @@
       "retrieval": {
         "documentId": "wiki:Synthetic_Data",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9ad2e01f989352f9d0465736ad683b6305d48f84d1d6b955b74c15c968938249",
+        "contentHash": "sha256:8189dbc50697833d6de690d32b1651a4f288a7dd96d05c89f4569cb9b9db2854",
         "textFields": [
           "title",
           "aliases",
@@ -1865,7 +1865,7 @@
     {
       "slug": "Synthetic_Data_and_Model_Collapse",
       "title": "Synthetic data and model collapse",
-      "summary": "Effects of repeated selection and reuse of generated examples on the diversity of later models’ outputs.",
+      "summary": "When filtered outputs become training data, a class missing from one generation can grow progressively rarer in later generations.",
       "language": "en",
       "type": "Research topic",
       "tags": [
@@ -1876,9 +1876,9 @@
         "research-topic"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.742Z",
-      "contentHash": "sha256:48ae27c2dcc4bde3836c1f2d710709f90465d3d9162d49c41a84deaa818a8919",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.724Z",
+      "contentHash": "sha256:1f5ce0e826bf3fcc522180db62ee01bb871344cff2e8f87803f951a831d06ae7",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1",
@@ -1894,7 +1894,7 @@
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:48ae27c2dcc4bde3836c1f2d710709f90465d3d9162d49c41a84deaa818a8919",
+        "contentHash": "sha256:1f5ce0e826bf3fcc522180db62ee01bb871344cff2e8f87803f951a831d06ae7",
         "textFields": [
           "title",
           "aliases",
@@ -1915,7 +1915,7 @@
     {
       "slug": "The_Chinese_University_of_Hong_Kong",
       "title": "The Chinese University of Hong Kong",
-      "summary": "Current doctoral institution of Xinbao Qiao.",
+      "summary": "Xinbao Qiao is a doctoral student in Information Engineering at CUHK, where he studies communication in distributed learning.",
       "language": "en",
       "type": "Public research university",
       "tags": [
@@ -1925,9 +1925,9 @@
         "public-research-university"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.746Z",
-      "contentHash": "sha256:4a22f888c198febd461107ca926d3a213c1c0bb4bf5aa4fb72b8755c2e98059a",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.326Z",
+      "contentHash": "sha256:ed61614714f0a6b6603981bf79f88483cc790eed8d02f5ae54a2caf56ecaf46f",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-09fa966eeac1624e",
@@ -1952,7 +1952,7 @@
       "retrieval": {
         "documentId": "wiki:The_Chinese_University_of_Hong_Kong",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4a22f888c198febd461107ca926d3a213c1c0bb4bf5aa4fb72b8755c2e98059a",
+        "contentHash": "sha256:ed61614714f0a6b6603981bf79f88483cc790eed8d02f5ae54a2caf56ecaf46f",
         "textFields": [
           "title",
           "aliases",
@@ -1973,7 +1973,7 @@
     {
       "slug": "Trustworthy_AI",
       "title": "Trustworthy AI",
-      "summary": "Reliability, interpretability and controllability of AI systems.",
+      "summary": "Xinbao Qiao studies biases in language model judgments, error propagation among agents and interventions that correct specific behaviors.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -1984,9 +1984,9 @@
         "research-area"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.748Z",
-      "contentHash": "sha256:094336cb32cabda9d73a85f0778dcac0440666666697ad068707310cfd5b6cdb",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.727Z",
+      "contentHash": "sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-998b6c4324199ad3",
@@ -2002,7 +2002,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:094336cb32cabda9d73a85f0778dcac0440666666697ad068707310cfd5b6cdb",
+        "contentHash": "sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c",
         "textFields": [
           "title",
           "aliases",
@@ -2023,7 +2023,7 @@
     {
       "slug": "Wasserstein_Geometry",
       "title": "Wasserstein Geometry",
-      "summary": "Comparison of probability distributions through transport costs, with applications to distribution drift and barycenter estimation.",
+      "summary": "Wasserstein distance compares distributions through the cost of moving probability mass, accounting for how much moves and how far.",
       "language": "en",
       "type": "Research concept",
       "tags": [
@@ -2034,9 +2034,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T05:59:32.285Z",
-      "contentHash": "sha256:45d32c2d7e840251b4e11f88573ae4b1f56cf7ac7e7748919aba36c9fc4274c4",
-      "reviewedAt": "2026-12-27T05:59:55.442Z",
+      "modifiedAt": "2026-12-27T13:43:31.329Z",
+      "contentHash": "sha256:c70144d43470c238edd29bf467b34cdc0ba318dd819ed7db1e84eac369b4e833",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-de7219537378d237"
@@ -2050,7 +2050,7 @@
       "retrieval": {
         "documentId": "wiki:Wasserstein_Geometry",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:45d32c2d7e840251b4e11f88573ae4b1f56cf7ac7e7748919aba36c9fc4274c4",
+        "contentHash": "sha256:c70144d43470c238edd29bf467b34cdc0ba318dd819ed7db1e84eac369b4e833",
         "textFields": [
           "title",
           "aliases",
@@ -2071,7 +2071,7 @@
     {
       "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
-      "summary": "Filtering out rare examples over successive rounds of training on synthetic data can accelerate model collapse.",
+      "summary": "Biased local verification can accelerate model collapse. Shared Wasserstein reference distributions help preserve diversity across generations.",
       "language": "en",
       "type": "publication",
       "tags": [
@@ -2083,9 +2083,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-27T06:48:21.939Z",
-      "contentHash": "sha256:83237f5948e1d4182f8c68f56c9b5dccddb5c68e6c7bb00a0ea8344542a4be6c",
-      "reviewedAt": "2026-12-27T06:48:45.821Z",
+      "modifiedAt": "2026-12-27T14:25:16.731Z",
+      "contentHash": "sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -2102,7 +2102,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:83237f5948e1d4182f8c68f56c9b5dccddb5c68e6c7bb00a0ea8344542a4be6c",
+        "contentHash": "sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3",
         "textFields": [
           "title",
           "aliases",
@@ -2133,9 +2133,9 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.753Z",
-      "contentHash": "sha256:fbc0c8700d1fa541d361dddafc982b384d88081aafee1571af92d41407fccf1f",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.732Z",
+      "contentHash": "sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-264e39cbec8d2f89",
@@ -2176,7 +2176,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fbc0c8700d1fa541d361dddafc982b384d88081aafee1571af92d41407fccf1f",
+        "contentHash": "sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a",
         "textFields": [
           "title",
           "aliases",
@@ -2207,9 +2207,9 @@
         "public-research-university"
       ],
       "timestamp": "2026-05-05T21:15:18+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.755Z",
-      "contentHash": "sha256:119a1759d510aaf29f66f9256649cb63a70ee77812769a7aac51dff3348e664f",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.334Z",
+      "contentHash": "sha256:eac8a83935b835e66a68a518490f116101a9e9bbdd25b9c1f38c5de37ec9f344",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-575233d5188384df",
@@ -2224,7 +2224,7 @@
       "retrieval": {
         "documentId": "wiki:Zhejiang_University",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:119a1759d510aaf29f66f9256649cb63a70ee77812769a7aac51dff3348e664f",
+        "contentHash": "sha256:eac8a83935b835e66a68a518490f116101a9e9bbdd25b9c1f38c5de37ec9f344",
         "textFields": [
           "title",
           "aliases",
@@ -2245,7 +2245,7 @@
     {
       "slug": "AI_and_Networks_zh",
       "title": "AI 与网络",
-      "summary": "利用学习与优化方法调度网络资源，利用网络设计支撑分布式学习与推理。",
+      "summary": "AI 与网络研究机器学习在网络优化中的应用，以及网络如何支持分布式训练和推理。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -2256,9 +2256,9 @@
         "研究方向"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.674Z",
-      "contentHash": "sha256:260a275a0c467d5e50c013f98677ee68fa92ace3909ebc4b851b1a9fb153dd51",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.613Z",
+      "contentHash": "sha256:95e7cbd178251c3eae8b110833c4c98516a6de3fa3c9e71091fcb6923fa53f70",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-5ffca2a581311c27",
@@ -2277,7 +2277,7 @@
       "retrieval": {
         "documentId": "wiki:AI_and_Networks_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:260a275a0c467d5e50c013f98677ee68fa92ace3909ebc4b851b1a9fb153dd51",
+        "contentHash": "sha256:95e7cbd178251c3eae8b110833c4c98516a6de3fa3c9e71091fcb6923fa53f70",
         "textFields": [
           "title",
           "aliases",
@@ -2298,7 +2298,7 @@
     {
       "slug": "Soft_Weighted_Machine_Unlearning_zh",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
-      "summary": "软加权遗忘根据每条训练样本对模型公平性或鲁棒性的影响，调整它在训练中的权重。",
+      "summary": "将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2310,9 +2310,9 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T06:48:21.932Z",
-      "contentHash": "sha256:f519c73a957c993448e6bcd5e94530997fec9bf8b4afc4bd4604241a6f7145a8",
-      "reviewedAt": "2026-12-27T06:48:45.820Z",
+      "modifiedAt": "2026-12-27T14:25:16.722Z",
+      "contentHash": "sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-0642a11373a83c47",
@@ -2329,7 +2329,7 @@
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f519c73a957c993448e6bcd5e94530997fec9bf8b4afc4bd4604241a6f7145a8",
+        "contentHash": "sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383",
         "textFields": [
           "title",
           "aliases",
@@ -2350,7 +2350,7 @@
     {
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
-      "summary": "各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。",
+      "summary": "提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2361,9 +2361,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-08-20T00:00:00+09:00",
-      "modifiedAt": "2026-12-27T06:42:57.115Z",
-      "contentHash": "sha256:71f8bdf5763b4d0080afb8dcb7caa4e5ed85543a510eaf7456254c2aa6d2c4fb",
-      "reviewedAt": "2026-12-27T06:43:39.314Z",
+      "modifiedAt": "2026-12-27T14:25:16.629Z",
+      "contentHash": "sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
@@ -2379,7 +2379,7 @@
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:71f8bdf5763b4d0080afb8dcb7caa4e5ed85543a510eaf7456254c2aa6d2c4fb",
+        "contentHash": "sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b",
         "textFields": [
           "title",
           "aliases",
@@ -2400,7 +2400,7 @@
     {
       "slug": "DynFrs_zh",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
-      "summary": "删除训练记录后，DynFrs 可以等到预测需要时再重建随机森林中受影响的分支。",
+      "summary": "DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2411,9 +2411,9 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.120Z",
-      "contentHash": "sha256:f49a0666adff1dd8b44df7b00ec9ad18da92a4b76e89b46483dae184b5315e7b",
-      "reviewedAt": "2026-12-27T06:43:39.316Z",
+      "modifiedAt": "2026-12-27T14:25:16.636Z",
+      "contentHash": "sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-19cdc04d387acf77",
@@ -2430,7 +2430,7 @@
       "retrieval": {
         "documentId": "wiki:DynFrs_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f49a0666adff1dd8b44df7b00ec9ad18da92a4b76e89b46483dae184b5315e7b",
+        "contentHash": "sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69",
         "textFields": [
           "title",
           "aliases",
@@ -2451,7 +2451,7 @@
     {
       "slug": "EviCon_zh",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
-      "summary": "EviCon 分别统计语言模型听取同伴建议后改正错误和放弃正确答案的频率。",
+      "summary": "EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2462,9 +2462,9 @@
         "llm"
       ],
       "timestamp": "2026-12-17T00:00:00+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.123Z",
-      "contentHash": "sha256:bbf3a76a09776cd3c0d4f39b685ae6353d130cc15d7ec2d5cf3c507a252b3db9",
-      "reviewedAt": "2026-12-27T06:43:39.318Z",
+      "modifiedAt": "2026-12-27T14:25:16.640Z",
+      "contentHash": "sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-9add4ecb1d909f27",
@@ -2479,7 +2479,7 @@
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bbf3a76a09776cd3c0d4f39b685ae6353d130cc15d7ec2d5cf3c507a252b3db9",
+        "contentHash": "sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f",
         "textFields": [
           "title",
           "aliases",
@@ -2500,7 +2500,7 @@
     {
       "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
       "title": "Hessian-Free Online Certified Unlearning",
-      "summary": "研究者利用训练轨迹预先算出每条记录的修正量，处理删除请求时就无需再读取训练集。",
+      "summary": "利用训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需构造或求逆完整 Hessian 矩阵的在线认证遗忘。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2511,9 +2511,9 @@
         "iclr-2025"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T06:42:57.127Z",
-      "contentHash": "sha256:0d3e5e2a5e27ac862112f4e6a7ea1bd1c5ec75eb44a84c9d112481010680c1c4",
-      "reviewedAt": "2026-12-27T06:43:39.320Z",
+      "modifiedAt": "2026-12-27T14:25:16.645Z",
+      "contentHash": "sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -2530,7 +2530,7 @@
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0d3e5e2a5e27ac862112f4e6a7ea1bd1c5ec75eb44a84c9d112481010680c1c4",
+        "contentHash": "sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e",
         "textFields": [
           "title",
           "aliases",
@@ -2551,7 +2551,7 @@
     {
       "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
-      "summary": "两家公司的正面报道占比相同时，多数受测语言模型更愿意投资报道较多的公司。",
+      "summary": "三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2563,9 +2563,9 @@
         "llm-reliability"
       ],
       "timestamp": "2026-09-25T13:49:35+09:00",
-      "modifiedAt": "2026-12-27T06:42:57.130Z",
-      "contentHash": "sha256:aaf64984afcaa762ea09aad9a3f96997d98ac47e19ccfec43bb0aff4b80bf5b3",
-      "reviewedAt": "2026-12-27T06:43:39.322Z",
+      "modifiedAt": "2026-12-27T14:25:16.649Z",
+      "contentHash": "sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-19ed8d8ac2a744f7",
@@ -2583,7 +2583,7 @@
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:aaf64984afcaa762ea09aad9a3f96997d98ac47e19ccfec43bb0aff4b80bf5b3",
+        "contentHash": "sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47",
         "textFields": [
           "title",
           "aliases",
@@ -2604,7 +2604,7 @@
     {
       "slug": "NUSRI_CQ_zh",
       "title": "NUSRI-CQ",
-      "summary": "乔鑫宝研究实习阶段所在机构。",
+      "summary": "乔鑫宝在新加坡国立大学重庆研究院实习期间，研究合成样本筛选和语言模型的判断偏差。",
       "language": "zh",
       "type": "研究院",
       "tags": [
@@ -2614,9 +2614,9 @@
         "研究院"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:48:33.353Z",
-      "contentHash": "sha256:820981a46c0fbe2d5c0d7d4639d6ac5efa76f4052a54c3ac051c557cefa4ea31",
-      "reviewedAt": "2026-12-27T11:48:36.476Z",
+      "modifiedAt": "2026-12-27T13:46:13.902Z",
+      "contentHash": "sha256:05a487e9511890bfa61fcee0de799fdb9c72ad5f6294728c75b0277d2ee91f08",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-17dc8cb17c9da923",
@@ -2635,7 +2635,7 @@
       "retrieval": {
         "documentId": "wiki:NUSRI_CQ_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:820981a46c0fbe2d5c0d7d4639d6ac5efa76f4052a54c3ac051c557cefa4ea31",
+        "contentHash": "sha256:05a487e9511890bfa61fcee0de799fdb9c72ad5f6294728c75b0277d2ee91f08",
         "textFields": [
           "title",
           "aliases",
@@ -2656,7 +2656,7 @@
     {
       "slug": "Wasserstein_Geometry_zh",
       "title": "Wasserstein 几何",
-      "summary": "利用运输代价比较概率分布，分析分布偏移并估计共同的参考分布。",
+      "summary": "用移动概率质量所需的代价衡量分布之间的差异。移动的距离和需要移动的数量都会影响结果。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -2667,9 +2667,9 @@
         "wasserstein"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T05:59:32.284Z",
-      "contentHash": "sha256:43d2867057c7b2778505c7d248b9c52dcb0830eeedce2a4dced01ab0c78f27e4",
-      "reviewedAt": "2026-12-27T05:59:55.442Z",
+      "modifiedAt": "2026-12-27T13:43:31.328Z",
+      "contentHash": "sha256:c0cbe2be296947c6c33374094c013d7708eee637ed0f1858d275d5183784f93c",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-de7219537378d237"
@@ -2683,7 +2683,7 @@
       "retrieval": {
         "documentId": "wiki:Wasserstein_Geometry_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:43d2867057c7b2778505c7d248b9c52dcb0830eeedce2a4dced01ab0c78f27e4",
+        "contentHash": "sha256:c0cbe2be296947c6c33374094c013d7708eee637ed0f1858d275d5183784f93c",
         "textFields": [
           "title",
           "aliases",
@@ -2704,7 +2704,7 @@
     {
       "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
-      "summary": "模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。",
+      "summary": "揭示局部参照偏差加速模型坍缩的机制，并利用多个站点共同构建的 Wasserstein 参考分布缓解多样性流失。",
       "language": "zh",
       "type": "publication",
       "tags": [
@@ -2716,9 +2716,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-27T06:48:21.938Z",
-      "contentHash": "sha256:7b2dea4dac828159fa1dd2f16495c1887d2f4c95d890b876d39ae7180ad34770",
-      "reviewedAt": "2026-12-27T06:48:45.822Z",
+      "modifiedAt": "2026-12-27T14:25:16.730Z",
+      "contentHash": "sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-12-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -2735,7 +2735,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7b2dea4dac828159fa1dd2f16495c1887d2f4c95d890b876d39ae7180ad34770",
+        "contentHash": "sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea",
         "textFields": [
           "title",
           "aliases",
@@ -2766,9 +2766,9 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.728Z",
-      "contentHash": "sha256:9097e90915c336d1846c93d223f47514cea46536fb62d05f2abac854b83106e1",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.713Z",
+      "contentHash": "sha256:2788dcf140756863c9aec821ca76202727c2576d529bbb21764ab0137ae5e3d7",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-264e39cbec8d2f89",
@@ -2809,7 +2809,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9097e90915c336d1846c93d223f47514cea46536fb62d05f2abac854b83106e1",
+        "contentHash": "sha256:2788dcf140756863c9aec821ca76202727c2576d529bbb21764ab0137ae5e3d7",
         "textFields": [
           "title",
           "aliases",
@@ -2830,7 +2830,7 @@
     {
       "slug": "Data_Centric_Machine_Learning_zh",
       "title": "以数据为中心的机器学习",
-      "summary": "数据获取、使用与删除对模型行为的影响。",
+      "summary": "从合成数据生成到训练数据删除，乔鑫宝研究样本的选择和权重如何改变预测，以及如何消除特定记录的影响。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -2840,9 +2840,9 @@
         "研究方向"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:45:15.438Z",
-      "contentHash": "sha256:39cb26921b012b2d63aca1b87a33a077054b2d865ed5d9e8e0ecf6a990b1e41e",
-      "reviewedAt": "2026-12-27T11:45:18.508Z",
+      "modifiedAt": "2026-12-27T14:27:50.890Z",
+      "contentHash": "sha256:102bca2b6784986678a0504edcdcc37d1a3b9bffc049ef6e76329237d71a176b",
+      "reviewedAt": "2026-12-27T14:27:55.210Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -2858,7 +2858,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:39cb26921b012b2d63aca1b87a33a077054b2d865ed5d9e8e0ecf6a990b1e41e",
+        "contentHash": "sha256:102bca2b6784986678a0504edcdcc37d1a3b9bffc049ef6e76329237d71a176b",
         "textFields": [
           "title",
           "aliases",
@@ -2920,7 +2920,7 @@
     {
       "slug": "Fairness_and_Robustness_zh",
       "title": "公平性与鲁棒性",
-      "summary": "不同群体之间的预测误差差异，以及环境变化下模型表现的稳定性。",
+      "summary": "比较不同群体的错误率，再改变输入或训练条件，检验哪些人更容易被误判、哪些变化会使模型失准。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -2930,9 +2930,9 @@
         "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.706Z",
-      "contentHash": "sha256:c4fb3df32adbf84dbbba8c98c9cb00a1fcaa951f094feef7f23f6da2e715d20b",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.644Z",
+      "contentHash": "sha256:2a181651b7bc413af3e6cc91fc1dfee55f6276cdec1ebf00e8e72abc8dd9435c",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-998b6c4324199ad3"
@@ -2944,7 +2944,7 @@
       "retrieval": {
         "documentId": "wiki:Fairness_and_Robustness_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c4fb3df32adbf84dbbba8c98c9cb00a1fcaa951f094feef7f23f6da2e715d20b",
+        "contentHash": "sha256:2a181651b7bc413af3e6cc91fc1dfee55f6276cdec1ebf00e8e72abc8dd9435c",
         "textFields": [
           "title",
           "aliases",
@@ -2965,7 +2965,7 @@
     {
       "slug": "Distributed_Wasserstein_Barycenter_zh",
       "title": "分布式 Wasserstein 重心",
-      "summary": "基于局部观测的共同分布估计与节点达成一致所需的通信开销。",
+      "summary": "各站点保留本地观测，通过交换估计结果，寻找一个到各地分布的加权运输代价最小的共同分布。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -2976,9 +2976,9 @@
         "研究概念"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.698Z",
-      "contentHash": "sha256:be4d644541b4eea9f5506d3d1b97a36350ed95f4b575a2fb6839f0be04454c69",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.634Z",
+      "contentHash": "sha256:2da632376ee74602674430055986e65d41d92336a1cd7bdbaffbc513f47c3a2b",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-0d6548913a8c228f",
@@ -2999,7 +2999,7 @@
       "retrieval": {
         "documentId": "wiki:Distributed_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:be4d644541b4eea9f5506d3d1b97a36350ed95f4b575a2fb6839f0be04454c69",
+        "contentHash": "sha256:2da632376ee74602674430055986e65d41d92336a1cd7bdbaffbc513f47c3a2b",
         "textFields": [
           "title",
           "aliases",
@@ -3020,7 +3020,7 @@
     {
       "slug": "Distributed_Learning_zh",
       "title": "分布式学习",
-      "summary": "数据与计算资源分散在多台设备时的协同训练。",
+      "summary": "设备通过服务器或直接与邻居交换更新，共同训练模型。通信方式决定各台设备能用上哪些信息。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -3030,9 +3030,9 @@
         "研究专题"
       ],
       "timestamp": "2026-05-06T06:22:22+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.696Z",
-      "contentHash": "sha256:2679e521ed27c215993ba1728c17acbaf9eedf9657763788d0025898c042f17d",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.632Z",
+      "contentHash": "sha256:3bdaeba4ea4a386da3798779168c808a3390e0e746f7a4b45183043246f990ec",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-ea6243f5808c707b"
@@ -3044,7 +3044,7 @@
       "retrieval": {
         "documentId": "wiki:Distributed_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2679e521ed27c215993ba1728c17acbaf9eedf9657763788d0025898c042f17d",
+        "contentHash": "sha256:3bdaeba4ea4a386da3798779168c808a3390e0e746f7a4b45183043246f990ec",
         "textFields": [
           "title",
           "aliases",
@@ -3065,7 +3065,7 @@
     {
       "slug": "Collaborative_Evaluation_zh",
       "title": "协作评估",
-      "summary": "观测范围与判断标准不同的参与方对模型、预测结果和样本质量的共同评估。",
+      "summary": "多个站点用各自的观测核验同一批样本，帮助区分生成错误与本地少见的有效样本。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3075,9 +3075,9 @@
         "研究概念"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.680Z",
-      "contentHash": "sha256:067d958b467d4b4995905faafa1cb7a188a4e7a1aa72238f035da9a02f7eb57e",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.621Z",
+      "contentHash": "sha256:8f9e0298a1b5072eb3e3882c5dd6b10ae81d8adbd0b1aa7a3df96e404ce89bbe",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-766234e11681dad2"
@@ -3089,7 +3089,7 @@
       "retrieval": {
         "documentId": "wiki:Collaborative_Evaluation_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:067d958b467d4b4995905faafa1cb7a188a4e7a1aa72238f035da9a02f7eb57e",
+        "contentHash": "sha256:8f9e0298a1b5072eb3e3882c5dd6b10ae81d8adbd0b1aa7a3df96e404ce89bbe",
         "textFields": [
           "title",
           "aliases",
@@ -3110,7 +3110,7 @@
     {
       "slug": "Trustworthy_AI_zh",
       "title": "可信 AI",
-      "summary": "研究模型判断的可靠性、可解释性与可控性。",
+      "summary": "乔鑫宝研究语言模型的推断偏差、错误在多智能体系统中的传播，以及纠正特定行为的干预方法。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -3121,9 +3121,9 @@
         "研究方向"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.747Z",
-      "contentHash": "sha256:572fe9578f702d0201bade8b1a66ec5c9e4cd6b65000c9827f22a21f4bcaa575",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.727Z",
+      "contentHash": "sha256:80946d55d6715df551184486df9af44f81b7b4019bc7969ea3bc80c6d54e41c9",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-998b6c4324199ad3",
@@ -3139,7 +3139,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:572fe9578f702d0201bade8b1a66ec5c9e4cd6b65000c9827f22a21f4bcaa575",
+        "contentHash": "sha256:80946d55d6715df551184486df9af44f81b7b4019bc7969ea3bc80c6d54e41c9",
         "textFields": [
           "title",
           "aliases",
@@ -3160,7 +3160,7 @@
     {
       "slug": "Interpretability_zh",
       "title": "可解释性",
-      "summary": "理解模型行为及训练数据的影响。",
+      "summary": "把模型的判断追溯到输入特征或训练记录，再改变这些因素，检验预测是否按预期变化。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3171,9 +3171,9 @@
         "llm"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.714Z",
-      "contentHash": "sha256:a0c079191dd284a383ffc17f6e72c99e26307f632880500dba3543065b924dc8",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.265Z",
+      "contentHash": "sha256:ef5d1d0da763aec83904810f8406ffc655e25ec8f5d9e510a7d20862b44447c8",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3181,7 +3181,7 @@
       "retrieval": {
         "documentId": "wiki:Interpretability_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a0c079191dd284a383ffc17f6e72c99e26307f632880500dba3543065b924dc8",
+        "contentHash": "sha256:ef5d1d0da763aec83904810f8406ffc655e25ec8f5d9e510a7d20862b44447c8",
         "textFields": [
           "title",
           "aliases",
@@ -3202,7 +3202,7 @@
     {
       "slug": "Synthetic_Data_and_Model_Collapse_zh",
       "title": "合成数据与模型坍缩",
-      "summary": "生成样本的筛选与反复使用对后续模型输出多样性的影响。",
+      "summary": "训练集反复使用经过筛选的生成样本时，一代中遗漏的类别可能在后续几代中逐渐消失。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -3213,9 +3213,9 @@
         "研究专题"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.741Z",
-      "contentHash": "sha256:05dc5cb75721d45a2876f88e7c96225a45f39c0461b543517f1177c20a550533",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.724Z",
+      "contentHash": "sha256:1fd313ce857339ce43ef0a88b986906ba9ad7d73768edbbc6f13c5520c0a88d3",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1",
@@ -3231,7 +3231,7 @@
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_and_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:05dc5cb75721d45a2876f88e7c96225a45f39c0461b543517f1177c20a550533",
+        "contentHash": "sha256:1fd313ce857339ce43ef0a88b986906ba9ad7d73768edbbc6f13c5520c0a88d3",
         "textFields": [
           "title",
           "aliases",
@@ -3252,7 +3252,7 @@
     {
       "slug": "Synthetic_Data_zh",
       "title": "合成数据的定义与用途",
-      "summary": "用于训练、评估与协作的生成数据。",
+      "summary": "模型或模拟器生成的样本可以补充实测数据。核验时还要看整批样本能否覆盖少见情形。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3263,9 +3263,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.743Z",
-      "contentHash": "sha256:c512d137e8ff9a754060ca5dd4a0cb4fe5932c614e439c1a3ebbe0eb214cf5b7",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.323Z",
+      "contentHash": "sha256:047940d894dd149671afabe7ffd5db17255d026d2122fd0f04582357724fdbe1",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3273,7 +3273,7 @@
       "retrieval": {
         "documentId": "wiki:Synthetic_Data_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c512d137e8ff9a754060ca5dd4a0cb4fe5932c614e439c1a3ebbe0eb214cf5b7",
+        "contentHash": "sha256:047940d894dd149671afabe7ffd5db17255d026d2122fd0f04582357724fdbe1",
         "textFields": [
           "title",
           "aliases",
@@ -3294,7 +3294,7 @@
     {
       "slug": "LLM_Reliability_zh",
       "title": "大语言模型可靠性",
-      "summary": "语言模型的回答依据、改答行为与基准评测的有效性。",
+      "summary": "语言模型可靠性研究考察模型能否依据证据作出判断、识别不确定性并抵抗误导性信息。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -3305,9 +3305,9 @@
         "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.716Z",
-      "contentHash": "sha256:659371b68bf1e49ab0f6da218bfccc3e9dd1f31f01cef9803115241f8c9823fd",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.703Z",
+      "contentHash": "sha256:950b8e30d326cb56d9832015801aa66dedbf6b1874d52b41685d2bc69e1653a8",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-11be10768dbb7de0",
@@ -3331,7 +3331,7 @@
       "retrieval": {
         "documentId": "wiki:LLM_Reliability_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:659371b68bf1e49ab0f6da218bfccc3e9dd1f31f01cef9803115241f8c9823fd",
+        "contentHash": "sha256:950b8e30d326cb56d9832015801aa66dedbf6b1874d52b41685d2bc69e1653a8",
         "textFields": [
           "title",
           "aliases",
@@ -3362,9 +3362,9 @@
         "公立研究型大学"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:45:15.474Z",
-      "contentHash": "sha256:ea516bc36fb9b310cb87aa34fb99274f1acfc7d9c2d2a0d8ebfa1eb5e494252e",
-      "reviewedAt": "2026-12-27T11:45:18.508Z",
+      "modifiedAt": "2026-12-27T13:43:31.317Z",
+      "contentHash": "sha256:1488887379b69b46f36351d5f23e88fc5f22718eb4be11281afc44df6d815e33",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-2698bddf338b56e5",
@@ -3380,7 +3380,7 @@
       "retrieval": {
         "documentId": "wiki:Shandong_University_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ea516bc36fb9b310cb87aa34fb99274f1acfc7d9c2d2a0d8ebfa1eb5e494252e",
+        "contentHash": "sha256:1488887379b69b46f36351d5f23e88fc5f22718eb4be11281afc44df6d815e33",
         "textFields": [
           "title",
           "aliases",
@@ -3411,9 +3411,9 @@
         "academic-advisor"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.719Z",
-      "contentHash": "sha256:1c63a57a601c86cecba51c20f62714db5fe791e0f88b7dbdb8f4345ee6b10934",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.294Z",
+      "contentHash": "sha256:cc0b035e827935d7829d1582ff58d338ae9458f12ff2576dcfb3c1ce50365773",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-716564daa4b6397f"
@@ -3427,7 +3427,7 @@
       "retrieval": {
         "documentId": "wiki:Meng_Zhang_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1c63a57a601c86cecba51c20f62714db5fe791e0f88b7dbdb8f4345ee6b10934",
+        "contentHash": "sha256:cc0b035e827935d7829d1582ff58d338ae9458f12ff2576dcfb3c1ce50365773",
         "textFields": [
           "title",
           "aliases",
@@ -3458,9 +3458,9 @@
         "academic-advisor"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.677Z",
-      "contentHash": "sha256:18adf14f309c24a1aada009850d8a62ca6c02dd5728058f42ee73051268fab2e",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.188Z",
+      "contentHash": "sha256:7cd886fcf43b6eded0be0e904ca1e83b0ce5c636183db95fa382a32f2c7a166a",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-05cf85aef2ce8d53",
@@ -3480,7 +3480,7 @@
       "retrieval": {
         "documentId": "wiki:Angela_Yingjun_Zhang_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:18adf14f309c24a1aada009850d8a62ca6c02dd5728058f42ee73051268fab2e",
+        "contentHash": "sha256:7cd886fcf43b6eded0be0e904ca1e83b0ce5c636183db95fa382a32f2c7a166a",
         "textFields": [
           "title",
           "aliases",
@@ -3501,7 +3501,7 @@
     {
       "slug": "Influence_Functions_zh",
       "title": "影响函数",
-      "summary": "估计训练样本对已训练模型影响的方法。",
+      "summary": "小幅提高某条训练记录的权重时，影响函数可以估计模型参数或某次预测会改变多少。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3511,17 +3511,17 @@
         "研究概念"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.555Z",
-      "contentHash": "sha256:6b1df86826fed023dc82fb12081a959d19853ef385b850179c822326915fa629",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.247Z",
+      "contentHash": "sha256:f140316910b6900c74b9f8d8b08e171c12c0d37e222a50b65f4f7fc3d7029aa1",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Influence_Functions_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6b1df86826fed023dc82fb12081a959d19853ef385b850179c822326915fa629",
+        "contentHash": "sha256:f140316910b6900c74b9f8d8b08e171c12c0d37e222a50b65f4f7fc3d7029aa1",
         "textFields": [
           "title",
           "aliases",
@@ -3542,7 +3542,7 @@
     {
       "slug": "Skills_zh",
       "title": "技能",
-      "summary": "编程语言、机器学习框架、研究工具与语言能力。",
+      "summary": "乔鑫宝使用的编程语言、机器学习框架和科研写作工具，以及中英文语言能力。",
       "language": "zh",
       "type": "技术技能",
       "tags": [
@@ -3552,17 +3552,17 @@
         "技术技能"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T15:56:41.503Z",
-      "contentHash": "sha256:51db0d9614ac8962e2e8c3ced8759cd8397555836e985baf6662bd22d788069a",
-      "reviewedAt": "2026-12-26T15:57:34.900Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.318Z",
+      "contentHash": "sha256:5ed64f96ecd150c18fa27b5f9fca276b0092188cb37907380f4089ca62415bd8",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Skills_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:51db0d9614ac8962e2e8c3ced8759cd8397555836e985baf6662bd22d788069a",
+        "contentHash": "sha256:5ed64f96ecd150c18fa27b5f9fca276b0092188cb37907380f4089ca62415bd8",
         "textFields": [
           "title",
           "aliases",
@@ -3583,7 +3583,7 @@
     {
       "slug": "Education_zh",
       "title": "教育经历",
-      "summary": "乔鑫宝的教育经历、学业成绩及部分课程。",
+      "summary": "乔鑫宝在山东大学学习通信工程，在浙江大学获人工智能工学硕士学位，现于香港中文大学攻读信息工程博士学位。",
       "language": "zh",
       "type": "教育时间线",
       "tags": [
@@ -3593,17 +3593,17 @@
         "教育时间线"
       ],
       "timestamp": "2026-05-06T23:05:52+08:00",
-      "modifiedAt": "2026-12-26T17:49:23.251Z",
-      "contentHash": "sha256:001d604a49ccb1b9b5dc1183b69e83337fee136216caacf3975f8493e7c30bf6",
-      "reviewedAt": "2026-12-26T17:49:25.391Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.221Z",
+      "contentHash": "sha256:b63c7a9636abb763f5891fdbc92c1fc59a2998aa4b2335fbdfb802547f2b4f5c",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Education_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:001d604a49ccb1b9b5dc1183b69e83337fee136216caacf3975f8493e7c30bf6",
+        "contentHash": "sha256:b63c7a9636abb763f5891fdbc92c1fc59a2998aa4b2335fbdfb802547f2b4f5c",
         "textFields": [
           "title",
           "aliases",
@@ -3624,7 +3624,7 @@
     {
       "slug": "Data_Silos_zh",
       "title": "数据孤岛",
-      "summary": "数据共享受限时的跨机构学习与评估。",
+      "summary": "各机构保留本地记录时，可以交换分布信息，识别单个站点缺少的样本。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3634,17 +3634,17 @@
         "研究概念"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-26T16:36:32.667Z",
-      "contentHash": "sha256:a0487a8157c6bd90c8ce565a1641edb5f431d972ac265d081c7c009f80226bc4",
-      "reviewedAt": "2026-12-26T16:39:03.885Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.207Z",
+      "contentHash": "sha256:5f0703d6bdc867cea085ea5c6255e061bab862d7ea86db57c3f10a76472517b3",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Data_Silos_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a0487a8157c6bd90c8ce565a1641edb5f431d972ac265d081c7c009f80226bc4",
+        "contentHash": "sha256:5f0703d6bdc867cea085ea5c6255e061bab862d7ea86db57c3f10a76472517b3",
         "textFields": [
           "title",
           "aliases",
@@ -3665,7 +3665,7 @@
     {
       "slug": "Data_Selection_zh",
       "title": "数据选择",
-      "summary": "样本选择和权重分配对数据覆盖范围与模型表现的影响。",
+      "summary": "筛选决定哪些记录进入训练集，加权决定模型在多大程度上从每条记录中学习。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -3675,9 +3675,9 @@
         "研究专题"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.687Z",
-      "contentHash": "sha256:e04925f46084f3b732a4f12951d62d3d60f5b3b3c8666cb94edd56d870591b06",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.626Z",
+      "contentHash": "sha256:8f010e525f0dbbeb37e0e7ec16c36b859167a866924651b54755465f08321943",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-766234e11681dad2",
@@ -3691,7 +3691,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Selection_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e04925f46084f3b732a4f12951d62d3d60f5b3b3c8666cb94edd56d870591b06",
+        "contentHash": "sha256:8f010e525f0dbbeb37e0e7ec16c36b859167a866924651b54755465f08321943",
         "textFields": [
           "title",
           "aliases",
@@ -3753,7 +3753,7 @@
     {
       "slug": "Machine_Unlearning_zh",
       "title": "机器遗忘",
-      "summary": "训练记录影响的消除、遗忘效果的验证与模型更新的计算成本。",
+      "summary": "机器遗忘更新已训练的模型，以消除指定记录的影响。用剩余数据重新训练的模型提供了检验基准。",
       "language": "zh",
       "type": "研究专题",
       "tags": [
@@ -3764,10 +3764,10 @@
         "研究专题"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.561Z",
-      "contentHash": "sha256:f92009f99520f15662a494e75610e3e26cbe54f10a260ee3e74dabada6d1e494",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T14:25:16.705Z",
+      "contentHash": "sha256:1738243bfec6de2d7ded43cf7c297ea5d41ced9a8287f2e2c18b97562e4bd58f",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-998b6c4324199ad3"
@@ -3780,7 +3780,7 @@
       "retrieval": {
         "documentId": "wiki:Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f92009f99520f15662a494e75610e3e26cbe54f10a260ee3e74dabada6d1e494",
+        "contentHash": "sha256:1738243bfec6de2d7ded43cf7c297ea5d41ced9a8287f2e2c18b97562e4bd58f",
         "textFields": [
           "title",
           "aliases",
@@ -3801,7 +3801,7 @@
     {
       "slug": "Sample_Selection_Bias_zh",
       "title": "样本选择偏差",
-      "summary": "训练或评测中所选样本与目标总体之间的系统性差异。",
+      "summary": "有些类别比其他类别更容易入选，训练集或评测集就可能无法代表模型实际面对的人群。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3811,9 +3811,9 @@
         "研究概念"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.737Z",
-      "contentHash": "sha256:e9df9218aa10eedffcc8b604629f61cb5366acb457d6da44c2d148bcf8a6ef6d",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.315Z",
+      "contentHash": "sha256:06cb2561a2a364259235ebf980e577870559045ed1b2ab1d1371aa806cabb3bc",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3821,7 +3821,7 @@
       "retrieval": {
         "documentId": "wiki:Sample_Selection_Bias_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e9df9218aa10eedffcc8b604629f61cb5366acb457d6da44c2d148bcf8a6ef6d",
+        "contentHash": "sha256:06cb2561a2a364259235ebf980e577870559045ed1b2ab1d1371aa806cabb3bc",
         "textFields": [
           "title",
           "aliases",
@@ -3842,7 +3842,7 @@
     {
       "slug": "Model_Collapse_zh",
       "title": "模型坍缩",
-      "summary": "递归模型训练中的分布退化。",
+      "summary": "连续几代模型用上一代的输出训练，少见类别可能越来越少，直至模型难以再生成它们。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -3853,9 +3853,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.721Z",
-      "contentHash": "sha256:dfef5b17e9e73eafe2f7898a5219a1958ff0b655b65db772fd92cc67214cffdd",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.296Z",
+      "contentHash": "sha256:b6a18c450e0041d6286b9bd269c77c5a3a086e50fb44f51251b682b1f77720d6",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -3869,7 +3869,7 @@
       "retrieval": {
         "documentId": "wiki:Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dfef5b17e9e73eafe2f7898a5219a1958ff0b655b65db772fd92cc67214cffdd",
+        "contentHash": "sha256:b6a18c450e0041d6286b9bd269c77c5a3a086e50fb44f51251b682b1f77720d6",
         "textFields": [
           "title",
           "aliases",
@@ -3900,9 +3900,9 @@
         "公立研究型大学"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.754Z",
-      "contentHash": "sha256:8b9e26570c4d3fed2cc831e3180f6abf58c4cdd2f2d63b33dd92cce757ad32f3",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.333Z",
+      "contentHash": "sha256:d0e646b5308c4086709895784edd4205faa257c28e6c696708849ee32ed43546",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-575233d5188384df",
@@ -3917,7 +3917,7 @@
       "retrieval": {
         "documentId": "wiki:Zhejiang_University_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8b9e26570c4d3fed2cc831e3180f6abf58c4cdd2f2d63b33dd92cce757ad32f3",
+        "contentHash": "sha256:d0e646b5308c4086709895784edd4205faa257c28e6c696708849ee32ed43546",
         "textFields": [
           "title",
           "aliases",
@@ -3938,7 +3938,7 @@
     {
       "slug": "Research_zh",
       "title": "研究",
-      "summary": "乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。",
+      "summary": "乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。",
       "language": "zh",
       "type": "研究概览",
       "tags": [
@@ -3948,9 +3948,9 @@
         "研究概览"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.733Z",
-      "contentHash": "sha256:73a680275a6227fd6dac355c2d623959485a9b30e25125b5c6eb3e787c2d279d",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.716Z",
+      "contentHash": "sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3958,7 +3958,7 @@
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:73a680275a6227fd6dac355c2d623959485a9b30e25125b5c6eb3e787c2d279d",
+        "contentHash": "sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127",
         "textFields": [
           "title",
           "aliases",
@@ -3989,9 +3989,9 @@
         "研究经历"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.705Z",
-      "contentHash": "sha256:78b3a09074c3c1edb39732393195f5ec60e68cb78295fc138f4ca3730b90002b",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.642Z",
+      "contentHash": "sha256:1ead189abed5cd0ecd8ac4741f84013519928f2da03c7a97797a1f933c2e345a",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3999,7 +3999,7 @@
       "retrieval": {
         "documentId": "wiki:Experience_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:78b3a09074c3c1edb39732393195f5ec60e68cb78295fc138f4ca3730b90002b",
+        "contentHash": "sha256:1ead189abed5cd0ecd8ac4741f84013519928f2da03c7a97797a1f933c2e345a",
         "textFields": [
           "title",
           "aliases",
@@ -4020,7 +4020,7 @@
     {
       "slug": "Projects_zh",
       "title": "研究项目",
-      "summary": "分布式估计、合成数据验证、训练数据的删除与重加权、语言模型判断。",
+      "summary": "乔鑫宝与合作者在分布式学习、合成数据、机器遗忘和语言模型可靠性方面的研究项目。",
       "language": "zh",
       "type": "项目概览",
       "tags": [
@@ -4030,9 +4030,9 @@
         "项目概览"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.725Z",
-      "contentHash": "sha256:a61e439e9cc7f6a04ba72bbf0ee18e86229f8b547336d1769a5f3b377203366e",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T14:25:16.710Z",
+      "contentHash": "sha256:4b43fefc69e82a42d123046204e6d848b42a4632376b7e81abf66b8ba057c9d7",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
@@ -4054,7 +4054,7 @@
       "retrieval": {
         "documentId": "wiki:Projects_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a61e439e9cc7f6a04ba72bbf0ee18e86229f8b547336d1769a5f3b377203366e",
+        "contentHash": "sha256:4b43fefc69e82a42d123046204e6d848b42a4632376b7e81abf66b8ba057c9d7",
         "textFields": [
           "title",
           "aliases",
@@ -4085,9 +4085,9 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-27T05:10:05.885Z",
-      "contentHash": "sha256:71c36f14b9abdac8f905ea0f485cdfa4faa4e55ebfadaebd99ae882d91002bc6",
-      "reviewedAt": "2026-12-27T05:12:58.976Z",
+      "modifiedAt": "2026-12-27T14:30:34.052Z",
+      "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
+      "reviewedAt": "2026-12-27T14:30:38.507Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -4145,7 +4145,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:71c36f14b9abdac8f905ea0f485cdfa4faa4e55ebfadaebd99ae882d91002bc6",
+        "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
         "textFields": [
           "title",
           "aliases",
@@ -4166,7 +4166,7 @@
     {
       "slug": "Old_Homepage_Resources_zh",
       "title": "肖像与会议图片",
-      "summary": "乔鑫宝个人简介中的肖像与会议图片。",
+      "summary": "乔鑫宝的棚拍肖像、ICLR 2025 现场照片及 AI 生成的 ICML 2026 主题图片。",
       "language": "zh",
       "type": "资源记录",
       "tags": [
@@ -4176,17 +4176,17 @@
         "资源记录"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T15:55:35.531Z",
-      "contentHash": "sha256:9147ccf5c56e76fd0cb3b11f6823c5fad02e887b441eecc03831a6eabc0fa6d5",
-      "reviewedAt": "2026-12-26T15:56:28.043Z",
-      "reviewDue": "2027-12-26",
+      "modifiedAt": "2026-12-27T13:43:31.301Z",
+      "contentHash": "sha256:fb3b8f783b59d29afb643c9eaa1219c1f3027a6670ffe8a4c76c683ec8efdc13",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-12-27",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Old_Homepage_Resources_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9147ccf5c56e76fd0cb3b11f6823c5fad02e887b441eecc03831a6eabc0fa6d5",
+        "contentHash": "sha256:fb3b8f783b59d29afb643c9eaa1219c1f3027a6670ffe8a4c76c683ec8efdc13",
         "textFields": [
           "title",
           "aliases",
@@ -4207,7 +4207,7 @@
     {
       "slug": "Certified_Data_Removal_zh",
       "title": "认证数据删除",
-      "summary": "机器遗忘中的数据删除保证。",
+      "summary": "认证数据删除给出可证明的界限，说明更新后的模型与剔除指定记录后重新训练的模型能相差多少。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -4218,9 +4218,9 @@
         "machine-unlearning"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.679Z",
-      "contentHash": "sha256:58618b75c8302a3ae512d5544559e3ff4b5ffa16a2225cf740a45e0acc2a39d9",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.192Z",
+      "contentHash": "sha256:33ab43840c43c1e26aa1082e59230371fb3433daad1071247dbde20f2490d51d",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -4228,7 +4228,7 @@
       "retrieval": {
         "documentId": "wiki:Certified_Data_Removal_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:58618b75c8302a3ae512d5544559e3ff4b5ffa16a2225cf740a45e0acc2a39d9",
+        "contentHash": "sha256:33ab43840c43c1e26aa1082e59230371fb3433daad1071247dbde20f2490d51d",
         "textFields": [
           "title",
           "aliases",
@@ -4259,10 +4259,10 @@
         "论文列表"
       ],
       "timestamp": "2026-06-01T22:04:00+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.567Z",
-      "contentHash": "sha256:e26011dd1f543144c18362a438e7ef4f4f1b43baf97c0ebc6d9f8374fd85f36d",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
-      "reviewDue": "2027-03-26",
+      "modifiedAt": "2026-12-27T14:25:16.711Z",
+      "contentHash": "sha256:47222fd708b145af4248d2c59fd99d8ab34dbc878aa41f388e0ce9acd9558ad4",
+      "reviewedAt": "2026-12-27T14:25:37.748Z",
+      "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -4317,7 +4317,7 @@
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e26011dd1f543144c18362a438e7ef4f4f1b43baf97c0ebc6d9f8374fd85f36d",
+        "contentHash": "sha256:47222fd708b145af4248d2c59fd99d8ab34dbc878aa41f388e0ce9acd9558ad4",
         "textFields": [
           "title",
           "aliases",
@@ -4338,7 +4338,7 @@
     {
       "slug": "Recursive_Synthetic_Data_Training_zh",
       "title": "递归合成数据训练",
-      "summary": "反复使用前代模型生成的数据进行训练。",
+      "summary": "一代模型的输出成为下一代的训练样本，生成和筛选中的偏差也可能随之传递。",
       "language": "zh",
       "type": "研究概念",
       "tags": [
@@ -4349,9 +4349,9 @@
         "synthetic-data"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.730Z",
-      "contentHash": "sha256:41e181c2c30828cc98da00dcc7ed453e560f95351280d0ab54db427b8a253941",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.309Z",
+      "contentHash": "sha256:1849108ea4fbcf8f5f18252ef16b6ff87b8f4ec7c3a755052a0c038a837e8bdc",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-3e9d5d7dceceebc1"
@@ -4365,7 +4365,7 @@
       "retrieval": {
         "documentId": "wiki:Recursive_Synthetic_Data_Training_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:41e181c2c30828cc98da00dcc7ed453e560f95351280d0ab54db427b8a253941",
+        "contentHash": "sha256:1849108ea4fbcf8f5f18252ef16b6ff87b8f4ec7c3a755052a0c038a837e8bdc",
         "textFields": [
           "title",
           "aliases",
@@ -4386,7 +4386,7 @@
     {
       "slug": "Random_Forest_zh",
       "title": "随机森林",
-      "summary": "随机化决策树集成模型及其在 DynFrs 中的高效维护。",
+      "summary": "随机森林汇总多棵决策树的预测。删除一条记录时，只有用过它的树可能需要重建。",
       "language": "zh",
       "type": "模型族",
       "tags": [
@@ -4396,17 +4396,17 @@
         "模型族"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T16:36:32.713Z",
-      "contentHash": "sha256:f7f4b7176d3aa8dc6eed5da40444f2881179f72006066cb4c94fbe45b7591d37",
-      "reviewedAt": "2026-12-26T16:39:03.899Z",
-      "reviewDue": "2027-06-24",
+      "modifiedAt": "2026-12-27T13:43:31.308Z",
+      "contentHash": "sha256:16cd43e6df2e9cf162810197a1850d00673ce49d424b1fb22f9b85048883f561",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
+      "reviewDue": "2027-06-25",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Random_Forest_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f7f4b7176d3aa8dc6eed5da40444f2881179f72006066cb4c94fbe45b7591d37",
+        "contentHash": "sha256:16cd43e6df2e9cf162810197a1850d00673ce49d424b1fb22f9b85048883f561",
         "textFields": [
           "title",
           "aliases",
@@ -4427,7 +4427,7 @@
     {
       "slug": "The_Chinese_University_of_Hong_Kong_zh",
       "title": "香港中文大学",
-      "summary": "乔鑫宝当前博士阶段所在机构。",
+      "summary": "乔鑫宝在香港中文大学信息工程系攻读博士学位，研究分布式学习中设备之间的信息交换。",
       "language": "zh",
       "type": "公立研究型大学",
       "tags": [
@@ -4437,9 +4437,9 @@
         "公立研究型大学"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T11:36:31.745Z",
-      "contentHash": "sha256:651d8195cfffddfc8593bc9d653428dc5bdbc6f44c96bfcf83b36f6669eda2e6",
-      "reviewedAt": "2026-12-27T11:37:02.924Z",
+      "modifiedAt": "2026-12-27T13:43:31.325Z",
+      "contentHash": "sha256:719016120a6174e31745a7c20152817817457b729f393f8394217f883cc3c9a7",
+      "reviewedAt": "2026-12-27T13:46:48.511Z",
       "reviewDue": "2027-06-25",
       "sourceIds": [
         "src-09fa966eeac1624e",
@@ -4464,7 +4464,7 @@
       "retrieval": {
         "documentId": "wiki:The_Chinese_University_of_Hong_Kong_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:651d8195cfffddfc8593bc9d653428dc5bdbc6f44c96bfcf83b36f6669eda2e6",
+        "contentHash": "sha256:719016120a6174e31745a7c20152817817457b729f393f8394217f883cc3c9a7",
         "textFields": [
           "title",
           "aliases",

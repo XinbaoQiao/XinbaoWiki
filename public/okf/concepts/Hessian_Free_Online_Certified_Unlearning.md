@@ -2,8 +2,8 @@
 type: publication
 title: Hessian-Free Online Certified Unlearning
 description: >-
-  Corrections computed from a model’s training history let it process deletion
-  requests without rereading the training data.
+  Trajectory-based corrections and calibrated noise enable certified online
+  unlearning without constructing or inverting the full Hessian.
 tags:
   - en
   - publication
@@ -11,9 +11,9 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:42:57.128Z'
-content_hash: 'sha256:00333b99485641fcca591c8a07c7f89d2dd60e9c92ef82623f1faabd0170f09a'
-reviewed_at: '2026-12-27T06:43:39.319Z'
+modified: '2026-12-27T14:25:16.647Z'
+content_hash: 'sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 language: en
 lifecycle:
@@ -21,7 +21,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T06:43:39.319Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -35,7 +35,7 @@ source_ids:
   - src-faaafad831fbefc5
 source_path: wiki/Hessian_Free_Online_Certified_Unlearning.md
 ---
-Retraining a model every time someone withdraws a record can cost far more than the original training run. The authors use the history of model updates to prepare a correction for each record in advance. Later deletion requests can be processed without reading the training set again.
+Online certified unlearning must process successive deletions while bounding how distinguishable the released model is from a retrained one. The proposed method estimates each record’s effect on the final parameters from the training trajectory using Hessian–vector products. A deletion then requires aggregating the corresponding corrections and adding calibrated noise.
 
 *Authors*  **[Xinbao Qiao](./Xinbao_Qiao.md)**, Meng Zhang, Ming Tang, Ermin Wei.
 

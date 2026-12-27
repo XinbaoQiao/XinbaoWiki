@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 认证数据删除
-description: 机器遗忘中的数据删除保证。
+description: 认证数据删除给出可证明的界限，说明更新后的模型与剔除指定记录后重新训练的模型能相差多少。
 tags:
   - zh
   - research
@@ -9,19 +9,19 @@ tags:
   - 研究概念
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.679Z'
-content_hash: 'sha256:58618b75c8302a3ae512d5544559e3ff4b5ffa16a2225cf740a45e0acc2a39d9'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.192Z'
+content_hash: 'sha256:33ab43840c43c1e26aa1082e59230371fb3433daad1071247dbde20f2490d51d'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 认证数据删除
 language: zh
-summary: 机器遗忘中的数据删除保证。
+summary: 认证数据删除给出可证明的界限，说明更新后的模型与剔除指定记录后重新训练的模型能相差多少。
 occupation: 研究概念
 research_parent: Machine_Unlearning_zh
 show_summary: false
 translation_of: Certified_Data_Removal
 ---
-**认证数据删除** 指机器学习方法对“删除某些数据后模型应如何变化”给出明确可检验保证。在 [[Machine_Unlearning|机器遗忘]] 中，认证保证约束更新后的模型与去除相应数据后重新训练所得模型之间的差距。[^certified]
+在[[Machine_Unlearning|机器遗忘]]中，即使删除前后的测试准确率完全相同，也无法据此判断模型是否还保留某条记录的影响。**认证数据删除**以剔除该记录后从头训练的模型为参照，对更新结果与参照之间的差异给出可证明的界限。[^certified]
 
 ## 删除保证与重训练基准
 

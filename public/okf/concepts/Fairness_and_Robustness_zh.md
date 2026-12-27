@@ -1,16 +1,16 @@
 ---
 type: 研究专题
 title: 公平性与鲁棒性
-description: 不同群体之间的预测误差差异，以及环境变化下模型表现的稳定性。
+description: 比较不同群体的错误率，再改变输入或训练条件，检验哪些人更容易被误判、哪些变化会使模型失准。
 tags:
   - zh
   - research
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.706Z'
-content_hash: 'sha256:c4fb3df32adbf84dbbba8c98c9cb00a1fcaa951f094feef7f23f6da2e715d20b'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.644Z'
+content_hash: 'sha256:2a181651b7bc413af3e6cc91fc1dfee55f6276cdec1ebf00e8e72abc8dd9435c'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T14:25:37.748Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -41,7 +41,7 @@ source_path: wiki/Fairness_and_Robustness_zh.md
 
 ## 代表性研究
 
-在软加权遗忘研究中，[乔鑫宝](./Qiao_Xinbao_zh.md)等人考察了[调整训练样本权重](./Data_Selection_zh.md)对群体差异、鲁棒性和模型整体效用的影响。这种[以数据为中心的方法](./Data_Centric_Machine_Learning_zh.md)使[机器遗忘](./Machine_Unlearning_zh.md)也能用于只需减弱样本影响的情形。
+[乔鑫宝](./Qiao_Xinbao_zh.md)与合作者提出软加权[机器遗忘](./Machine_Unlearning_zh.md)方法，将[以数据为中心的模型调整](./Data_Centric_Machine_Learning_zh.md)表述为[样本权重优化](./Data_Selection_zh.md)问题。该方法通过凸二次规划，在限制预估效用损失的条件下优化公平性或对抗鲁棒性。在所测任务中，连续重加权通常比二元删除保留了更多预测效用。
 
 | 论文 | 会议 |
 | --- | --- |

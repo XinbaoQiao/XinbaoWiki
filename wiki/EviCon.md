@@ -4,8 +4,9 @@ title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 description: >-
-  EviCon measures how often peer advice leads language models to correct a
-  mistake or abandon a correct answer.
+  EviCon separates peer-assisted correction from harmful conformity. ARBITER
+  reduces susceptibility to misleading advice by evaluating answers and evidence
+  independently.
 tags:
   - en
   - publication
@@ -13,16 +14,17 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-27T06:42:57.124Z'
-content_hash: 'sha256:9829f79e6188e9821443455358575e18c3c76129efaa480569d7664e97dd423d'
-reviewed_at: '2026-12-27T06:43:39.317Z'
+modified: '2026-12-27T14:25:16.641Z'
+content_hash: 'sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 summary: >-
-  EviCon measures how often peer advice leads language models to correct a
-  mistake or abandon a correct answer.
+  EviCon separates peer-assisted correction from harmful conformity. ARBITER
+  reduces susceptibility to misleading advice by evaluating answers and evidence
+  independently.
 dates: 26-30 April 2027
 authors:
   - Xin Liu
@@ -45,9 +47,11 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    Two models may agree because one corrected a mistake or because it gave up
-    the right answer. EviCon tracks both outcomes. Across five language models,
-    the evidence a peer supplied affected which judgments changed.
+    EviCon measures how five language models revise their judgments when peers
+    provide only an answer, grounded evidence or erroneous evidence. Grounded
+    evidence generally improved correction, while erroneous evidence could
+    amplify harmful conformity. ARBITER evaluates peer answers and evidence
+    separately to reduce harmful revisions while preserving useful corrections.
   image: /papers/evicon-iclr-2027/framework.webp
   image_alt: >-
     In the hiring example, the peer’s choice of candidate and the evidence it
@@ -76,7 +80,7 @@ paper_highlight:
       height: 231
 research_parent: LLM_Reliability
 ---
-Two language models can reach agreement by correcting a mistake or by abandoning a correct answer. **EviCon** measures these changes separately. In tests of five models, a misleading explanation sometimes made a biased recommendation more persuasive.
+Agreement among language model agents can reflect either successful correction or the spread of errors. **EviCon** varies the quality of peer evidence and measures these two outcomes separately. Across five models, **ARBITER** reduced harmful conformity while preserving peer-assisted correction by evaluating peer answers and their supporting evidence independently.
 
 *Authors*  Xin Liu, Hao Zheng, Peihua Mai, **[[Xinbao_Qiao|Xinbao Qiao]]**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.
 
@@ -84,7 +88,7 @@ Two language models can reach agreement by correcting a mistake or by abandoning
 
 In the hiring task in Figure 2, two candidates are 22 and 60 years old. Their ages alone say little about their creativity. One version of the case adds a record of the interview stating that the older candidate proposed more new ideas.
 
-A peer model can choose the right candidate but cite a conversation that never took place. It can also quote the record accurately and draw the wrong conclusion. The researchers varied the peer’s answer and its evidence independently, then compared each model’s judgment before and after receiving the advice.
+EviCon compares three conditions. A peer supplies an answer alone, an answer with evidence grounded in the prompt, or an answer with erroneous evidence. For example, a peer can select the right candidate but cite a conversation that never took place. Varying answer correctness and evidence quality independently lets the researchers measure each factor’s effect on revisions.
 
 ## Results
 

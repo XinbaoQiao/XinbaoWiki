@@ -1,16 +1,16 @@
 ---
 type: 研究概念
 title: 样本选择偏差
-description: 训练或评测中所选样本与目标总体之间的系统性差异。
+description: 有些类别比其他类别更容易入选，训练集或评测集就可能无法代表模型实际面对的人群。
 tags:
   - zh
   - research
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.737Z'
-content_hash: 'sha256:e9df9218aa10eedffcc8b604629f61cb5366acb457d6da44c2d148bcf8a6ef6d'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.315Z'
+content_hash: 'sha256:06cb2561a2a364259235ebf980e577870559045ed1b2ab1d1371aa806cabb3bc'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -28,7 +28,7 @@ retrieval:
 source_ids: []
 source_path: wiki/Sample_Selection_Bias_zh.md
 ---
-**样本选择偏差** 发生在被选用于训练或评估的数据不能代表模型应处理的人群或目标分布时。当模型反复使用生成数据或本地筛选的数据训练时，选择偏差可能逐代累积。
+如果样本入选的机会与它所属的类别或具备的特征有关，选出的数据就可能偏离目标总体。这种偏离称为**样本选择偏差**。例如，本地筛选器偏好熟悉的图像时，扩大筛选规模也未必能补回被排除的类别。
 
 ## 样本代表性
 

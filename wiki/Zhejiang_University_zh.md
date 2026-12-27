@@ -8,9 +8,9 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T11:36:31.754Z'
-content_hash: 'sha256:8b9e26570c4d3fed2cc831e3180f6abf58c4cdd2f2d63b33dd92cce757ad32f3'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.333Z'
+content_hash: 'sha256:d0e646b5308c4086709895784edd4205faa257c28e6c696708849ee32ed43546'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 浙江大学
 language: zh
@@ -44,11 +44,11 @@ translation_of: Zhejiang_University
 
 ## 学术背景
 
-浙江大学的历史可追溯至 1897 年创办的求是书院，总部位于杭州。[^zju-about] 公开介绍强调其综合性研究大学结构，以及在工程、计算机、医学、农业和交叉创新等方向的研究实力。
+浙江大学位于杭州，前身为 1897 年创办的求是书院。[^zju-about]
 
 ## 硕士研究
 
-在浙江大学，[[Xinbao_Qiao|乔鑫宝]]与[[Meng_Zhang|张萌]] 合作开展 [[Hessian_Free_Online_Certified_Unlearning|无 Hessian 在线认证遗忘]]、[[Soft_Weighted_Machine_Unlearning|超越二元擦除]] 及相关数据影响研究。这一时期的工作还包括 [[DynFrs|DynFrs]]，研究实际延迟约束下树集成模型的精确遗忘。
+在浙江大学，[[Xinbao_Qiao|乔鑫宝]]与[[Meng_Zhang|张萌]]研究了处理删除请求的两种方法。[[Hessian_Free_Online_Certified_Unlearning|在线认证遗忘]]预先估计删除每条记录需要怎样修正模型参数，[[DynFrs]] 只更新随机森林中受影响的分支。两人还参与了[[Soft_Weighted_Machine_Unlearning|软加权遗忘]]研究，考察调整样本权重对公平性和鲁棒性的影响。
 
 ## 参见
 

@@ -2,8 +2,9 @@
 type: Research concept
 title: Distributed Wasserstein barycenters
 description: >-
-  Estimation of a shared distribution from local observations and the
-  communication cost of reaching consensus.
+  Each site keeps its observations local. Together the sites seek a distribution
+  that minimizes the weighted cost of transporting mass to their local
+  distributions.
 tags:
   - en
   - research
@@ -11,14 +12,15 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T11:36:31.699Z'
-content_hash: 'sha256:511c3fc6a0aa59f20111ce73b43ace4bdd6fe307673db90a74468f6bd1241513'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.635Z'
+content_hash: 'sha256:6e499c4b416473a48daf449814b958f23d85297387676fd2a9355551d128021f'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: Distributed Wasserstein barycenters
 summary: >-
-  Estimation of a shared distribution from local observations and the
-  communication cost of reaching consensus.
+  Each site keeps its observations local. Together the sites seek a distribution
+  that minimizes the weighted cost of transporting mass to their local
+  distributions.
 aliases:
   - Distributed Wasserstein barycenters
   - Wasserstein barycenter
@@ -39,7 +41,7 @@ Pooling observations preserves the mixture of the local samples. A barycenter in
 
 ## Communication cost and consensus
 
-Participants can keep observations local and exchange summaries that preserve the geometry of their distributions. Communication cost depends on the size and frequency of those exchanges. Estimation accuracy measures proximity to the target distribution. Consensus measures agreement among sites. The sites can agree closely and still miss the target.
+Sites can represent an estimate with a small set of points and send their positions to neighbors. More points or more frequent exchanges typically cost more to communicate. Agreement tells us whether sites can act on similar estimates. Accuracy requires a separate check because all sites can agree on a poor estimate.
 
 ## Mathematical definition
 
@@ -54,7 +56,7 @@ Each weight specifies how much one site contributes to the objective.
 
 ## Representative research
 
-In decentralized barycenter computation, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors held the mass of each support point fixed and updated its location. With a fixed number of neighbor exchanges per update, the analysis bounds disagreement. That bound alone cannot guarantee stationarity.
+[[Xinbao_Qiao|Xinbao Qiao]] and colleagues proposed Interpolation-Then-Gossip for decentralized free-support barycenters. The algorithm fixes the masses and updates point locations using local optimal transport and neighbor averaging. For a fixed number of communication rounds per iteration, the authors bound disagreement among nodes. This bound alone does not establish convergence to a stationary point.
 
 A separate study of synthetic data verification used a shared reference for [[Collaborative_Evaluation|collaborative evaluation]] when a sample was uncommon at one site.
 

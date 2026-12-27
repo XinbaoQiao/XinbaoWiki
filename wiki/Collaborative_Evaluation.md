@@ -2,22 +2,22 @@
 type: Research concept
 title: Collaborative Evaluation
 description: >-
-  Joint assessment of models, predictions and samples by participants with
-  different observations and evaluation criteria.
+  Evidence from several sites can help distinguish a generation error from a
+  valid example that one site rarely sees.
 tags:
   - en
   - research
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.682Z'
-content_hash: 'sha256:42e45a597998c106c2050cd5112af606a1c0b3a747a2421acf3839fd47726063'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T14:25:16.622Z'
+content_hash: 'sha256:84420d0338b41d1c918102b4500fe945ad4128214ff7b0a9af802a708893d9a0'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-06-25'
 name: Collaborative Evaluation
 summary: >-
-  Joint assessment of models, predictions and samples by participants with
-  different observations and evaluation criteria.
+  Evidence from several sites can help distinguish a generation error from a
+  valid example that one site rarely sees.
 occupation: Research concept
 image: /topics/collaborative-evaluation.webp?v=63fa3f52f42a
 image_alt: A yellow fish under a magnifier appears in just one of two observation cards.
@@ -26,7 +26,7 @@ research_parent: Data_Centric_Machine_Learning
 short_title: Collaborative evaluation
 show_summary: false
 ---
-**Collaborative evaluation** combines evidence from several participants to assess a model, a prediction or a data sample. Each evaluator may have access to different observations, use a different standard or encounter different kinds of errors.
+In **collaborative evaluation**, several parties assess a model, its predictions or the quality of its data. An example that one site rejects as implausible may be routine elsewhere. Interpreting their scores requires knowing both what each site has seen and which criteria it applies.
 
 ## Sample weighting and population representation
 
@@ -38,7 +38,7 @@ A low score may reflect an error, a difference in standards or a gap in one eval
 
 ## Representative research
 
-[[Xinbao_Qiao|Xinbao Qiao]] and his coauthors studied verification of synthetic data across sites. They compared local and shared references to assess how rejecting unfamiliar but valid examples affects later generations of a model.
+[[Xinbao_Qiao|Xinbao Qiao]] and colleagues developed a method for verifying synthetic samples when reference data are distributed across sites. They combined local distributions into a shared Wasserstein reference. In image experiments with different class proportions across sites, this approach reduced diversity loss during recursive training.
 
 | Paper | Conference |
 | --- | --- |

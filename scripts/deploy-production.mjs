@@ -32,9 +32,9 @@ const scope = 'xinbaopedia';
 const project = 'xinbaopedia';
 const productionUrl = 'https://xinbaopedia.top';
 const EXPECTED_CHAT_CONTRACT = Object.freeze({
-  backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v6',
-  promptVersion: 'xinbao-grounded-conversation-v10',
+  backendVersion: 'xinbao-chat-api-v12',
+  responsePolicyVersion: 'grounded-conversation-v7',
+  promptVersion: 'xinbao-grounded-conversation-v11',
 });
 const vercelCliVersion = '54.18.7';
 const vercelCliPackage = `vercel@${vercelCliVersion}`;

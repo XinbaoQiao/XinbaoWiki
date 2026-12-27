@@ -10,9 +10,9 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-27T11:36:31.755Z'
-content_hash: 'sha256:119a1759d510aaf29f66f9256649cb63a70ee77812769a7aac51dff3348e664f'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.334Z'
+content_hash: 'sha256:eac8a83935b835e66a68a518490f116101a9e9bbdd25b9c1f38c5de37ec9f344'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: en
 aliases:
@@ -24,7 +24,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -44,11 +44,11 @@ He earned a Master of Engineering in Artificial Intelligence in 2025. His adviso
 
 ## Academic context
 
-Zhejiang University traces its institutional origin to Qiushi Academy, founded in 1897, and is headquartered in Hangzhou.[^zju-about] Public descriptions of ZJU emphasize its comprehensive structure and research strength across engineering, computer science, medicine, agriculture, and interdisciplinary innovation.
+Zhejiang University is based in Hangzhou and traces its origins to Qiushi Academy, founded in 1897.[^zju-about]
 
 ## Master’s research
 
-At Zhejiang University, [Xinbao Qiao](./Xinbao_Qiao.md) worked with [Meng Zhang](./Meng_Zhang.md) on [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning.md), [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning.md), and related data influence studies. His work during this period also included [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs.md), which studies exact unlearning for tree ensembles under practical latency constraints.
+At Zhejiang University, [Xinbao Qiao](./Xinbao_Qiao.md) and [Meng Zhang](./Meng_Zhang.md) studied two ways to process deletion requests. [Online certified unlearning](./Hessian_Free_Online_Certified_Unlearning.md) precomputes a parameter correction for each record. [DynFrs](./DynFrs.md) repairs affected branches of a random forest. Their work on [soft-weighted unlearning](./Soft_Weighted_Machine_Unlearning.md) examined how changing sample weights affects fairness and robustness.
 
 ## See also
 

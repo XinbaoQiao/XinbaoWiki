@@ -2,8 +2,8 @@
 type: publication
 title: Hessian-Free Online Certified Unlearning
 description: >-
-  Corrections computed from a model’s training history let it process deletion
-  requests without rereading the training data.
+  Trajectory-based corrections and calibrated noise enable certified online
+  unlearning without constructing or inverting the full Hessian.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:42:57.128Z'
-content_hash: 'sha256:00333b99485641fcca591c8a07c7f89d2dd60e9c92ef82623f1faabd0170f09a'
-reviewed_at: '2026-12-27T06:43:39.319Z'
+modified: '2026-12-27T14:25:16.647Z'
+content_hash: 'sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Hessian-Free Online Certified Unlearning
 summary: >-
-  Corrections computed from a model’s training history let it process deletion
-  requests without rereading the training data.
+  Trajectory-based corrections and calibrated noise enable certified online
+  unlearning without constructing or inverting the full Hessian.
 dates: 24-28 April 2025
 authors:
   - Xinbao Qiao
@@ -41,10 +41,11 @@ links:
     url: 'https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning'
 paper_highlight:
   tldr: >-
-    After training, the method estimates how each record affected the final
-    model. When a deletion request arrives, it combines the stored corrections
-    and adds noise calibrated to the error bound. This shifts computation out of
-    the request path at the cost of storing a vector for each record.
+    The method precomputes a correction vector for each example from the
+    training trajectory using Hessian–vector products. At deletion time it sums
+    the relevant corrections and adds noise calibrated to the approximation
+    error bound. Under the stated assumptions, this certifies successive
+    deletions without inverting the Hessian.
   image: /papers/hessian-free/overview.webp
   image_alt: >-
     The left side estimates the effect of a record at the end of training. The
@@ -76,7 +77,7 @@ paper_highlight:
       height: 449
 research_parent: Machine_Unlearning
 ---
-Retraining a model every time someone withdraws a record can cost far more than the original training run. The authors use the history of model updates to prepare a correction for each record in advance. Later deletion requests can be processed without reading the training set again.
+Online certified unlearning must process successive deletions while bounding how distinguishable the released model is from a retrained one. The proposed method estimates each record’s effect on the final parameters from the training trajectory using Hessian–vector products. A deletion then requires aggregating the corresponding corrections and adding calibrated noise.
 
 *Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Meng Zhang, Ming Tang, Ermin Wei.
 

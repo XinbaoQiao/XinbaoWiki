@@ -2,8 +2,8 @@
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 description: >-
-  Soft-weighted unlearning adjusts how much each training example contributes to
-  improve fairness or robustness.
+  Soft-weighted unlearning optimizes continuous sample weights to improve
+  fairness or adversarial robustness while bounding estimated utility loss.
 tags:
   - en
   - publication
@@ -12,14 +12,14 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T06:48:21.933Z'
-content_hash: 'sha256:4875c82ee688e3265feea85aeb30a3042c6253d8655b607e683f249dd540a9ee'
-reviewed_at: '2026-12-27T06:48:45.818Z'
+modified: '2026-12-27T14:25:16.723Z'
+content_hash: 'sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-12-27'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 summary: >-
-  Soft-weighted unlearning adjusts how much each training example contributes to
-  improve fairness or robustness.
+  Soft-weighted unlearning optimizes continuous sample weights to improve
+  fairness or adversarial robustness while bounding estimated utility loss.
 dates: 20-27 January 2026
 authors:
   - Xinbao Qiao
@@ -42,10 +42,11 @@ links:
     url: 'https://ojs.aaai.org/index.php/AAAI/article/view/39681'
 paper_highlight:
   tldr: >-
-    Some examples increase accuracy while widening gaps between groups. The
-    authors estimate each example’s effects on both objectives and adjust its
-    weight. In their tests, this often preserved more accuracy than removing
-    selected examples outright.
+    Removing a training example outright can discard information that improves
+    prediction accuracy. Soft-weighted unlearning optimizes sample weights
+    through a convex quadratic program subject to a bound on estimated utility
+    loss. In the reported fairness and adversarial robustness experiments, it
+    generally preserved more predictive utility than binary removal.
   image: /papers/soft-weighted/overview.webp
   image_alt: >-
     The two paths start with the same influence estimates. One keeps or removes
@@ -68,7 +69,7 @@ paper_highlight:
       height: 1400
 research_parent: Machine_Unlearning
 ---
-A training example can help a classifier make more correct predictions overall while widening the gap in error rates between groups. **Soft-weighted unlearning** lets the model retain part of that example’s contribution. The same approach can target performance under adversarial perturbations.
+A training example can improve accuracy while widening disparities in error rates across groups. Removing it entirely sacrifices useful information. **Soft-weighted unlearning** replaces binary removal decisions with continuous sample weights, optimized through a convex quadratic program for fairness or adversarial robustness subject to a bound on estimated utility loss.
 
 *Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Ningning Ding, Yushi Cheng, Meng Zhang.
 
@@ -78,7 +79,7 @@ A request to delete a record identifies the data to remove. To narrow an error g
 
 ## Method
 
-The authors estimate the effect of changing each example’s weight on a target metric and on predictive utility. A quadratic program chooses the weights together, subject to a limit on estimated utility loss. It can increase some weights and decrease others. An update based on [[Influence_Functions|influence functions]] or another correction method then changes the model.
+The authors estimate the effect of changing each example’s weight on a target metric and on predictive utility. A convex quadratic program chooses the weights together, subject to a limit on estimated utility loss. It can increase some weights and decrease others. An update based on [[Influence_Functions|influence functions]] or another correction method then changes the model.
 
 ![Soft-weighted unlearning framework](/papers/soft-weighted/framework.webp)
 

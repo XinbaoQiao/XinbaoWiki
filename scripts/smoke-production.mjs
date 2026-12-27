@@ -8,9 +8,9 @@ const SITE_URL = process.env.SITE_URL || process.argv[2] || DEFAULT_SITE_URL;
 const WIKI_SLUG = process.env.SMOKE_WIKI_SLUG || 'Xinbao_Qiao';
 const HIDDEN_SLUG = process.env.SMOKE_HIDDEN_SLUG || 'Learn_What_Matters_Data_Pruning_for_Efficient_Decentralized_Learning';
 const EXPECTED_CHAT_CONTRACT = Object.freeze({
-  backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v6',
-  promptVersion: 'xinbao-grounded-conversation-v10',
+  backendVersion: 'xinbao-chat-api-v12',
+  responsePolicyVersion: 'grounded-conversation-v7',
+  promptVersion: 'xinbao-grounded-conversation-v11',
 });
 
 function positiveIntegerEnv(name, fallback) {

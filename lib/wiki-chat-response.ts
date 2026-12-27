@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 
-export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v6';
+export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v7';
 
 export type WikiChatResponseLanguage = 'en' | 'zh';
 
@@ -23,7 +23,7 @@ export type ProviderCompletionAttempt =
   | { kind: 'empty'; usage?: ProviderUsage }
   | { kind: 'upstream-error'; status: number };
 
-export type CitationRetryReason = 'missing-citations' | 'invalid-citation-number' | 'missing-subject';
+export type CitationRetryReason = 'missing-citations' | 'invalid-citation-number' | 'missing-subject' | 'unsupported-measurement' | 'unsupported-scope';
 export type GroundedValidationFailure = CitationRetryReason | 'protected-output';
 export type ConversationalValidationFailure = 'empty-output' | 'unexpected-citation-marker' | 'protected-output';
 export type ProviderValidationFailure = GroundedValidationFailure | ConversationalValidationFailure;
@@ -248,9 +248,48 @@ function measuredReply(reply: string, comparisons?: string[]) {
   return matches.map(paragraph => paragraph + ' [1]').join('\n\n');
 }
 
+// Check reported rates and durations against their own citations before
+// renumbering. A figure present only in a different paper cannot support
+// this span. This checks literal values and units, not causal entailment.
+function measurements(text: string) {
+  const pattern = /(?:(\d+(?:\.\d+)?)\s*(?:to|至|到|[–—-])\s*)?(\d+(?:\.\d+)?)\s*(%|percent(?:age points?)?\b|个百分点|milliseconds?\b|ms\b|毫秒)/giu;
+  return [...text.normalize('NFKC').matchAll(pattern)].flatMap(([, low, high, unit]) => {
+    const suffix = /point|百分点/iu.test(unit) ? 'pp' : /^(?:m|毫)/iu.test(unit) ? 'ms' : '%';
+    return (low ? [low, high] : [high]).map(value => Number(value) + suffix);
+  });
+}
+
+function unsupportedClaim(reply: string, passages: string[]): CitationRetryReason | undefined {
+  let start = 0;
+  for (const match of reply.matchAll(/\[\d+\](?:\s*\[\d+\])*/gu)) {
+    const claim = reply.slice(start, match.index);
+    start = match.index + match[0].length;
+    const cited = [...match[0].matchAll(/\[(\d+)\]/gu)].map(([, n]) => passages[Number(n) - 1] || '');
+    if (claimsStudyOmission(claim) && !cited.some(claimsStudyOmission)) return 'unsupported-scope';
+    const values = measurements(claim);
+    if (values.length) {
+      const supported = new Set(cited.flatMap(measurements));
+      if (values.some(value => !supported.has(value))) return 'unsupported-measurement';
+    }
+  }
+  const last = reply.slice(start);
+  if (claimsStudyOmission(last)) return 'unsupported-scope';
+  if (measurements(last).length) return 'unsupported-measurement';
+}
+
+// A local summary can establish a test setting, but silence in the summary
+// cannot establish that the authors omitted every other setting. Do not
+// penalize a reader-facing qualification such as "we cannot conclude ...".
+function claimsStudyOmission(text: string) {
+  return /\b(?:authors?|study|paper|researchers?|they)\s+(?:did not|didn't|never|does not|doesn't|failed to)\s+(?:test(?:ed)?|report(?:ed)?|stud(?:y|ied)|investigated?|measured?|examined?|evaluated?|consider(?:ed)?|included?|provided?)\b/iu.test(text)
+    || /\b(?:was|were|authors?|study|paper|researchers?|they)\s+only\s+(?:tested|studied|evaluated|examined|measured)\b/iu.test(text)
+    || /(?:论文|原文|文中|研究者|作者|该研究)[^。！？\n]{0,32}(?:并未|未曾|没有|未)(?:报告|给出|说明|提供|实测|研究|考察|比较|测试|验证|评估)|(?:只|仅)在[^。！？\n，,]{1,36}(?:测过|测试过|测试了|做了实验|进行过实验|进行了实验)/u.test(text);
+}
+
 export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>({
   beforeRetry,
   comparisons,
+  passages,
   requiredSlugs,
   overviewFallback,
   requestCompletion,
@@ -259,6 +298,7 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
   systemPrompt,
 }: {
   comparisons?: string[];
+  passages?: string[];
   requiredSlugs?: string[];
   overviewFallback?: string;
   beforeRetry?: (reason: CitationRetryReason) => boolean | Promise<boolean>;
@@ -272,6 +312,8 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
     if (original.kind !== 'ok') return original;
     const cited = new Set(original.response.sources.map(source => source.slug));
     if (requiredSlugs?.some(slug => !cited.has(slug))) return { kind: 'missing-subject' as const };
+    const issue = passages && unsupportedClaim(reply, passages);
+    if (issue) return { kind: issue };
     // A final uncited generalization can change the meaning of an otherwise
     // well-supported comparison. Reuse the citation retry without editing it.
     if (overviewFallback && !/\[\d+\][\s\p{P}*]*$/u.test(reply)) return { kind: 'missing-citations' as const };
@@ -281,15 +323,17 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
   }
   // Require one supported explanation per subject, not every retrieved section.
   // Source numbers are the uncompressed numbers in this request's evidence.
+  const subjectMarkers: string[] = [];
   if (requiredSlugs && requiredSlugs.length > 1) {
     // Keep public titles in the evidence. Repeating long titles in the
     // instructions would make the prompt-disclosure check flag public prose.
     const groups = requiredSlugs.map((slug, i) => {
       const markers = sources.flatMap((s, i) => s.slug === slug ? ['[' + (i + 1) + ']'] : []);
+      if (markers.length) subjectMarkers.push(markers[0]);
       return 'Subject ' + (i + 1) + ' → ' + markers.join(' or ');
     });
-    systemPrompt += '\nWrite a short, connected explanation. Include one sentence per subject, ' +
-      'with a citation from that subject on the same sentence. End on the last cited point. Use this mapping silently:\n' + groups.join('\n');
+    systemPrompt += '\nAnswer the specific question in one short sentence per subject. ' +
+      'Use a citation from that subject in each sentence. End on the last cited point. Use this mapping silently:\n' + groups.join('\n');
   }
   const firstAttempt = await requestCompletion(systemPrompt, 0.3, signal);
   if (firstAttempt.kind === 'upstream-error') {
@@ -315,7 +359,15 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
     return { kind: 'retry-rate-limited', providerAttempts: 1, retryReason, usage: firstAttempt.usage };
   }
 
-  const retryPrompt = getGroundedCitationRetrySystemPrompt(systemPrompt, sources.length);
+  let retryPrompt = getGroundedCitationRetrySystemPrompt(systemPrompt, sources.length);
+  if (retryReason === 'unsupported-measurement') {
+    retryPrompt += '\nQuote each measurement with the exact units and conditions of the passage cited immediately after it. Omit unsupported figures.';
+  } else if (retryReason === 'unsupported-scope') {
+    retryPrompt += '\nState the reported setup and the result it supports. Do not claim that the paper omitted any other test or that it tested only that setup. Stop after the cited finding.';
+  } else if (retryReason === 'missing-subject' && subjectMarkers.length > 1) {
+    retryPrompt += '\nUse each of these passages in order. Give one short line per passage about its part in the requested explanation. ' +
+      'Base each line on that passage and end it with its own marker: ' + subjectMarkers.join(', ') + '.';
+  }
   const retryAttempt = await requestCompletion(retryPrompt, 0, signal);
   const usage = combinedProviderUsage(firstAttempt.usage, retryAttempt.kind === 'upstream-error' ? undefined : retryAttempt.usage);
   if (retryAttempt.kind === 'upstream-error') {

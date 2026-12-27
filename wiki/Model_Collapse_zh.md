@@ -1,7 +1,7 @@
 ---
 type: 研究概念
 title: 模型坍缩
-description: 递归模型训练中的分布退化。
+description: 连续几代模型用上一代的输出训练，少见类别可能越来越少，直至模型难以再生成它们。
 tags:
   - zh
   - research
@@ -9,19 +9,19 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:36:31.721Z'
-content_hash: 'sha256:dfef5b17e9e73eafe2f7898a5219a1958ff0b655b65db772fd92cc67214cffdd'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.296Z'
+content_hash: 'sha256:b6a18c450e0041d6286b9bd269c77c5a3a086e50fb44f51251b682b1f77720d6'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: 模型坍缩
 language: zh
-summary: 递归模型训练中的分布退化。
+summary: 连续几代模型用上一代的输出训练，少见类别可能越来越少，直至模型难以再生成它们。
 occupation: 研究概念
 research_parent: Synthetic_Data_and_Model_Collapse_zh
 show_summary: false
 translation_of: Model_Collapse
 ---
-**模型坍缩** 是模型在递归使用生成或有偏数据训练时，逐渐丢失原始数据分布信息的退化过程。坍缩可以表现为模式丢失、多样性下降、类别比例扭曲或样本质量随代际恶化。[^collapse]
+一个图像模型生成的每张照片都可能很逼真，整批照片却只剩下几种常见的内容。反复用前代输出训练时，模型逐渐丢失原始数据分布的信息，这种退化称为**模型坍缩**。它还可能表现为类别比例失真或单个样本质量下降。[^collapse]
 
 ## 罕见事件的流失
 

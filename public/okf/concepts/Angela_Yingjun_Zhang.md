@@ -8,9 +8,9 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-27T11:36:31.678Z'
-content_hash: 'sha256:4074e0c6459f802d3f1da7f18388be63def634f42fd41a6f2325bc15eb3de65c'
-reviewed_at: '2026-12-27T11:37:02.924Z'
+modified: '2026-12-27T13:43:31.190Z'
+content_hash: 'sha256:fdec47f45d50fc5c524050ef62d367775436cb41b595474b2965eaf9396810be'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewedAt: '2026-12-27T13:46:48.511Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -31,11 +31,11 @@ source_ids:
   - src-e105b35a946250a9
 source_path: wiki/Angela_Yingjun_Zhang.md
 ---
-**Angela Yingjun Zhang** is a Professor in the Department of Information Engineering at The Chinese University of Hong Kong and an IEEE Fellow.[^cuhk-profile] Her official homepage places her work in wireless communications and networking, with emphasis on optimization and learning in 5G and 6G wireless communication systems.[^cuhk-about]
+**Angela Yingjun Zhang** is a professor in the Department of Information Engineering at The Chinese University of Hong Kong.[^cuhk-profile] She studies wireless networks, including optimization and machine learning for 5G and 6G systems.[^cuhk-about]
 
 ## Biography
 
-Zhang is a faculty member in [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md)'s Department of Information Engineering. Her official biography states that she received a PhD from the Department of Electrical and Electronic Engineering at the Hong Kong University of Science and Technology in 2004 and is a Fellow of both IEEE and IET. The same page records service roles across IEEE communications venues and editorial boards.
+Zhang received her PhD in Electrical and Electronic Engineering from the Hong Kong University of Science and Technology in 2004. She teaches at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), is a Fellow of IEEE and IET, and has served on IEEE conference committees and journal editorial boards.
 
 ## Research
 

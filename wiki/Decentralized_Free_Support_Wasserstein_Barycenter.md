@@ -2,8 +2,8 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  Neighboring sites exchange the positions of a few points to estimate a shared
-  distribution while keeping their data local.
+  Interpolation-Then-Gossip combines local optimal transport with neighbor
+  averaging to learn Wasserstein barycenter support locations.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T06:42:57.117Z'
-content_hash: 'sha256:200462fbdec09639c5ae6b1f556151cc9db28f31809b3252fc80849baaa63500'
-reviewed_at: '2026-12-27T06:43:39.312Z'
+modified: '2026-12-27T14:25:16.631Z'
+content_hash: 'sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562'
+reviewed_at: '2026-12-27T14:25:37.748Z'
 review_due: '2027-03-27'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
-  Neighboring sites exchange the positions of a few points to estimate a shared
-  distribution while keeping their data local.
+  Interpolation-Then-Gossip combines local optimal transport with neighbor
+  averaging to learn Wasserstein barycenter support locations.
 occupation: Conference paper
 dates: 26-30 April 2027
 authors:
@@ -43,10 +43,11 @@ links:
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
-    Sites that hold different data can estimate a shared distribution by moving
-    a small set of representative points. In image experiments, the average
-    estimate captured the shape of a digit before the individual sites agreed on
-    the positions of their points.
+    Fixed support grids limit how closely a Wasserstein barycenter can fit the
+    geometry of the input distributions. Interpolation-Then-Gossip alternates
+    local transport updates with neighbor averaging to learn the support
+    locations. In experiments, it reduced both the transport objective and
+    communication cost relative to the fixed-support baselines.
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
   image_alt: >-
     The fixed grid on the left limits where the distribution can put mass. On
@@ -75,7 +76,7 @@ paper_highlight:
       height: 1029
 research_parent: Distributed_Wasserstein_Barycenter
 ---
-A handwritten digit can be represented by the darkness of each pixel or by a set of points tracing its strokes. This paper uses the second representation to estimate a common distribution across a network. Each site moves its points using local observations and exchanges their positions with its neighbors.[^manuscript]
+Decentralized Wasserstein barycenter solvers typically optimize weights on a fixed grid. Resolving finer geometric structure then requires more grid points and more communication. **Interpolation-Then-Gossip (ITG)** optimizes the support locations through local optimal transport and neighbor averaging. In experiments, ITG achieved lower transport objectives with less communication than the fixed-support baselines.[^manuscript]
 
 *Authors*  **[[Xinbao_Qiao|Xinbao Qiao]]**, Bokai Hou, Peihua Mai, Wenqian Li, Wenjing Yan, Ying-Jun Angela Zhang.
 
@@ -87,7 +88,7 @@ A fixed grid lets sites vary the amount of mass at each pixel. A finer grid capt
 
 ## Method
 
-Each site computes a local optimal transport plan and uses it to find new target positions for its points. Neighbors then average corresponding positions over several rounds of communication, a procedure known as gossip. The raw observations and transport plans stay local. Exchanging positions alone gives no formal privacy guarantee.
+In ITG, each site computes a local optimal transport plan and uses it to find new target positions for its points. Neighbors then average corresponding positions over several rounds of communication, a procedure known as gossip. The raw observations and transport plans stay local. Exchanging positions alone gives no formal privacy guarantee.
 
 ## Evidence and boundaries
 

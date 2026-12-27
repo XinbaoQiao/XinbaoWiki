@@ -142,7 +142,8 @@ for (const zh of [false, true]) {
       return route.fulfill({ json: {
         reply: (zh ? '纠正错误和放弃正确答案应分开统计。' : 'Count corrections and lost correct answers separately.') +
           (sources.length === 1 ? ' [1]' : ' [1][2]'), sources, limit: 10, remaining: 10 - requests.length,
-        followUpSlugs: requests.length >= 3 ? pair : undefined, followUpFocus: requests.length === 4 ? 'results' : undefined
+        followUpSlugs: requests.length >= 3 ? pair : undefined,
+        followUpFocus: requests.length === 4 ? 'results' : 'paper-overview'
       } });
     });
     await page.goto(base + '/wiki/Research' + suffix + '/', { waitUntil: 'networkidle' });
@@ -165,7 +166,11 @@ for (const zh of [false, true]) {
     expect(requests[5].followUpSlugs).toBeUndefined();
     expect(requests[5].followUpFocus).toBeUndefined();
     expect(requests[5].conversationId).not.toEqual(requests[0].conversationId);
-    expect(Object.keys(requests[1]).sort()).toEqual(['conversationId', 'followUpSlug', 'language', 'message']);
+    expect(requests[5].followUpChunks).toBeUndefined();
+    expect(requests[1].followUpFocus).toBe('paper-overview');
+    expect(requests[1].followUpChunks).toEqual([paper + '#results']);
+    expect(requests[3].followUpChunks).toEqual(['DynFrs' + suffix + '#results', paper + '#results']);
+    expect(Object.keys(requests[1]).sort()).toEqual(['conversationId', 'followUpChunks', 'followUpFocus', 'followUpSlug', 'language', 'message']);
     expect(requests[1].message).toBe(questions[1]);
   });
 }

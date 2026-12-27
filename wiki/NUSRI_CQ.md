@@ -1,19 +1,23 @@
 ---
 type: Research institute
 title: NUSRI-CQ
-description: Research internship institution of Xinbao Qiao.
+description: >-
+  During his internship at NUSRI-CQ, Xinbao Qiao studied synthetic data
+  selection and biases in language model judgments.
 tags:
   - en
   - institution
   - research
   - research-institute
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T11:45:15.464Z'
-content_hash: 'sha256:32c2ad58941f23ffb17405868b6c721ed00ca85d8933c994543a26d28a63d243'
-reviewed_at: '2026-12-27T11:45:18.508Z'
+modified: '2026-12-27T13:46:13.903Z'
+content_hash: 'sha256:4b132a08151aee16c3ca3324e81f10d9874293ab846afd782160e32c236144ac'
+reviewed_at: '2026-12-27T13:46:48.511Z'
 review_due: '2027-06-25'
 name: NUSRI-CQ
-summary: Research internship institution of Xinbao Qiao.
+summary: >-
+  During his internship at NUSRI-CQ, Xinbao Qiao studied synthetic data
+  selection and biases in language model judgments.
 person:
   label: Xinbao Qiao
   url: /wiki/Xinbao_Qiao/
@@ -31,19 +35,19 @@ links:
     url: 'https://en.nusricq.cn/about/yjysm'
 show_summary: false
 ---
-NUSRI-CQ refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|Xinbao Qiao]] worked as a full-time research intern from June to December 2025. The internship overlapped with the final months of his master’s degree at [[Zhejiang_University|Zhejiang University]].
+[[Xinbao_Qiao|Xinbao Qiao]] was a full-time research intern at the NUS (Chongqing) Research Institute (NUSRI-CQ) from June to December 2025, during the final months of his master’s degree at [[Zhejiang_University|Zhejiang University]].
 
 ## Research internship
 
-His internship focused on trustworthy LLM systems and synthetic-data evaluation. NUSRI-CQ presents itself as a platform for research, technology transfer, education, and innovation in Chongqing.[^nusri-intro]
+His internship covered synthetic-data evaluation and trustworthy LLM systems. He studied how a filter treats examples of classes missing from local records and compared human and model judgments when one group appeared more often in reports.
 
 ## Academic context
 
-Public NUS material describes NUSRI-CQ as a joint effort between the National University of Singapore and Chongqing Liangjiang New Area, while the institute's own English site frames it as NUS's cooperation window in western China.[^nus-news]
+The National University of Singapore and Chongqing Liangjiang New Area established the institute together.[^nus-news] Its activities include research, education and technology transfer in Chongqing.[^nusri-intro]
 
 ## Research during the internship
 
-[[Xinbao_Qiao|Xinbao Qiao]] and his collaborators studied [[Synthetic_Data_and_Model_Collapse|synthetic data]] and [[LLM_Reliability|language model reliability]]. Their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 study]] used [[Wasserstein_Geometry|Wasserstein geometry]] to combine evidence from several sites for [[Collaborative_Evaluation|sample verification]]. Their [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 study]] compared how people and language models weigh evidence when one group receives more coverage than another.
+For [[Synthetic_Data_and_Model_Collapse|synthetic data]], [[Xinbao_Qiao|Xinbao Qiao]] and colleagues used [[Wasserstein_Geometry|Wasserstein geometry]] to construct a shared reference for [[Collaborative_Evaluation|collaborative evaluation]]. In [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|image experiments]], this helped retain classes rarely seen at individual sites. In a separate study of [[LLM_Reliability|language model reliability]], most models in an [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|investment task]] favored the company with more reports despite equal shares of positive coverage.
 
 ## See also
 
