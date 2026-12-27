@@ -2,8 +2,8 @@
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 description: >-
-  Soft weighting controls how much each training example contributes to a model
-  when fairness, robustness and accuracy compete.
+  Soft-weighted unlearning adjusts how much each training example contributes to
+  improve fairness or robustness.
 tags:
   - en
   - publication
@@ -12,18 +12,18 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T20:19:54.144Z'
-content_hash: 'sha256:73e5eeda3a2302bcfd73330b7b6a4da44f05d81f704aae2129cd75e43405f99f'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:48:21.933Z'
+content_hash: 'sha256:4875c82ee688e3265feea85aeb30a3042c6253d8655b607e683f249dd540a9ee'
+reviewed_at: '2026-12-27T06:48:45.818Z'
+review_due: '2027-12-27'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-12-26'
+  reviewedAt: '2026-12-27T06:48:45.818Z'
+  reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
 retrieval:

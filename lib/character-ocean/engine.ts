@@ -131,6 +131,7 @@ export class CharacterOceanEngine {
   private contentBounds: { l: number; t: number; r: number; b: number } | null = null;
   private contentRectsAt = -Infinity;
   private contentRectsDirty = true;
+  private stillRefresh?: number;
   private onContentRectsInvalidate: (() => void) | null = null;
 
   constructor(canvas: HTMLCanvasElement, opts: OceanEngineOptions) {
@@ -225,6 +226,15 @@ export class CharacterOceanEngine {
 
     this.onContentRectsInvalidate = () => {
       this.contentRectsDirty = true;
+      // A paused canvas has no next frame to pick up the new text positions.
+      // Repaint once after scrolling or a disclosure settles, without moving the fish.
+      if (!this.opts.reducedMotion) return;
+      window.clearTimeout(this.stillRefresh);
+      this.stillRefresh = window.setTimeout(() => {
+        if (this.running && this.visible && !document.hidden && this.opts.reducedMotion) {
+          this.draw(performance.now());
+        }
+      }, 125);
     };
     window.addEventListener('scroll', this.onContentRectsInvalidate, { passive: true, capture: true });
     // Disclosure open/close changes text boxes without always scrolling.
@@ -241,7 +251,7 @@ export class CharacterOceanEngine {
         }
       }
       if (theme) this.applyThemeFilter();
-      if (layout) this.contentRectsDirty = true;
+      if (layout) this.onContentRectsInvalidate?.();
     });
     this.themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -306,6 +316,8 @@ export class CharacterOceanEngine {
     if (this.onContentRectsInvalidate) {
       window.removeEventListener('scroll', this.onContentRectsInvalidate, true);
     }
+    if (this.stillRefresh !== undefined) window.clearTimeout(this.stillRefresh);
+    this.stillRefresh = undefined;
     this.onContentRectsInvalidate = null;
     if (this.motionMq && this.onMotionChange) {
       this.motionMq.removeEventListener('change', this.onMotionChange);
@@ -864,6 +876,7 @@ export class CharacterOceanEngine {
       '.wiki-portal-brand',
       '.wiki-portal-name',
       '.wiki-portal-name-text',
+      '.wiki-portal-primary a',
       '.wiki-portal-search',
       '.wiki-search-portal',
       '.wiki-portal-news',

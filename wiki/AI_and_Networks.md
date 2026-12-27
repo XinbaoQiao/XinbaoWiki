@@ -11,10 +11,10 @@ tags:
   - area
   - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:35:33.638Z'
-content_hash: 'sha256:82b4a27e308b40969b976ba32859a4401be23b4192c5f0cee7e3df81d63821f6'
-reviewed_at: '2026-12-26T18:35:35.097Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.886Z'
+content_hash: 'sha256:f764ae9303df35f5d6368d2c883b168e51ae47f7c2dd57c82329594bba3da0f3'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 name: AI and Networks
 summary: >-
   Learning and optimization for network control, and network design for
@@ -29,7 +29,7 @@ research_parent: Research
 short_title: AI and Networks
 show_summary: false
 ---
-**AI and Networks** brings together two strands of [[Xinbao_Qiao|Xinbao Qiao]]’s research. Learning algorithms help networks adapt to changes in demand. Network design determines how devices with different data and computing resources can train models and run inference together.[^sources]
+[[Xinbao_Qiao|Xinbao Qiao]]’s research on **AI and Networks** examines how learning algorithms guide resource allocation as network demand changes. It also examines how network design supports distributed training and inference across devices with different data and computing resources.[^sources]
 
 ## AI for Networks
 

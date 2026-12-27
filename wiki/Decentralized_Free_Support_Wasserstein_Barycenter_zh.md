@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 各站点保留原始数据，通过相邻节点之间的通信估计共同的分布。
+description: 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T20:18:55.539Z'
-content_hash: 'sha256:0a3b5aebb9c266fb7cae2cef005bea8f8558910ce15e285c22e6b67b3cc48bf2'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.115Z'
+content_hash: 'sha256:71f8bdf5763b4d0080afb8dcb7caa4e5ed85543a510eaf7456254c2aa6d2c4fb'
+reviewed_at: '2026-12-27T06:43:39.314Z'
+review_due: '2027-03-27'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
-summary: 各站点保留原始数据，通过相邻节点之间的通信估计共同的分布。
+summary: 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
 occupation: 会议论文
 dates: 2027年4月26日至30日
 authors:
@@ -76,9 +76,9 @@ translation_of: Decentralized_Free_Support_Wasserstein_Barycenter
 
 ## 证据与适用边界
 
-论文图 4 展示了 MNIST 手写数字 2 的实验。经过 5 轮更新，78 个可移动的点就勾勒出了笔画。此时的运输目标值比 784 个固定像素经过 5,000 轮更新后的结果低 16.2%。这一比较衡量的是形状的拟合程度，各站点对具体点位仍可能有分歧。
+论文图 4 展示了 MNIST 手写数字 2 的实验。经过 5 轮更新，78 个可移动的点就勾勒出了笔画。此时的最优传输目标值比 784 个固定像素经过 5,000 轮更新后的结果低 16.2%。这一比较衡量的是形状的拟合程度，各站点对具体点位仍可能有分歧。
 
-在采用平方距离、精确求解本地传输问题时，精确平均可使目标值单调不增。每轮只与邻居交换固定次数的信息，可以界定节点间的分歧和全网平均位置的变化幅度。在论文给定的支撑集与网络条件下，若逐轮增加通信次数，使混合误差之和有限，各站点的估计会趋于一致，迭代序列的聚点也满足 Clarke 驻点条件。[^theory]
+采用平方距离并精确求解各站点的传输问题时，精确平均可使目标值单调不增。每轮只与邻居交换固定次数的信息，可以界定节点间的分歧和全网平均位置的变化幅度。在论文给定的支撑集与网络条件下，若逐轮增加通信次数，使混合误差之和有限，各站点的估计会趋于一致，迭代序列的聚点也满足 Clarke 驻点条件。[^theory]
 
 ## 关键启示
 

@@ -8,18 +8,18 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.237Z'
-content_hash: 'sha256:a11e21b14c83d1ed03756f19ac52de61cba92038d19d85e74910b5d43e40b0b8'
-reviewed_at: '2026-12-26T18:29:48.841Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.910Z'
+content_hash: 'sha256:c414c4cfc95b9a3889059cb80e5f7f2c70c6c0833510c6ce881768a04ceee9da'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.841Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,7 @@ source_path: wiki/Collaborative_Evaluation_zh.md
 
 ## 样本权重与群体代表性
 
-同一个模型在大型机构表现良好，在小型机构却可能频繁出错。每条记录权重相同时，结果反映全部记录上的平均表现。每家机构权重相同时，结果反映各机构表现的平均水平。这两个平均值都可能掩盖特定群体的高错误率。
+同一个模型在大型机构表现良好，在小型机构却可能频繁出错。如果每条记录的权重相同，记录较多的机构对总分影响更大。如果每家机构的权重相同，总分就是各机构得分的平均值。这两个平均值都可能掩盖特定群体的高错误率。
 
 ## 评估分歧的来源
 

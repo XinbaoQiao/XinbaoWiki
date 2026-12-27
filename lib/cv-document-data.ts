@@ -7,7 +7,6 @@ export type CvEducation = {
   school: string;
   detail: string;
   when: string;
-  researchAreas?: { label: string; text: string };
 };
 
 export type CvPaperBullet = { label: string; text: string };
@@ -39,6 +38,8 @@ export type CvPublication = {
 
 export type CvDocumentModel = {
   name: string;
+  profile: string;
+  researchAreas: Array<{ slug: string; label: string; focus: string }>;
   pdfLabel: string;
   pdfHref: string;
   contact: CvLink[];
@@ -57,6 +58,12 @@ export type CvDocumentModel = {
 
 const en: CvDocumentModel = {
   name: 'Xinbao Qiao',
+  profile: 'Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. His research aims to make AI reliable at scale and accessible to people and institutions with limited resources.',
+  researchAreas: [
+    { slug: 'AI_and_Networks', label: 'AI and Networks', focus: 'AI for network optimization and network design for distributed learning and inference' },
+    { slug: 'Data_Centric_Machine_Learning', label: 'Data-Centric Machine Learning', focus: 'Acquisition, use and deletion of training data' },
+    { slug: 'Trustworthy_AI', label: 'Trustworthy AI', focus: 'Reliability, interpretability and controllability of AI systems' }
+  ],
   pdfLabel: 'résumé',
   pdfHref: '/files/XinbaoQiao_CV.pdf',
   contact: [
@@ -76,57 +83,54 @@ const en: CvDocumentModel = {
   education: [
     {
       school: 'The Chinese University of Hong Kong',
-      detail: 'Ph.D., Information Engineering. Advisor: Angela Yingjun Zhang.',
-      when: 'Aug 2026∼present',
-      researchAreas: {
-        label: 'Research Areas',
-        text: 'AI and Networks focuses on network optimization, distributed learning and inference. Data-Centric Machine Learning focuses on data acquisition, use and deletion. Trustworthy AI focuses on reliability, interpretability and controllability.'
-      }
+      detail: 'PhD student in Information Engineering. Advisor: Angela Yingjun Zhang.',
+      when: 'Aug 2026 – present'
     },
     {
       school: 'Zhejiang University',
-      detail: 'M.Eng. in Artificial Intelligence. Advised by Meng Zhang.',
-      when: 'Zhejiang. Sep 2022 ∼ Dec 2025'
+      detail: 'M.Eng. in Artificial Intelligence. Advisor: Meng Zhang. Class rank 3/25.',
+      when: 'Sep 2022 – Dec 2025'
     },
     {
       school: 'Shandong University',
       detail: 'B.Eng. in Communication Engineering.',
-      when: 'Shandong. Sep 2018 ∼ Jul 2022'
+      when: 'Sep 2018 – Jul 2022'
     }
   ],
   experience: [
     {
-      title: 'Doctoral Research @ The Chinese University of Hong Kong',
-      when: 'Hong Kong. Aug 2026 ∼ present',
-      brief: 'Studies data acquisition, use, and removal in distributed AI, with a focus on decentralized learning.',
+      title: 'Doctoral Research at The Chinese University of Hong Kong',
+      when: 'Hong Kong, Aug 2026 – present',
+      brief: 'Studies how devices can learn from distributed data while keeping individual records local.',
       papers: [
-        { label: 'Paper #8', text: 'Developed DeCenter, a decentralized classifier that learns class prototypes via Wasserstein barycenters.' }
+        { label: 'Paper #1', text: 'Estimated a shared distribution by exchanging representative points between neighboring sites.' },
+        { label: 'Paper #8', text: 'Designed DeCenter to learn multiple prototypes per class using Wasserstein barycenters.' }
       ]
     },
     {
-      title: "Master's Research on Data-Centric ML Systems @ Zhejiang University",
-      when: 'Zhejiang. Mar 2023 ∼ Dec 2025',
-      brief: 'Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.',
+      title: 'Full-Time Research Internship at NUS (Chongqing) Research Institute',
+      when: 'Chongqing, Jun – Dec 2025',
+      brief: 'Studied bias in synthetic data selection and the reliability of language model judgments.',
       papers: [
-        { label: 'Paper #5', text: 'Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.' },
-        { label: 'Paper #6', text: 'Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.' },
-        { label: 'Paper #7', text: 'Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.' }
+        { label: 'Paper #4', text: 'Traced how selection bias compounds across rounds of training on synthetic data.' },
+        { label: 'Paper #3', text: 'Compared how the amount of evidence shaped human and model judgments in three experiments.' }
       ]
     },
     {
-      title: 'Research Internship on Trustworthy LLM Systems @ NUSRI CQ',
-      when: 'Chongqing. Jun 2025 ∼ Dec 2025',
-      brief: 'Studied LLM reliability in synthetic-data feedback loops and unsupported relational inference.',
+      title: 'Master’s Research at Zhejiang University',
+      when: 'Zhejiang, Mar 2023 – Dec 2025',
+      brief: 'Studied how to measure, adjust and remove the influence of individual training examples.',
       papers: [
-        { label: 'Paper #4', text: 'Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.' },
-        { label: 'Paper #3', text: 'Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.' }
+        { label: 'Paper #5', text: 'Adjusted training weights to improve fairness or robustness while limiting the loss of accuracy.' },
+        { label: 'Paper #6', text: 'Used training trajectories to precompute corrections for future deletion requests.' },
+        { label: 'Paper #7', text: 'Developed a method for exact unlearning in random forests by updating only the affected trees.' }
       ]
     }
   ],
   service: [
-    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: 'Research code releases', detail: 'code for Wasserstein barycenters, certified and soft-weighted unlearning, and model collapse.' },
-    { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: 'public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.' },
-    { icon: 'scholar', title: 'Academic service, 2026', detail: 'reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.' },
+    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: 'Research code releases', detail: 'software for distributed optimization, machine unlearning and synthetic data selection.' },
+    { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: 'academic website with research articles, publications and open-source projects.' },
+    { icon: 'scholar', title: 'Academic service, 2026', detail: 'reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.' },
     { icon: 'scholar', title: 'Academic service, 2025', detail: 'reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.' }
   ],
   authorshipNote: 'Asterisks (*) denote co-first authorship; daggers (†) denote corresponding authors.',
@@ -138,7 +142,7 @@ const en: CvDocumentModel = {
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
       authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
-      summary: 'Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.',
+      summary: 'Moving representative points lets neighboring sites estimate a Wasserstein barycenter without pooling their data.',
       venue: 'ICLR 2027.',
       links: [
         { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
@@ -153,7 +157,7 @@ const en: CvDocumentModel = {
         { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
       ],
       authors: 'Xin Liu, Hao Zheng, Peihua Mai, Xinbao Qiao, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
-      summary: 'Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.',
+      summary: 'In tests of five language models, misleading explanations sometimes made biased advice more persuasive.',
       venue: 'ICLR 2027.',
       links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     },
@@ -164,7 +168,7 @@ const en: CvDocumentModel = {
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
       authors: 'Peihua Mai*, Zhuoyan Shao*, Xinbao Qiao*, Meng Zhang, Xinyue Zhou†, Yan Pang†',
-      summary: 'Compares LLM and human illusory pattern perception with SAE analysis of associated features.',
+      summary: 'Most models tested favored the company with more reports when both had the same proportion of favorable coverage.',
       venue: 'NeurIPS 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=VLcmdFfRQc', label: 'OpenReview' },
@@ -179,7 +183,7 @@ const en: CvDocumentModel = {
         { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
       ],
       authors: 'Xinbao Qiao†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†',
-      summary: 'Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.',
+      summary: 'Filtering synthetic data against a biased reference set can accelerate the loss of rare categories across generations.',
       venue: 'ICML 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
@@ -194,7 +198,7 @@ const en: CvDocumentModel = {
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
       authors: 'Xinbao Qiao, Ningning Ding, Yushi Cheng, Meng Zhang†',
-      summary: 'Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.',
+      summary: 'In the tasks studied, reducing sample weights often preserved more accuracy than removing the same examples.',
       venue: 'AAAI 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=bCPJ6Jiqv7', label: 'OpenReview' },
@@ -209,7 +213,7 @@ const en: CvDocumentModel = {
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
       authors: 'Xinbao Qiao, Meng Zhang†, Ming Tang, Ermin Wei',
-      summary: 'Replaces explicit Hessian inversion with recollected trajectory statistics for scalable certified deletion.',
+      summary: 'Precomputing a correction for each record reduces the time needed for certified unlearning but requires extra storage.',
       venue: 'ICLR 2025.',
       links: [
         { href: 'https://openreview.net/forum?id=C3TrHWanh5', label: 'OpenReview' },
@@ -224,7 +228,7 @@ const en: CvDocumentModel = {
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
       authors: 'Shurong Wang, Zhuoyang Shen, Xinbao Qiao, Tongning Zhang, Meng Zhang†',
-      summary: 'Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.',
+      summary: 'Deferring tree repairs can reduce repeated work while shifting some of the deletion cost to later predictions.',
       venue: 'ICLR 2025.',
       links: [
         { href: 'https://openreview.net/forum?id=nsCOeCLR8e', label: 'OpenReview' },
@@ -238,7 +242,7 @@ const en: CvDocumentModel = {
         { text: 'DeCenter', emph: true }, { text: ': Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification' }
       ],
       authors: 'Xinbao Qiao, Wenjing Yan†, Ying-Jun Angela Zhang',
-      summary: 'Nodes use the same frozen pretrained encoder and communicate only with neighbors to learn multiple prototypes per class without pooling data.',
+      summary: 'Nodes share a frozen encoder and communicate only with neighbors to learn class prototypes while keeping training data local.',
       venue: 'Under review.',
       links: []
     }
@@ -247,6 +251,12 @@ const en: CvDocumentModel = {
 
 const zh: CvDocumentModel = {
   name: '乔鑫宝',
+  profile: '乔鑫宝是香港中文大学信息工程系博士生。他的研究旨在让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。',
+  researchAreas: [
+    { slug: 'AI_and_Networks', label: 'AI 与网络', focus: '面向网络优化的机器学习与面向分布式训练和推理的网络设计' },
+    { slug: 'Data_Centric_Machine_Learning', label: '以数据为中心的机器学习', focus: '训练数据的获取、使用与删除' },
+    { slug: 'Trustworthy_AI', label: '可信 AI', focus: '人工智能系统的可靠性、可解释性与可控性' }
+  ],
   pdfLabel: 'résumé',
   pdfHref: '/files/XinbaoQiao_CV.pdf',
   contact: [
@@ -266,57 +276,54 @@ const zh: CvDocumentModel = {
   education: [
     {
       school: '香港中文大学',
-      detail: '信息工程博士。导师：张颖珺。',
-      when: '2026年8月∼至今',
-      researchAreas: {
-        label: '研究方向',
-        text: 'AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。'
-      }
+      detail: '信息工程博士生。导师：张颖珺。',
+      when: '2026 年 8 月至今'
     },
     {
       school: '浙江大学',
-      detail: '人工智能工学硕士。导师：张萌。',
-      when: '浙江。2022年9月 ∼ 2025年12月'
+      detail: '人工智能工学硕士。导师：张萌。专业排名 3/25。',
+      when: '2022 年 9 月至 2025 年 12 月'
     },
     {
       school: '山东大学',
       detail: '通信工程工学学士。',
-      when: '山东。2018年9月 ∼ 2022年7月'
+      when: '2018 年 9 月至 2022 年 7 月'
     }
   ],
   experience: [
     {
-      title: '博士阶段研究 @ 香港中文大学',
-      when: '香港。2026年8月 ∼ 至今',
-      brief: '研究分布式 AI 中的数据获取、使用与删除，重点关注去中心化学习。',
+      title: '香港中文大学博士研究',
+      when: '香港，2026 年 8 月至今',
+      brief: '研究各设备如何在保留本地数据的前提下协同学习。',
       papers: [
-        { label: 'Paper #8', text: '提出去中心化分类方法 DeCenter，利用 Wasserstein 重心学习各类别的原型。' }
+        { label: 'Paper #1', text: '通过相邻站点交换代表点，共同估计数据分布。' },
+        { label: 'Paper #8', text: '设计去中心化分类方法 DeCenter，用 Wasserstein 重心为每个类别学习多个原型。' }
       ]
     },
     {
-      title: '硕士阶段的数据中心机器学习系统研究 @ 浙江大学',
-      when: '浙江。2023年3月 ∼ 2025年12月',
-      brief: '构建面向连续影响控制、在线认证删除与动态树集成的数据删除方法。',
+      title: '新加坡国立大学重庆研究院全职科研实习',
+      when: '重庆，2025 年 6 月至 12 月',
+      brief: '研究合成数据筛选偏差和语言模型判断的可靠性。',
       papers: [
-        { label: 'Paper #5', text: '将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。' },
-        { label: 'Paper #6', text: '基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。' },
-        { label: 'Paper #7', text: '通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。' }
+        { label: 'Paper #4', text: '分析样本选择偏差在多轮合成数据训练中的累积过程。' },
+        { label: 'Paper #3', text: '通过三项实验比较证据数量对人和语言模型判断的影响。' }
       ]
     },
     {
-      title: '可信 LLM 系统科研实习 @ NUSRI CQ',
-      when: '重庆。2025年6月 ∼ 2025年12月',
-      brief: '研究合成数据反馈回路与缺乏支持的关系推断中的 LLM 可靠性问题。',
+      title: '浙江大学硕士研究',
+      when: '浙江，2023 年 3 月至 2025 年 12 月',
+      brief: '研究如何衡量、调整和消除单条训练样本对模型的影响。',
       papers: [
-        { label: 'Paper #4', text: '说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。' },
-        { label: 'Paper #3', text: '通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。' }
+        { label: 'Paper #5', text: '设计样本加权方法，兼顾模型准确率与公平性或鲁棒性。' },
+        { label: 'Paper #6', text: '利用训练轨迹为每条记录预先计算修正量，加快删除请求的处理。' },
+        { label: 'Paper #7', text: '为随机森林设计精确遗忘方法，只更新受删除请求影响的树。' }
       ]
     }
   ],
   service: [
-    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: '研究代码发布', detail: '公开 Wasserstein 重心、认证遗忘、软加权遗忘与模型坍缩相关代码。' },
-    { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: '公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。' },
-    { icon: 'scholar', title: '学术审稿，2026 年', detail: '担任 ICML、NeurIPS 和 AAAI 审稿人；NeurIPS 2026 Top Reviewer。' },
+    { icon: 'github', href: 'https://github.com/XinbaoQiao', title: '研究代码发布', detail: '公开分布式优化、机器遗忘与合成数据筛选方法的实现。' },
+    { icon: 'home', href: 'https://xinbaopedia.top/', title: 'Xinbaopedia', detail: '个人学术网站，收录研究专题、论文与开源项目。' },
+    { icon: 'scholar', title: '学术审稿，2026 年', detail: '担任 ICML、NeurIPS 和 AAAI 审稿人。获 NeurIPS 2026 Top Reviewer 荣誉。' },
     { icon: 'scholar', title: '学术审稿，2025 年', detail: '担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。' }
   ],
   authorshipNote: '星号（*）表示共同第一作者；剑号（†）表示通讯作者。',
@@ -328,7 +335,7 @@ const zh: CvDocumentModel = {
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
       authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
-      summary: '通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。',
+      summary: '各站点通过移动代表点并与邻居交换位置信息，在保留本地数据的同时估计共同的 Wasserstein 重心。',
       venue: 'ICLR 2027.',
       links: [
         { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
@@ -343,7 +350,7 @@ const zh: CvDocumentModel = {
         { text: ': How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems' }
       ],
       authors: 'Xin Liu、Hao Zheng、麦佩华、乔鑫宝、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren',
-      summary: '研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。',
+      summary: '在五个语言模型的实验中，错误的解释有时会让带有偏见的建议更有说服力。',
       venue: 'ICLR 2027.',
       links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     },
@@ -354,7 +361,7 @@ const zh: CvDocumentModel = {
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
       authors: '麦佩华*、邵卓妍*、乔鑫宝*、张萌、周欣悅†、庞严†',
-      summary: '比较 LLM 与人类的错觉模式感知，并用 SAE 分析相关特征。',
+      summary: '两家公司的正面报道占比相同时，多数受测模型更愿意投资报道较多的公司。',
       venue: 'NeurIPS 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=VLcmdFfRQc', label: 'OpenReview' },
@@ -369,7 +376,7 @@ const zh: CvDocumentModel = {
         { text: 'When ' }, { text: 'Sample Selection Bias', emph: true }, { text: ' Precipitates ' }, { text: 'Model Collapse', emph: true }
       ],
       authors: '乔鑫宝†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†',
-      summary: '说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。',
+      summary: '用有偏的参考样本筛选合成数据，可能让少见类别在多轮训练中更快消失。',
       venue: 'ICML 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
@@ -384,7 +391,7 @@ const zh: CvDocumentModel = {
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
       authors: '乔鑫宝、丁宁宁、程雨诗、张萌†',
-      summary: '将二元删除推广为连续影响控制，以支持针对性的公平性与鲁棒性干预。',
+      summary: '在所测任务中，降低样本权重通常比直接删除相同样本保留了更高的准确率。',
       venue: 'AAAI 2026.',
       links: [
         { href: 'https://openreview.net/forum?id=bCPJ6Jiqv7', label: 'OpenReview' },
@@ -399,7 +406,7 @@ const zh: CvDocumentModel = {
         { text: 'Hessian-Free', emph: true }, { text: ' Online Certified Unlearning' }
       ],
       authors: '乔鑫宝、张萌†、唐茗、魏尔敏',
-      summary: '用 recollected trajectory statistics 替代显式 Hessian 求逆，实现可扩展的认证删除。',
+      summary: '预先存储每条记录的修正量可以缩短认证遗忘的响应时间，但需要额外的存储空间。',
       venue: 'ICLR 2025.',
       links: [
         { href: 'https://openreview.net/forum?id=C3TrHWanh5', label: 'OpenReview' },
@@ -414,7 +421,7 @@ const zh: CvDocumentModel = {
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
       authors: '汪树荣、沈卓洋、乔鑫宝、Tongning Zhang、张萌†',
-      summary: '通过更新受影响树统计量，在动态环境中实现精确的随机森林遗忘。',
+      summary: '推迟决策树分支的重建可以减少重复计算，部分删除成本会转移到后续预测。',
       venue: 'ICLR 2025.',
       links: [
         { href: 'https://openreview.net/forum?id=nsCOeCLR8e', label: 'OpenReview' },

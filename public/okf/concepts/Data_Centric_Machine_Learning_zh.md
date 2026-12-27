@@ -8,10 +8,10 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:35:33.644Z'
-content_hash: 'sha256:8437e037e8cff76aff7f3b5f97ae964d4c1da780b097bc45ffbd4997a4648321'
-reviewed_at: '2026-12-26T18:35:35.098Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.928Z'
+content_hash: 'sha256:1031361c2cf56b3313402ed442d65c39d32c7026f72163a2a016ba14d44598a4'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 aliases:
   - Data-Centric Machine Learning
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:35:35.098Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -39,7 +39,7 @@ source_path: wiki/Data_Centric_Machine_Learning_zh.md
 
 ## 数据获取
 
-乔鑫宝研究[合成数据生成](./Synthetic_Data_zh.md)对数据质量、隐私和模型泛化能力的影响。本地验证者能判断一个新样本与已有记录有多相似，却未必见过足够多的罕见情形。通过[协作评估](./Collaborative_Evaluation_zh.md)，各方可以参考其他参与者的观测，区分陌生的样本和错误的样本。反复误删罕见样本可能使后续训练集的覆盖范围逐渐缩小，加剧[模型坍缩](./Synthetic_Data_and_Model_Collapse_zh.md)。
+乔鑫宝研究[合成数据生成](./Synthetic_Data_zh.md)对数据质量、隐私和模型泛化能力的影响。本地筛选器可能因为缺少参照，把罕见但真实的样本当成错误。如果其他站点有类似记录，[协作评估](./Collaborative_Evaluation_zh.md)就能为筛选提供更多依据。反复误删罕见样本可能使后续训练集的覆盖范围逐渐缩小，加剧[模型坍缩](./Synthetic_Data_and_Model_Collapse_zh.md)。
 
 ## 数据使用
 

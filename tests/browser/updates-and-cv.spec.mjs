@@ -145,6 +145,88 @@ async function expectResourceAlignment(links) {
   expect(errors).toEqual([]);
 }
 
+async function expectDatedHeadlines(container, width) {
+  const rows = await container.locator('li:has(> time)').evaluateAll(items => items.map(li => {
+    function firstLine(el) {
+      const range = document.createRange();
+      range.selectNodeContents(document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode());
+      return range.getClientRects()[0];
+    }
+    const date = firstLine(li.querySelector('time'));
+    const title = firstLine(li.querySelector('a'));
+    return { dy: (date.top + date.bottom - title.top - title.bottom) / 2,
+      stacked: date.bottom <= title.top && Math.abs(date.left - title.left) <= 1 };
+  }));
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+    if (width <= 760) expect(row.stacked).toBe(true);
+    else expect(Math.abs(row.dy)).toBeLessThanOrEqual(1.5);
+  }
+}
+
+for (const width of [320, 390, 768, 1440]) {
+  test('Archive date and paper navigation alignment at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/updates/', { waitUntil: 'networkidle' });
+    for (const language of ['en', 'zh']) {
+      if (language === 'zh') await page.locator('#updates-en a[href="#updates-zh"]').click();
+      const edition = page.locator('#updates-' + language);
+      await expect(edition).toBeVisible();
+      await expectDatedHeadlines(edition, width);
+      const preview = edition.locator('[data-paper-acceptance][open]').first();
+      const summary = await preview.locator('summary').boundingBox();
+      const controls = await preview.locator('[data-paper-navigation]').boundingBox();
+      expect(summary.x + summary.width).toBeLessThanOrEqual(controls.x);
+      expect(Math.abs(summary.y + summary.height / 2 - controls.y - controls.height / 2)).toBeLessThanOrEqual(1);
+      await preview.locator('[data-paper-navigation] button').last().click();
+      await expect(preview.locator('output')).toHaveText('2 / 2');
+      await expect(preview.locator('figure:visible')).toHaveCount(1);
+      await expectNoPageOverflow(page);
+    }
+  });
+}
+
+async function expectCvPublicationAlignment(cv, width) {
+  const rows = await cv.locator('[data-cv-paper]').evaluateAll(items => items.map(item => {
+    // Measure actual text on the first line, even if a link wraps onto several lines.
+    const center = rect => (rect.top + rect.bottom) / 2;
+    const textRect = element => {
+      const range = document.createRange();
+      range.selectNodeContents(document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode());
+      return range.getClientRects()[0];
+    };
+    const title = item.querySelector('[data-cv-title]');
+    const first = textRect(title);
+    const venue = textRect(item.querySelector('[data-cv-venue]'));
+    const icons = [...item.querySelectorAll('a.publication-resource-link')].map(link => {
+      const icon = link.querySelector('svg').getBoundingClientRect();
+      const target = link.getBoundingClientRect();
+      return { y: center(icon), x: icon.left, size: Math.min(target.width, target.height) };
+    });
+    return {
+      first: center(first), number: center(textRect(item.querySelector('[data-cv-number]'))),
+      titleBottom: title.getBoundingClientRect().bottom, titleLeft: first.left,
+      venue: center(venue), venueLeft: venue.left, venueRight: venue.right, icons
+    };
+  }));
+  const desktop = width > 720;
+  for (const row of rows) {
+    expect(Math.abs(row.number - row.first)).toBeLessThanOrEqual(1.5);
+    if (desktop) {
+      expect(Math.abs(row.venue - row.first)).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(row.venueRight - rows[0].venueRight)).toBeLessThanOrEqual(1);
+      if (row.icons.length) expect(Math.abs(row.icons[0].x - rows[0].icons[0].x)).toBeLessThanOrEqual(1);
+    } else {
+      expect(row.venue).toBeGreaterThan(row.titleBottom);
+      expect(Math.abs(row.venueLeft - row.titleLeft)).toBeLessThanOrEqual(1);
+    }
+    for (const icon of row.icons) {
+      expect(Math.abs(icon.y - (desktop ? row.first : row.venue))).toBeLessThanOrEqual(1.5);
+      if (width <= 960) expect(icon.size).toBeGreaterThanOrEqual(44);
+    }
+  }
+}
+
 async function captureScreenshot(target, filename) {
   if (!screenshotsAvailable) return;
   try {
@@ -199,6 +281,7 @@ for (const width of [1440, 390, 320]) {
     await expect(news).toHaveAttribute('data-updates-view', 'compact');
     const rows = page.locator('.wiki-portal-news-list > li');
     await expect(rows.locator('time')).toHaveText(updateDates.en.slice(0, 9));
+    await expectDatedHeadlines(news, width);
     await expect(page.locator('#portal-news time[datetime^="2022-"]')).toHaveCount(0);
     const disclosures = page.locator('#portal-news [data-paper-acceptance]');
     await expect(disclosures).toHaveCount(5);
@@ -207,7 +290,7 @@ for (const width of [1440, 390, 320]) {
     await expect(currentAcceptance.locator('time')).toHaveText(updateDates.en[0]);
     await expect(rows.locator('time[datetime="2026-08-01"]')).toHaveText(updateDates.en[3]);
     await expect(currentPreview).toHaveAttribute('open', '');
-    await expect(currentPreview.locator('summary')).toContainText('View first pages (2)');
+    await expect(currentPreview.locator('summary')).toContainText('Paper summary (2)');
     await expect(currentPreview.locator('summary')).not.toContainText('Camera-Ready');
     await expect(currentPreview.locator('img')).toHaveCount(1);
     await expect(currentPreview.locator('img').first()).toHaveAttribute('src', /\/papers\/dwb-iclr-2027\/camera-ready-first-page\.webp$/);
@@ -646,15 +729,37 @@ for (const zh of [false, true]) {
 }
 
 for (const slug of ['CV', 'CV_zh']) {
-  for (const width of [1440, 320]) {
-    test(`${slug}: PDF-aligned document, resource icons and section order at ${width}px`, async ({ page }) => {
+  for (const width of [1440, 768, 390, 320]) {
+    test(`${slug}: CV document, publication alignment and section order at ${width}px`, async ({ page }) => {
       const errors = captureErrors(page);
       await page.setViewportSize({ width, height: 1100 });
       await page.goto(`/wiki/${slug}/`, { waitUntil: 'networkidle' });
       const cv = page.locator('[data-cv-document]');
       await expect(cv).toHaveCount(1);
+      const areas = cv.locator('[data-cv-areas] dt a');
+      const suffix = slug === 'CV_zh' ? '_zh' : '';
+      expect(await areas.evaluateAll(links => links.map(a => a.pathname))).toEqual(
+        ['AI_and_Networks', 'Data_Centric_Machine_Learning', 'Trustworthy_AI'].map(area => '/wiki/' + area + suffix + '/')
+      );
+      await expect(cv.locator('[data-cv-areas] dd')).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
+      const areaLayout = await cv.locator('[data-cv-areas] dt').evaluateAll(labels => labels.map(label => {
+        const name = label.getBoundingClientRect();
+        const focus = label.nextElementSibling.getBoundingClientRect();
+        return { lines: Math.round(name.height / parseFloat(getComputedStyle(label).lineHeight)),
+          aligned: name.right <= focus.left && Math.abs(name.top - focus.top) <= 1,
+          stacked: name.bottom <= focus.top + 1 && Math.abs(name.left - focus.left) <= 1 };
+      }));
+      for (const row of areaLayout) {
+        expect(row.lines).toBe(1);
+        expect(width <= 720 ? row.stacked : row.aligned).toBe(true);
+      }
+      expect(await cv.locator('a[href^="#cv-paper-"]').evaluateAll(links => links.map(a => a.hash))).toEqual(
+        [1, 8, 4, 3, 5, 6, 7].map(id => '#cv-paper-' + id)
+      );
       await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
       await expectResourceAlignment(cv.locator('[data-cv-paper] a.publication-resource-link'));
+      await expectCvPublicationAlignment(cv, width);
       const [name, download] = await Promise.all([cv.locator('h2').boundingBox(), cv.locator('a[download]').boundingBox()]);
       expect(Math.abs(name.y + name.height / 2 - download.y - download.height / 2)).toBeLessThan(1);
       for (let index = 2; index < 7; index++) {
@@ -685,20 +790,90 @@ for (const slug of ['CV', 'CV_zh']) {
       await expect(cv.getByRole('heading', { name: slug === 'CV_zh' ? '研究经历' : 'Experience' })).toHaveCount(1);
       await expect(cv.getByRole('heading', { name: slug === 'CV_zh' ? '精选论文' : 'Selected Publications' })).toHaveCount(1);
       if (slug === 'CV_zh') {
+        await expect(cv).toContainText('新加坡国立大学重庆研究院全职科研实习');
+        await expect(areas).toHaveText(['AI 与网络', '以数据为中心的机器学习', '可信 AI']);
         await expect(cv.locator('[data-cv-paper="7"]')).toContainText('沈卓洋');
         await expect(cv.locator('[data-cv-paper="7"]')).not.toContainText('Zhuoyang Shen');
       } else {
-        await expect(cv).toContainText('NUSRI CQ');
-        await expect(cv).toContainText('Research Areas');
+        await expect(cv).toContainText('Full-Time Research Internship at NUS (Chongqing) Research Institute');
+        await expect(areas).toHaveText(['AI and Networks', 'Data-Centric Machine Learning', 'Trustworthy AI']);
       }
       await expectNoPageOverflow(page);
       if (width === 1440 && slug === 'CV_zh') {
         await cv.locator('[data-cv-paper="1"]').scrollIntoViewIfNeeded();
         await captureScreenshot(cv.locator('[data-cv-paper="1"]'), 'cv-zh-publication-links.png');
       }
+      await page.emulateMedia({ media: 'print' });
+      await expect(cv.locator('a[download]')).toBeHidden();
+      await expect(cv.locator('a[href="#cv-experience"]')).toBeHidden();
+      await expect(cv.locator('[data-cv-areas]')).toBeVisible();
       expect(errors).toEqual([]);
     });
   }
+}
+
+for (const width of [320, 390, 1440]) {
+  test(`Compact previews follow the selected paper and language at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 960 });
+    await page.clock.setFixedTime(new Date('2026-12-18T03:00:00Z'));
+    await page.goto(basePath + '/', { waitUntil: 'networkidle' });
+    const news = page.locator('#portal-news');
+    await news.locator('> summary').click();
+    await expect(news.locator('.wiki-portal-view-switcher a')).toHaveCount(0);
+    const entries = news.locator('li:has([data-paper-acceptance])');
+    await expect(entries).toHaveCount(5);
+    for (const language of ['en', 'zh']) {
+      if (language === 'zh') await page.locator('.wiki-search-language-seg').getByRole('button', { name: '中文' }).click();
+      const seen = new Set();
+      for (const entry of await entries.all()) {
+        const reader = entry.locator('[data-paper-acceptance]');
+        if (!await reader.evaluate(el => el.open)) await reader.locator('summary').click();
+        const region = reader.getByRole('region');
+        const figures = reader.locator('figure');
+        await region.press('Home');
+        for (const [index, figure] of (await figures.all()).entries()) {
+          if (index) await region.press('ArrowRight');
+          await expect(figure).toBeVisible();
+          const slug = await figure.getAttribute('data-paper-slug');
+          const localized = slug + (language === 'zh' ? '_zh' : '');
+          const { data } = matter(fs.readFileSync(path.join('wiki', localized + '.md'), 'utf8'));
+          const summary = reader.locator('[data-paper-summary]');
+          await expect(summary).toHaveCount(1);
+          await expect(summary).toHaveText(data.summary);
+          await expect(entry.locator('a[href$="/wiki/' + localized + '/"]')).toHaveCount(1);
+          await expect(reader.locator('img')).toHaveCount(1);
+          const layout = await figure.evaluate(el => {
+            const image = el.querySelector('img').getBoundingClientRect().toJSON();
+            const summary = el.querySelector('[data-paper-summary]').getBoundingClientRect().toJSON();
+            const title = el.querySelector('figcaption > a')?.getBoundingClientRect().toJSON();
+            return { image, summary, title };
+          });
+          const besideImage = layout.summary.left > layout.image.right;
+          if (width === 390 && slug === 'Decentralized_Free_Support_Wasserstein_Barycenter') expect(besideImage).toBe(true);
+          if (layout.title && width <= 480 && !besideImage) {
+            expect(layout.summary.top).toBeGreaterThanOrEqual(Math.max(layout.title.bottom, layout.image.bottom) - 1);
+            expect(Math.abs(layout.summary.left - layout.image.left)).toBeLessThanOrEqual(2);
+          } else {
+            expect(besideImage).toBe(true);
+            if (layout.title) expect(layout.summary.top).toBeGreaterThanOrEqual(layout.title.bottom - 1);
+          }
+          const resources = figure.locator('figcaption .publication-resource-link');
+          for (const link of await resources.all()) {
+            await expect(link).toHaveCSS('display', 'inline-flex');
+            const offset = await link.evaluate(el => {
+              const b = el.getBoundingClientRect();
+              const icon = el.querySelector('svg').getBoundingClientRect();
+              return Math.abs((b.top + b.bottom - icon.top - icon.bottom) / 2);
+            });
+            expect(offset).toBeLessThanOrEqual(1);
+          }
+          seen.add(slug);
+        }
+      }
+      expect(seen.size).toBe(7);
+      await expectNoPageOverflow(page);
+    }
+  });
 }
 
 test('Updates archive retains the older bilingual events and all seven first-page previews', async ({ page }) => {

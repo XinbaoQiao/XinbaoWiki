@@ -8,18 +8,18 @@ tags:
   - overview
   - 项目概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.566Z'
-content_hash: 'sha256:f49a55d9139698c9bfba17d7105b0db398967212fa3cdc81c2872efea6af3228'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.168Z'
+content_hash: 'sha256:06f1b178e9ea9278b10e7dc114766970e9dad5120f26273fc074cb279c977143'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -54,7 +54,7 @@ source_path: wiki/Projects_zh.md
 
 ## 训练数据的删除与重加权
 
-2023 年至 2026 年，乔鑫宝研究训练样本对模型的影响及其调整方法。在线认证遗忘和随机森林的局部更新都能减少处理连续[删除请求](./Machine_Unlearning_zh.md)所需的重复计算。软加权遗忘则保留样本的部分影响，在限制预测效用损失的条件下改善模型的[公平性或鲁棒性](./Fairness_and_Robustness_zh.md)。
+2023 年至 2026 年，乔鑫宝研究训练样本对模型的影响及其调整方法。在线认证遗忘和随机森林的局部更新都能减少处理连续[删除请求](./Machine_Unlearning_zh.md)所需的重复计算。软加权遗忘通过调节样本权重，尝试改善模型的[公平性或鲁棒性](./Fairness_and_Robustness_zh.md)。优化时设定的上限只约束预计的性能损失，实际变化还需用未参与训练的数据检验。
 
 | 论文 | 会议 |
 | --- | --- |

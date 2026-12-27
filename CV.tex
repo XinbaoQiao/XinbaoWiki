@@ -61,20 +61,20 @@
 \definecolor{cvblack}{HTML}{0D0D0D}
 \definecolor{cvtext}{HTML}{575757}
 \definecolor{cvexptext}{HTML}{2F2F2F}
-\definecolor{cvmuted}{HTML}{858585}
-\definecolor{cvauthor}{HTML}{C6C6C6}
+\definecolor{cvmuted}{HTML}{58606B}
+\definecolor{cvauthor}{HTML}{515860}
 \definecolor{cvrule}{HTML}{4C4C4C}
-\definecolor{cvblue}{HTML}{5B8FC1}
+\definecolor{cvblue}{HTML}{265A88}
 \definecolor{cvred}{HTML}{B92C24}
 
-\hypersetup{colorlinks=true,urlcolor=cvblue,linkcolor=cvblue}
+\hypersetup{pdftitle={Xinbao Qiao - Curriculum Vitae},pdfauthor={Xinbao Qiao},colorlinks=true,urlcolor=cvblue,linkcolor=cvblue}
 \urlstyle{same}
 
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 26, 2026}}}
+\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 27, 2026}}}
 \fancyfoot[R]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont 1}}
 \setlength{\footskip}{12.0pt}
 \setlength{\parindent}{0pt}
@@ -106,7 +106,7 @@
 \newcommand{\contactBrandIcon}[2]{\textcolor{#1}{\raisebox{0.18pt}{\scalebox{0.84}{{\faBrands\char"#2\relax}}}}}
 \newcommand{\contactline}{%
   {\centering
-    {\roboto\fontsize{6.78}{8.0}\selectfont\color{cvblack}
+    {\roboto\fontsize{7.5}{8.8}\selectfont\color{cvblack}
     \contactSolidIcon{cvblack}{F095}\hspace{2.0pt}\blackhref{tel:+85270141618}{+852-70141618}
     \contactsep \contactSolidIcon{cvblack}{F0E0}\hspace{2.0pt}\blackhref{mailto:xinbaoqiao@link.cuhk.edu.hk}{xinbaoqiao@link.cuhk.edu.hk}
     \contactsep \contactSolidIcon{cvblack}{F015}\hspace{2.0pt}\blackhref{https://xinbaopedia.top/}{xinbaopedia.top}
@@ -125,19 +125,18 @@
 \newcommand{\entrytitle}[1]{{\fontsize{10.96}{11.45}\selectfont\bfseries\color{cvtext}#1}}
 \newcommand{\entrybody}[1]{{\fontsize{8.97}{9.45}\selectfont\color{cvtext}#1}}
 \newcommand{\entrybodytight}[1]{{\fontsize{8.97}{9.45}\selectfont\color{cvtext}#1}}
-\newcommand{\entryright}[1]{{\sourceLight\fontsize{8.97}{9.45}\selectfont\itshape\color{cvmuted}#1}}
-\newcommand{\entryrighttight}[1]{{\sourceLight\fontsize{8.97}{9.45}\selectfont\itshape\color{cvmuted}#1}}
+\newcommand{\entryright}[1]{{\fontsize{8.97}{9.45}\selectfont\itshape\color{cvmuted}#1}}
+\newcommand{\entryrighttight}[1]{{\fontsize{8.97}{9.45}\selectfont\itshape\color{cvmuted}#1}}
 \newcommand{\linkish}[2]{\href{#1}{\textcolor{cvblue}{#2}}}
-\newcommand{\datesep}{\ensuremath{\sim}}
 \newlength{\experienceLeftPad}
 \setlength{\experienceLeftPad}{13.19pt}
 \newlength{\experienceBulletWidth}
 \setlength{\experienceBulletWidth}{4.70pt}
 \newcommand{\cvbullet}{\textcolor{cvblack}{\raisebox{-0.08pt}{\fontsize{8.97}{9.45}\selectfont\textperiodcentered}}}
 \newcommand{\paperlabel}[1]{{\fontsize{9.96}{10.65}\selectfont\color{cvexptext}#1}}
-\newcommand{\paperlabelcell}[1]{\raisebox{-5.75pt}[0pt][0pt]{\paperlabel{#1}}}
+\newcommand{\paperlabelcell}[1]{\raisebox{-8.47pt}[0pt][0pt]{\paperlabel{#1}}}
 \newcommand{\cvrow}[3]{%
-  \noindent\begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{1.70in}@{}}
+  \noindent\begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{1.16in}@{}}
     #1 & #2
   \end{tabularx}\vspace{-9.45pt}\par
   #3
@@ -147,23 +146,15 @@
     #1 & #2
   \end{tabularx}\vspace{-2.30pt}\par
 }
-\newcommand{\cvrowshortdate}[3]{%
-  \noindent\begin{tabularx}{\linewidth}{@{}X>{\raggedleft\arraybackslash}p{1.30in}@{}}
-    #1 & #2
-  \end{tabularx}\vspace{2.45pt}\par
-  #3
-}
-\newcommand{\detail}[2]{%
-  {\leftskip=9.56pt
-   \sourceLight\fontsize{9.96}{12.22}\selectfont\color{cvtext}%
-   {\sourceSemibold\color{cvblack}#1}\hspace{8.35pt}#2\par}%
-  \vspace{-1.85pt}
+\newcommand{\researcharea}[2]{%
+  {\fontsize{9.45}{11.7}\selectfont
+    \makebox[139pt][l]{\sourceSemibold\color{cvblack}#1}#2\par}%
 }
 \newcommand{\paperitem}[2]{%
   \noindent\hspace*{\experienceLeftPad}%
   \begin{tabularx}{\dimexpr\linewidth-\experienceLeftPad\relax}{@{}>{\fontsize{9.96}{12.22}\selectfont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=1em\color{cvtext}\arraybackslash}X>{\raggedleft\arraybackslash}p{0.66in}@{}}
-    {\leavevmode\llap{\makebox[\experienceBulletWidth][l]{\cvbullet}}#2} & \paperlabelcell{#1}
-  \end{tabularx}\vspace{-6.55pt}
+    {\leavevmode\llap{\makebox[\experienceBulletWidth][l]{\cvbullet}}#2} & \paperlabelcell{\hyperlink{cv-paper-#1}{Paper \##1}}
+  \end{tabularx}\vspace{-6.9pt}
 }
 \newcommand{\stagebrief}[1]{%
   \noindent\hspace*{\experienceLeftPad}%
@@ -188,7 +179,7 @@
       % Three 9pt centered icon slots, a 6pt gap, then a fixed left-aligned venue column.
       % The enclosing right-aligned box preserves the existing outer right edge.
       \makebox[27.0pt][l]{\pubiconbox{#1}}\hspace{6.0pt}%
-      \makebox[50.0pt][l]{\sourceLight\mdseries\fontsize{8.05}{8.55}\selectfont\itshape\color{cvtext}#2}%
+      \makebox[50.0pt][l]{\mdseries\fontsize{8.05}{8.55}\selectfont\itshape\color{cvtext}#2}%
     }%
   }%
 }
@@ -202,47 +193,54 @@
 \newcommand{\pubentry}[5]{%
   \stepcounter{pubnum}%
   \noindent\begin{tabularx}{\linewidth}{@{\hspace{14.85pt}}>{\raggedleft\arraybackslash}p{7.42pt}@{\hspace{3.20pt}}X>{\raggedleft\arraybackslash}p{83pt}@{}}
-    {\fontsize{8.42}{8.9}\selectfont\color{cvtext}\thepubnum.} &
+    {\fontsize{8.42}{8.9}\selectfont\color{cvtext}\hypertarget{cv-paper-\thepubnum}{\thepubnum.}} &
     {\fontsize{8.42}{8.9}\selectfont\bfseries\color{cvtext}#1} &
     {\pubright{#4}{#5}}
   \end{tabularx}\vspace{-3.25pt}
-  \noindent\hspace*{27.27pt}\parbox[t]{\dimexpr\linewidth-27.27pt\relax}{\sourceLight\fontsize{7.72}{8.12}\selectfont\color{cvauthor}#2}\par\vspace{-0.35pt}
-  \noindent\hspace*{27.27pt}\parbox[t]{\dimexpr\linewidth-27.27pt\relax}{\sourceLight\fontsize{7.72}{8.12}\selectfont\color{cvblue}#3}\par
-  \vspace{-5.80pt}
+  \noindent\hspace*{27.27pt}\parbox[t]{\dimexpr\linewidth-27.27pt\relax}{\fontsize{8.05}{8.65}\selectfont\color{cvauthor}#2}\par\vspace{-0.35pt}
+  \noindent\hspace*{27.27pt}\parbox[t]{\dimexpr\linewidth-27.27pt\relax}{\fontsize{8.05}{8.65}\selectfont\color{cvblue}#3}\par
+  \vspace{-5.36pt}
 }
 
 \begin{document}
 \color{cvtext}
 \cvname{Xinbao Qiao}
 \contactline
+{\fontsize{9.65}{11.65}\selectfont\raggedright Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. His research aims to make AI reliable at scale and accessible to people and institutions with limited resources.\par}
+\vspace{3.5pt}
+\researcharea{AI and Networks}{AI for network optimization and network design for distributed learning and inference}
+\researcharea{Data-Centric Machine Learning}{Acquisition, use and deletion of training data}
+\researcharea{Trustworthy AI}{Reliability, interpretability and controllability of AI systems}
+\vspace{8pt}
 
 \cvsection{Education}
-\cvrowshortdate{\entrytitle{The Chinese University of Hong Kong}\hspace{5pt}\entrybodytight{Ph.D., Information Engineering. Advisor: \linkish{https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/}{Angela Yingjun Zhang}.}}{\entryrighttight{Aug 2026\datesep{}present}}{}
-\detail{Research Areas}{I study how data are acquired, used, and removed in AI systems. My work aims to make these systems more reliable, interpretable, and controllable when data are heterogeneous and compute or communication is limited.}
-\cvrow{\entrytitle{Zhejiang University}\hspace{5pt}\entrybody{M.Eng. in Artificial Intelligence. Advised by \linkish{https://person.zju.edu.cn/mengzhang}{Meng Zhang}.}}{\entryright{Zhejiang. Sep 2022 \datesep{} Dec 2025}}{}
-\cvrow{\entrytitle{Shandong University}\hspace{5pt}\entrybody{B.Eng. in Communication Engineering.}}{\entryright{Shandong. Sep 2018 \datesep{} Jul 2022}}{}
-\vspace{17.0pt}
+\vspace{1pt}
+\cvrow{\entrytitle{The Chinese University of Hong Kong}\hspace{5pt}\entrybody{PhD student in Information Engineering. Advisor: \linkish{https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/}{Angela Yingjun Zhang}.}}{\entryright{Aug 2026 – present}}{}
+\cvrow{\entrytitle{Zhejiang University}\hspace{5pt}\entrybody{M.Eng. in Artificial Intelligence. Advisor: \linkish{https://person.zju.edu.cn/mengzhang}{Meng Zhang}. Class rank 3/25.}}{\entryright{Sep 2022 – Dec 2025}}{}
+\cvrow{\entrytitle{Shandong University}\hspace{5pt}\entrybody{B.Eng. in Communication Engineering.}}{\entryright{Sep 2018 – Jul 2022}}{}
+\vspace{17pt}
 
 \cvsection{Experience}
-\cvrowstage{\entrytitle{Doctoral Research @ The Chinese University of Hong Kong}}{\entryright{Hong Kong. Aug 2026 \datesep{} present}}
-\stagebrief{Studies data acquisition, use, and removal in distributed AI, with a focus on decentralized learning.}
-\paperitem{Paper \#8}{Developed DeCenter, a decentralized classifier that learns class prototypes via Wasserstein barycenters.}
-\cvrowstage{\entrytitle{Master's Research on Data-Centric ML Systems @ Zhejiang University}}{\entryright{Zhejiang. Mar 2023 \datesep{} Dec 2025}}
-\stagebrief{Developed data-deletion methods for continuous influence control, certified online removal, and dynamic tree ensembles.}
-\paperitem{Paper \#5}{Extended machine unlearning beyond binary erasure through continuous example weights, enabling targeted fairness and robustness interventions.}
-\paperitem{Paper \#6}{Built Hessian-free online certified unlearning with recollected trajectory statistics, replacing explicit Hessian inversion for streaming deletion requests.}
-\paperitem{Paper \#7}{Built exact dynamic random-forest unlearning through affected-tree updates, avoiding full retraining.}
-\cvrowstage{\entrytitle{Research Internship on Trustworthy LLM Systems @ NUSRI CQ}}{\entryright{Chongqing. Jun 2025 \datesep{} Dec 2025}}
-\stagebrief{Studied LLM reliability in synthetic-data feedback loops and unsupported relational inference.}
-\paperitem{Paper \#4}{Showed how low-resource verification amplifies sample-selection bias in recursive synthetic-data training, persistently pruning tail data and precipitating model collapse.}
-\paperitem{Paper \#3}{Compared LLM and human illusory pattern perception across three psychological tasks and analyzed associated SAE features.}
+\cvrowstage{\entrytitle{Doctoral Research at The Chinese University of Hong Kong}}{\entryright{Hong Kong, Aug 2026 – present}}
+\stagebrief{Studies how devices can learn from distributed data while keeping individual records local.}
+\paperitem{1}{Estimated a shared distribution by exchanging representative points between neighboring sites.}
+\paperitem{8}{Designed DeCenter to learn multiple prototypes per class using Wasserstein barycenters.}
+\cvrowstage{\entrytitle{Full-Time Research Internship at NUS (Chongqing) Research Institute}}{\entryright{Chongqing, Jun – Dec 2025}}
+\stagebrief{Studied bias in synthetic data selection and the reliability of language model judgments.}
+\paperitem{4}{Traced how selection bias compounds across rounds of training on synthetic data.}
+\paperitem{3}{Compared how the amount of evidence shaped human and model judgments in three experiments.}
+\cvrowstage{\entrytitle{Master’s Research at Zhejiang University}}{\entryright{Zhejiang, Mar 2023 – Dec 2025}}
+\stagebrief{Studied how to measure, adjust and remove the influence of individual training examples.}
+\paperitem{5}{Adjusted training weights to improve fairness or robustness while limiting the loss of accuracy.}
+\paperitem{6}{Used training trajectories to precompute corrections for future deletion requests.}
+\paperitem{7}{Developed a method for exact unlearning in random forests by updating only the affected trees.}
 
 \vspace{9.0pt}
 \cvsection{Open-Source Contributions and Academic Service}
 \vspace{6.6pt}
-\servicerowicon{\iconlink{https://github.com/XinbaoQiao}{\icongithub{cvblue}}}{Research code releases}{code for Wasserstein barycenters, certified and soft-weighted unlearning, and model collapse.}
-\servicerowicon{\iconlink{https://xinbaopedia.top/}{\iconhome{cvblue}}}{Xinbaopedia}{public academic homepage and wiki-style research archive with papers, figures, CV, and project notes.}
-\servicerowicon{\iconscholar{cvblue}}{Academic service, 2026}{reviewer for ICML, NeurIPS, and AAAI; NeurIPS 2026 Top Reviewer.}
+\servicerowicon{\iconlink{https://github.com/XinbaoQiao}{\icongithub{cvblue}}}{Research code releases}{software for distributed optimization, machine unlearning and synthetic data selection.}
+\servicerowicon{\iconlink{https://xinbaopedia.top/}{\iconhome{cvblue}}}{Xinbaopedia}{academic website with research articles, publications and open-source projects.}
+\servicerowicon{\iconscholar{cvblue}}{Academic service, 2026}{reviewer for ICML, NeurIPS, and AAAI. Recognized as a Top Reviewer at NeurIPS 2026.}
 \servicerowicon{\iconscholar{cvblue}}{Academic service, 2025}{reviewer for NeurIPS, ICLR, AAAI, and IEEE TNNLS.}
 \vspace{5.0pt}
 
@@ -254,42 +252,42 @@
 \setcounter{pubnum}{0}
 \pubentry{Decentralized \red{Free-Support Wasserstein Barycenter}}
 {\textbf{Xinbao Qiao}, Bokai Hou, Peihua Mai\corrauthor, Wenqian Li, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
-{Computes free-support Wasserstein barycenters through local optimization and communication between neighbors.}
+{Moving representative points lets neighboring sites estimate a Wasserstein barycenter without pooling their data.}
 {\namediconlink{https://openreview.net/forum?id=F6JfzMBdJT}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter}{Code (GitHub)}{\icongithub{cvblue}}}
 {ICLR 2027.}
 \pubentry{\red{EviCon}: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems}
 {Xin Liu, Hao Zheng, Peihua Mai, \textbf{Xinbao Qiao}, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren}
-{Tests when peer evidence corrects or misleads LLM agents and introduces a strategy that evaluates evidence separately.}
+{In tests of five language models, misleading explanations sometimes made biased advice more persuasive.}
 {\namediconlink{https://openreview.net/forum?id=hPMK4TNqK6}{OpenReview}{\iconopenreview{cvblue}}}
 {ICLR 2027.}
 \pubentry{\red{Illusory Pattern Perception} Drives Spurious Inference in Large Language Models}
 {Peihua Mai\cofirst, Zhuoyan Shao\cofirst, \textbf{Xinbao Qiao}\cofirst, Meng Zhang, Xinyue Zhou\corrauthor, Yan Pang\corrauthor}
-{Compares LLM and human illusory pattern perception with SAE analysis of associated features.}
+{Most models tested favored the company with more reports when both had the same proportion of favorable coverage.}
 {\namediconlink{https://openreview.net/forum?id=VLcmdFfRQc}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2610.07791}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/NusIoraPrivacy/illusory}{Code (GitHub)}{\icongithub{cvblue}}}
 {NeurIPS 2026.}
 \pubentry{When \red{Sample Selection Bias} Precipitates \red{Model Collapse}}
 {\textbf{Xinbao Qiao}\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\corrauthor, Yan Pang\corrauthor}
-{Shows how low-resource verification turns selection bias into persistent tail pruning and model collapse.}
+{Filtering synthetic data against a biased reference set can accelerate the loss of rare categories across generations.}
 {\namediconlink{https://openreview.net/forum?id=FFXvnzM254}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2606.13732}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse}{Code (GitHub)}{\icongithub{cvblue}}}
 {ICML 2026.}
 \pubentry{Beyond Binary Erasure: \red{Soft-Weighted Unlearning} for Fairness and Robustness}
 {\textbf{Xinbao Qiao}, Ningning Ding, Yushi Cheng, Meng Zhang\corrauthor}
-{Generalizes binary deletion into continuous influence control for targeted fairness and robustness interventions.}
+{In the tasks studied, reducing sample weights often preserved more accuracy than removing the same examples.}
 {\namediconlink{https://openreview.net/forum?id=bCPJ6Jiqv7}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2505.18783}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://ojs.aaai.org/index.php/AAAI/article/view/39681}{Publisher}{\iconpaperlink{cvblue}}}
 {AAAI 2026.}
 \pubentry{\red{Hessian-Free} Online Certified Unlearning}
 {\textbf{Xinbao Qiao}, Meng Zhang\corrauthor, Ming Tang, Ermin Wei}
-{Replaces explicit Hessian inversion with recollected trajectory statistics for scalable certified deletion.}
+{Precomputing a correction for each record reduces the time needed for certified unlearning but requires extra storage.}
 {\namediconlink{https://openreview.net/forum?id=C3TrHWanh5}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2404.01712}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning}{Code (GitHub)}{\icongithub{cvblue}}}
 {ICLR 2025.}
 \pubentry{\red{DynFrs}: An Efficient Framework for Machine Unlearning in Random Forest}
 {Shurong Wang, Zhuoyang Shen, \textbf{Xinbao Qiao}, Tongning Zhang, Meng Zhang\corrauthor}
-{Updates affected tree statistics to deliver exact random-forest unlearning in dynamic environments.}
+{Deferring tree repairs can reduce repeated work while shifting some of the deletion cost to later predictions.}
 {\namediconlink{https://openreview.net/forum?id=nsCOeCLR8e}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2410.01588}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/shurongwang/DynFrs}{Code (GitHub)}{\icongithub{cvblue}}}
 {ICLR 2025.}
 \pubentry{\red{DeCenter}: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification}
 {\textbf{Xinbao Qiao}, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
-{Nodes use the same frozen pretrained encoder and communicate only with neighbors to learn multiple prototypes per class without pooling data.}
+{Nodes share a frozen encoder and communicate only with neighbors to learn class prototypes while keeping training data local.}
 {}
 {Under review.}
 

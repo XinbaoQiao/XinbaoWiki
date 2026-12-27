@@ -32,11 +32,11 @@ type PreparedSearchItem = SearchIndexItem & {
 const searchCopy = {
   en: {
     empty: 'No matching pages',
-    hint: 'Try a shorter title, a topic or a conference name.',
+    hint: 'Try part of the title, a research topic or a conference name.',
     close: 'Close search results',
     retry: 'Try again',
     count: (n: number) => n === 1 ? '1 result' : n + ' results',
-    loading: 'Loading search index...',
+    loading: 'Searching…',
     unavailable: 'Search is temporarily unavailable',
     inputAria: 'Search Xinbaopedia',
     languageAria: 'Page language',
@@ -45,11 +45,11 @@ const searchCopy = {
   },
   zh: {
     empty: '没有找到相关词条',
-    hint: '试试更短的标题、研究方向或会议名称。',
+    hint: '可以输入标题中的几个字、研究主题或会议名称。',
     close: '关闭搜索结果',
     retry: '重试',
     count: (n: number) => n + ' 条结果',
-    loading: '正在加载搜索索引……',
+    loading: '正在搜索……',
     unavailable: '搜索暂时不可用',
     inputAria: '搜索 Xinbaopedia',
     languageAria: '页面语言',
@@ -133,15 +133,19 @@ function scoreItem(item: PreparedSearchItem, normalizedQuery: string, terms: str
 }
 
 function resultExcerpt(item: PreparedSearchItem, terms: string[]) {
-  const summaryMatch = terms.some((term) => item.normalizedSummary.includes(term));
-  const titleMatch = terms.some((term) => item.normalizedTitle.includes(term));
-  if (item.summary && (summaryMatch || titleMatch)) return item.summary;
-  const text = item.text.replace(/\s+/g, ' ').trim();
-  const hit = terms.map((term) => item.normalizedText.indexOf(term)).filter((n) => n >= 0).sort((a, b) => a - b)[0];
-  if (hit == null || (item.summary && hit < item.title.length + item.summary.length + 5)) return item.summary || text.slice(0, 132);
-  const from = Math.max(0, hit - (item.language === 'zh' ? 14 : 32));
-  const start = item.language === 'en' && from ? Math.max(0, text.lastIndexOf(' ', from) + 1) : from;
-  return (start ? '…' : '') + text.slice(start, start + 144).trim() + (text.length > start + 144 ? '…' : '');
+  const matches = (value: string) => terms.some(term => value.includes(term));
+  if (item.summary && (matches(item.normalizedSummary) || matches(item.normalizedTitle))) return item.summary;
+
+  // The search index also includes headings, tags and reference lists. Pick a
+  // sentence from the body instead of slicing through adjacent fields.
+  const sentences = item.text.split(/\n+|(?<=[。！？])|(?<=[.!?])\s+/u);
+  for (const fragment of sentences) {
+    const sentence = fragment.trim();
+    if (!/[。！？.!?]$/u.test(sentence) || sentence.length > (item.language === 'zh' ? 88 : 200)) continue;
+    if (!matches(normalize(sentence)) || /^(?:See also|参见)(?: |[：:])/i.test(sentence)) continue;
+    return sentence;
+  }
+  return item.summary || item.title;
 }
 
 // Treat the query literally. Never feed a search string into a regular expression.

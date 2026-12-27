@@ -29,11 +29,11 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### CV summary
 
-- [Curriculum Vitae](concepts/CV.md) - Academic CV summary for Xinbao Qiao.
+- [Curriculum Vitae](concepts/CV.md) - Academic CV of Xinbao Qiao, PhD student in Information Engineering at The Chinese University of Hong Kong.
 
 ### CV 摘要
 
-- [简历](concepts/CV_zh.md) - 乔鑫宝的学术简历摘要。
+- [简历](concepts/CV_zh.md) - 乔鑫宝的学术简历。现为香港中文大学信息工程系博士生。
 
 ### Education timeline
 
@@ -63,20 +63,20 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### publication
 
-- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning.md) - Soft weighting controls how much each training example contributes to a model when fairness, robustness and accuracy compete.
-- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning_zh.md) - 软加权遗忘根据每条样本对不同目标的影响，调整它在训练中的权重。
-- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter.md) - A distributed algorithm for estimating the shape of a shared distribution from local data.
-- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) - 各站点保留原始数据，通过相邻节点之间的通信估计共同的分布。
-- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs.md) - DynFrs supports exact removal, insertion and prediction in a changing random forest.
-- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs_zh.md) - DynFrs 在随机森林中支持精确遗忘，并处理交替到来的新增、删除和预测请求。
-- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon.md) - EviCon measures when language models accept sound corrections and when they follow misleading advice.
-- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon_zh.md) - EviCon 分别衡量语言模型接受合理纠正和听信错误建议的频率。
-- [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning.md) - An online deletion method that uses the training trajectory to estimate how the model would change if selected records were omitted.
-- [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning_zh.md) - 在线认证遗忘利用模型的训练轨迹估计删除记录的影响，并给出与重训练结果的差异保证。
-- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) - Experiments on how the frequency of observations influences judgments by people and language models.
-- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md) - 三项实验比较人和语言模型如何根据数量不同、含义不明确的材料作出判断。
-- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) - Biased filters can reduce the variety of data a model can generate over successive rounds of training.
-- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) - 当模型反复用上一代的输出训练时，偏向本地常见样本的筛选规则可能加速模型坍缩。
+- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning.md) - Soft-weighted unlearning adjusts how much each training example contributes to improve fairness or robustness.
+- [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](concepts/Soft_Weighted_Machine_Unlearning_zh.md) - 软加权遗忘根据每条训练样本对模型公平性或鲁棒性的影响，调整它在训练中的权重。
+- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter.md) - Neighboring sites exchange the positions of a few points to estimate a shared distribution while keeping their data local.
+- [Decentralized Free-Support Wasserstein Barycenter](concepts/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md) - 各站点保留原始数据，与相邻站点交换少量代表点的位置，共同估计数据分布。
+- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs.md) - After a record is deleted, DynFrs can defer rebuilding affected branches of a random forest until a prediction needs them.
+- [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](concepts/DynFrs_zh.md) - 删除训练记录后，DynFrs 可以等到预测需要时再重建随机森林中受影响的分支。
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon.md) - EviCon measures how often peer advice leads language models to correct a mistake or abandon a correct answer.
+- [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](concepts/EviCon_zh.md) - EviCon 分别统计语言模型听取同伴建议后改正错误和放弃正确答案的频率。
+- [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning.md) - Corrections computed from a model’s training history let it process deletion requests without rereading the training data.
+- [Hessian-Free Online Certified Unlearning](concepts/Hessian_Free_Online_Certified_Unlearning_zh.md) - 研究者利用训练轨迹预先算出每条记录的修正量，处理删除请求时就无需再读取训练集。
+- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md) - When two companies had the same share of positive reports, most of the models tested favored the one with more coverage.
+- [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](concepts/Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md) - 两家公司的正面报道占比相同时，多数受测语言模型更愿意投资报道较多的公司。
+- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) - Filtering out rare examples over successive rounds of training on synthetic data can accelerate model collapse.
+- [When Sample Selection Bias Precipitates Model Collapse](concepts/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md) - 模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。
 
 ### Publication list
 

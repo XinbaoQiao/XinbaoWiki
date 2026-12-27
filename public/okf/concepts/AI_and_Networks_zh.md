@@ -9,18 +9,18 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:35:33.636Z'
-content_hash: 'sha256:6396aa17592fdcc114fecb5a32cc44b92b2cbf92ddf30be9edef24d64db8df48'
-reviewed_at: '2026-12-26T18:35:35.096Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.884Z'
+content_hash: 'sha256:b68b57af42aa6b26b87e83e65ee95c800cf95364b35f0220fafcc429fed65e6f'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:35:35.096Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -32,7 +32,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/AI_and_Networks_zh.md
 ---
-**AI 与网络**是[乔鑫宝](./Qiao_Xinbao_zh.md)的研究方向之一。网络连接着设备、算力和分散在不同机构的数据。机器学习可以帮助网络适应需求变化，网络的设计也影响各方能够共同完成的学习与推理任务。[^sources]
+[乔鑫宝](./Qiao_Xinbao_zh.md)在**AI 与网络**方向研究学习算法与通信网络的相互作用。学习算法可以帮助网络根据需求变化分配资源。网络的设计也影响各台设备如何在数据和算力不同的条件下协同训练模型、完成推理。[^sources]
 
 ## 用 AI 优化网络（AI for Networks）
 

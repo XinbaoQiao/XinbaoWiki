@@ -1,27 +1,27 @@
 ---
 type: CV 摘要
 title: 简历
-description: 乔鑫宝的学术简历摘要。
+description: 乔鑫宝的学术简历。现为香港中文大学信息工程系博士生。
 tags:
   - zh
   - cv
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-26T18:35:33.642Z'
-content_hash: 'sha256:eb73382c31f6647f1009b814354ba89c0e7e8aa0e8600e82ab743336323e2115'
-reviewed_at: '2026-12-26T18:35:35.097Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:10:05.885Z'
+content_hash: 'sha256:71c36f14b9abdac8f905ea0f485cdfa4faa4e55ebfadaebd99ae882d91002bc6'
+reviewed_at: '2026-12-27T05:12:58.976Z'
+review_due: '2027-03-27'
 name: 简历
 language: zh
-summary: 乔鑫宝的学术简历摘要。
+summary: 乔鑫宝的学术简历。现为香港中文大学信息工程系博士生。
 occupation: CV 摘要
 show_summary: false
 translation_of: CV
 ---
-乔鑫宝的学术简历摘要，亦可下载 PDF [résumé](/files/XinbaoQiao_CV.pdf)。
+乔鑫宝是香港中文大学信息工程系博士生。他的研究旨在让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
 
-相关条目包括[[Zhejiang_University|浙江大学]]、[[NUSRI_CQ|新加坡国立大学重庆研究院]]和[[Publications|论文]]。
+下载英文简历 [résumé](/files/XinbaoQiao_CV.pdf)（PDF）。
 
 ## 联系方式
 
@@ -32,33 +32,35 @@ translation_of: CV
 - LinkedIn：[LinkedIn](https://www.linkedin.com/in/xinbaoqiao/)
 - Google Scholar：[Google Scholar](https://scholar.google.com/citations?view_op=search_authors&mauthors=Xinbao+Qiao)
 
-## 教育经历
-
-- **香港中文大学** 信息工程博士。导师：[张颖珺](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/)。2026年8月∼至今。
-  - **研究方向** AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。
-- **浙江大学** 人工智能工学硕士。导师：[张萌](https://person.zju.edu.cn/mengzhang)。浙江。2022年9月 ∼ 2025年12月。
-- **山东大学** 通信工程工学学士。山东。2018年9月 ∼ 2022年7月。
-
 ## 研究兴趣
 
-- AI 与网络侧重网络优化、分布式学习与推理。以数据为中心的机器学习侧重数据获取、使用与删除。可信 AI 侧重可靠性、可解释性与可控性。
+- **[[AI_and_Networks|AI 与网络]]** 面向网络优化的机器学习与面向分布式训练和推理的网络设计。
+- **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 训练数据的获取、使用与删除。
+- **[[Trustworthy_AI|可信 AI]]** 人工智能系统的可靠性、可解释性与可控性。
+
+## 教育经历
+
+- **[[The_Chinese_University_of_Hong_Kong|香港中文大学]]** 信息工程博士生。导师：[张颖珺](https://www.ie.cuhk.edu.hk/faculty/zhang-yingjun-angela/)。2026 年 8 月至今。
+- **[[Zhejiang_University|浙江大学]]** 人工智能工学硕士。导师：[张萌](https://person.zju.edu.cn/mengzhang)。专业排名 3/25。2022 年 9 月至 2025 年 12 月。
+- **[[Shandong_University|山东大学]]** 通信工程工学学士。2018 年 9 月至 2022 年 7 月。
 
 ## 研究经历
 
-- **博士阶段研究 @ 香港中文大学**，香港。2026年8月 ∼ 至今。研究分布式 AI 中的数据获取、使用与删除，重点关注去中心化学习。
-  - Paper #8：提出去中心化分类方法 DeCenter，利用 Wasserstein 重心学习各类别的原型。
-- **硕士阶段的数据中心机器学习系统研究 @ 浙江大学**，浙江。2023年3月 ∼ 2025年12月。构建面向连续影响控制、在线认证删除与动态树集成的数据删除方法。
-  - Paper #5：将机器遗忘从二元删除扩展为连续样本权重，支持针对性的公平性与鲁棒性干预。
-  - Paper #6：基于 recollected trajectory statistics 构建无 Hessian 在线认证遗忘，替代显式 Hessian 求逆以服务流式删除请求。
-  - Paper #7：通过更新受影响树统计量实现动态随机森林的精确遗忘，避免全量重训。
-- **可信 LLM 系统科研实习 @ NUSRI CQ**，重庆。2025年6月 ∼ 2025年12月。研究合成数据反馈回路与缺乏支持的关系推断中的 LLM 可靠性问题。
-  - Paper #4：说明低资源验证如何放大递归合成数据训练中的样本选择偏差，持续剪除尾部数据并诱发模型坍缩。
-  - Paper #3：通过三个心理任务比较 LLM 与人类的错觉模式感知，并分析相关 SAE 特征。
+- **香港中文大学博士研究**，香港，2026 年 8 月至今。研究各设备如何在保留本地数据的前提下协同学习。
+  - 论文 #1：通过相邻站点交换代表点，共同估计数据分布。
+  - 论文 #8：设计去中心化分类方法 DeCenter，用 Wasserstein 重心为每个类别学习多个原型。
+- **[[NUSRI_CQ|新加坡国立大学重庆研究院]]全职科研实习**，重庆，2025 年 6 月至 12 月。研究合成数据筛选偏差和语言模型判断的可靠性。
+  - 论文 #4：分析样本选择偏差在多轮合成数据训练中的累积过程。
+  - 论文 #3：通过三项实验比较证据数量对人和语言模型判断的影响。
+- **浙江大学硕士研究**，浙江，2023 年 3 月至 2025 年 12 月。研究如何衡量、调整和消除单条训练样本对模型的影响。
+  - 论文 #5：设计样本加权方法，兼顾模型准确率与公平性或鲁棒性。
+  - 论文 #6：利用训练轨迹为每条记录预先计算修正量，加快删除请求的处理。
+  - 论文 #7：为随机森林设计精确遗忘方法，只更新受删除请求影响的树。
 
 ## 开源贡献与学术服务
 
-- **研究代码发布**：公开 Wasserstein 重心、认证遗忘、软加权遗忘与模型坍缩相关代码。
-- **Xinbaopedia**：公开学术主页与 wiki 式研究档案，含论文、图表、CV 与项目记录。
+- **研究代码发布**：公开分布式优化、机器遗忘与合成数据筛选方法的实现。
+- **Xinbaopedia**：个人学术网站，收录研究专题、论文与开源项目。
 - **学术审稿，2026 年**：担任 ICML、NeurIPS 和 AAAI 审稿人。获 NeurIPS 2026 Top Reviewer 荣誉。
 - **学术审稿，2025 年**：担任 NeurIPS、ICLR、AAAI 和 IEEE TNNLS 审稿人。
 
@@ -70,37 +72,37 @@ translation_of: CV
 
 - **Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**。\
   **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
-  通过本地优化与邻居节点间的通信，计算自由支撑的 Wasserstein 重心。\
+  各站点通过移动代表点并与邻居交换位置信息，在保留本地数据的同时估计共同的 Wasserstein 重心。\
   ICLR 2027。\
   链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**。\
   Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。\
-  研究同伴证据何时能纠正或误导大语言模型智能体，并提出单独评估证据的策略。\
+  在五个语言模型的实验中，错误的解释有时会让带有偏见的建议更有说服力。\
   ICLR 2027。\
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
 - **Paper #3: [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
-  比较 LLM 与人类的错觉模式感知，并用 SAE 分析相关特征。\
+  两家公司的正面报道占比相同时，多数受测模型更愿意投资报道较多的公司。\
   NeurIPS 2026，已录用。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
 - **Paper #4: [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**。\
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
-  说明低资源验证如何把选择偏差转化为持续的尾部剪除与模型坍缩。\
+  用有偏的参考样本筛选合成数据，可能让少见类别在多轮训练中更快消失。\
   ICML 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
-  将二元删除推广为连续影响控制，以支持针对性的公平性与鲁棒性干预。\
+  在所测任务中，降低样本权重通常比直接删除相同样本保留了更高的准确率。\
   AAAI 2026。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
 - **Paper #6: [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
-  用 recollected trajectory statistics 替代显式 Hessian 求逆，实现可扩展的认证删除。\
+  预先存储每条记录的修正量可以缩短认证遗忘的响应时间，但需要额外的存储空间。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
 - **Paper #7: [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
-  通过更新受影响树统计量，在动态环境中实现精确的随机森林遗忘。\
+  推迟决策树分支的重建可以减少重复计算，部分删除成本会转移到后续预测。\
   ICLR 2025。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**。\

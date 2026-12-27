@@ -9,10 +9,10 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T22:13:16.959Z'
-content_hash: 'sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f'
-reviewed_at: '2026-12-26T22:14:22.044Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.283Z'
+content_hash: 'sha256:29a801318426de46c28920efc448c86ddbc44d1d8d3dc50302e9bb6352a7d2ba'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 name: Trustworthy AI
 summary: 'Reliability, interpretability and controllability of AI systems.'
 occupation: Research area
@@ -36,7 +36,7 @@ Reliability concerns the accuracy of a model’s judgments as the evidence, user
 
 ## Interpretability
 
-[[Interpretability]] studies the evidence behind a prediction. Training data attribution identifies examples that may have influenced it. Researchers can change the weights of those examples and compare the observed change with the one the explanation predicts.
+[[Interpretability]] studies the evidence behind a prediction. Training data attribution identifies examples that may have influenced it. Researchers can then adjust the weights of those examples and test whether the prediction changes as the explanation suggests.
 
 ## Controllability
 

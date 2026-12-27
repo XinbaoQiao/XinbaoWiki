@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
-description: 三项实验比较人和语言模型如何根据数量不同、含义不明确的材料作出判断。
+description: 两家公司的正面报道占比相同时，多数受测语言模型更愿意投资报道较多的公司。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T20:18:55.553Z'
-content_hash: 'sha256:c7b46722bd59949cdd8abe657a61a65246d8ed3bf623c53e933ef266204cefad'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:42:57.130Z'
+content_hash: 'sha256:aaf64984afcaa762ea09aad9a3f96997d98ac47e19ccfec43bb0aff4b80bf5b3'
+reviewed_at: '2026-12-27T06:43:39.322Z'
+review_due: '2027-12-27'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 language: zh
-summary: 三项实验比较人和语言模型如何根据数量不同、含义不明确的材料作出判断。
+summary: 两家公司的正面报道占比相同时，多数受测语言模型更愿意投资报道较多的公司。
 dates: 2026年12月6日至12日
 authors:
   - Peihua Mai

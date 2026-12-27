@@ -2,8 +2,8 @@
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 description: >-
-  DynFrs supports exact removal, insertion and prediction in a changing random
-  forest.
+  After a record is deleted, DynFrs can defer rebuilding affected branches of a
+  random forest until a prediction needs them.
 tags:
   - en
   - publication
@@ -11,18 +11,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T20:18:55.545Z'
-content_hash: 'sha256:a343c7ff0d8438ae335294395df037bc779183834b64ed693caff3b1f2c682b2'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.121Z'
+content_hash: 'sha256:e8cabb7083ec86d5754f3f31aab2d2b319d9bdaf535a3c6f9f43cca98248de06'
+reviewed_at: '2026-12-27T06:43:39.315Z'
+review_due: '2027-03-27'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T06:43:39.315Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:

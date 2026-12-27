@@ -22,7 +22,7 @@ export const runtime = 'nodejs';
 
 const MODEL = 'deepseek-v4.1-flash';
 const DEFAULT_BASE_URL = 'https://api.openlux.ai/v1';
-const CHAT_BACKEND_VERSION = 'xinbao-chat-api-v10';
+const CHAT_BACKEND_VERSION = 'xinbao-chat-api-v11';
 const DAILY_LIMIT = 10;
 const COOLDOWN_SECONDS = 4;
 const HOURLY_IP_LIMIT = 80;
@@ -63,7 +63,7 @@ function softGroundedFallbackReply(language: ChatLanguage) {
 }
 type ChatResponseMode = 'model-grounded' | 'model-conversational' | 'deterministic-abstention';
 type ProviderReservationPolicy = 'release' | 'retain';
-type ParsedChatBody = { message?: unknown; language?: ChatLanguage; conversationId?: unknown };
+type ParsedChatBody = { message?: unknown; language?: ChatLanguage; conversationId?: unknown; followUpSlug?: unknown };
 type CompletionResponse = {
   choices?: Array<{ message?: { content?: unknown } }>;
   usage?: ProviderUsage;
@@ -372,6 +372,7 @@ async function parseBody(request: NextRequest) {
       message: body.message,
       language: body.language === 'en' || body.language === 'zh' ? body.language : undefined,
       conversationId: body.conversationId,
+      followUpSlug: typeof body.followUpSlug === 'string' && body.followUpSlug.length <= 200 ? body.followUpSlug : undefined,
     } satisfies ParsedChatBody;
   } catch {
     return null;
@@ -731,6 +732,7 @@ export async function POST(request: NextRequest) {
   try {
     retrieval = retrieveWikiContext(message, {
       language,
+      followUpSlug: body.followUpSlug,
       contextSlug: contextSlugFromPagePath(pagePath)
     });
   } catch {
@@ -982,6 +984,7 @@ export async function POST(request: NextRequest) {
       requestCompletion,
       signal: providerAbort.signal,
       sources: retrieval.sources,
+      comparisons: retrieval.comparisons,
       systemPrompt
     });
     accumulatedUsage = groundedResult.usage ?? accumulatedUsage;

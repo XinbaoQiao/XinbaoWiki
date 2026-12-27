@@ -9,18 +9,18 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T22:13:16.958Z'
-content_hash: 'sha256:48bf8ce9f4a0c8db0164c1ff0ec334bf0fc3bdb020e561ef201d267d4f98b477'
-reviewed_at: '2026-12-26T22:14:22.045Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.283Z'
+content_hash: 'sha256:5ae9afa240a6347a6c8b514005c05f10a0c1f7128529edea43f1f5899d0a1f20'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T22:14:22.045Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -43,7 +43,7 @@ source_path: wiki/Trustworthy_AI_zh.md
 
 ## 可解释性
 
-[可解释性](./Interpretability_zh.md)研究追溯影响预测的证据。训练数据归因可以指出可能影响某次预测的样本。研究者可以调整这些样本的权重，再比较模型的预测与解释所预期的变化。
+[可解释性](./Interpretability_zh.md)研究关注模型作出预测的依据。通过训练数据归因，研究者可以找出可能影响某次预测的样本，再调整这些样本的权重，检验预测的实际变化是否符合解释给出的预期。
 
 ## 可控性
 

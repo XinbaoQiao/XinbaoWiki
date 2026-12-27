@@ -939,13 +939,6 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
             </div>
           </div>
         </div>
-        <div className="wiki-portal-search">
-          <WikiSearch
-            language={language}
-            onLanguageChange={setLanguage}
-            variant="portal"
-          />
-        </div>
         {navigation.length > 0 && (
           <nav className="wiki-portal-primary" aria-label={language === 'zh' ? '主导航' : 'Main navigation'}>
             {navigation.map(item => (
@@ -953,6 +946,13 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
             ))}
           </nav>
         )}
+        <div className="wiki-portal-search">
+          <WikiSearch
+            language={language}
+            onLanguageChange={setLanguage}
+            variant="portal"
+          />
+        </div>
       </section>
 
       <div className="wiki-portal-disclosures">
@@ -994,14 +994,11 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
               <time dateTime={latestUpdate.dateTime}>{latestUpdate.date}</time>
               <span>
                 <b>{latestUpdate.headline ?? latestUpdate.title}</b>
-                <small>{latestUpdate.detail}</small>
+                {latestUpdate.detail && <small>{latestUpdate.detail}</small>}
               </span>
             </span>}
           </summary>
           <div className="wiki-portal-view-switcher wiki-portal-updates-view-switcher" role="group" aria-label={updatesViewLabels[language].group}>
-            <WikiLink className="wiki-portal-archive" aria-label={language === 'zh' ? '全部动态' : 'Updates archive'} href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')}>
-              {language === 'zh' ? '全部' : 'Archive'} <span aria-hidden="true">→</span>
-            </WikiLink>
             <SlidingSelection>
               {(['compact', 'detailed'] as const).map((view) => (
                 <button
@@ -1025,15 +1022,27 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
           >
             <ol className="wiki-portal-news-list">
               {recentUpdates.map((item) => {
-                const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.headline ?? item.title}</WikiLink>;
+                const headline = item.headline ?? item.title;
+                const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{headline}</WikiLink>;
                 return (
                   <li key={`${item.dateTime}-${item.title}`}>
                     <time dateTime={item.dateTime}>{item.date}</time>
                     <div>
                       {(newsOpen || acceptanceWarm) && item.papers
-                        ? <PaperAcceptancePreview key={acceptanceResetKey} papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} view={updatesView} highlights={paperHighlights} visible={newsOpen} announcement={announcement} />
+                        ? <PaperAcceptancePreview
+                            key={acceptanceResetKey}
+                            papers={item.papers}
+                            acceptanceLinks={item.acceptanceLinks}
+                            language={language}
+                            defaultOpen={item === latestAcceptance}
+                            view={updatesView}
+                            highlights={paperHighlights}
+                            visible={newsOpen}
+                            announcement={announcement}
+                            announcementHasTitle={item.papers.length === 1 && headline.includes(item.papers[0].title)}
+                          />
                         : announcement}
-                      {!item.papers && <p>{item.detail}</p>}
+                      {!item.papers && item.detail && <p>{item.detail}</p>}
                     </div>
                   </li>
                 );

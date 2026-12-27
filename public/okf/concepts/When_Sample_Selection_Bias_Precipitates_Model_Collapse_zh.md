@@ -1,7 +1,7 @@
 ---
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
-description: 当模型反复用上一代的输出训练时，偏向本地常见样本的筛选规则可能加速模型坍缩。
+description: 模型反复用合成数据训练时，偏向常见样本的筛选规则可能让少见类别逐渐消失，加速模型坍缩。
 tags:
   - zh
   - publication
@@ -10,10 +10,10 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T20:19:54.148Z'
-content_hash: 'sha256:a62b23c23200de4e0730c7e5fefbf5d5b444cf54212c0206a780b9c01f6825a4'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:48:21.938Z'
+content_hash: 'sha256:7b2dea4dac828159fa1dd2f16495c1887d2f4c95d890b876d39ae7180ad34770'
+reviewed_at: '2026-12-27T06:48:45.822Z'
+review_due: '2027-12-27'
 language: zh
 aliases:
   - 样本选择偏差何以促成模型坍缩
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-12-26'
+  reviewedAt: '2026-12-27T06:48:45.822Z'
+  reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
 retrieval:

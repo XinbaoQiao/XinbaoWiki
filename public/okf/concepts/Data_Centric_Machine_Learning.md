@@ -8,10 +8,10 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:35:33.644Z'
-content_hash: 'sha256:aaafb2609111e601e5e6e4909cf935bb750fe78b7d9d2defb15d8bb39b5c1b44'
-reviewed_at: '2026-12-26T18:35:35.098Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.929Z'
+content_hash: 'sha256:568aaf635bf14698f7a1e49617ef92d13bd7d3ef53e4d4ffe8d86361c41349c8'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: en
 aliases:
   - Data-Centric Machine Learning
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:35:35.098Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -39,7 +39,7 @@ source_path: wiki/Data_Centric_Machine_Learning.md
 
 ## Data Acquisition
 
-Qiao studies how [synthetic data generation](./Synthetic_Data.md) affects data quality, privacy and generalization. A local filter can measure the similarity of an example to familiar cases, but may have seen very few valid examples of a rare event. [Collaborative evaluation](./Collaborative_Evaluation.md) draws on observations from other participants to distinguish an unfamiliar example from an error. Repeated rejection of rare cases can narrow the coverage of later training sets and contribute to [model collapse](./Synthetic_Data_and_Model_Collapse.md).
+Qiao studies how [synthetic data generation](./Synthetic_Data.md) affects data quality, privacy and generalization. A local filter can measure the similarity of an example to familiar cases, but may have seen very few valid examples of a rare event. When other sites have seen similar cases, [collaborative evaluation](./Collaborative_Evaluation.md) can help the filter recognize a rare but valid example. Repeated rejection of rare cases can narrow the coverage of later training sets and contribute to [model collapse](./Synthetic_Data_and_Model_Collapse.md).
 
 ## Data Use
 

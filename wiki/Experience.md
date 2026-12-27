@@ -10,10 +10,10 @@ tags:
   - profile
   - research-experience
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.549Z'
-content_hash: 'sha256:e9d26a06cd39171973a015add420146eedc885b111fc47f1c6fb1d56774272ed'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.005Z'
+content_hash: 'sha256:75b3da5b160d55dc408345c77c13ae5f861130b0abb986da0ffaa51d31ed7652'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 name: Experience
 summary: >-
   Doctoral research at CUHK, a research internship at NUSRI-CQ and master’s
@@ -27,7 +27,7 @@ Since 1 August 2026, Qiao has pursued a PhD in Information Engineering at [[The_
 
 ## Research internship at NUSRI-CQ
 
-From June to December 2025, Qiao was a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]], advised by Pang Yan, James. He studied how to [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|assess synthetic samples]] when reference data are split across sites. In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|three psychological tasks]], he and his coauthors also compared how the amount of evidence affects judgments by people and language models.
+From June to December 2025, Qiao was a full-time research intern at [[NUSRI_CQ|NUSRI-CQ]], advised by Pang Yan, James. He studied how to [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|assess synthetic samples]] when reference data are split across sites. In [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|three psychological tasks]], he and his coauthors compared how people and language models infer relationships from evidence. In two of the tasks, they varied how often groups or companies appeared in reports while holding the share of favorable coverage constant.
 
 ## Master’s research at Zhejiang University
 

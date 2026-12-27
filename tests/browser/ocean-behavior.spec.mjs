@@ -87,6 +87,37 @@ test('native canvas strongly fades both fish sizes in text across all ocean styl
   }
 });
 
+test('the still ocean follows the primary links when updates expand', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await install(page);
+  const result = await page.evaluate(async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;inset:0;pointer-events:none';
+    const canvas = document.createElement('canvas');
+    host.append(canvas);
+    document.body.append(host);
+    const engine = window.makeTestOcean(canvas, { style: 'ascii', language: 'en', reducedMotion: true });
+    const measure = () => {
+      const rect = document.querySelector('.wiki-portal-primary a').getBoundingClientRect();
+      return { y: rect.y, opacity: engine.fadeAt(rect.x + rect.width / 2, rect.y + rect.height / 2) };
+    };
+    try {
+      const before = measure();
+      document.querySelector('#portal-news > summary').click();
+      await new Promise(resolve => setTimeout(resolve, 400));
+      return { before, after: measure(), frame: engine.raf };
+    } finally {
+      engine.stop();
+      host.remove();
+    }
+  });
+  expect(result.before.opacity).toBe(0.04);
+  expect(result.after.y).toBeLessThan(result.before.y);
+  expect(result.after.opacity).toBe(0.04);
+  expect(result.frame).toBe(0);
+});
+
 for (const route of ['/', '/wiki/Xinbao_Qiao/']) {
   test(`real text is included in the shared ocean mask on ${route}`, async ({ page }) => {
     await page.goto(route, { waitUntil: 'networkidle' });

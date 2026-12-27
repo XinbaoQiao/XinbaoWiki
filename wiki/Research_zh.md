@@ -10,10 +10,10 @@ tags:
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T22:19:31.264Z'
-content_hash: 'sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017'
-reviewed_at: '2026-12-26T22:19:49.847Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.201Z'
+content_hash: 'sha256:3c5964e9f348cfb8041321bf5aa8624cf314f05aad6aac04ed979253d917ce31'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 name: 研究
 language: zh
 summary: >-
@@ -66,7 +66,7 @@ research_guide:
       subareas:
         - id: reliability
           label: 可靠性
-          overview: 可靠性研究考察模型在证据不足、数据分布变化或用户群体不同时的判断表现。比较模型在不同条件下的错误，有助于发现平均准确率掩盖的风险。
+          overview: 可靠性研究考察证据不足、数据分布变化或用户群体不同时，模型能否保持判断的准确性。比较不同条件下的错误，有助于发现平均准确率掩盖的风险。
           image: LLM_Reliability
           problems:
             - LLM_Reliability
@@ -198,7 +198,7 @@ research_guide:
           text: 随机散落的星点看起来像一只鸟。模型也可能把偶然出现的图案当成真实的联系。
         - image: Trustworthy_AI
           title: 同伴建议的影响
-          text: 同伴建议可能帮模型纠错，也可能让它把对题改错。只看答案的一致率无法区分这两种变化。
+          text: 同伴的建议可能让模型改正错误，也可能让它放弃正确答案。仅凭答案的一致率无法区分这两种变化。
       parallel: true
       papers:
         - >-
@@ -246,6 +246,6 @@ translation_of: Research
 
 ## 研究方向
 
-1. **[[AI_and_Networks|AI 与网络]]** 研究人工智能与网络的双向关系。机器学习帮助网络适应需求变化，网络支持分散的设备协同训练和推理。
+1. **[[AI_and_Networks|AI 与网络]]** 研究如何用机器学习优化网络资源分配，以及如何设计网络，让多台设备协同训练模型、完成推理。
 2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究数据的获取、使用与删除如何影响模型学到的规律和保留的信息。
-3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、可解释性与可控性，追溯判断依据，评估干预效果。
+3. **[[Trustworthy_AI|可信 AI]]** 研究模型在不同条件下能否可靠地作出判断、判断依据能否解释、特定行为能否调节。

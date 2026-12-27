@@ -161,12 +161,15 @@ const realInfo = console.info, realError = console.error;
 const observedLogs = [];
 console.info = (...args) => observedLogs.push(args.join(' '));
 console.error = (...args) => observedLogs.push(args.join(' '));
+let providerPrompt = '';
 let providerCalls = 0, behavior = 'success';
 globalThis.fetch = async (url, options) => {
   assert.equal(String(url), 'https://audit-provider.invalid/v1/chat/completions');
   const active = globalThis.__auditStore.events().find(event => event.state === 'started');
   assert.ok(active?.attempts.length > 0, 'durable attempt admission exists before provider fetch');
   providerCalls++;
+  providerPrompt = JSON.parse(options.body).messages[0].content;
+  if (behavior === 'reading') return Response.json({ choices: [{ message: { content: 'A finding [1].' } }] });
   if (behavior === 'network') throw new Error('provider private failure detail');
   if (behavior === 'timeout') return new Promise((resolve, reject) => options.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true }));
   if (behavior === 'abort') { testController.abort(); throw new DOMException('Aborted', 'AbortError'); }
@@ -175,9 +178,9 @@ globalThis.fetch = async (url, options) => {
   return Response.json({ choices: [{ message: { content } }], ...(behavior === 'missing-usage' ? {} : { usage: { prompt_tokens: 10, completion_tokens: 4, total_tokens: 14 } }) });
 };
 let testController;
-const request = (message = 'Hello', language = 'en') => {
+const request = (message = 'Hello', language = 'en', fields = {}) => {
   testController = new AbortController();
-  return new NextRequest('https://xinbaopedia.top/api/chat-with-xinbao/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-vercel-forwarded-for': '203.0.113.7', 'user-agent': 'audit-fixture-browser', referer: 'https://xinbaopedia.top/wiki/DynFrs/?private=not-retained' }, body: JSON.stringify({ message, language, conversationId: '12345678-1234-1234-1234-123456789abc' }), signal: testController.signal });
+  return new NextRequest('https://xinbaopedia.top/api/chat-with-xinbao/', { method: 'POST', headers: { 'content-type': 'application/json', 'x-vercel-forwarded-for': '203.0.113.7', 'user-agent': 'audit-fixture-browser', referer: 'https://xinbaopedia.top/wiki/DynFrs/?private=not-retained' }, body: JSON.stringify({ ...fields, message, language, conversationId: '12345678-1234-1234-1234-123456789abc' }), signal: testController.signal });
 };
 const reset = scenario => { globalThis.__auditStore = new FixtureStore(); globalThis.__auditAfter = []; providerCalls = 0; behavior = scenario; };
 try {
@@ -197,6 +200,18 @@ try {
   assert.equal(event.language, 'zh'); assert.equal(event.question, '你好');
   assert.equal(event.reply, chinese.reply); assert.ok(event.reply.includes('你好'));
   assert.equal(event.responseMode, 'model-conversational');
+
+  for (const language of ['en', 'zh']) {
+    reset('reading');
+    const followUpSlug = language === 'zh' ? 'EviCon_zh' : 'EviCon';
+    const question = language === 'zh' ? '具体数据呢？' : 'What were the numbers?';
+    const answer = await (await POST(request(question, language, { followUpSlug, history: ['sentinel-not-for-model'] }))).json();
+    assert.equal(answer.meta.responseMode, 'model-grounded');
+    assert.equal(answer.sources[0].slug, followUpSlug);
+    assert.match(providerPrompt, /GPT-4o/);
+    assert.doesNotMatch(providerPrompt, /sentinel-not-for-model|DynFrs|paper lore|来都来了|PRIVATE VOICE STYLE NOTE/);
+    assert.ok(providerPrompt.endsWith(question));
+  }
 
   reset('retry'); response = await POST(request('What is DynFrs?')); await response.json();
   event = globalThis.__auditStore.events()[0];

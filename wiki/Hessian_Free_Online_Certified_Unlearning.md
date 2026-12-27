@@ -2,8 +2,8 @@
 type: publication
 title: Hessian-Free Online Certified Unlearning
 description: >-
-  An online deletion method that uses the training trajectory to estimate how
-  the model would change if selected records were omitted.
+  Corrections computed from a model’s training history let it process deletion
+  requests without rereading the training data.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-26T20:19:54.122Z'
-content_hash: 'sha256:0cad62f33071964a31c98194acef48b092985c69254dd019b2041be6d83047b3'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.128Z'
+content_hash: 'sha256:00333b99485641fcca591c8a07c7f89d2dd60e9c92ef82623f1faabd0170f09a'
+reviewed_at: '2026-12-27T06:43:39.319Z'
+review_due: '2027-03-27'
 name: Hessian-Free Online Certified Unlearning
 summary: >-
-  An online deletion method that uses the training trajectory to estimate how
-  the model would change if selected records were omitted.
+  Corrections computed from a model’s training history let it process deletion
+  requests without rereading the training data.
 dates: 24-28 April 2025
 authors:
   - Xinbao Qiao

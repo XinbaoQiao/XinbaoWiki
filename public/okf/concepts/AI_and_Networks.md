@@ -11,18 +11,18 @@ tags:
   - area
   - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:35:33.638Z'
-content_hash: 'sha256:82b4a27e308b40969b976ba32859a4401be23b4192c5f0cee7e3df81d63821f6'
-reviewed_at: '2026-12-26T18:35:35.097Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.886Z'
+content_hash: 'sha256:f764ae9303df35f5d6368d2c883b168e51ae47f7c2dd57c82329594bba3da0f3'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:35:35.097Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/AI_and_Networks.md
 ---
-**AI and Networks** brings together two strands of [Xinbao Qiao](./Xinbao_Qiao.md)’s research. Learning algorithms help networks adapt to changes in demand. Network design determines how devices with different data and computing resources can train models and run inference together.[^sources]
+[Xinbao Qiao](./Xinbao_Qiao.md)’s research on **AI and Networks** examines how learning algorithms guide resource allocation as network demand changes. It also examines how network design supports distributed training and inference across devices with different data and computing resources.[^sources]
 
 ## AI for Networks
 

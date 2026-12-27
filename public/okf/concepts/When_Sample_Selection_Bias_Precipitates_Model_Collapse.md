@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  Biased filters can reduce the variety of data a model can generate over
-  successive rounds of training.
+  Filtering out rare examples over successive rounds of training on synthetic
+  data can accelerate model collapse.
 tags:
   - en
   - publication
@@ -12,18 +12,18 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-26T20:18:55.582Z'
-content_hash: 'sha256:7a9be3f441995f1678990d5ae74137ef77d0caebe5e4ce7fa6eeb0eb1f4c8c42'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:48:21.939Z'
+content_hash: 'sha256:83237f5948e1d4182f8c68f56c9b5dccddb5c68e6c7bb00a0ea8344542a4be6c'
+reviewed_at: '2026-12-27T06:48:45.821Z'
+review_due: '2027-12-27'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-12-26'
+  reviewedAt: '2026-12-27T06:48:45.821Z'
+  reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -68,6 +68,6 @@ An additional text experiment used a reference set restricted to technology. A f
 
 ## Related research
 
-In [recursive training](./Recursive_Synthetic_Data_Training.md), the output of one model supplies data for the next. [Collaborative evaluation](./Collaborative_Evaluation.md) addresses examines how the choice of reference affects which examples enter the next round of training.
+In [recursive training](./Recursive_Synthetic_Data_Training.md), the output of one model supplies data for the next. With [collaborative evaluation](./Collaborative_Evaluation.md), observations from several sites help determine which examples enter the next round of training.
 
 [^selection]: [Paper](https://arxiv.org/abs/2606.13732), Figure 4, Table 2 and Figure 9.

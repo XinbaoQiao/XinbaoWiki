@@ -3,7 +3,7 @@ type: publication
 title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
-description: EviCon 分别衡量语言模型接受合理纠正和听信错误建议的频率。
+description: EviCon 分别统计语言模型听取同伴建议后改正错误和放弃正确答案的频率。
 tags:
   - zh
   - publication
@@ -11,18 +11,18 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-26T20:19:54.118Z'
-content_hash: 'sha256:adddaa4feb90e4201d7c16078ba16aa292d8a1ddd2db9cc21d5755e0e72dfbfa'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.123Z'
+content_hash: 'sha256:bbf3a76a09776cd3c0d4f39b685ae6353d130cc15d7ec2d5cf3c507a252b3db9'
+reviewed_at: '2026-12-27T06:43:39.318Z'
+review_due: '2027-03-27'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T06:43:39.318Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -45,7 +45,7 @@ source_path: wiki/EviCon_zh.md
 
 ## 研究结果
 
-在同伴鼓励模型作出带有偏见的判断这一组实验中，同伴只给答案时，GPT-4o 采纳建议的比例不到 5%。同伴附上错误依据后，这一比例超过了 80%。其他模型的变化幅度较小。[^study]
+在一组实验中，同伴模型给出了带有偏见的建议。同伴只给答案时，GPT-4o 采纳建议的比例不到 5%。同伴附上错误依据后，这一比例超过了 80%。其他模型的变化幅度较小。[^study]
 
 研究者提出的 **ARBITER** 分开评估同伴的答案和依据。在这组实验中，这种做法既帮助模型抵抗误导，也保留了接受合理纠正的能力。
 

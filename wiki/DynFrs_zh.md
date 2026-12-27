@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: DynFrs 在随机森林中支持精确遗忘，并处理交替到来的新增、删除和预测请求。
+description: 删除训练记录后，DynFrs 可以等到预测需要时再重建随机森林中受影响的分支。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.544Z'
-content_hash: 'sha256:729fbab3e4c83c3af4dee4e091bce3499ae3c6c9a16f193d0eb11e8de9cea812'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.120Z'
+content_hash: 'sha256:f49a0666adff1dd8b44df7b00ec9ad18da92a4b76e89b46483dae184b5315e7b'
+reviewed_at: '2026-12-27T06:43:39.316Z'
+review_due: '2027-03-27'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 language: zh
-summary: DynFrs 在随机森林中支持精确遗忘，并处理交替到来的新增、删除和预测请求。
+summary: 删除训练记录后，DynFrs 可以等到预测需要时再重建随机森林中受影响的分支。
 dates: 2025年4月24日至28日
 authors:
   - Shurong Wang

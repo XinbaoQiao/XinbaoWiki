@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
-description: 软加权遗忘根据每条样本对不同目标的影响，调整它在训练中的权重。
+description: 软加权遗忘根据每条训练样本对模型公平性或鲁棒性的影响，调整它在训练中的权重。
 tags:
   - zh
   - publication
@@ -10,18 +10,18 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.576Z'
-content_hash: 'sha256:3e4c8b10403bf739d09dd33a30d94cf0460bbee37358c377d3b01cadcd110f51'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:48:21.932Z'
+content_hash: 'sha256:f519c73a957c993448e6bcd5e94530997fec9bf8b4afc4bd4604241a6f7145a8'
+reviewed_at: '2026-12-27T06:48:45.820Z'
+review_due: '2027-12-27'
 language: zh
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-12-26'
+  reviewedAt: '2026-12-27T06:48:45.820Z'
+  reviewDue: '2027-12-27'
   pendingReview: false
   overdue: false
 retrieval:

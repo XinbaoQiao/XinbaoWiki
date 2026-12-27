@@ -2,8 +2,8 @@
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 description: >-
-  Experiments on how the frequency of observations influences judgments by
-  people and language models.
+  When two companies had the same share of positive reports, most of the models
+  tested favored the one with more coverage.
 tags:
   - en
   - publication
@@ -12,14 +12,14 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-26T20:18:55.554Z'
-content_hash: 'sha256:ba0dd2f581de027f6a38d2529676113b5fa0c482d140bbb9a8453bb03366fb67'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-12-26'
+modified: '2026-12-27T06:42:57.131Z'
+content_hash: 'sha256:3c39a1c80fe7bac7b5d86187183329646f5f84ed34beb430229df557b3d02167'
+reviewed_at: '2026-12-27T06:43:39.321Z'
+review_due: '2027-12-27'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 summary: >-
-  Experiments on how the frequency of observations influences judgments by
-  people and language models.
+  When two companies had the same share of positive reports, most of the models
+  tested favored the one with more coverage.
 occupation: NeurIPS 2026 paper
 dates: 6-12 December 2026
 authors:

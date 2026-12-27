@@ -8,18 +8,18 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T18:29:47.255Z'
-content_hash: 'sha256:4843e5d36c4f5e2f28b8a6e1b5f814540b774ad9a61f7c5c11822082d02e1570'
-reviewed_at: '2026-12-26T18:29:48.844Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.006Z'
+content_hash: 'sha256:ab606a59a90f1388ce394d4e01e2fb141ae81a22c26f4df9e31a1014f6bbb062'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.844Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -41,7 +41,7 @@ source_path: wiki/Fairness_and_Robustness_zh.md
 
 ## 代表性研究
 
-在超越二元擦除中，乔鑫宝等人研究了[调整训练样本权重](./Data_Selection_zh.md)对群体差异、鲁棒性和模型整体效用的影响。这种[以数据为中心的方法](./Data_Centric_Machine_Learning_zh.md)把[机器遗忘](./Machine_Unlearning_zh.md)拓展到需要逐步调整样本影响程度的场景。
+在软加权遗忘研究中，乔鑫宝等人考察了[调整训练样本权重](./Data_Selection_zh.md)对群体差异、鲁棒性和模型整体效用的影响。这种[以数据为中心的方法](./Data_Centric_Machine_Learning_zh.md)使[机器遗忘](./Machine_Unlearning_zh.md)也能用于只需减弱样本影响的情形。
 
 | 论文 | 会议 |
 | --- | --- |

@@ -3,7 +3,7 @@ import type { SiteLanguage } from '@/lib/site-navigation';
 export type SiteUpdate = {
   date: string;
   dateTime: string;
-  detail: string;
+  detail?: string;
   headline?: string;
   href: string;
   title: string;
@@ -98,14 +98,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
     dateTime: '2026-12-17',
     en: {
       headline: 'Two papers accepted at ICLR 2027',
-      detail: 'The studies examine distribution estimation across a network and the effects of peer advice on language model judgments.',
+      detail: 'One study shows how neighboring devices can estimate a shared distribution. The other examines when peer advice helps language models correct mistakes and when it leads them astray.',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
       headline: '两篇论文获 ICLR 2027 录用',
-      detail: '两项研究分别考察网络中多个节点对共同分布的估计，以及同伴建议对语言模型判断的影响。',
+      detail: '一项研究提出了相邻设备共同估计数据分布的方法。另一项研究分析了同伴的建议在什么情况下能帮助语言模型纠错，又在什么情况下会误导模型。',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
       papers: [dwbFirstPage, eviconFirstPage]
@@ -114,12 +114,10 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-10',
     en: {
-      detail: 'Recognition for contributions to peer review.',
       href: '/wiki/Xinbao_Qiao/#section-academic-service',
       title: 'Recognized as a NeurIPS 2026 Top Reviewer'
     },
     zh: {
-      detail: '乔鑫宝因 NeurIPS 2026 审稿贡献获得认可。',
       href: '/wiki/Qiao_Xinbao_zh/#section-%E5%AD%A6%E6%9C%AF%E6%9C%8D%E5%8A%A1',
       title: '获 NeurIPS 2026 Top Reviewer 荣誉'
     }
@@ -144,12 +142,12 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-08-01',
     en: {
-      detail: 'Department of Information Engineering, advised by Angela Yingjun Zhang.',
+      detail: 'Qiao joined the Department of Information Engineering, where Angela Yingjun Zhang supervises his research.',
       href: '/wiki/The_Chinese_University_of_Hong_Kong/',
       title: 'Started PhD studies at CUHK'
     },
     zh: {
-      detail: '就读于信息工程系，导师为张颖珺。',
+      detail: '乔鑫宝进入信息工程系，师从张颖珺。',
       href: '/wiki/The_Chinese_University_of_Hong_Kong_zh/',
       title: '开始在香港中文大学攻读博士学位'
     }
@@ -172,8 +170,8 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   }),
   {
     dateTime: '2025-12',
-    en: { detail: 'M.Eng. in Artificial Intelligence, Zhejiang University.', href: '/wiki/Zhejiang_University/', title: 'Completed master’s degree' },
-    zh: { detail: '浙江大学人工智能工学硕士。', href: '/wiki/Zhejiang_University_zh/', title: '完成硕士学位' }
+    en: { href: '/wiki/Zhejiang_University/', title: 'Earned an M.Eng. in Artificial Intelligence at Zhejiang University' },
+    zh: { href: '/wiki/Zhejiang_University_zh/', title: '获浙江大学人工智能专业工学硕士学位' }
   },
   paperAcceptance({
     dateTime: '2025-11',
@@ -193,8 +191,8 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   }),
   {
     dateTime: '2025-06',
-    en: { detail: 'Six-month full-time research internship on trustworthy LLMs at NUSRI-CQ.', href: '/wiki/NUSRI_CQ/', title: 'Started full-time research internship' },
-    zh: { detail: '在 NUSRI-CQ 开展为期六个月的可信大模型全职研究实习。', href: '/wiki/NUSRI_CQ_zh/', title: '开始全职研究实习' }
+    en: { detail: 'During his six months at NUS (Chongqing) Research Institute, Qiao studied synthetic data selection and the reliability of language model judgments.', href: '/wiki/NUSRI_CQ/', title: 'Started full-time research internship' },
+    zh: { detail: '乔鑫宝在新加坡国立大学重庆研究院实习六个月，研究合成数据筛选和语言模型判断的可靠性。', href: '/wiki/NUSRI_CQ_zh/', title: '开始全职研究实习' }
   },
   paperAcceptance({
     dateTime: '2025-01',
@@ -221,13 +219,13 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   }),
   {
     dateTime: '2022-09',
-    en: { detail: 'M.Eng. in Artificial Intelligence, Zhejiang University.', href: '/wiki/Education/', title: 'Started master’s degree' },
-    zh: { detail: '浙江大学人工智能工学硕士阶段。', href: '/wiki/Education_zh/', title: '开始硕士阶段' }
+    en: { href: '/wiki/Education/', title: 'Began master’s studies in Artificial Intelligence at Zhejiang University' },
+    zh: { href: '/wiki/Education_zh/', title: '进入浙江大学攻读人工智能专业硕士学位' }
   },
   {
     dateTime: '2022-07',
-    en: { detail: 'B.Eng. in Communication Engineering, Shandong University.', href: '/wiki/Shandong_University/', title: 'Completed bachelor’s degree' },
-    zh: { detail: '山东大学通信工程工学学士。', href: '/wiki/Shandong_University_zh/', title: '完成本科学位' }
+    en: { href: '/wiki/Shandong_University/', title: 'Earned a B.Eng. in Communication Engineering at Shandong University' },
+    zh: { href: '/wiki/Shandong_University_zh/', title: '获山东大学通信工程专业工学学士学位' }
   }
 ];
 

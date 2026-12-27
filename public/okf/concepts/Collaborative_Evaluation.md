@@ -10,18 +10,18 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.238Z'
-content_hash: 'sha256:8bb6b5ab76f19e635bce98b0e80fcce62bd04ecd6fd05ff7a9b984b38b4d3bcc'
-reviewed_at: '2026-12-26T18:29:48.841Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:31.911Z'
+content_hash: 'sha256:c014b212aa0da79a0ca6859ab312299e168b43b1969784acc4c64f16f2b73b22'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.841Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -35,7 +35,7 @@ source_path: wiki/Collaborative_Evaluation.md
 
 ## Sample weighting and population representation
 
-A model may work well at a large site and poorly at a smaller one. Giving each observation equal weight describes the average case in the pooled data. Giving each site equal weight describes performance at a typical site. Both averages can conceal large error rates within a particular group.
+A model may work well at a large site and poorly at a smaller one. Weighting observations equally gives larger sites more influence on the overall score. Weighting sites equally gives the mean of the site scores. Both averages can conceal large error rates within a particular group.
 
 ## Sources of disagreement
 

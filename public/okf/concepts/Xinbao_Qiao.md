@@ -11,10 +11,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:29:47.292Z'
-content_hash: 'sha256:5756eebfc623f8b50ab3504ae55a343852e73eafd0c6b32d9d87565ca6854615'
-reviewed_at: '2026-12-26T18:29:48.852Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.293Z'
+content_hash: 'sha256:0abb6cd2b1a15cec1fd3fede7b410594d64b15d4c4055db1a9308893ea20dacb'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 language: en
 aliases:
   - Mr. Ciao
@@ -25,8 +25,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.852Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -51,9 +51,9 @@ source_path: wiki/Xinbao_Qiao.md
 
 [AI and Networks](./AI_and_Networks.md). He studies the interaction between learning algorithms and communication networks. **AI for Networks** uses learning and optimization to allocate resources efficiently and adapt to changes in network demand. **Networks for AI** uses communication-efficient methods for distributed learning and inference when bandwidth, computation and access to data are limited.
 
-[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). He studies how training data shape a model throughout its lifecycle. **Data Acquisition** focuses on the quality of synthetic data and its effects on privacy and generalization. **Data Use** focuses on data modeling, collaborative optimization and learning system design. **Data Deletion** focuses on measuring and removing the influence of individual training examples.
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). He studies how training data shape what a model learns and retains. **Data Acquisition** focuses on the quality of synthetic data and its effects on privacy and generalization. **Data Use** focuses on data modeling, collaborative optimization and learning system design. **Data Deletion** focuses on measuring and removing the influence of individual training examples.
 
-[Trustworthy AI](./Trustworthy_AI.md). He studies the basis of model judgments and the effects of interventions. **Reliability** concerns performance across groups and conditions. **Interpretability** concerns the evidence and training examples behind predictions. **Controllability** concerns the ability to change specific behaviors while preserving other capabilities.
+[Trustworthy AI](./Trustworthy_AI.md). He studies how to assess, explain and change model behavior. **Reliability** concerns performance across groups and conditions. **Interpretability** concerns the evidence and training examples behind predictions. **Controllability** concerns the ability to change specific behaviors while preserving other capabilities.
 
 ## Education
 

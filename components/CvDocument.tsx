@@ -71,9 +71,7 @@ function hrefWithBase(href: string) {
 }
 
 function PublicationTitle({ pub, language }: { pub: CvPublication; language: CvLanguage }) {
-  const title = pub.titleParts.map((part, index) => (
-    <span key={index} className={part.emph ? styles.emph : undefined}>{part.text}</span>
-  ));
+  const title = pub.titleParts.map(part => part.text).join('');
   return pub.slug
     ? <WikiHrefLink href={'/wiki/' + pub.slug + (language === 'zh' ? '_zh' : '') + '/'}>{title}</WikiHrefLink>
     : <>{title}</>;
@@ -89,11 +87,11 @@ export function CvDocument({ language }: Props) {
           <h2 className={styles.name}>
             {cv.name}
           </h2>
-          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download aria-label={language === 'zh' ? '下载简历 PDF' : 'Download PDF'}>
+          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download aria-label={language === 'zh' ? '下载英文简历 PDF' : 'Download PDF'}>
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
             </svg>
-            <span><span className={styles.downloadText}>{language === 'zh' ? '下载简历 ' : 'Download '}</span>PDF</span>
+            <span><span className={styles.downloadText}>{language === 'zh' ? '下载英文简历 ' : 'Download '}</span>PDF</span>
           </a>
         </div>
         <ul className={styles.contact}>
@@ -114,23 +112,29 @@ export function CvDocument({ language }: Props) {
         </nav>
       </header>
 
+      <p className={styles.profile}>{cv.profile}</p>
+      <dl className={styles.researchAreas} aria-label={language === 'zh' ? '研究方向' : 'Research interests'} data-cv-areas>
+        {cv.researchAreas.map(area => (
+          <div key={area.label}>
+            <dt>
+              {area.slug ? (
+                <WikiHrefLink href={'/wiki/' + area.slug + (language === 'zh' ? '_zh' : '') + '/'}>{area.label}</WikiHrefLink>
+              ) : area.label}
+            </dt>
+            <dd>{area.focus}</dd>
+          </div>
+        ))}
+      </dl>
+
       <section className={styles.section} aria-labelledby="cv-education">
         <h3 id="cv-education" className={styles.sectionTitle}>{cv.sections.education}</h3>
         {cv.education.map((entry) => (
           <div key={entry.school}>
             <div className={styles.row}>
-              <div>
-                <span className={styles.school}>{entry.school}</span>{' '}
-                <span className={styles.detail}>{entry.detail}</span>
-              </div>
+              <div className={styles.school}>{entry.school}</div>
               <div className={styles.when}>{entry.when}</div>
             </div>
-            {entry.researchAreas ? (
-              <p className={styles.researchAreas}>
-                <strong>{entry.researchAreas.label}</strong>
-                {entry.researchAreas.text}
-              </p>
-            ) : null}
+            <div className={styles.detail}>{entry.detail}</div>
           </div>
         ))}
       </section>
@@ -161,24 +165,21 @@ export function CvDocument({ language }: Props) {
       <section className={styles.section} aria-labelledby="cv-service">
         <h3 id="cv-service" className={styles.sectionTitle}>{cv.sections.service}</h3>
         <ul className={styles.serviceList}>
-          {cv.service.map((item) => (
-            <li className={styles.serviceItem} key={item.title}>
-              {item.href ? (
-                <WikiHrefLink href={item.href} applyBasePath={false} aria-label={item.title}>{serviceIcon(item.icon)}</WikiHrefLink>
-              ) : (
-                serviceIcon(item.icon)
-              )}
-              <span>
-                {item.titleHref ? (
-                  <WikiHrefLink className={styles.serviceTitle} href={item.titleHref}>{item.title}</WikiHrefLink>
+          {cv.service.map((item) => {
+            const href = item.titleHref ?? item.href;
+            const label = <>{serviceIcon(item.icon)}{item.title}</>;
+            return (
+              <li className={styles.serviceItem} key={item.title}>
+                {href ? (
+                  <WikiHrefLink className={styles.serviceTitle} href={href}>{label}</WikiHrefLink>
                 ) : (
-                  <span className={styles.serviceTitle}>{item.title}</span>
+                  <span className={styles.serviceTitle}>{label}</span>
                 )}
-                {', '}
+                {language === 'zh' ? '，' : ', '}
                 {item.detail}
-              </span>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -189,10 +190,10 @@ export function CvDocument({ language }: Props) {
         <ol className={styles.pubList}>
           {cv.publications.map((pub) => (
             <li className={styles.pubItem} key={pub.number} id={`cv-paper-${pub.number}`} data-cv-paper={pub.number}>
-              <span className={styles.pubNum}>{pub.number}.</span>
+              <span className={styles.pubNum} data-cv-number>{pub.number}.</span>
               <div className={styles.pubMain}>
                 <div className={styles.pubTop}>
-                  <div className={styles.pubTitle}>
+                  <div className={styles.pubTitle} data-cv-title>
                     <PublicationTitle pub={pub} language={language} />
                   </div>
                   <div className={styles.pubMeta}>
@@ -211,10 +212,20 @@ export function CvDocument({ language }: Props) {
                         ))}
                       </span>
                     ) : null}
-                    <span>{pub.venue}</span>
+                    <span className={styles.pubVenue} data-cv-venue>{pub.venue}</span>
                   </div>
                 </div>
-                <p className={styles.pubAuthors}>{pub.authors}</p>
+                <p className={styles.pubAuthors}>
+                  {pub.authors.split(/([,、] ?)/).map((author, index) => {
+                    if (index % 2) return author;
+                    const name = author.replace(/[*†]+$/, '');
+                    return (
+                      <span key={index}>
+                        {name === cv.name ? <strong>{name}</strong> : name}{author.slice(name.length)}
+                      </span>
+                    );
+                  })}
+                </p>
                 <p className={styles.pubSummary}>{pub.summary}</p>
               </div>
             </li>

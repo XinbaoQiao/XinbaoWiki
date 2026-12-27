@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.270Z'
-content_hash: 'sha256:c8b55ac1df2212129f759181705cffa62894326301ea1a5293496edfb057f568'
-reviewed_at: '2026-12-26T18:29:48.848Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.139Z'
+content_hash: 'sha256:77e89b6acae97d354273fe5b15b32e617498db1268b20d6bf069b73c97f6804f'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.848Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,7 @@ source_path: wiki/Model_Collapse_zh.md
 
 ## 罕见事件的流失
 
-模型坍缩是 [合成数据](./Synthetic_Data_and_Model_Collapse_zh.md) 研究关注的一类失效。合成数据并非天然有害；失效取决于生成数据如何被选择、混合和复用。这种风险凸显了数据治理和协作验证的重要性。低资源条件下的风险尤其值得关注：如果尾部区域一开始就覆盖不足，坍缩可能更早发生，并且更严重影响代表不足的内容。
+反复使用[合成数据](./Synthetic_Data_and_Model_Collapse_zh.md)训练模型时，生成样本的筛选方式和真实数据的占比都会影响模型保留哪些规律。原始数据中少见的特征可能最先消失。
 
 ## 局部筛选的放大效应
 

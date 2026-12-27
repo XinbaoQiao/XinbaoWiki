@@ -10,10 +10,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T18:29:47.256Z'
-content_hash: 'sha256:65a1f3a6dda2601dc564619b491f40b3f26e5efe82c610027eb05cf064eddecb'
-reviewed_at: '2026-12-26T18:29:48.845Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.006Z'
+content_hash: 'sha256:48523bce513ab21fbbfa415e971c464ba2814dd284728b5f27779b625ae76897'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 name: Fairness and Robustness
 summary: >-
   Disparities in prediction errors across groups and the stability of
@@ -42,7 +42,7 @@ A test might vary the quality of the input, introduce errors in training labels 
 
 ## Representative research
 
-In Beyond Binary Erasure, Qiao and coauthors studied how [[Data_Selection|changing training weights]] affects group disparities, robustness and overall utility. This [[Data_Centric_Machine_Learning|data-centric approach]] extends [[Machine_Unlearning|machine unlearning]] to settings where an example’s influence should change by degrees.
+In their study of soft-weighted unlearning, Qiao and his coauthors examined how [[Data_Selection|changing training weights]] affects group disparities, robustness and overall utility. This [[Data_Centric_Machine_Learning|data-centric approach]] extends [[Machine_Unlearning|machine unlearning]] to settings where an example’s influence should change by degrees.
 
 | Paper | Conference |
 | --- | --- |

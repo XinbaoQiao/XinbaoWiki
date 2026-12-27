@@ -4,8 +4,8 @@ title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 description: >-
-  EviCon measures when language models accept sound corrections and when they
-  follow misleading advice.
+  EviCon measures how often peer advice leads language models to correct a
+  mistake or abandon a correct answer.
 tags:
   - en
   - publication
@@ -13,18 +13,18 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-26T20:18:55.548Z'
-content_hash: 'sha256:c25bbb39c82956d18dd0e25be20c01a872eb9186e936c948186deb770c5b2cb4'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.124Z'
+content_hash: 'sha256:9829f79e6188e9821443455358575e18c3c76129efaa480569d7664e97dd423d'
+reviewed_at: '2026-12-27T06:43:39.317Z'
+review_due: '2027-03-27'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T06:43:39.317Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -47,7 +47,7 @@ A peer model can choose the right candidate but cite a conversation that never t
 
 ## Results
 
-The effect of a misleading explanation varied across models. In the condition where a peer encouraged a biased answer, GPT-4o followed the peer in fewer than 5% of cases when it gave only an answer and in more than 80% when it added erroneous evidence. The other models showed smaller changes.[^study]
+In one experiment, a peer recommended a biased answer. GPT-4o followed the peer in fewer than 5% of cases when the peer gave only its answer. When the peer added a misleading explanation, GPT-4o followed it in more than 80% of cases. The other models showed smaller changes.[^study]
 
 The authors’ **ARBITER** procedure evaluates the peer’s answer and its supporting evidence separately. In the study, it helped models resist misleading advice while remaining receptive to sound corrections.
 

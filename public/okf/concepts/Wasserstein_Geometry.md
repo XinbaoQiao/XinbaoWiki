@@ -11,18 +11,18 @@ tags:
   - research-concept
   - wasserstein
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.919Z'
-content_hash: 'sha256:acb2a2c1f3e1776352d7c9919504ce957e9225bc111e360dd1e0ed7b776661c6'
-reviewed_at: '2026-12-26T16:39:03.907Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.285Z'
+content_hash: 'sha256:45d32c2d7e840251b4e11f88573ae4b1f56cf7ac7e7748919aba36c9fc4274c4'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T16:39:03.907Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -38,7 +38,7 @@ source_path: wiki/Wasserstein_Geometry.md
 
 Wasserstein geometry supports [synthetic-data analysis](./Synthetic_Data_and_Model_Collapse.md), [collaborative evaluation](./Collaborative_Evaluation.md), and [distributed barycenter computation](./Distributed_Wasserstein_Barycenter.md). When data are split across silos, a distributional comparison can be more informative than a single scalar accuracy score. Wasserstein-style measures provide a language for describing how generated data drift across classes, modes, or visual features.
 
-This geometry is not limited to Euclidean domains. Recent work on generative modeling over Wasserstein spaces of Riemannian manifolds illustrates how McCann displacement interpolants connect probability measures on a base manifold $(\mathcal{M}, d_g)$ to a geodesic path in the Wasserstein manifold $(\mathcal{P}_2(\mathcal{M}), W_2)$ above it—the same transport geometry used to compare and combine distributions.[^rwefm]
+The figure shows two probability measures on a Riemannian manifold $(\mathcal{M}, d_g)$. Moving probability mass along optimal transport paths gives a sequence of intermediate distributions. Together they trace a geodesic in Wasserstein space $(\mathcal{P}_2(\mathcal{M}), W_2)$. This construction is called McCann displacement interpolation.[^rwefm]
 
 ![McCann interpolant between measures on a Riemannian manifold and its lift in Wasserstein space](/related/rwefm/mccann-interpolant.webp)
 

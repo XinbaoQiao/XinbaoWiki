@@ -64,6 +64,9 @@
 .list li {
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr);
+  /* Title transition spans are inline-block. Their baseline is the last line. */
+  --headline-line: 1.55rem;
+  align-items: start;
   gap: 12px;
   padding: 15px 0;
   margin: 0;
@@ -74,18 +77,24 @@
 }
 
 .list time {
-  padding-top: 3px;
+  line-height: var(--headline-line);
   color: var(--wiki-text-soft);
   font-size: var(--fs-ui);
   font-variant-numeric: tabular-nums;
 }
 
 .headline {
+  display: block;
+  width: fit-content;
   font-size: 1.04rem;
-  line-height: 1.45;
+  line-height: var(--headline-line);
   font-weight: 650;
   overflow-wrap: anywhere;
   text-wrap: pretty;
+}
+
+.toolbar + .year .list li:first-child {
+  --headline-line: 1.85rem;
 }
 
 .toolbar + .year .list li:first-child .headline {
@@ -166,7 +175,6 @@
   .list li:first-child time {
     color: var(--site-theme-action-ink);
     font-weight: 600;
-    padding-top: 0;
   }
 
   .list li {

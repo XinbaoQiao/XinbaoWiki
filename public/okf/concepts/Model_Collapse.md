@@ -9,18 +9,18 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.270Z'
-content_hash: 'sha256:ce5d8965629ce93bdbbf4c5ef6d823549c860c8727a11f3baade7b046cea0fbd'
-reviewed_at: '2026-12-26T18:29:48.848Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T05:59:32.139Z'
+content_hash: 'sha256:cef47081a4d6e2862fc59ee94e14437a5b1568bf021fb8d79cc168fefc2ae162'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.848Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,7 +34,7 @@ source_path: wiki/Model_Collapse.md
 
 ## Loss of rare events
 
-Model collapse is a failure mode studied in [Synthetic Data](./Synthetic_Data_and_Model_Collapse.md) research. Synthetic data are not inherently harmful: the failure depends on how generated data are selected, mixed, and reused. This risk motivates careful data governance and collaborative verification. Low-resource conditions are particularly important: if tail regions are poorly covered from the beginning, collapse may arrive earlier and affect underrepresented content more severely.
+When models train repeatedly on [synthetic data](./Synthetic_Data_and_Model_Collapse.md), the choice of generated examples and the proportion of real data help determine which patterns survive. Patterns that were rare in the original data can disappear first.
 
 ## Amplification through local selection
 

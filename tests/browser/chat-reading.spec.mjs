@@ -94,4 +94,41 @@ for (const zh of [false, true]) {
     await page.waitForLoadState('networkidle');
     expect(issues).toEqual([]);
   });
+
+  test(`paper follow-ups stay local to the current chat in ${zh ? 'Chinese' : 'English'}`, async ({ page }) => {
+    const suffix = zh ? '_zh' : '';
+    const paper = 'EviCon' + suffix;
+    const requests = [];
+    const source = slug => ({ slug, title: slug, section: 'Results', chunkId: slug + '#results', href: base + '/wiki/' + slug + '/' });
+    await page.setViewportSize(zh ? { width: 320, height: 568 } : { width: 1440, height: 900 });
+    await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({ json: { enabled: false, cells: [] } }));
+    await page.route(url => url.pathname === chat + 'complete/', route => route.fulfill({ json: { suggestion: '' } }));
+    await page.route(url => url.pathname === chat, route => {
+      if (route.request().method() === 'GET') return route.fulfill({ json: { limit: 10, remaining: 10 } });
+      requests.push(route.request().postDataJSON());
+      const sources = [source(paper)];
+      if (requests.length === 3) sources.push(source('DynFrs' + suffix));
+      return route.fulfill({ json: {
+        reply: (zh ? '纠正错误和放弃正确答案应分开统计。' : 'Count corrections and lost correct answers separately.') +
+          (sources.length === 1 ? ' [1]' : ' [1][2]'), sources, limit: 10, remaining: 10 - requests.length
+      } });
+    });
+    await page.goto(base + '/wiki/Research' + suffix + '/', { waitUntil: 'networkidle' });
+    await page.locator('.chat-xinbao-trigger').click();
+    const dialog = page.locator('.chat-xinbao-shell');
+    const questions = zh ? ['介绍 EviCon', '实验怎么做的？', '和 DynFrs 比呢？', '具体数据呢？'] :
+      ['Tell me about EviCon', 'How did they test it?', 'Compare with DynFrs', 'What were the numbers?'];
+    const send = async (message, count) => {
+      await dialog.locator('textarea').fill(message);
+      await dialog.locator('button[type=submit]').click();
+      await expect(dialog.locator('.chat-xinbao-message.assistant')).toHaveCount(count);
+    };
+    for (const [i, question] of questions.entries()) await send(question, i + 1);
+    await dialog.locator('.chat-xinbao-new-chat').click();
+    await send(questions[0], 1);
+    expect(requests.map(item => item.followUpSlug)).toEqual([undefined, paper, paper, undefined, undefined]);
+    expect(requests[4].conversationId).not.toEqual(requests[0].conversationId);
+    expect(Object.keys(requests[1]).sort()).toEqual(['conversationId', 'followUpSlug', 'language', 'message']);
+    expect(requests[1].message).toBe(questions[1]);
+  });
 }

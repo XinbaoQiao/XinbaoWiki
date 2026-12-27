@@ -10,18 +10,18 @@ tags:
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.566Z'
-content_hash: 'sha256:a31ee60a2cd8febbfbd19a26716e93fc9f9ec605ed5c6793f3a9c0d6bc52e582'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.169Z'
+content_hash: 'sha256:b5ebc6d8d82b96b6f8437486373544b448c03c50fc6b8f2dd1d913254e793516'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -56,7 +56,7 @@ In 2025 and 2026, Qiao and his collaborators studied the verification of synthet
 
 ## Training data removal and reweighting
 
-From 2023 to 2026, Qiao studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [deletion requests](./Machine_Unlearning.md). Soft-weighted unlearning retains part of a sample’s influence to improve [fairness or robustness](./Fairness_and_Robustness.md) subject to a limit on the loss of predictive utility.
+From 2023 to 2026, Qiao studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [deletion requests](./Machine_Unlearning.md). Soft-weighted unlearning adjusts sample weights to improve [fairness or robustness](./Fairness_and_Robustness.md). The optimization limits the estimated loss in predictive performance. Measuring the actual loss requires held-out data.
 
 | Paper | Conference |
 | --- | --- |

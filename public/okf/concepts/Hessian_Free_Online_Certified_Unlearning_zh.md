@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Hessian-Free Online Certified Unlearning
-description: 在线认证遗忘利用模型的训练轨迹估计删除记录的影响，并给出与重训练结果的差异保证。
+description: 研究者利用训练轨迹预先算出每条记录的修正量，处理删除请求时就无需再读取训练集。
 tags:
   - zh
   - publication
@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.550Z'
-content_hash: 'sha256:f52d88a152b796706e471d8cb0bca8db80a0d41be19ebac6323a06ee618cb996'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.127Z'
+content_hash: 'sha256:0d3e5e2a5e27ac862112f4e6a7ea1bd1c5ec75eb44a84c9d112481010680c1c4'
+reviewed_at: '2026-12-27T06:43:39.320Z'
+review_due: '2027-03-27'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2026-12-27T06:43:39.320Z'
+  reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
 retrieval:

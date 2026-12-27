@@ -4,11 +4,11 @@
   "LICENSING.md": "a535a4f0c852401f554ca5ca82b8cf12637cbe38",
   "README.md": "ce567e052c4b722c287e7be7fd86b7a29a52bbef",
   "THIRD_PARTY_NOTICES.md": "c31c905b0045084a0e008f49bdcb6f9450ebed59",
-  "docs/chat/README.md": "858596ecfd66de8c8f011a9915c1f7f1d99488bd",
+  "docs/chat/README.md": "82a87ebabd8bb90bd26d52f3c5f000c359fa468b",
   "docs/chat/env.example": "b113a11b6af768f9604d3fce126baac83aab6269",
-  "docs/content-template.md": "b6771f7e475c7a86bb299a9bbc1aa731c6e9320b",
+  "docs/content-template.md": "b482290154663762700af997bd621daf6a6d8c17",
   "docs/site-activity/README.md": "ed222d71033152c56b77588613c11d5bc4449ba4",
   "docs/standards-and-conformance.md": "c241cc49540d068e490d8a1024b880312fdb35db",
-  "lib/cv-document-data.ts": "0a819dc0b8c4e9d2759bc558e4f7d11478449a6b",
+  "lib/cv-document-data.ts": "8fdab4a8ff4931824eaa139f765a5264c806c4e6",
   "lib/site-navigation.ts": "d6154ad415e6930f9e2a65afe99f8b58cb2e9420"
 }

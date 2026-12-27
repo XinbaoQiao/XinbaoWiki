@@ -2,8 +2,8 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  A distributed algorithm for estimating the shape of a shared distribution from
-  local data.
+  Neighboring sites exchange the positions of a few points to estimate a shared
+  distribution while keeping their data local.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-26T20:18:55.541Z'
-content_hash: 'sha256:a40ae601112d79ac426ad81dd7aef7ed4551ae02553b9d6f1ba314f56cb0ec11'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T06:42:57.117Z'
+content_hash: 'sha256:200462fbdec09639c5ae6b1f556151cc9db28f31809b3252fc80849baaa63500'
+reviewed_at: '2026-12-27T06:43:39.312Z'
+review_due: '2027-03-27'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
-  A distributed algorithm for estimating the shape of a shared distribution from
-  local data.
+  Neighboring sites exchange the positions of a few points to estimate a shared
+  distribution while keeping their data local.
 occupation: Conference paper
 dates: 26-30 April 2027
 authors:
@@ -93,7 +93,7 @@ Each site computes a local optimal transport plan and uses it to find new target
 
 In the MNIST example in Figure 4, 78 movable points traced the shape of a handwritten 2 in five rounds. At that stage the reported transport objective was 16.2% lower than for the fixed grid of 784 pixels after 5,000 rounds. This comparison concerns the quality of the estimated shape. The sites could still disagree about individual point locations.
 
-For squared distance and exact local transport, exact averaging decreases the objective monotonically. A fixed number of neighbor exchanges gives bounds on disagreement and movement of the network average. If exchanges increase fast enough to make the mixing errors summable, the paper proves consensus and Clarke stationarity of accumulation points under its support and connectivity assumptions.[^theory]
+With squared distances and exact local transport plans, the objective cannot increase under exact averaging. A fixed number of neighbor exchanges gives bounds on disagreement and movement of the network average. If exchanges increase fast enough to make the mixing errors summable, the paper proves consensus and Clarke stationarity of accumulation points under its support and connectivity assumptions.[^theory]
 
 ## Key takeaways
 

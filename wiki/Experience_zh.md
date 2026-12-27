@@ -8,10 +8,10 @@ tags:
   - profile
   - 研究经历
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.548Z'
-content_hash: 'sha256:389a9773da66fb03f7c707e5abb8bf8b1ffcf3e5e1705de666ce8bda00331346'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-03-26'
+modified: '2026-12-27T05:59:32.004Z'
+content_hash: 'sha256:ad96a588212ff5748a04cb64075e4db40c7738f04971549c5ba12506ecdc4639'
+reviewed_at: '2026-12-27T05:59:55.442Z'
+review_due: '2027-03-27'
 name: 研究经历
 language: zh
 summary: 乔鑫宝在香港中文大学的博士研究、在新加坡国立大学重庆研究院的科研实习及在浙江大学的硕士研究。
@@ -25,7 +25,7 @@ translation_of: Experience
 
 ## 新加坡国立大学重庆研究院的科研实习
 
-2025 年 6 月至 12 月，乔鑫宝在[[NUSRI_CQ|新加坡国立大学重庆研究院]]担任全职研究实习生，导师为 Pang Yan, James。实习期间，他研究真实数据分散时的[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成样本评估]]，并通过[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|三项心理学任务]]比较信息数量对人和语言模型判断的影响。
+2025 年 6 月至 12 月，乔鑫宝在[[NUSRI_CQ|新加坡国立大学重庆研究院]]担任全职研究实习生，导师为 Pang Yan, James。他研究真实数据分散在不同站点时的[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|合成样本评估]]。他还与合作者通过[[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|三项心理学任务]]，比较人和语言模型如何判断事物之间的关联。其中两项任务改变了各个社群或公司的报道数量，同时保持正面报道的比例相同。
 
 ## 浙江大学的硕士研究
 
