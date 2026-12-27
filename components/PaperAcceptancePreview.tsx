@@ -15,7 +15,7 @@ function withBasePath(pathname: string) {
   return `${basePath}${pathname}`;
 }
 
-export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true, announcement }: {
+export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defaultOpen = false, view = 'compact', highlights, visible = true, announcement, announcementHasTitle = false }: {
   papers: readonly AcceptedPaper[];
   acceptanceLinks?: readonly AcceptedPaperLink[];
   language: SiteLanguage;
@@ -24,6 +24,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   highlights?: PaperHighlightCatalog;
   visible?: boolean;
   announcement?: ReactNode;
+  announcementHasTitle?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const disclosure = useAnimatedDisclosure(open, setOpen);
@@ -38,15 +39,11 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   const [expandedImage, setExpandedImage] = useState<ExpandedPaperImage | null>(null);
   const galleryId = useId();
   const detailed = view === 'detailed';
-  const neutralFirstPages = papers.some((paper) => paper.pageKind === 'first-page');
   const copy = language === 'zh'
-    ? { summary: '查看 Camera-Ready 首页', details: '查看论文与概览', gallery: '论文首页与标题', showcase: '论文首页、配图与概览', page: 'Camera-Ready 首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
-    : { summary: 'View Camera-Ready first pages', details: 'Paper overview', gallery: 'Paper first pages and titles', showcase: 'Paper first pages, figures and summaries', page: 'Camera-Ready first page', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
+    ? { summary: highlights ? '论文简介' : '查看论文首页', details: '查看论文与概览', gallery: highlights ? '论文首页与简介' : '论文首页与标题', showcase: '论文首页、配图与概览', page: '定稿首页', previous: '上一篇论文', next: '下一篇论文', navigation: '切换录用论文', figure: '放大查看', close: '关闭图片', links: '链接：' }
+    : { summary: highlights ? 'Paper summary' : papers.length === 1 ? 'View first page' : 'View first pages', details: 'Paper overview', gallery: highlights ? 'Paper first pages and summaries' : 'Paper first pages and titles', showcase: 'Paper first pages, figures and summaries', page: 'Camera-ready version', previous: 'Previous paper', next: 'Next paper', navigation: 'Accepted paper navigation', figure: 'Enlarge image', close: 'Close image', links: 'Links:' };
 
-  const compactSummary = neutralFirstPages
-    ? (language === 'zh' ? '查看论文首页' : 'View first pages')
-    : copy.summary;
-  const countLabel = neutralFirstPages && language === 'zh' ? `（${papers.length}）` : `(${papers.length})`;
+  const countLabel = language === 'zh' ? `（${papers.length}）` : `(${papers.length})`;
 
   function showImage(image: PaperHighlightImage, title: string) {
     setExpandedImage({ ...image, image: withBasePath(image.image), title });
@@ -93,7 +90,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
       {navigation}
     </div>}
     <details ref={disclosure.ref} className={styles.disclosure} data-animated-disclosure="" data-paper-acceptance="" data-preview-view={view} open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary onMouseDown={(event) => { event.preventDefault(); }} onClick={(event) => { event.preventDefault(); if (event.detail === 0) { (event.currentTarget as HTMLElement).focus({ preventScroll: true }); } disclosure.toggle(); }}>{detailed ? copy.details : compactSummary} <span>{countLabel}</span></summary>
+      <summary onMouseDown={(event) => { event.preventDefault(); }} onClick={(event) => { event.preventDefault(); if (event.detail === 0) { (event.currentTarget as HTMLElement).focus({ preventScroll: true }); } disclosure.toggle(); }}>{detailed ? copy.details : copy.summary}{papers.length > 1 && <> <span>{countLabel}</span></>}</summary>
       {!announcement && navigation}
       <div className={[styles.gallery, detailed ? styles.detailedGallery : ''].filter(Boolean).join(' ')} id={galleryId} role="region" aria-label={detailed ? copy.showcase : copy.gallery} tabIndex={0}
         onKeyDown={(event) => {
@@ -126,6 +123,10 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
           const pageLabel = paper.pageKind === 'first-page'
             ? (language === 'zh' ? '论文首页' : 'First page')
             : copy.page;
+          const label = paper.pdf && publicationResourceLabel(paper.pdf, language);
+          const resourceLabel = label === 'PDF' && paper.pageKind !== 'first-page'
+            ? (language === 'zh' ? '定稿 PDF' : 'Camera-ready PDF')
+            : label;
           const isActive = activePaper === index;
           return (
             <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={!isActive}>
@@ -151,12 +152,19 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
                 </div>
               )}
               {!detailed && <figcaption>
-                <WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink>
-                {paper.pageKind !== 'first-page' && <span>{copy.page}{paper.pdf && <> · <a className="publication-resource-link" href={paper.pdf} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(paper.pdf, language) ?? publicationResourceLabel(paper.pdf, language)}>
-                  {publicationLinkKind(paper.pdf) ? <PublicationLinkIcon href={paper.pdf} /> : null}
-                  {publicationResourceLabel(paper.pdf, language)}
-                  {isPdfHref(paper.pdf) || publicationLinkKind(paper.pdf) ? '' : ' ↗'}
-                </a></>}</span>}
+                {!announcementHasTitle && <WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink>}
+                <div className={styles.brief}>
+                  {highlight && <p className={styles.summary} data-paper-summary="">{highlight.summary}</p>}
+                  {paper.pdf ? (
+                    <span>
+                      <a className="publication-resource-link" href={paper.pdf} target="_blank" rel="noopener noreferrer" title={publicationLinkTitle(paper.pdf, language) ?? resourceLabel}>
+                        <PublicationLinkIcon href={paper.pdf} />
+                        {resourceLabel}
+                        {isPdfHref(paper.pdf) || publicationLinkKind(paper.pdf) ? '' : ' ↗'}
+                      </a>
+                    </span>
+                  ) : !highlight && paper.pageKind !== 'first-page' && <span>{copy.page}</span>}
+                </div>
               </figcaption>}
               </>}
             </figure>

@@ -30,6 +30,12 @@ for (const [width, language] of [[1440, 'en'], [1440, 'zh'], [768, 'en'], [390, 
       const result = page.locator('.wiki-search-result').first();
       const target = base + '/wiki/Machine_Unlearning' + suffix + '/';
       await expect(result).toHaveAttribute('href', target);
+      const excerpts = page.locator('.wiki-search-result-excerpt');
+      expect(await excerpts.allTextContents()).not.toContainEqual(expect.stringMatching(/·\s*(?:…|参见|See also)/));
+      if (language === 'zh') {
+        const related = page.locator('.wiki-search-result[href$="/wiki/Fairness_and_Robustness_zh/"]');
+        await expect(related.locator('.wiki-search-result-excerpt')).toHaveText(/· [^。]+机器遗忘[^。]+。$/);
+      }
       await expect.poll(() => result.evaluate(link => {
         const rect = link.getBoundingClientRect();
         return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
@@ -150,7 +156,9 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator('.wiki-portal-search button[type=submit]')).toHaveText(zh ? '搜索' : 'Search');
       expect(await page.evaluate(() => {
         const rect = q => document.querySelector(q).getBoundingClientRect();
-        return rect('.wiki-portal-name').bottom <= rect('.wiki-portal-search input').top &&
+        return rect('.wiki-portal-name').bottom <= rect('.wiki-portal-primary').top &&
+          rect('.wiki-portal-primary').bottom <= rect('.wiki-portal-search input').top &&
+          Math.abs(rect('#portal-news').left + rect('#portal-news').width / 2 - rect('.wiki-portal-primary').left - rect('.wiki-portal-primary').width / 2) <= 1 &&
           rect('.wiki-search-language-seg').bottom <= rect('#portal-news').top &&
           (document.querySelector('.wiki-home-scroll-intro').inert ||
             rect('#portal-activity').bottom <= rect('.wiki-home-scroll-intro-link').top) &&

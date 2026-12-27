@@ -5,7 +5,6 @@
   --cv-muted: var(--wiki-text-soft, #858585);
   --cv-rule: color-mix(in srgb, var(--wiki-border, #4c4c4c) 70%, transparent);
   --cv-blue: var(--site-theme-action-ink, #5b8fc1);
-  --cv-red: #b92c24;
   --cv-author: var(--wiki-text-soft);
   max-width: 58rem;
   margin: 0 auto;
@@ -88,14 +87,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.65rem;
-  border-block: 1px solid var(--cv-rule);
+  border-block: 1px solid color-mix(in srgb, var(--cv-rule) 65%, transparent);
 }
 
 .jump a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--cv-blue);
+  color: var(--wiki-link-page);
   font-weight: 600;
   font-size: max(.95rem, 15px);
 }
@@ -141,7 +140,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem 1rem;
   align-items: baseline;
-  margin: 0 0 0.35rem;
+  margin: 0;
 }
 
 .school {
@@ -151,6 +150,7 @@
 
 .detail {
   color: var(--cv-text);
+  font-size: .97em;
 }
 
 .when {
@@ -161,18 +161,48 @@
   white-space: nowrap;
 }
 
+.cvDocument .profile {
+  text-wrap: pretty;
+  margin: 0 0 .8rem;
+}
+
 .cvDocument .researchAreas {
-  margin: .5rem 0 .85rem;
-  padding-left: .9rem;
-  border-left: 2px solid var(--cv-rule);
-  color: var(--cv-text);
+  margin: 0;
   font-size: .98em;
 }
 
-.researchAreas strong {
-  color: var(--cv-black);
-  font-weight: 600;
-  margin-right: 0.55rem;
+.researchAreas > div {
+  display: grid;
+  grid-template-columns: minmax(0, 17.5em) minmax(0, 1fr);
+  gap: .15rem 1.25rem;
+  align-items: start;
+}
+
+.cvDocument[data-cv-document="zh"] .researchAreas > div {
+  grid-template-columns: minmax(0, 12em) minmax(0, 1fr);
+}
+
+.researchAreas > div + div {
+  margin-top: .4rem;
+}
+
+.cvDocument .researchAreas dt,
+.cvDocument .researchAreas dd {
+  text-wrap: balance;
+  margin: 0;
+  padding: 0;
+}
+
+.researchAreas dt {
+  font: 600 1.04em/1.5 var(--font-serif);
+}
+
+.pubAuthors > span {
+  white-space: nowrap;
+}
+
+.pubAuthors strong {
+  color: var(--cv-text);
 }
 
 .experienceBlock {
@@ -180,7 +210,7 @@
 }
 
 .cvDocument .stageBrief {
-  margin: .3rem 0 .6rem;
+  margin: 0 0 .4rem;
   color: var(--cv-text);
   font-size: .97em;
 }
@@ -195,7 +225,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem 0.75rem;
-  margin: 0 0 0.28rem;
+  align-items: baseline;
+  margin: 0;
   padding-left: 0;
   font-size: .97em;
 }
@@ -216,7 +247,7 @@
   color: var(--cv-blue);
   display: inline-flex;
   width: fit-content;
-  min-height: 32px;
+  min-height: 30px;
   text-underline-offset: 3px;
   font-size: .97em;
   white-space: nowrap;
@@ -229,12 +260,14 @@
 }
 
 .cvDocument .serviceItem {
-  display: flex;
-  gap: 0.45rem;
-  align-items: baseline;
-  margin: 0 0 0.35rem;
-  padding-left: 0;
+  margin: 0 0 .35rem;
+  padding-inline-start: 1.55em;
   font-size: .96em;
+}
+
+.serviceTitle .serviceIcon {
+  width: 1em;
+  margin-inline-end: .55em;
 }
 
 .serviceIcon {
@@ -243,37 +276,42 @@
   height: 0.9em;
   color: var(--cv-blue);
   fill: currentColor;
-  transform: translateY(0.08em);
 }
 
 .serviceTitle {
-  color: var(--cv-black);
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: -1.55em;
   font-weight: 700;
 }
 
 .cvDocument .note {
   margin: 0 0 .5rem;
   color: var(--cv-muted);
-  font-size: .91rem;
+  font-size: .9em;
+  text-wrap: pretty;
 }
 
 .cvDocument .pubList {
-  margin: 0.2rem 0 0;
+  /* One line box for the number, title's first line, venue and resource centres. */
+  --heading-line: 1.625em;
+  --resource-size: 36px;
+  margin: .25rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .cvDocument .pubItem {
   display: grid;
-  grid-template-columns: 1.4rem minmax(0, 1fr);
-  gap: 0.15rem 0.45rem;
+  grid-template-columns: 1.25em minmax(0, 1fr);
+  column-gap: .5em;
   margin: 0;
-  border-bottom: 1px solid var(--cv-rule);
-  padding: 1.1rem 0;
+  padding: 1em 0;
+  scroll-margin-top: 1rem;
 }
 
-.cvDocument .pubItem {
-  scroll-margin-top: 1rem;
+.pubItem + .pubItem {
+  border-top: 1px solid color-mix(in srgb, var(--cv-rule) 72%, transparent);
 }
 
 .cvDocument .pubItem:target {
@@ -282,8 +320,9 @@
 }
 
 .pubNum {
-  color: var(--cv-text);
-  font-size: 1em;
+  color: var(--cv-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--heading-line);
   text-align: right;
 }
 
@@ -294,67 +333,70 @@
 .pubTop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.35rem 0.75rem;
   align-items: start;
+  column-gap: 1em;
 }
 
 .pubTitle {
   color: var(--cv-black);
-  font-size: 1.06em;
   font-family: var(--font-academic);
+  font-size: 1em;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: var(--heading-line);
+  text-wrap: pretty;
 }
 
 .cvDocument .pubTitle a {
-  color: inherit;
-  text-decoration: underline;
+  color: var(--wiki-link-page);
   text-underline-offset: .18em;
-  text-decoration-color: color-mix(in srgb, var(--cv-blue) 40%, transparent);
-  text-decoration-thickness: 1px;
 }
 
 .cvDocument .pubTitle a:is(:hover, :focus-visible) {
-  color: var(--cv-blue);
-  text-decoration-color: currentColor;
-}
-
-.emph {
-  color: var(--cv-red);
-  font-weight: 700;
+  text-decoration: underline;
 }
 
 .pubMeta {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
   align-items: center;
-  gap: 0.25rem 0.45rem;
+  gap: .6em;
+  block-size: var(--heading-line);
   color: var(--cv-text);
-  font-size: .92rem;
-  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.pubVenue {
+  min-inline-size: 6.8em;
+  text-align: right;
+  font-weight: 600;
+  font-size: .9em;
+}
+
+/* Each CV entry has up to three resources. Keep OpenReview in the same column. */
 .pubLinks {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.2rem;
+  min-inline-size: calc(3 * var(--resource-size));
 }
 
 .cvDocument .pubLinks a {
   display: inline-flex;
-  min-width: 38px;
-  min-height: 40px;
-  justify-content: center;
   align-items: center;
-  font-size: 1.08rem;
+  justify-content: center;
+  inline-size: var(--resource-size);
+  block-size: var(--resource-size);
+  font-size: 1.08em;
   color: var(--cv-blue);
+  border-radius: .25rem;
+}
+
+.cvDocument .pubLinks a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--cv-blue) 9%, transparent);
 }
 
 .cvDocument .pubAuthors,
 .cvDocument .pubSummary {
-  margin: .35rem 0 0;
+  margin: .3em 0 0;
   color: var(--cv-author);
   font-size: .95em;
   line-height: 1.55;
@@ -371,28 +413,72 @@
 }
 
 @media (max-width: 960px), (pointer: coarse) {
-  .cvDocument .pubLinks a {
-    min-width: 44px;
-    min-height: 44px;
+  .cvDocument .pubList {
+    --resource-size: 44px;
+  }
+
+  .cvDocument .pubAuthors {
+    margin-top: .65em;
   }
 }
 
 @media (max-width: 720px) {
+  .cvDocument .researchAreas > div,
+  .cvDocument[data-cv-document="zh"] .researchAreas > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .researchAreas > div + div {
+    margin-top: .7rem;
+  }
+
+  .detail,
+  .school {
+    text-wrap: balance;
+  }
+
   .row,
-  .cvDocument .paperItem,
   .pubTop {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .when,
-  .paperLabel,
-  .pubMeta {
+  .when {
     text-align: left;
     white-space: normal;
+    margin-bottom: .15em;
+  }
+
+  .cvDocument .pubItem {
+    grid-template-columns: 1.15em minmax(0, 1fr);
+    column-gap: .35em;
   }
 
   .pubMeta {
-    justify-content: flex-start;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    block-size: auto;
+    min-block-size: var(--heading-line);
+    flex-wrap: wrap-reverse;
+    gap: 0 .35em;
+  }
+
+  .pubMeta:has(.pubVenue:only-child) {
+    justify-content: flex-end;
+  }
+
+  .pubVenue {
+    min-inline-size: 0;
+    text-align: left;
+  }
+
+  .pubLinks {
+    min-inline-size: 0;
+  }
+
+  .cvDocument .pubAuthors {
+    margin-top: .1em;
   }
 
   .cvDocument .contact {
@@ -427,13 +513,24 @@
   }
 
   .cvDocument .paperItem {
-    gap: .1rem;
-    margin-bottom: .8rem;
+    display: block;
+    padding-left: .85rem;
+    margin-bottom: .5rem;
+  }
+
+  .paperText {
+    padding-left: 0;
+  }
+
+  .paperText::before {
+    left: -.85rem;
   }
 
   .paperLabel {
-    padding-left: .85rem;
-    font-size: .94em;
+    display: inline;
+    padding: .32em 0;
+    margin-left: .35em;
+    white-space: nowrap;
   }
 }
 
@@ -443,7 +540,7 @@
   }
 }
 
-@media (max-width: 370px) {
+@media screen and (max-width: 370px) {
   .jump:lang(en) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

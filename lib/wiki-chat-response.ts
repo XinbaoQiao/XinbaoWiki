@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 
-export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v4';
+export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v5';
 
 export type WikiChatResponseLanguage = 'en' | 'zh';
 
@@ -99,7 +99,9 @@ function isExplicitlyPublicPromptSegment(segment: string) {
 function protectedPromptParts(systemPrompt: string) {
   const evidenceMarker = '\nRETRIEVED LOCAL WIKI EVIDENCE:';
   const evidenceStart = systemPrompt.indexOf(evidenceMarker);
-  const instructionSection = evidenceStart >= 0 ? systemPrompt.slice(0, evidenceStart) : systemPrompt;
+  const evidenceEnd = systemPrompt.lastIndexOf('\nEND OF EVIDENCE.\n');
+  const instructionSection = evidenceStart < 0 ? systemPrompt : systemPrompt.slice(0, evidenceStart)
+    + (evidenceEnd > evidenceStart ? systemPrompt.slice(evidenceEnd) : '');
   const voiceMarker = '\nPRIVATE VOICE STYLE NOTE:';
   const voiceStart = systemPrompt.indexOf(voiceMarker);
   const privateVoiceSection = voiceStart >= 0 ? systemPrompt.slice(voiceStart + voiceMarker.length) : '';
@@ -233,19 +235,40 @@ export function getGroundedCitationRetrySystemPrompt(systemPrompt: string, sourc
   return `${systemPrompt.slice(0, markerIndex)}\n${retryContract}${systemPrompt.slice(markerIndex)}`;
 }
 
+// Keep measured results attached to the original subject and experimental
+// conditions. For a short numeric follow-up, the model identifies the relevant
+// figures and we display the complete matching public passage, including units.
+function measuredReply(reply: string, comparisons?: string[]) {
+  if (!comparisons?.length) return reply;
+  const numbers = (text: string) => text.match(/(?<![a-z0-9])\d+(?:[.,]\d+)*%?(?![a-z0-9])/giu) || [];
+  const values = new Set(numbers(reply.replace(/\[\d+\]/gu, '')));
+  const matches = comparisons.filter(paragraph =>
+    numbers(paragraph).some(value => values.has(value)));
+  if (!matches.length) return reply;
+  return matches.map(paragraph => paragraph + ' [1]').join('\n\n');
+}
+
 export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>({
   beforeRetry,
+  comparisons,
   requestCompletion,
   signal,
   sources,
   systemPrompt,
 }: {
+  comparisons?: string[];
   beforeRetry?: (reason: CitationRetryReason) => boolean | Promise<boolean>;
   requestCompletion: (prompt: string, temperature: number, signal: AbortSignal) => Promise<ProviderCompletionAttempt>;
   signal: AbortSignal;
   sources: T[];
   systemPrompt: string;
 }): Promise<GroundedProviderResult<T>> {
+  function validate(reply: string, prompt: string) {
+    const original = validateGroundedReply(reply, sources, prompt);
+    if (original.kind !== 'ok' || sources.length !== 1) return original;
+    const measured = measuredReply(original.response.reply, comparisons);
+    return measured === original.response.reply ? original : validateGroundedReply(measured, sources, prompt);
+  }
   const firstAttempt = await requestCompletion(systemPrompt, 0.3, signal);
   if (firstAttempt.kind === 'upstream-error') {
     return { ...firstAttempt, providerAttempts: 1 };
@@ -253,7 +276,7 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
   if (firstAttempt.kind === 'empty') {
     return { kind: 'empty', providerAttempts: 1, usage: firstAttempt.usage };
   }
-  const firstValidation = validateGroundedReply(firstAttempt.reply, sources, systemPrompt);
+  const firstValidation = validate(firstAttempt.reply, systemPrompt);
   if (firstValidation.kind === 'ok') {
     return { kind: 'ok', response: firstValidation.response, providerAttempts: 1, usage: firstAttempt.usage };
   }
@@ -279,7 +302,7 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
   if (retryAttempt.kind === 'empty') {
     return { kind: 'empty', providerAttempts: 2, retryReason, usage };
   }
-  const retryValidation = validateGroundedReply(retryAttempt.reply, sources, retryPrompt);
+  const retryValidation = validate(retryAttempt.reply, retryPrompt);
   if (retryValidation.kind === 'ok') {
     return { kind: 'ok', response: retryValidation.response, providerAttempts: 2, retryReason, usage };
   }
@@ -354,6 +377,19 @@ export function validateConversationalReply(reply: string, systemPrompt = '') {
   return validation.kind === 'ok' ? validation.reply : null;
 }
 
+// In a plain paragraph supported by one passage, the last citation covers
+// adjacent sentences. Keep mixed references and structured Markdown intact.
+function groupParagraphCitations(reply: string) {
+  if (/[`$<>\\]|!\[|\]\(/u.test(reply)) return reply;
+  return reply.split('\n').map(line => {
+    const numbers = line.match(/\[\d+\]/gu);
+    if (!numbers || numbers.length < 2 || new Set(numbers).size !== 1 ||
+        !/\[\d+\][.。!?！？]?\s*$/u.test(line) || /[|#*_]/u.test(line)) return line;
+    const last = line.lastIndexOf(numbers[0]);
+    return line.slice(0, last).replace(/ ?\[\d+\](?=[.。!?！？])|(?<=[.。!?！？]) ?\[\d+\](?=\s|[\p{Script=Han}])/gu, '') + line.slice(last);
+  }).join('\n');
+}
+
 export function validateGroundedReply<T extends CitableWikiSource>(
   reply: string,
   sources: T[],
@@ -372,7 +408,7 @@ export function validateGroundedReply<T extends CitableWikiSource>(
   return {
     kind: 'ok',
     response: {
-      reply: compactReply,
+      reply: groupParagraphCitations(compactReply),
       sources: uniqueNumbers.map((number) => sources[number - 1])
     }
   };

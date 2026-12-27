@@ -14,6 +14,7 @@ export type PaperHighlight = PaperHighlightImage & {
 };
 
 export type PaperHighlightCatalog = Record<string, Record<SiteLanguage, PaperHighlight & {
+  summary: string;
   resources: { label: string; url: string }[];
 }>>;
 

@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const sectionCopy = {
-  en: { heading: 'Latest updates', years: 'Jump to year', feed: 'Atom feed', note: 'Open this link in a feed reader. A browser may show the XML source.' },
-  zh: { heading: '最新动态', years: '按年份跳转', feed: 'Atom 订阅源', note: '请用订阅阅读器打开。浏览器可能直接显示 XML 源码。' }
+  en: { heading: 'Latest updates', years: 'Jump to year', feed: 'Atom feed', note: 'Paste this link into a feed reader to subscribe. A browser may display the XML source.' },
+  zh: { heading: '最新动态', years: '按年份跳转', feed: 'Atom 订阅源', note: '将链接粘贴到阅读器即可订阅。用浏览器打开时可能会看到 XML 源码。' }
 };
 
 export default function UpdatesPage() {
@@ -48,7 +48,7 @@ export default function UpdatesPage() {
                       <time dateTime={item.dateTime}>{item.date}</time>
                       <div>
                         <WikiLink className={styles.headline} href={pathWithBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.headline ?? item.title}</WikiLink>
-                        {(!item.papers || item === latestAcceptance) && <p>{item.detail}</p>}
+                        {item.detail && (!item.papers || item === latestAcceptance) && <p>{item.detail}</p>}
                         {item.papers && <PaperAcceptancePreview papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} />}
                       </div>
                     </li>

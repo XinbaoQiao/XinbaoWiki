@@ -756,6 +756,11 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       appended = true;
     }
 
+    // A single public article can anchor a short follow-up. Never send the transcript.
+    const previous = messages.at(-1);
+    const citations = previous?.role === 'assistant' ? previous.sources : undefined;
+    const followUpSlug = citations?.length && citations.every(source => source.slug === citations[0].slug)
+      ? citations[0].slug : undefined;
     const controller = new AbortController();
     requestVersion.current++;
     activeRequestRef.current = controller;
@@ -771,7 +776,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       const response = await fetch(chatEndpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()) }),
+        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()), followUpSlug }),
         signal: controller.signal
       });
       const data = await response.json().catch(() => null) as
@@ -897,7 +902,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     : researchAreas.length
       ? [...strings.quickPrompts.slice(0, 1), ...researchAreas.map(label => ({
           id: label,
-          message: language === 'zh' ? '“' + label + '”涵盖哪些研究问题？' : 'What topics fall under ' + label + '?'
+          message: language === 'zh' ? '“' + label + '”主要研究什么？' : 'What does the owner study in ' + label + '?'
         }))]
       : strings.quickPrompts;
   const waitHint = retryAfterSeconds ? strings.retryAfter(retryAfterSeconds) : '';

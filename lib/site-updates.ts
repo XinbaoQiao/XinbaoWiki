@@ -3,7 +3,7 @@ import type { SiteLanguage } from '@/lib/site-navigation';
 export type SiteUpdate = {
   date: string;
   dateTime: string;
-  detail: string;
+  detail?: string;
   headline?: string;
   href: string;
   title: string;

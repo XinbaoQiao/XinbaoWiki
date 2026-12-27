@@ -7,7 +7,6 @@ export type CvEducation = {
   school: string;
   detail: string;
   when: string;
-  researchAreas?: { label: string; text: string };
 };
 
 export type CvPaperBullet = { label: string; text: string };
@@ -39,6 +38,8 @@ export type CvPublication = {
 
 export type CvDocumentModel = {
   name: string;
+  profile: string;
+  researchAreas: Array<{ slug: string; label: string; focus: string }>;
   pdfLabel: string;
   pdfHref: string;
   contact: CvLink[];
@@ -57,6 +58,12 @@ export type CvDocumentModel = {
 
 const en: CvDocumentModel = {
   name: 'Your Name',
+  profile: 'PhD student at Example University.',
+  researchAreas: [
+    { slug: '', label: 'Research Area 1', focus: 'Learning from data' },
+    { slug: '', label: 'Research Area 2', focus: 'Model evaluation' },
+    { slug: '', label: 'Research Area 3', focus: 'Reliability' }
+  ],
   pdfLabel: 'resume',
   pdfHref: '/files/your-cv.pdf',
   contact: [
@@ -74,11 +81,7 @@ const en: CvDocumentModel = {
     {
       school: 'Example University',
       detail: 'Ph.D. student. Advisor: Example Advisor.',
-      when: '2026-present',
-      researchAreas: {
-        label: 'Research Areas',
-        text: 'Research Area 1 focuses on learning from data. Research Area 2 focuses on evaluating models. Research Area 3 focuses on reliability.'
-      }
+      when: '2026-present'
     }
   ],
   experience: [
@@ -114,6 +117,12 @@ const en: CvDocumentModel = {
 
 const zh: CvDocumentModel = {
   name: '你的名字',
+  profile: '示例大学博士生。',
+  researchAreas: [
+    { slug: '', label: '研究方向一', focus: '从数据中学习' },
+    { slug: '', label: '研究方向二', focus: '模型评估' },
+    { slug: '', label: '研究方向三', focus: '可靠性' }
+  ],
   pdfLabel: '简历',
   pdfHref: '/files/your-cv.pdf',
   contact: [
@@ -131,11 +140,7 @@ const zh: CvDocumentModel = {
     {
       school: '示例大学',
       detail: '博士研究生。导师：示例导师。',
-      when: '2026-至今',
-      researchAreas: {
-        label: '研究方向',
-        text: '研究方向一侧重从数据中学习。研究方向二侧重模型评估。研究方向三侧重可靠性。'
-      }
+      when: '2026-至今'
     }
   ],
   experience: [

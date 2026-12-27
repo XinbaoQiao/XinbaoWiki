@@ -66,7 +66,9 @@ function plainText(markdown: string) {
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/`{1,3}[\s\S]*?`{1,3}/g, ' ')
     .replace(/[#>*_|~`$\\-]+/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[^\S\r\n]+/g, ' ')
+    .replace(/ +([，。；：、！？])/gu, '$1')
+    .replace(/(?:\r?\n)+/g, '\n')
     .trim();
 }
 
@@ -158,7 +160,7 @@ export function getManifestSearchIndex(): SearchIndexItem[] {
       page.aliases.join(' '),
       frontmatterText,
       plainText(page.content)
-    ].join(' ');
+    ].join('\n');
     return {
       slug: page.slug,
       href: page.href,

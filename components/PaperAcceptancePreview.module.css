@@ -229,11 +229,30 @@
   margin: 0 3px 6px;
 }
 
+/* The archive has no announcement wrapper. Keep paging beside the summary
+   and leave both buttons outside the disclosure's toggle target. */
+.disclosure:has(> .navigation) {
+  position: relative;
+}
+
+.disclosure:has(> .navigation) > summary {
+  min-height: 32px;
+  max-width: calc(100% - 144px);
+}
+
+.disclosure > .navigation {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  margin: 0;
+  gap: 4px;
+}
+
 .navigation button {
   display: grid;
   place-items: center;
-  width: 32px;
-  min-height: 32px;
+  width: var(--paper-pager-height, 32px);
+  min-height: var(--paper-pager-height, 32px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -306,14 +325,16 @@
   text-wrap: pretty;
 }
 
-.paper figcaption > span {
+.paper .brief > span {
   display: block;
   margin-top: 1px;
   color: var(--wiki-text-soft);
 }
 
-.paper figcaption > span > a {
-  display: inline;
+.paper .brief > span > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
   font-size: inherit;
   font-weight: 400;
 }
@@ -332,10 +353,12 @@
 }
 
 @media (max-width: 760px), (pointer: coarse) {
-  .disclosure > summary {
+  .disclosure > summary,
+  .disclosure:has(> .navigation) > summary {
     min-height: 44px;
   }
 
+  .paper .brief > span > a,
   .paper .resources a {
     min-height: 44px;
   }
@@ -377,7 +400,7 @@
 
   .announcement + .disclosure > summary {
     margin-bottom: 4px;
-    max-width: calc(100% - 166px);
+    max-width: calc(100% - 144px);
   }
 
 
@@ -447,6 +470,41 @@
   text-wrap: pretty;
 }
 
-.gallery:not(.detailedGallery) figcaption > span {
+.gallery:not(.detailedGallery) .brief > span {
   margin-top: 5px;
+}
+
+/* The one-sentence description stays with the current paper. */
+.gallery:not(.detailedGallery) .summary {
+  margin: 0;
+  color: var(--wiki-text);
+  font: 400 14px/1.5 var(--font-sans);
+  text-wrap: pretty;
+}
+
+.paper figcaption > a + .brief:has(.summary) {
+  margin-top: 6px;
+}
+
+@media (max-width: 480px) {
+  /* Keeping title and description in separate formatting contexts lets each
+     use the full width once it clears the thumbnail. */
+  .gallery:not(.detailedGallery) .paper:not([hidden]):has(figcaption > a + .brief .summary) {
+    display: flow-root;
+  }
+
+  .paper:has(figcaption > a + .brief .summary) .imageLink {
+    float: left;
+    width: clamp(60px, 18vw, 76px);
+    margin: 0 12px 0 0;
+  }
+
+  .paper:has(.summary) figcaption > a,
+  .paper figcaption > a + .brief:has(.summary) {
+    display: flow-root;
+  }
+
+  .paper figcaption > a + .brief:has(.summary) {
+    min-width: min(100%, 16em);
+  }
 }
