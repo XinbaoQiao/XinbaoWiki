@@ -11,9 +11,9 @@ tags:
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.572Z'
-content_hash: 'sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f'
-reviewed_at: '2026-12-26T20:20:48.972Z'
+modified: '2026-12-26T22:19:42.431Z'
+content_hash: 'sha256:0c75cc1a194c68cd06f709d51b37773969a531247ded49af8d1e7acaff41fc5d'
+reviewed_at: '2026-12-26T22:19:49.846Z'
 review_due: '2027-03-26'
 name: Research
 summary: >-
@@ -58,7 +58,7 @@ research_guide:
             Data sources and verification methods shape the quality and coverage
             of a training set. Synthetic data can supplement observations, but
             repeated filtering may exclude valid rare cases.
-          image: Data_Centric_Machine_Learning
+          image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
             - Synthetic_Data_and_Model_Collapse
@@ -69,7 +69,7 @@ research_guide:
             determine how much each observation contributes to training.
             Changing the weights of examples can affect overall accuracy and the
             distribution of errors across groups.
-          image: Data_Selection
+          image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
@@ -101,16 +101,16 @@ research_guide:
             Interpretability concerns the input features and training examples
             behind a prediction. Varying one factor at a time can test whether
             the model relies on the evidence an explanation identifies.
-          image: Trustworthy_AI
+          image: Data_Selection
           problems: []
           example: Training data attribution and tests of explanations
         - id: controllability
           label: Controllability
           overview: >-
             Controllability concerns the ability to change a particular behavior
-            while preserving others. Reweighting examples may narrow an error
-            gap between groups. Evaluation must also account for effects on
-            other groups and tasks.
+            while preserving others. Assessing an intervention involves
+            measuring the intended change and its effects on other tasks and
+            populations.
           image: Fairness_and_Robustness
           problems: []
           example: Targeted changes to model behavior and their effects
@@ -314,10 +314,10 @@ research_guide:
         final agreement rates can hide different proportions of these changes.
 show_summary: false
 ---
-Xinbao Qiao’s research spans AI and Networks, Data-Centric Machine Learning and Trustworthy AI. His goal is to make advanced AI accessible to people and institutions with limited resources while maintaining reliability at scale.
+Xinbao Qiao studies how to make AI accessible to people and institutions with limited resources and reliable at scale.
 
 ## Research areas
 
-1. **[[AI_and_Networks|AI and Networks]]** Network control uses learning and optimization to allocate resources. Distributed learning and inference depend on the design of the network.
-2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** Data acquisition, use and deletion shape what a model learns and retains. The research covers synthetic data quality, collaborative optimization and machine unlearning.
-3. **[[Trustworthy_AI|Trustworthy AI]]** Reliability, interpretability and controllability guide the evaluation of model decisions, the evidence behind them and the effects of interventions.
+1. **[[AI_and_Networks|AI and Networks]]** Machine learning helps networks adapt to changing demand. Network design determines how devices can train and run models together.
+2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** Decisions about which data to collect, use and delete shape what models learn and retain.
+3. **[[Trustworthy_AI|Trustworthy AI]]** Model evaluation examines the reliability of decisions, the evidence behind them and the effects of targeted changes to model behavior.

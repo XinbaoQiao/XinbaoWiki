@@ -9,9 +9,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T20:18:55.579Z'
-content_hash: 'sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad'
-reviewed_at: '2026-12-26T20:20:48.972Z'
+modified: '2026-12-26T22:13:16.959Z'
+content_hash: 'sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f'
+reviewed_at: '2026-12-26T22:14:22.044Z'
 review_due: '2027-06-24'
 language: en
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T20:20:48.972Z'
+  reviewedAt: '2026-12-26T22:14:22.044Z'
   reviewDue: '2027-06-24'
   pendingReview: false
   overdue: false
@@ -36,6 +36,8 @@ source_path: wiki/Trustworthy_AI.md
 
 ## Reliability
 
+Reliability concerns the accuracy of a model’s judgments as the evidence, user population or setting changes. Models with similar overall accuracy can make very different errors under particular conditions.
+
 1. **[Language model reliability](./LLM_Reliability.md)** A model may infer a pattern from noise or abandon a correct answer after receiving poor advice.
 2. **[Fairness and robustness](./Fairness_and_Robustness.md)** Comparisons across groups and test conditions reveal disparities in errors and sensitivity to changes in the data.
 
@@ -45,7 +47,7 @@ source_path: wiki/Trustworthy_AI.md
 
 ## Controllability
 
-Researchers can adjust the weights of training examples to reduce error disparities between groups, then check for unintended changes in accuracy elsewhere. For data deletion, the reference is a model trained without the record. [A removal certificate](./Certified_Data_Removal.md) specifies the conditions and tolerance of that comparison.
+Controllability concerns the ability to change a specific behavior while preserving other capabilities. For example, researchers can adjust the weights of training examples to reduce error disparities between groups, then check for unintended changes in accuracy elsewhere. For data deletion, the reference is a model trained without the record. [A removal certificate](./Certified_Data_Removal.md) specifies the conditions and tolerance of that comparison.
 
 ## Publications
 

@@ -5518,7 +5518,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f",
+      "contentHash": "sha256:0c75cc1a194c68cd06f709d51b37773969a531247ded49af8d1e7acaff41fc5d",
       "file": "Research.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5528,12 +5528,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T20:20:48.972Z",
+        "reviewedAt": "2026-12-26T22:19:49.846Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T20:18:55.572Z",
+      "modifiedAt": "2026-12-26T22:19:42.431Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -5554,12 +5554,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "Research",
       "type": "Research overview",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "reviewedAt": "2026-12-26T22:19:49.846Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f",
+        "contentHash": "sha256:0c75cc1a194c68cd06f709d51b37773969a531247ded49af8d1e7acaff41fc5d",
         "textFields": [
           "title",
           "aliases",
@@ -5585,7 +5585,7 @@
     {
       "aliases": [],
       "citationSourceIds": [],
-      "contentHash": "sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5",
+      "contentHash": "sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017",
       "file": "Research_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5595,12 +5595,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T20:20:48.972Z",
+        "reviewedAt": "2026-12-26T22:19:49.847Z",
         "reviewDue": "2027-03-26",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T20:18:55.570Z",
+      "modifiedAt": "2026-12-26T22:19:31.264Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -5611,7 +5611,7 @@
       ],
       "slug": "Research_zh",
       "sourceIds": [],
-      "summary": "乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信 AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。",
+      "summary": "乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。",
       "tags": [
         "zh",
         "research",
@@ -5621,12 +5621,12 @@
       "timestamp": "2026-06-13T20:46:02+08:00",
       "title": "研究",
       "type": "研究概览",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "reviewedAt": "2026-12-26T22:19:49.847Z",
       "reviewDue": "2027-03-26",
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5",
+        "contentHash": "sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017",
         "textFields": [
           "title",
           "aliases",
@@ -6791,7 +6791,7 @@
         "src-b005562340a1c871",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad",
+      "contentHash": "sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f",
       "file": "Trustworthy_AI.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6801,12 +6801,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T20:20:48.972Z",
+        "reviewedAt": "2026-12-26T22:14:22.044Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T20:18:55.579Z",
+      "modifiedAt": "2026-12-26T22:13:16.959Z",
       "outgoing": [
         "Certified_Data_Removal",
         "Data_Selection",
@@ -6838,12 +6838,12 @@
       "timestamp": "2026-05-05T20:55:21+08:00",
       "title": "Trustworthy AI",
       "type": "Research area",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "reviewedAt": "2026-12-26T22:14:22.044Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad",
+        "contentHash": "sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f",
         "textFields": [
           "title",
           "aliases",
@@ -6876,7 +6876,7 @@
         "src-b005562340a1c871",
         "src-ea6243f5808c707b"
       ],
-      "contentHash": "sha256:91533f0a725ecd0796ad071e5ebbf639262c2a6cd1644b0949bd2e0176994416",
+      "contentHash": "sha256:48bf8ce9f4a0c8db0164c1ff0ec334bf0fc3bdb020e561ef201d267d4f98b477",
       "file": "Trustworthy_AI_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -6886,12 +6886,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-26T20:20:48.972Z",
+        "reviewedAt": "2026-12-26T22:14:22.045Z",
         "reviewDue": "2027-06-24",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-26T20:18:55.579Z",
+      "modifiedAt": "2026-12-26T22:13:16.958Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
         "Data_Selection_zh",
@@ -6923,12 +6923,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "可信 AI",
       "type": "研究方向",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "reviewedAt": "2026-12-26T22:14:22.045Z",
       "reviewDue": "2027-06-24",
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:91533f0a725ecd0796ad071e5ebbf639262c2a6cd1644b0949bd2e0176994416",
+        "contentHash": "sha256:48bf8ce9f4a0c8db0164c1ff0ec334bf0fc3bdb020e561ef201d267d4f98b477",
         "textFields": [
           "title",
           "aliases",

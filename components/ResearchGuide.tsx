@@ -1,52 +1,99 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { WikiLink } from '@/components/WikiLink';
-import { selectTopic, useGuideLocation } from '@/lib/guide-location';
+import { selectTopic, setGuideLocation, useGuideLocation, useSubareaAnchor } from '@/lib/guide-location';
 import type { Diagram, Guide } from '@/lib/research-guide';
 import s from './ResearchGuide.module.css';
 
-export function ResearchGuide({ guide }: { guide: Guide }) {
+export function ResearchGuide({ guide, language, introductions }: {
+  guide: Guide;
+  language: 'zh' | 'en';
+  introductions: string[];
+}) {
   const { areas, entries, problems } = guide;
   const query = useGuideLocation();
+  const subarea = useSubareaAnchor();
   const router = useRouter();
-  // Old bookmarks selected an illustration on the overview. Its article now owns it.
+  const list = useRef<HTMLOListElement>(null);
+
+  // Preserve each reader's open sections on Back and when switching language.
+  // The native disclosures also work before hydration and without JavaScript.
   useEffect(() => {
     const [key] = query.split('.');
-    if (!Object.hasOwn(problems, key)) return;
-    if (query !== key && !(problems[key].comparison && query === key + '.alternate')) return;
-    const url = new URL(entries[key].href, window.location.origin);
-    url.searchParams.set('guide', query);
-    url.hash = 'problem-heading';
-    router.replace(url.pathname + url.search + url.hash);
-  }, [entries, problems, query, router]);
+    // Old bookmarks selected an illustration on the overview. Its article now owns it.
+    if (Object.hasOwn(problems, key)) {
+      if (query !== key && !(problems[key].comparison && query === key + '.alternate')) return;
+      const url = new URL(entries[key].href, window.location.origin);
+      url.searchParams.set('guide', query);
+      url.hash = 'problem-heading';
+      router.replace(url.pathname + url.search + url.hash);
+      return;
+    }
+    const selected = query.split(',');
+    const anchor = subarea ? document.getElementById(subarea.slice(1)) : null;
+    list.current?.querySelectorAll('details').forEach((details, index) => {
+      details.open = selected.includes(areas[index].slug) || details.contains(anchor);
+    });
+  }, [areas, entries, problems, query, router, subarea]);
+
+  useEffect(() => {
+    if (subarea) document.getElementById(subarea.slice(1))?.scrollIntoView({ block: 'start' });
+  }, [subarea]);
+
+  function rememberSections() {
+    const groups = list.current?.querySelectorAll('details');
+    if (!groups) return;
+    const url = new URL(window.location.href);
+    // An anchored subarea already opens its parent. Do not duplicate it in the query.
+    const anchored = document.getElementById(url.hash.slice(1))?.closest('details');
+    const selected = areas.filter((_, index) => groups[index].open && groups[index] !== anchored);
+    const value = selected.map(area => area.slug).join(',');
+    if (anchored && !anchored.open) url.hash = '';
+    else if (value === (url.searchParams.get('guide') || '')) return;
+    setGuideLocation(value, url);
+  }
+
   return (
-    <div className={s.guide} data-research-guide="">
-      {areas.map(area => (
-        <section className={s.area} key={area.slug} data-guide-area={area.slug}>
-          <h3><WikiLink href={entries[area.slug].href} className="wiki-subject-research">{area.label}</WikiLink></h3>
-          {area.subareas.map(row => {
-            const art = entries[row.image];
-            return <section className={s.subarea} id={row.id} key={row.id} data-subarea={row.id}>
-              {art.image && <img src={art.image} alt={art.alt} width="104" height="104" decoding="async" />}
-              <div>
-                <h4>{row.label}</h4>
-                <p>{row.overview}</p>
-                <div className={s.problems}>
-                  {row.example && <WikiLink className="wiki-subject-research" href={entries[row.id].href}>{row.example}</WikiLink>}
-                  {row.problems.map(key =>
-                    <WikiLink key={key} className="wiki-subject-research" href={entries[key].href}>
-                      {problems[key].heading}
-                    </WikiLink>
-                  )}
-                </div>
-              </div>
-            </section>;
-          })}
-        </section>
-      ))}
-    </div>
+    <ol role="list" ref={list} className={s.guide} data-research-guide="">
+      {areas.map((area, index) => {
+        const entry = entries[area.slug];
+        const count = area.subareas.length;
+        return (
+          <li className={s.area} key={area.slug} data-guide-area={area.slug}>
+            <div className={s.intro}>
+              {entry.image && <img src={entry.image} alt={entry.alt} width="112" height="112" decoding="async" />}
+              <h3><WikiLink href={entry.href} className="wiki-subject-research">{area.label}</WikiLink></h3>
+              <p>{introductions[index]}</p>
+            </div>
+            <details onToggle={rememberSections}>
+              <summary>
+                {language === 'zh' ? count + ' 个研究子方向' : count + (count === 1 ? ' subarea' : ' subareas')}
+              </summary>
+              {area.subareas.map(row => {
+                const art = entries[row.image];
+                return <section className={s.subarea} id={row.id} key={row.id} data-subarea={row.id}>
+                  {art.image && <img src={art.image} alt={art.alt} width="104" height="104" decoding="async" />}
+                  <div>
+                    <h4>{row.label}</h4>
+                    <p>{row.overview}</p>
+                    <div className={s.problems}>
+                      {row.example && <WikiLink className="wiki-subject-research" href={entries[row.id].href}>{row.example}</WikiLink>}
+                      {row.problems.map(key =>
+                        <WikiLink key={key} className="wiki-subject-research" href={entries[key].href}>
+                          {problems[key].heading}
+                        </WikiLink>
+                      )}
+                    </div>
+                  </div>
+                </section>;
+              })}
+            </details>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

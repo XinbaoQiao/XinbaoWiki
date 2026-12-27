@@ -192,7 +192,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 研究概览
 
-- [研究](concepts/Research_zh.md) - 乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信 AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+- [研究](concepts/Research_zh.md) - 乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 
 ### 研究经历
 

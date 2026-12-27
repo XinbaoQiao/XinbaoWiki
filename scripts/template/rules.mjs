@@ -24,7 +24,7 @@ export const deletePaths = [
   'scripts/report-site-activity.mjs',
   'scripts/report-chat-audit.mjs', 'scripts/test-chat-audit.mjs',
   'public/related/',
-  'tests/browser/paper-showcase.spec.mjs', 'tests/browser/updates-and-cv.spec.mjs', 'tests/browser/disclosure-motion.spec.mjs',
+  'tests/browser/chat-reading.spec.mjs', 'tests/browser/paper-showcase.spec.mjs', 'tests/browser/updates-and-cv.spec.mjs', 'tests/browser/disclosure-motion.spec.mjs',
   '.env', '.vercel/', 'CNAME', 'vercel.json', 'netlify.toml', 'wrangler.toml'
 ];
 

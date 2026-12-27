@@ -939,41 +939,31 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
 .chat-xinbao-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 79;
+  z-index: 210;
   width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
-  background: rgb(32 33 34 / .16);
+  background: rgb(18 29 40 / .24);
 }
 
 .chat-xinbao-grab {
   display: none;
 }
 
-.chat-xinbao-composer-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.chat-xinbao-composer-row textarea,
-.chat-xinbao-composer-field {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .chat-xinbao-shell {
+  --chat-gutter: 26px;
+  --chat-keyboard-inset: 0px;
+  --chat-top: max(env(safe-area-inset-top), min(11dvh, 112px));
   position: fixed;
-  right: max(24px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  z-index: 80;
+  inset: var(--chat-top) 0 auto;
+  margin-inline: auto;
+  z-index: 211;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  width: min(476px, calc(100vw - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  height: 620px;
-  max-height: min(660px, calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  width: min(620px, calc(100vw - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: min(760px, calc(100dvh - var(--chat-top) - var(--chat-keyboard-inset) - max(18px, env(safe-area-inset-bottom))));
   border: 1px solid var(--site-theme-chrome-border);
   border-radius: 8px;
   background: var(--wiki-bg);
@@ -981,13 +971,6 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   color: var(--wiki-text);
   font-family: var(--font-sans);
   animation: chat-xinbao-open .18s cubic-bezier(.22, 1, .36, 1);
-}
-
-@media (min-width: 721px) and (pointer: coarse) {
-  .chat-xinbao-shell {
-    bottom: max(8px, var(--chat-keyboard-inset, 0px), env(safe-area-inset-bottom));
-    max-height: min(660px, calc(100dvh - var(--chat-keyboard-inset, 0px) - 22px - env(safe-area-inset-top)));
-  }
 }
 
 .chat-xinbao-shell > :not(.chat-xinbao-messages) {
@@ -999,81 +982,78 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  padding: 14px 16px 12px;
-  border-bottom: 1px solid var(--site-theme-chrome-border);
-  background: var(--site-theme-chrome-surface-strong);
+  padding: 10px calc(var(--chat-gutter) - 10px) 10px var(--chat-gutter);
+  border-bottom: 1px solid var(--wiki-border-light);
+  background: var(--wiki-bg);
 }
 
 .chat-xinbao-header h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin: 0;
   color: var(--site-theme-heading);
-  font-family: var(--font-serif);
-  font-size: var(--fs-section-lg);
-  font-weight: 400;
-  line-height: 1.2;
+  font: 400 23px/1.2 var(--font-serif);
 }
 
-.chat-xinbao-header p {
-  margin: 2px 0 0;
+.chat-xinbao-shell[data-empty] .chat-xinbao-header {
+  border: 0;
+  padding-block: 17px 0;
+}
+
+.chat-xinbao-shell[data-empty] h2 {
+  font-size: 27px;
+}
+
+.chat-xinbao-intro {
+  margin: 3px var(--chat-gutter) 0;
   color: var(--wiki-text-soft);
-  font-size: var(--fs-xs);
-  line-height: 1.3;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .chat-xinbao-actions {
   display: flex;
-  gap: 0;
+  align-items: center;
 }
 
 .chat-xinbao-actions button,
 .chat-xinbao-composer button,
-.chat-xinbao-minimized {
-  border: 1px solid var(--site-theme-chrome-border);
+.chat-xinbao-minimized,
+.chat-xinbao-notes button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
   border-radius: 4px;
-  background: var(--site-theme-chrome-surface);
-  color: var(--site-theme-action-ink);
+  background: transparent;
+  color: var(--wiki-text-soft);
   cursor: pointer;
-  font-family: var(--font-sans);
-}
-
-
-.chat-xinbao-actions button.chat-xinbao-new-chat {
-  width: auto;
-  min-width: 28px;
-  padding: 0 8px;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  white-space: nowrap;
+  font: inherit;
 }
 
 .chat-xinbao-actions button {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  font-size: 21px;
-  line-height: 1;
+  width: 38px;
+  height: 38px;
+}
+
+.chat-xinbao-actions button.chat-xinbao-new-chat {
+  width: auto;
+  padding-inline: 8px;
+  font-size: 14px;
+  color: var(--wiki-link);
+  white-space: nowrap;
 }
 
 .chat-xinbao-actions button:hover,
 .chat-xinbao-minimized:hover {
-  border-color: var(--site-theme-action-ink);
+  color: var(--site-theme-action-ink);
   background: var(--site-theme-chrome-surface-strong);
 }
 
-.chat-xinbao-actions button:focus-visible,
+.chat-xinbao-shell :is(button, summary, a):focus-visible,
 .chat-xinbao-minimized:focus-visible {
   outline: 2px solid var(--site-theme-action-ink);
-  outline-offset: 2px;
-}
-
-.chat-xinbao-composer button:hover {
-  border-color: color-mix(in srgb, var(--site-theme-action-ink) 82%, #202122);
-  background: color-mix(in srgb, var(--site-theme-action-ink) 82%, #202122);
+  outline-offset: 1px;
 }
 
 .chat-xinbao-messages {
@@ -1082,8 +1062,9 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   overflow-y: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
-  padding: 20px 22px;
+  padding: 20px var(--chat-gutter);
   background: var(--wiki-bg);
+  scrollbar-width: thin;
 }
 
 .chat-xinbao-messages:focus-visible {
@@ -1091,22 +1072,60 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   outline-offset: -2px;
 }
 
+.chat-xinbao-shell[data-empty] .chat-xinbao-messages {
+  padding-block: 0;
+}
+
+@media (min-width: 721px) {
+  .chat-xinbao-shell[data-empty] .chat-xinbao-messages {
+    order: 1;
+  }
+}
+
 .chat-xinbao-welcome {
-  padding-block: clamp(4px, 3vh, 30px) 12px;
+  padding-block: 4px 16px;
 }
 
 .chat-xinbao-welcome h3 {
-  font: 400 clamp(22px, 5.6vw, 26px)/1.25 var(--font-serif);
-  margin: 0;
-  text-wrap: balance;
-  color: var(--site-theme-heading);
+  font: 600 14px/1.5 var(--font-sans);
+  margin: 0 0 4px;
+  color: var(--wiki-text-soft);
 }
 
-.chat-xinbao-welcome p {
-  margin: 10px 0 24px;
-  font-size: 15px;
+.chat-xinbao-quick-replies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chat-xinbao-quick-reply {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 9px 1px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--wiki-border-light);
+  color: var(--wiki-link);
+  font: 400 16px/1.45 var(--font-sans);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.chat-xinbao-quick-reply svg {
+  flex: none;
   color: var(--wiki-text-soft);
-  line-height: 1.6;
+}
+
+.chat-xinbao-quick-reply:hover,
+.chat-xinbao-quick-reply:focus-visible,
+.chat-xinbao-notes :is(button, summary, a):hover,
+.chat-xinbao-citation:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--site-theme-action-ink);
 }
 
 .chat-xinbao-message {
@@ -1118,7 +1137,13 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
 
 .chat-xinbao-message.assistant {
   white-space: normal;
-  padding-block: 9px 4px;
+  padding-top: 9px;
+}
+
+.chat-xinbao-message.assistant :is(h1, h2, h3, h4) {
+  margin: .95em 0 .3em;
+  font: 600 1em/1.45 var(--font-sans);
+  color: var(--site-theme-heading);
 }
 
 .chat-xinbao-message.user {
@@ -1136,15 +1161,75 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   padding-top: 21px;
 }
 
-.chat-xinbao-message nav {
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--wiki-text-soft);
+.chat-xinbao-message sup:has(.chat-xinbao-citation) {
+  vertical-align: super;
+  font: 600 .76em/0 var(--font-sans);
 }
 
-.chat-xinbao-message nav a {
-  display: inline-block;
-  padding-block: 5px;
+.chat-xinbao-citation {
+  color: var(--wiki-link);
+  text-decoration: none;
+  padding: 4px 2px;
+}
+
+.chat-xinbao-notes {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  color: var(--wiki-text-soft);
+  font: 400 14px/1.5 var(--font-sans);
+}
+
+.chat-xinbao-notes details {
+  width: 100%;
+  min-width: 0;
+}
+
+.chat-xinbao-notes summary {
+  width: fit-content;
+  line-height: 40px;
+  color: var(--wiki-link);
+  cursor: pointer;
+}
+
+.chat-xinbao-notes button {
+  min-height: 40px;
+}
+
+.chat-xinbao-notes details + .chat-xinbao-copy {
+  position: absolute;
+  inset: 0 0 auto auto;
+  max-width: 55%;
+}
+
+.chat-xinbao-notes nav ol {
+  list-style: decimal;
+  padding-inline-start: 23px;
+  margin: 2px 0;
+}
+
+.chat-xinbao-notes li {
+  border-top: 1px solid var(--wiki-border-subtle);
+  line-height: 1.5;
+}
+
+.chat-xinbao-notes li > div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.chat-xinbao-notes nav a {
+  min-width: 0;
+  padding-block: 10px;
+  color: var(--wiki-link);
+  text-underline-offset: 3px;
+}
+
+.chat-xinbao-notes nav button {
+  flex: none;
   color: var(--wiki-link);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1216,46 +1301,6 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   color: var(--wiki-text-soft);
 }
 
-.chat-xinbao-quick-replies {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
-  border-bottom: 1px solid var(--wiki-border-light);
-}
-
-.chat-xinbao-quick-reply {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 9px 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--wiki-border-light);
-  color: var(--wiki-link);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.45;
-  text-align: left;
-  cursor: pointer;
-}
-
-.chat-xinbao-quick-reply span {
-  font-family: var(--font-sans);
-  color: var(--site-theme-action-ink);
-}
-
-.chat-xinbao-quick-reply:hover,
-.chat-xinbao-quick-reply:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.chat-xinbao-quick-reply:focus-visible {
-  outline: 2px solid var(--site-theme-action-ink);
-}
-
 .chat-xinbao-error {
   display: flex;
   align-items: center;
@@ -1302,27 +1347,41 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
 }
 
 .chat-xinbao-composer {
-  padding: 12px 14px 14px;
-  border-top: 1px solid var(--site-theme-chrome-border);
-  background: var(--site-theme-chrome-surface-strong);
+  padding: 14px var(--chat-gutter) 16px;
+  border-top: 1px solid var(--wiki-border-light);
+  background: var(--wiki-bg);
+}
+
+.chat-xinbao-shell[data-empty] .chat-xinbao-composer {
+  border-top: 0;
+  padding-top: 18px;
+}
+
+.chat-xinbao-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--wiki-border);
+  border-radius: 7px;
+  background: var(--wiki-bg);
+}
+
+.chat-xinbao-composer-row:focus-within {
+  border-color: var(--site-theme-action-ink);
+  box-shadow: 0 0 0 1px var(--site-theme-action-ink);
 }
 
 .chat-xinbao-composer-field {
+  flex: 1 1 auto;
+  min-width: 0;
   position: relative;
   display: grid;
-  height: max(46px, var(--chat-composer-grow, 0px));
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  max-height: 150px;
+  height: max(44px, var(--chat-composer-grow, 0px));
+  max-height: min(150px, max(44px, calc((100dvh - var(--chat-keyboard-inset)) / 4)));
   overflow: hidden;
-  resize: none;
-  border: 1px solid var(--site-theme-chrome-border);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--site-theme-accent) 2%, var(--wiki-bg));
-}
-
-.chat-xinbao-composer-field:focus-within {
-  border-color: var(--site-theme-action-ink);
-  box-shadow: inset 0 0 0 1px var(--site-theme-action-ink);
 }
 
 .chat-xinbao-composer-field.is-disabled,
@@ -1338,13 +1397,13 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 9px 10px;
+  padding: 10px 8px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--wiki-text);
   font-family: var(--font-sans);
-  font-size: var(--fs-body);
+  font-size: 16px;
   line-height: 1.4;
   letter-spacing: normal;
   white-space: pre-wrap;
@@ -1431,7 +1490,12 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   gap: 10px;
   margin-top: 7px;
   color: var(--wiki-text-soft);
-  font-size: var(--fs-xs);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chat-xinbao-composer-footer > :last-child {
+  white-space: nowrap;
 }
 
 .chat-xinbao-composer-hint {
@@ -1473,21 +1537,26 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   }
 }
 
-.chat-xinbao-composer button {
-  min-height: 46px;
-  min-width: 62px;
-  padding: 6px 12px;
-  border-color: var(--site-theme-action-ink);
+.chat-xinbao-composer-row button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 2px;
+  border-radius: 5px;
   background: var(--site-theme-action-ink);
   color: #ffffff;
-  font-size: var(--fs-xs);
-  font-weight: 700;
 }
 
-.chat-xinbao-composer button:disabled {
-  cursor: not-allowed;
-  opacity: .65;
+.chat-xinbao-composer-row button:enabled:hover {
+  background: color-mix(in srgb, var(--site-theme-action-ink) 85%, #202122);
 }
+
+.chat-xinbao-composer-row button:disabled {
+  color: var(--wiki-text-soft);
+  background: var(--site-theme-chrome-surface-strong);
+  cursor: not-allowed;
+}
+
 
 .chat-xinbao-minimized {
   position: fixed;
@@ -1522,11 +1591,11 @@ html[data-site-palette="text"] .chat-xinbao-shell {
   box-shadow: 0 18px 48px rgba(32, 33, 34, .2);
 }
 
-@media (max-height: 700px) {
+@media (max-height: 540px) {
+  .chat-xinbao-shell { --chat-top: 12px; }
+  .chat-xinbao-header { padding-block: 2px; }
   .chat-xinbao-welcome { padding-block: 0; }
-  .chat-xinbao-welcome h3 { font-size: 19px; text-wrap: pretty; }
-  .chat-xinbao-welcome p { margin-block: 6px 12px; font-size: 14px; }
-  .chat-xinbao-quick-reply { min-height: 46px; padding-block: 8px; font-size: 15px; }
+  .chat-xinbao-composer { padding-block: 8px; }
 }
 
 @keyframes chat-xinbao-open {
@@ -5948,110 +6017,93 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
 
   .chat-xinbao-backdrop {
     display: block;
-    background: rgb(32 33 34 / .34);
+    background: rgb(18 29 40 / .32);
   }
 
   .chat-xinbao-shell {
-    --chat-keyboard-inset: 0px;
+    --chat-gutter: clamp(14px, 4.6vw, 22px);
     top: auto;
-    right: 0;
     bottom: var(--chat-keyboard-inset);
-    left: 0;
-    z-index: 80;
     width: 100%;
-    max-height: none;
-    height: min(
-      92dvh,
-      calc(100dvh - max(8px, env(safe-area-inset-top)) - var(--chat-keyboard-inset))
-    );
+    max-height: min(92dvh, calc(100dvh - max(8px, env(safe-area-inset-top)) - var(--chat-keyboard-inset)));
+    border: 0;
     border-radius: 12px 12px 0 0;
-    border-left: 0;
-    border-right: 0;
-    border-bottom: 0;
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     animation-name: chat-xinbao-sheet-open;
     animation-duration: .22s;
-    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
 
   .chat-xinbao-grab {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 100%;
-    height: 24px;
+    height: 22px;
     touch-action: none;
     cursor: grab;
   }
 
   .chat-xinbao-grab span {
-    width: 42px;
-    height: 5px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--wiki-text-soft) 45%, transparent);
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--wiki-text-soft) 42%, transparent);
+  }
+
+  .chat-xinbao-header,
+  .chat-xinbao-shell[data-empty] .chat-xinbao-header {
+    padding-block: 0 4px;
+  }
+
+  .chat-xinbao-header h2 {
+    font-size: clamp(16px, 4.8vw, 21px);
+  }
+
+  .chat-xinbao-shell[data-empty] h2 {
+    font-size: 22px;
+  }
+
+  .chat-xinbao-actions button,
+  .chat-xinbao-composer-row button {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+
+  .chat-xinbao-actions button.chat-xinbao-new-chat {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+
+  .chat-xinbao-intro {
+    margin-top: 0;
+  }
+
+  .chat-xinbao-welcome {
+    padding-block: 18px 0;
   }
 
   .chat-xinbao-messages {
-    min-height: 0;
-    max-height: none;
-    padding: 16px 18px 22px;
+    padding-block: 14px;
     scroll-padding-bottom: 12px;
     -webkit-overflow-scrolling: touch;
   }
 
-  .chat-xinbao-message,
-  .chat-xinbao-composer-sizer,
-  .chat-xinbao-composer-ghost,
-  .chat-xinbao-composer-field textarea,
-  .chat-xinbao-composer textarea {
-    font-size: 17px;
+  .chat-xinbao-message {
+    font-size: 16px;
   }
 
-  .chat-xinbao-header {
-    padding: 0 8px 10px 16px;
-  }
-
-  .chat-xinbao-header h2 {
-    font-size: clamp(17px, 4.65vw, 20px);
-  }
-
-  .chat-xinbao-actions button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .chat-xinbao-composer {
-    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-  }
-
-  .chat-xinbao-composer-field {
-    height: max(48px, var(--chat-composer-grow, 0px));
-    max-height: min(120px, 28dvh, max(48px, calc((100dvh - var(--chat-keyboard-inset)) / 4)));
-    resize: none;
-    border-radius: 7px;
-  }
-
-  .chat-xinbao-composer-sizer,
-  .chat-xinbao-composer-ghost,
-  .chat-xinbao-composer-field textarea {
-    border-radius: 7px;
-    padding: 11px 12px;
-  }
-
-  .chat-xinbao-composer button {
-    flex: 0 0 auto;
-    min-width: 64px;
-    min-height: 48px;
-    padding: 0 14px;
-    border-radius: 7px;
-    font-size: var(--fs-ui);
+  .chat-xinbao-composer,
+  .chat-xinbao-shell[data-empty] .chat-xinbao-composer {
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom));
   }
 
   .chat-xinbao-composer-footer {
-    margin-top: 4px;
+    font-size: 12px;
+    gap: 6px;
   }
 
-  .chat-xinbao-retry {
+  .chat-xinbao-retry,
+  .chat-xinbao-notes button {
     min-height: 44px;
   }
 
@@ -8259,6 +8311,19 @@ body:has(.wiki-page) .site-character-ocean {
   margin-block: 1em .32em;
 }
 
+@media (max-width: 580px) {
+  .wiki-page[data-section="research"] .wiki-body > h2:has(+ [data-research-guide]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
 .wiki-page[data-section="research"] .wiki-body:has(> [data-research-guide]) > p:first-child {
   text-wrap: balance;
 }
@@ -9080,7 +9145,8 @@ section[data-footnotes] .publication-resource-icon {
 .step-figure:is(:hover, :focus-visible) { background: var(--site-theme-chrome-surface-strong); }
 @media (max-width: 720px) {
   .wiki-body .project-heading img { width: clamp(56px, 17vw, 90px); }
-  .project-path { gap: .1rem .45rem; font-size: .85rem; }
+  .project-path { display: block; font-size: .85rem; }
+  .project-path span { margin-inline: .38em; }
   .project-path a { display: inline; }
   .topic-path a { min-height: 44px; }
   .topic-path { gap: 0 .8rem; }
@@ -9090,6 +9156,13 @@ section[data-footnotes] .publication-resource-icon {
   .entry-figure .entry-thumbnails img { width: 100%; object-fit: contain; }
   .wiki-body .project-heading h2 { margin-top: .3rem; }
 }
-@media (max-width: 400px) {
-  .project-path span:first-child, .project-path span:nth-child(2) { display: none; }
+@media (max-width: 560px) {
+  .wiki-body .project-heading:has(img) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: .5rem;
+  }
+  .project-heading:has(img) > div { display: contents; }
+  .project-heading .project-path { grid-area: 1 / 1 / 2 / -1; text-wrap: balance; }
+  .wiki-body .project-heading h2 { margin-top: 0; }
 }

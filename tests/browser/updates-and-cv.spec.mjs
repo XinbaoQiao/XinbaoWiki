@@ -39,8 +39,63 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+test.describe('Research with scripting disabled', () => {
+  test.use({ javaScriptEnabled: false });
+  test('one ordered list keeps area links and native controls', async ({ page }) => {
+    await page.goto(basePath + '/wiki/Research/');
+    const areas = page.locator('ol[data-research-guide] > li');
+    await expect(areas).toHaveCount(3);
+    await expect(areas.locator('h3 a:visible')).toHaveCount(3);
+    await areas.first().locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(areas.first().locator('[data-subarea]:visible')).toHaveCount(2);
+    await expect(areas.first().locator('#networks-for-ai a').first()).toHaveAttribute('href', basePath + '/wiki/Distributed_Learning/');
+  });
+});
+
 test.describe('Research guide touch navigation', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test('Research subarea links reveal their parent, even across a language change', async ({ page }) => {
+    const guide = page.locator('ol[data-research-guide]');
+    await page.goto(basePath + '/wiki/Research/#data-use', { waitUntil: 'networkidle' });
+    await expect(guide.locator('#data-use')).toBeInViewport();
+    await expect(guide.locator('details[open]')).toHaveCount(1);
+    const next = page.locator('a.lang-toggle:visible').first();
+    await expect(next).toHaveAttribute('href', basePath + '/wiki/Research_zh/#data-use');
+    await next.tap();
+    await expect(guide.locator('#data-use h4')).toHaveText('数据使用');
+    await expect(guide.locator('#data-use')).toBeInViewport();
+    await expect(guide.locator('[data-subarea]:visible')).toHaveCount(3);
+    await guide.locator('details[open] summary').tap();
+    await expect(guide.locator('[data-subarea]:visible')).toHaveCount(0);
+    await expect(page).toHaveURL(basePath + '/wiki/Research_zh/');
+    await expectNoPageOverflow(page);
+  });
+
+  test('Research areas list only their primary projects before publications', async ({ page }) => {
+    for (const suffix of ['', '_zh']) {
+      const wiki = key => basePath + '/wiki/' + key + suffix + '/';
+      const guide = matter(fs.readFileSync('wiki/Research' + suffix + '.md', 'utf8')).data.research_guide;
+      const projects = matter(fs.readFileSync('wiki/Projects' + suffix + '.md', 'utf8')).data.research_projects;
+      for (const area of guide.areas) {
+        await page.goto(wiki(area.slug));
+        const body = page.locator('article .wiki-body');
+        const expected = projects.filter(project => area.subareas.some(row => row.problems.includes(project.problem)));
+        const section = body.locator('h2').filter({ hasText: suffix ? '研究项目' : 'Research projects' });
+        await expect(section).toHaveCount(expected.length ? 1 : 0);
+        if (!expected.length) continue;
+        const projectsList = section.locator('xpath=following-sibling::*[1][self::ul]');
+        const links = projectsList.locator('a');
+        await expect(links).toHaveText(expected.map(project => project.heading));
+        for (const [index, project] of expected.entries()) {
+          await expect(links.nth(index)).toHaveAttribute('href', wiki('Projects') + '#project-' + project.id);
+        }
+        await expect(projectsList.locator('xpath=following-sibling::*[1][self::h2]')).toHaveText(suffix ? '论文' : 'Publications');
+        await expectNoPageOverflow(page);
+      }
+    }
+  });
+
   for (const suffix of ['', '_zh']) {
     test(`area to paper and back to its project in ${suffix ? 'Chinese' : 'English'}`, async ({ page }) => {
       const wiki = slug => basePath + '/wiki/' + slug + suffix + '/';
@@ -52,13 +107,19 @@ test.describe('Research guide touch navigation', () => {
         await expect(page.locator('article.wiki-page')).toHaveAttribute('data-page-slug', destination.pathname.split('/').at(-2));
         await expectNoPageOverflow(page);
       };
-      await page.goto(wiki('Data_Centric_Machine_Learning'));
+      await page.goto(wiki('Research'));
+      await tap('[data-guide-area] h3', wiki('Data_Centric_Machine_Learning'));
       await tap('.wiki-body', wiki('Data_Selection'));
       await tap('.topic-path', project);
       await expect(page.locator('#project-training-records')).toBeInViewport();
       await tap('.wiki-body', wiki('DynFrs'));
       await tap('.entry-trail', project);
-      await expect(page.locator('#project-training-records')).toBeInViewport();
+      const record = page.locator('#project-training-records');
+      await expect(record).toBeInViewport();
+      const path = record.locator('.project-path');
+      await expect(path.locator('a')).toHaveCount(3);
+      await expect(path.locator('a').first()).toHaveAttribute('href', wiki('Data_Centric_Machine_Learning'));
+      expect((await path.boundingBox()).y).toBeLessThan((await record.locator('img').boundingBox()).y);
       await tap('.wiki-footer', wiki('index'));
     });
   }
@@ -682,7 +743,7 @@ test('Updates archive retains the older bilingual events and all seven first-pag
 
 
 for (const width of [320, 390, 768, 1440]) {
-  test('Research areas and problems are directly readable at ' + width + 'px in both languages', async ({ page }) => {
+  test('Research areas disclose their own subareas and problems at ' + width + 'px in both languages', async ({ page }) => {
     const errors = captureErrors(page);
     await page.setViewportSize({ width, height: 844 });
     for (const suffix of ['_zh', '']) {
@@ -691,7 +752,22 @@ for (const width of [320, 390, 768, 1440]) {
       const guide = page.locator('[data-research-guide]');
       await expect(guide.locator('[data-guide-area]')).toHaveCount(3);
       await expect(guide.locator('[data-subarea]')).toHaveCount(8);
-      await expect(guide.locator('select, details, [data-comparison]')).toHaveCount(0);
+      await expect(guide.locator('select, [data-comparison]')).toHaveCount(0);
+      await expect(guide.locator('[data-guide-area] > div > img:visible')).toHaveCount(3);
+      await expect(guide.locator('[data-guide-area] > div > p:visible')).toHaveCount(3);
+      await expect(guide.locator('[data-subarea]:visible')).toHaveCount(0);
+      await expect(guide.locator('summary:visible')).toHaveCount(3);
+      await expectNoPageOverflow(page);
+      for (const [index, count] of [2, 3, 3].entries()) {
+        const area = guide.locator('[data-guide-area]').nth(index);
+        const summary = area.locator('summary');
+        await expect(summary).toContainText(String(count));
+        await summary.click();
+        await expect(area.locator('[data-subarea]:visible')).toHaveCount(count);
+        await expect(guide.locator('details[open]')).toHaveCount(index + 1);
+        await expectNoPageOverflow(page);
+      }
+      await expect(page).toHaveURL(url => url.searchParams.get('guide')?.split(',').length === 3);
       await expect(guide.locator('[data-subarea="data-acquisition"] a[href="' + wiki('Collaborative_Evaluation') + '"]')).toBeVisible();
       await expect(guide.locator('[data-subarea="networks-for-ai"] a[href="' + wiki('Distributed_Wasserstein_Barycenter') + '"]')).toBeVisible();
       await expect(guide.locator('[data-subarea] img')).toHaveCount(8);
@@ -711,6 +787,7 @@ for (const width of [320, 390, 768, 1440]) {
       const returnToGuide = async () => {
         await page.goBack();
         await expect(guide).toBeVisible();
+        await expect(guide.locator('details[open]')).toHaveCount(3);
         // Back navigation remounts the overview. Confirm the images loaded
         // before following another link or switching languages.
         const images = guide.locator('[data-subarea] img');

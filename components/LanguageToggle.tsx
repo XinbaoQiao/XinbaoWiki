@@ -1,6 +1,6 @@
 'use client';
 
-import { useGuideLocation } from '@/lib/guide-location';
+import { useGuideLocation, useSubareaAnchor } from '@/lib/guide-location';
 import { useChineseArchive } from '@/components/useChineseArchive';
 
 
@@ -126,6 +126,7 @@ function englishSlug(slug: string) {
 
 export function LanguageToggle() {
   const guide = useGuideLocation();
+  const subarea = useSubareaAnchor();
 
   const pathname = usePathname() || '';
 
@@ -153,7 +154,7 @@ export function LanguageToggle() {
   const targetSlug = isChinesePage ? englishSlug(slug) : chineseSlug(slug);
 
   const selection = guide && (englishSlug(slug) === 'Research' || guide.split('.')[0] === englishSlug(slug)) ? `?guide=${encodeURIComponent(guide)}` : '';
-  const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}`;
+  const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}${englishSlug(slug) === 'Research' ? subarea : ''}`;
 
   const accessibleLabel = isChinesePage ? 'Switch to English' : '切换至中文';
 

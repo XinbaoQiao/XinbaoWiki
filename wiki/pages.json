@@ -1565,9 +1565,9 @@
         "research-overview"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.572Z",
-      "contentHash": "sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "modifiedAt": "2026-12-26T22:19:42.431Z",
+      "contentHash": "sha256:0c75cc1a194c68cd06f709d51b37773969a531247ded49af8d1e7acaff41fc5d",
+      "reviewedAt": "2026-12-26T22:19:49.846Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -1575,7 +1575,7 @@
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:04ee8224c17e350362d6353ac0c19501e330e43ea5802fad9d3e0d05cec6b70f",
+        "contentHash": "sha256:0c75cc1a194c68cd06f709d51b37773969a531247ded49af8d1e7acaff41fc5d",
         "textFields": [
           "title",
           "aliases",
@@ -1984,9 +1984,9 @@
         "research-area"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.579Z",
-      "contentHash": "sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "modifiedAt": "2026-12-26T22:13:16.959Z",
+      "contentHash": "sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f",
+      "reviewedAt": "2026-12-26T22:14:22.044Z",
       "reviewDue": "2027-06-24",
       "sourceIds": [
         "src-998b6c4324199ad3",
@@ -2002,7 +2002,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:994e9ab84355846b92030e27a089aa825ab34191456d9e9f012ba49b473a54ad",
+        "contentHash": "sha256:f763957c72a53d6b0fb23d426a629acc5fe86b1da840a336b97d7d17c6ddfc7f",
         "textFields": [
           "title",
           "aliases",
@@ -3121,9 +3121,9 @@
         "研究方向"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.579Z",
-      "contentHash": "sha256:91533f0a725ecd0796ad071e5ebbf639262c2a6cd1644b0949bd2e0176994416",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "modifiedAt": "2026-12-26T22:13:16.958Z",
+      "contentHash": "sha256:48bf8ce9f4a0c8db0164c1ff0ec334bf0fc3bdb020e561ef201d267d4f98b477",
+      "reviewedAt": "2026-12-26T22:14:22.045Z",
       "reviewDue": "2027-06-24",
       "sourceIds": [
         "src-998b6c4324199ad3",
@@ -3139,7 +3139,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:91533f0a725ecd0796ad071e5ebbf639262c2a6cd1644b0949bd2e0176994416",
+        "contentHash": "sha256:48bf8ce9f4a0c8db0164c1ff0ec334bf0fc3bdb020e561ef201d267d4f98b477",
         "textFields": [
           "title",
           "aliases",
@@ -3938,7 +3938,7 @@
     {
       "slug": "Research_zh",
       "title": "研究",
-      "summary": "乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信 AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。",
+      "summary": "乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。",
       "language": "zh",
       "type": "研究概览",
       "tags": [
@@ -3948,9 +3948,9 @@
         "研究概览"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-26T20:18:55.570Z",
-      "contentHash": "sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5",
-      "reviewedAt": "2026-12-26T20:20:48.972Z",
+      "modifiedAt": "2026-12-26T22:19:31.264Z",
+      "contentHash": "sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017",
+      "reviewedAt": "2026-12-26T22:19:49.847Z",
       "reviewDue": "2027-03-26",
       "sourceIds": [],
       "citationSourceIds": [],
@@ -3958,7 +3958,7 @@
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5",
+        "contentHash": "sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017",
         "textFields": [
           "title",
           "aliases",

@@ -1,0 +1,97 @@
+import { expect, test } from '@playwright/test';
+
+const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+const chat = `${base}/api/chat-with-xinbao/`;
+test.use({ userAgent: 'xinbaopedia-deployment-browser-qa/1' });
+
+for (const zh of [false, true]) {
+  test(`Research chat follows the area order in ${zh ? 'Chinese' : 'English'}`, async ({ page }) => {
+    await page.setViewportSize(zh ? { width: 320, height: 568 } : { width: 1440, height: 900 });
+    await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({ json: { enabled: false, cells: [] } }));
+    await page.route(url => url.pathname === chat + 'complete/', route => route.fulfill({ json: { suggestion: '' } }));
+    await page.route(url => url.pathname === chat, route => route.fulfill({ json: { limit: 10, remaining: 10 } }));
+    await page.goto(base + '/wiki/Research' + (zh ? '_zh' : '') + '/', { waitUntil: 'networkidle' });
+    const labels = await page.locator('[data-guide-area] h3 a').allTextContents();
+    expect(labels).toHaveLength(3);
+    await page.locator('.chat-xinbao-trigger').click();
+    const examples = page.locator('.chat-xinbao-quick-reply');
+    await expect(examples).toHaveCount(4);
+    await expect(examples.first()).toContainText(zh ? '研究方向' : 'research interests');
+    for (let i = 0; i < labels.length; i++) await expect(examples.nth(i + 1)).toContainText(labels[i]);
+    const draft = (await examples.last().textContent()).trim();
+    await examples.last().click();
+    await expect(page.locator('.chat-xinbao-shell textarea')).toHaveValue(draft);
+  });
+
+  test(`editable paper questions, citations and follow-ups in ${zh ? 'Chinese' : 'English'}`, async ({ page }) => {
+    await page.setViewportSize(zh ? { width: 320, height: 568 } : { width: 1440, height: 900 });
+    const suffix = zh ? '_zh' : '';
+    const href = `${base}/wiki/Research${suffix}/`;
+    const title = zh ? '研究' : 'Research';
+    const source = { href, title, section: '', chunkId: 'Research#overview', slug: 'Research' };
+    const requests = [];
+    const issues = [];
+    page.on('pageerror', error => issues.push(error.message));
+    page.on('requestfailed', request => issues.push([request.url(), request.failure()?.errorText]));
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedAnswer = text; } } });
+    });
+    await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({ json: { enabled: false, cells: [] } }));
+    await page.route(url => url.pathname === chat + 'complete/', route => route.fulfill({ json: { suggestion: '' } }));
+    await page.route(url => url.pathname === chat, async route => {
+      if (route.request().method() === 'GET') {
+        return route.fulfill({ json: { remaining: 10, limit: 10, meta: { modelApiConfigured: true } } });
+      }
+      requests.push(route.request().postDataJSON());
+      return route.fulfill({ json: {
+        reply: '**Evidence [1]**. [2] [3]\n\n`code [1]` and $x[1]$',
+        sources: [source, { ...source, href: '//outside.invalid/wiki/example', chunkId: 'bad' }, { ...source, chunkId: 'other', title: 'AI', href: base + '/wiki/Trustworthy_AI' + suffix + '/' }],
+        limit: 10, remaining: 10 - requests.length
+      } });
+    });
+    await page.goto(`${base}/wiki/EviCon${suffix}/`, { waitUntil: 'networkidle' });
+    const trigger = page.locator('.chat-xinbao-trigger');
+    await trigger.click();
+    const dialog = page.locator('.chat-xinbao-shell');
+    const draft = dialog.locator('textarea');
+    const starter = dialog.locator('.chat-xinbao-quick-reply').first();
+    await expect(starter).toContainText('EviCon');
+    const question = (await starter.textContent()).trim();
+    await starter.click();
+    await expect(draft).toBeFocused();
+    await expect(draft).toHaveValue(question);
+    expect(requests).toEqual([]);
+    await draft.fill(question + ' (EviCon)');
+    await dialog.locator('button[type=submit]').click();
+    const notes = dialog.locator('.chat-xinbao-notes');
+    await expect(notes).toBeVisible();
+    expect(requests).toHaveLength(1);
+    expect(requests[0].message).toBe(question + ' (EviCon)');
+    await expect(dialog.locator('.chat-xinbao-citation')).toHaveCount(2);
+    await expect(dialog.locator('.chat-xinbao-citation').first()).toHaveAttribute('href', href);
+    await expect(dialog.locator('.chat-xinbao-citation').last()).toHaveText('[3]');
+    await expect(dialog.locator('code')).toHaveText('code [1]');
+    await expect(notes.locator('nav')).toBeHidden();
+    await notes.locator('.chat-xinbao-copy').click();
+    expect(await page.evaluate(() => window.copiedAnswer)).toContain(new URL(href, page.url()).href);
+    await notes.locator('summary').click();
+    await expect(notes.locator('nav a')).toHaveCount(2);
+    await expect(notes.locator('nav button').first()).toBeInViewport({ ratio: 0.8 });
+    await notes.locator('nav button').first().click();
+    await expect(draft).toHaveValue(zh ? '关于研究，' : 'Regarding Research, ');
+    await expect(notes.locator('nav button')).toHaveCount(0);
+    await expect(draft).toBeFocused();
+    await expect(dialog.locator('.chat-xinbao-messages')).toHaveJSProperty('scrollLeft', 0);
+    expect(requests).toHaveLength(1);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(draft).toHaveValue(zh ? '关于研究，' : 'Regarding Research, ');
+    await dialog.locator('.chat-xinbao-citation').first().click();
+    await expect(page).toHaveURL(url => url.pathname === href);
+    await expect(dialog).toBeHidden();
+    await page.waitForLoadState('networkidle');
+    expect(issues).toEqual([]);
+  });
+}

@@ -1598,19 +1598,19 @@ assert.match(chatWithXinbaoPanel, /function ChatMessageContent/, 'chat panel iso
 assert.match(chatWithXinbaoPanel, /function sanitizeSources[\s\S]*source\.href\.startsWith\('\/'\)[\s\S]*source\.href\.includes\('\/wiki\/'\)/, 'chat panel accepts only same-site wiki source links');
 assert.match(chatWithXinbaoPanel, /<ol>[\s\S]*message\.sources\.map[\s\S]*source\.title/, 'chat panel renders numbered sources aligned with model citations');
 assert.match(chatWithXinbaoPanel, /message\.role === 'assistant'/, 'chat panel renders assistant messages as markdown while keeping user messages plain');
-assert.match(chatWithXinbaoPanel, /remarkPlugins=\{\[remarkGfm, remarkMath\]\}/, 'chat panel enables GFM and math parsing for assistant replies');
+assert.match(chatWithXinbaoPanel, /remarkPlugins=\{\[remarkGfm, remarkMath, \[citationLinks,/, 'markdown parsing supports math and inline wiki citations');
 assert.match(chatWithXinbaoPanel, /rehypePlugins=\{\[rehypeKatex\]\}/, 'chat panel enables KaTeX output for assistant replies');
 assert.match(chatWithXinbaoPanel, /title: 'Ask Xinbaopedia'[\s\S]*title: '站内问答'[\s\S]*aria-labelledby="chat-xinbao-heading"/, 'the dialog has a localized visible name');
 assert.match(chatWithXinbaoPanel, /quickPrompts:[\s\S]*id: 'research'[\s\S]*id: 'papers'[\s\S]*id: 'projects'[\s\S]*id: 'contact'/, 'chat suggestions cover research, papers, projects and contact');
-assert.match(chatWithXinbaoPanel, /chat-xinbao-messages[\s\S]*chat-xinbao-quick-replies[\s\S]*\{prompt\.label\}[\s\S]*chat-xinbao-composer-row/, 'concise topic labels appear above the composer');
-assert.match(chatWithXinbaoPanel, /showQuickPrompts[\s\S]*chat-xinbao-quick-replies[\s\S]*sendQuickPrompt\(prompt\.message\)/, 'chat panel renders quick-start chips on the greeting turn and reuses sendMessage');
-assert.match(chatWithXinbaoPanel, /What are Xinbao.s research interests\?[\s\S]*Which papers should I start with\?[\s\S]*What projects has Xinbao worked on\?[\s\S]*How can I contact Xinbao\?/, 'chat panel English quick prompts send concrete starter questions');
-assert.match(chatWithXinbaoPanel, /乔鑫宝的研究方向是什么？[\s\S]*有哪些代表性论文可以先看？[\s\S]*乔鑫宝做过哪些项目？[\s\S]*怎么联系乔鑫宝？/, 'chat panel Chinese quick prompts send concrete starter questions');
+assert.match(chatWithXinbaoPanel, /chat-xinbao-quick-replies[\s\S]*\{prompt\.message\}/, 'suggestions display the complete editable question');
+assert.match(chatWithXinbaoPanel, /showQuickPrompts[\s\S]*chat-xinbao-quick-replies[\s\S]*insertDraft\(prompt\.message\)/, 'examples prefill the composer');
+assert.match(chatWithXinbaoPanel, /What are Xinbao.s research interests\?[\s\S]*Which papers should I start with\?[\s\S]*What projects has Xinbao worked on\?[\s\S]*How can I contact Xinbao\?/, 'chat panel English quick prompts offer concrete starter questions');
+assert.match(chatWithXinbaoPanel, /乔鑫宝的研究方向是什么？[\s\S]*有哪些代表性论文可以先看？[\s\S]*乔鑫宝做过哪些项目？[\s\S]*怎么联系乔鑫宝？/, 'chat panel Chinese quick prompts offer concrete starter questions');
 assert.match(wikiRetrieval, /research-overview/, 'wiki retrieval defines a research-overview homepage intent for Research chips');
 assert.match(wikiRetrieval, /ENGLISH_PUBLICATIONS_INTENT_PATTERN/, 'wiki retrieval defines a publications homepage intent for Papers chips');
 assert.match(wikiRetrieval, /ENGLISH_PROJECTS_INTENT_PATTERN/, 'wiki retrieval defines a projects homepage intent for Projects chips');
 
-assert.match(chatWithXinbaoPanel, /function sendQuickPrompt[\s\S]*sendMessage\(trimmed, language, true\)/, 'chat quick-start chips send immediately through the existing chat request path');
+assert.doesNotMatch(chatWithXinbaoPanel.slice(chatWithXinbaoPanel.indexOf('function insertDraft'), chatWithXinbaoPanel.indexOf('function startNewChat')), /sendMessage|requestSubmit|fetch\(/, 'draft insertion does not spend a question');
 assert.match(chatWithXinbaoPanel, /newChat: 'New chat'[\s\S]*newChat: '新对话'/, 'chat panel exposes bilingual new-chat actions');
 assert.match(chatWithXinbaoPanel, /function startNewChat[\s\S]*activeRequestRef.current = null[\s\S]*setMessages\(\[\]\)/, 'a new chat cancels and detaches the previous request');
 assert.match(chatWithXinbaoPanel, /Language changes start a fresh localized session[\s\S]*setMessages\(\[\]\)[\s\S]*\[language\]/, 'language changes reset the conversation');
@@ -2063,7 +2063,7 @@ assert.match(fs.readFileSync(path.join(root, 'app/updates/page.tsx'), 'utf8'), /
 assert.match(styles, /view-transition-class:\s*wiki-title-morph/, 'title morph uses a view-transition-class for shared geometry');
 assert.match(styles, /::view-transition-group\(\.wiki-title-morph\)/, 'title morph group keeps a noticeable flight duration');
 
-assert.match(styles, /chat-xinbao-quick-replies[\s\S]*chat-xinbao-quick-reply/, 'chat styles include quick-start chip layout');
+assert.match(styles, /chat-xinbao-quick-replies[\s\S]*chat-xinbao-quick-reply/, 'chat styles include example questions');
 const homePage = fs.readFileSync(path.join(root, 'app/page.tsx'), 'utf8');
 const homepagePortal = fs.readFileSync(path.join(root, 'components/HomepagePortal.tsx'), 'utf8');
 const portalDirectory = fs.readFileSync(path.join(root, 'lib/portal-directory.ts'), 'utf8');
@@ -2335,7 +2335,7 @@ assert.ok(signatureInteractionStyle, 'homepage signature interaction style block
 assert.match(signatureInteractionStyle[1], /border: 0;[\s\S]*outline: 0;[\s\S]*background: transparent;[\s\S]*box-shadow: none;/, 'homepage signature button removes the long rectangular browser frame in every interaction state');
 assert.match(styles, /\.wiki-portal-name-button::-moz-focus-inner \{[\s\S]*padding: 0;[\s\S]*border: 0;[\s\S]*\}/, 'homepage signature button removes Firefox inner focus border');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: clamp\(64px, 18vw, 78px\);[\s\S]*\}/, 'homepage keeps the pure text signature compact on mobile');
-assert.match(styles, /\.chat-xinbao-shell \{[\s\S]*bottom: max\(24px, env\(safe-area-inset-bottom\)\);[\s\S]*max-height: min\(660px, calc\(100dvh - 48px - env\(safe-area-inset-top\) - env\(safe-area-inset-bottom\)\)\);/, 'Chat with Xinbao respects iOS safe-area and dynamic viewport height');
+assert.match(styles, /\.chat-xinbao-shell \{[^}]*--chat-top: max\(env\(safe-area-inset-top\)[^}]*max-height:[^}]*100dvh - var\(--chat-top\) - var\(--chat-keyboard-inset\)[^}]*env\(safe-area-inset-bottom\)/, 'chat respects the keyboard, safe areas and dynamic viewport');
 assert.match(styles, /padding: 16px 16px calc\(52px \+ env\(safe-area-inset-bottom\)\)/, 'mobile wiki shell leaves compact bottom room now that the palette is a quiet corner control');
 assert.match(layout, /export const viewport[\s\S]*viewportFit: 'cover'[\s\S]*interactiveWidget: 'resizes-content'/, 'root layout enables viewport-fit=cover and keyboard-aware interactive-widget resizing');
 assert.match(styles, /@media \(max-width: 420px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: 72px;[\s\S]*\}[\s\S]*\}[\s\S]*@media \(max-width: 360px\) \{[\s\S]*\.wiki-portal-name \{[\s\S]*font-size: 64px;[\s\S]*\}/, 'homepage pure text signature has fixed small-screen sizes to avoid overflow');
@@ -2358,7 +2358,7 @@ assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-search 
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-search-portal \.wiki-search-fields \{[\s\S]*grid-template-areas:[\s\S]*"input submit"[\s\S]*"lang lang"/, 'homepage search stacks language onto a second row at phone widths');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.chat-xinbao-backdrop \{[\s\S]*display: block;[\s\S]*\.chat-xinbao-shell \{[^}]*bottom: var\(--chat-keyboard-inset\);[^}]*92dvh/, 'the phone dialog respects the dynamic viewport and keyboard');
 assert.match(styles, /\.chat-xinbao-composer-row \{[\s\S]*display: flex;[\s\S]*align-items: flex-end;/, 'chat composer keeps send beside the growing textarea');
-assert.match(styles, /\.chat-xinbao-quick-replies \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[\s\S]*\.chat-xinbao-quick-reply \{[^}]*min-height: 48px;/, 'topics occupy two columns with touch-friendly targets');
+assert.match(styles, /\.chat-xinbao-quick-replies \{[^}]*grid-template-columns: minmax\(0, 1fr\);[\s\S]*\.chat-xinbao-quick-reply \{[^}]*min-height: 48px;/, 'each question gets a full touch-friendly line');
 assert.match(chatWithXinbaoPanel, /visualViewport[\s\S]*chat-xinbao-backdrop[\s\S]*chat-xinbao-grab[\s\S]*chat-xinbao-composer-row/, 'chat panel wires backdrop dismiss, grab handle, visualViewport inset, and composer row');
 assert.doesNotMatch(articleContents, /wiki-toc-return|returnToContents|IntersectionObserver/, 'articles keep inline navigation without a floating Contents button');
 assert.match(styles, /@media \(min-width: 721px\) \{[\s\S]*\.wiki-article-contents \{[\s\S]*position: sticky;/, 'desktop Contents contents stay sticky while reading');
@@ -2385,9 +2385,9 @@ assert.match(styles, /\.chat-xinbao-message\.user \{[^}]*font-family: var\(--fon
 assert.match(styles, /\.wiki-page > \.wiki-page-meta \{[^}]*border-top: 1px solid[^}]*color: var\(--wiki-text-soft\)/, 'provenance follows the article');
 assert.match(styles, /\.chat-xinbao-error \{[\s\S]*display: flex;[\s\S]*justify-content: space-between;[\s\S]*gap: 10px;[\s\S]*\}/, 'Chat with Xinbao error row is readable as a flexible alert with action spacing');
 assert.match(styles, /\.chat-xinbao-retry,[\s\S]*\.chat-xinbao-cancel \{[\s\S]*min-height: 30px;[\s\S]*border: 1px solid var\(--site-theme-accent-border\);[\s\S]*font-weight: 700;[\s\S]*\}/, 'Chat with Xinbao retry and cancel controls have accessible button styling');
-assert.match(styles, /\.chat-xinbao-composer button \{[\s\S]*background: var\(--site-theme-action-ink\);[\s\S]*color: #ffffff;[\s\S]*\}/, 'Chat with Xinbao send button uses the accessible resolved theme action ink');
+assert.match(styles, /\.chat-xinbao-composer-row button \{[\s\S]*background: var\(--site-theme-action-ink\);[\s\S]*color: #ffffff;[\s\S]*\}/, 'Chat with Xinbao send button uses the accessible resolved theme action ink');
 assert.match(styles, /\.chat-xinbao-shell \{[^}]*background: var\(--wiki-bg\);/, 'the panel follows the reading background');
-assert.match(styles, /\.chat-xinbao-header \{[^}]*background: var\(--site-theme-chrome-surface-strong\);/, 'panel navigation retains the selected theme');
+assert.match(styles, /\.chat-xinbao-header \{[^}]*background: var\(--wiki-bg\);/, 'chat uses the same surface as the article');
 assert.match(styles, /\.chat-xinbao-message table \{[^}]*overflow-x: auto;/, 'wide answer tables scroll locally');
 assert.match(styles, /html\[data-site-palette="text"\] \.chat-xinbao-trigger,[\s\S]*html\[data-site-palette="text"\] \.chat-xinbao-minimized \{[\s\S]*background: #ffffff;[\s\S]*\}/, 'pure text mode keeps every Chat with Xinbao surface white');
 assert.doesNotMatch(homepagePortal + homePage, /wiki-portal-(editions|portrait|profile|bio)|homepageProfile|ProfileNavigation/, 'the portal leads with the wordmark and search, leaving biography and portrait on the profile');

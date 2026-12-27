@@ -2,23 +2,23 @@
 type: 研究概览
 title: 研究
 description: >-
-  乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信
-  AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+  乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI
+  三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 tags:
   - zh
   - research
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T20:18:55.570Z'
-content_hash: 'sha256:4f60a2e608e434cf047550b49372317fa217e44405ad3b61369c692781f5b8a5'
-reviewed_at: '2026-12-26T20:20:48.972Z'
+modified: '2026-12-26T22:19:31.264Z'
+content_hash: 'sha256:2afe0f9c0915a16dee4fc3d137a730c686cb77e55e3862699becdbe54ad90017'
+reviewed_at: '2026-12-26T22:19:49.847Z'
 review_due: '2027-03-26'
 name: 研究
 language: zh
 summary: >-
-  乔鑫宝的研究涵盖AI 与网络、以数据为中心的机器学习和可信
-  AI三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+  乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI
+  三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
 occupation: 研究概览
 research_guide:
   areas:
@@ -45,14 +45,14 @@ research_guide:
         - id: data-acquisition
           label: 数据获取
           overview: 数据来源和验证方法影响训练集的质量与覆盖范围。合成数据可以补充实测样本，但多轮筛选也可能误删罕见而有效的样本。
-          image: Data_Centric_Machine_Learning
+          image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
             - Synthetic_Data_and_Model_Collapse
         - id: data-use
           label: 数据使用
           overview: 数据建模、样本选择与协同优化决定每条记录对训练的贡献。改变样本权重可能同时影响总体准确率和不同群体的预测误差。
-          image: Data_Selection
+          image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
@@ -74,12 +74,12 @@ research_guide:
         - id: interpretability
           label: 可解释性
           overview: 可解释性研究追溯影响模型判断的输入特征和训练样本。改变其中一项因素，再观察预测的变化，可以检验模型是否依赖这项信息。
-          image: Trustworthy_AI
+          image: Data_Selection
           problems: []
           example: 训练数据归因与解释验证
         - id: controllability
           label: 可控性
-          overview: 可控性研究考察模型能否按预期改变特定行为。调整样本权重可以缩小群体间的误差差距，评估时还需检查其他群体和任务受到的影响。
+          overview: 可控性研究考察模型能否按预期改变特定行为。评估干预效果时，既要检验目标行为的变化，也要检查模型在其他任务和人群中的表现。
           image: Fairness_and_Robustness
           problems: []
           example: 模型行为的定向调整与效果评估
@@ -242,10 +242,10 @@ research_guide:
 show_summary: false
 translation_of: Research
 ---
-乔鑫宝的研究涵盖 AI 与网络、以数据为中心的机器学习和可信 AI 三个方向。他的长期目标是让资源有限的用户和机构也能使用先进的人工智能技术，并保障系统在大规模部署时的可靠性。
+乔鑫宝研究如何让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
 
 ## 研究方向
 
-1. **[[AI_and_Networks|AI 与网络]]** 用 AI 优化网络的资源分配与调度，用网络支持分布式学习与推理。
-2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究数据获取、数据使用与数据删除，关注合成数据的质量、协同优化和训练样本对模型的影响。
-3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、可解释性与可控性，关注证据变化、决策依据和行为干预的效果。
+1. **[[AI_and_Networks|AI 与网络]]** 研究人工智能与网络的双向关系。机器学习帮助网络适应需求变化，网络支持分散的设备协同训练和推理。
+2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究数据的获取、使用与删除如何影响模型学到的规律和保留的信息。
+3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、可解释性与可控性，追溯判断依据，评估干预效果。

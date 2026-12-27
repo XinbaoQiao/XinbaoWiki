@@ -113,6 +113,10 @@ export default async function WikiPage({ params }: Props) {
   const directory = page.data.research_projects || topic || paper ? researchProjects(language) : [];
   const catalog = page.data.research_parent ? getWikiPageBySlug(overview)?.data.research_guide : undefined;
   const problem = catalog?.problems[englishSlugForPage];
+  const area = catalog?.areas.find(item => item.slug === englishSlugForPage);
+  const areaProjects = area ? directory.filter(project =>
+    area.subareas.some(row => row.problems.includes(project.problem))
+  ) : [];
   const relatedProjects = directory.filter(group => group.papers.some(key => problem?.papers.includes(key)));
   const project = paper ? directory.find(group => group.papers.includes(englishSlugForPage)) : undefined;
   const trail: { href: string; label: string }[] = [];
@@ -140,7 +144,13 @@ export default async function WikiPage({ params }: Props) {
   // Keep it intact, once, directly below the title.
   const localized = preprocessWikiLinks(page.content, { language });
   const byline = paper && matchPaperByline(localized);
-  const articleText = byline ? localized.replace(byline[0], '') : localized;
+  let articleText = byline ? localized.replace(byline[0], '') : localized;
+  if (areaProjects.length) {
+    const title = language === 'zh' ? '研究项目' : 'Research projects';
+    const links = areaProjects.map(item => '- [' + item.heading + '](' + item.href + ')');
+    articleText = articleText.replace(/^## (?:Publications|论文)$/m, heading =>
+      ['## ' + title, links.join('\n'), heading].join('\n\n'));
+  }
   const facts = { ...page.data };
   if (illustration) delete facts.image;
   if (paper) delete facts.occupation;
