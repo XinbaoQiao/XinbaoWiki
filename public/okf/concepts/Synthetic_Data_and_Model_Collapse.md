@@ -11,10 +11,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.285Z'
-content_hash: 'sha256:fe049c92a7b52049db17a12fc25f464bbaf0097fff68146cfd8144b3be487670'
-reviewed_at: '2026-12-26T18:29:48.851Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.742Z'
+content_hash: 'sha256:48ae27c2dcc4bde3836c1f2d710709f90465d3d9162d49c41a84deaa818a8919'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 aliases:
   - Synthetic Data and Model Collapse
@@ -27,8 +27,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.851Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -51,7 +51,7 @@ Individual outputs may look convincing even as rare cases disappear from a batch
 
 ## Representative research
 
-Qiao and coauthors examined [selection bias](./Sample_Selection_Bias.md) in synthetic data verification. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [evidence from other sites](./Collaborative_Evaluation.md) can fill gaps in the verifier’s observations.
+[Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors examined [selection bias](./Sample_Selection_Bias.md) in synthetic data verification. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [evidence from other sites](./Collaborative_Evaluation.md) can fill gaps in the verifier’s observations.
 
 | Paper | Conference |
 | --- | --- |

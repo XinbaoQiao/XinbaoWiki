@@ -68,7 +68,7 @@ for (const width of [1440, 390]) {
         await figure.locator('button').click();
         const dialog = page.locator('dialog[data-paper-image-dialog]');
         await expect(dialog).toBeVisible();
-        await dialog.locator('header button:not([aria-pressed])').click();
+        await dialog.getByRole('button', { name: suffix ? '关闭' : 'Close', exact: true }).click();
         await expect(dialog).toHaveCount(0);
         await expect(figure.locator('button')).toBeFocused();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -100,8 +100,10 @@ for (const width of [320, 390, 1440]) {
       await expect(dialog).toBeVisible();
       if (slug === 'DynFrs') await expect(dialog.locator('img')).toHaveAttribute('src', /\/poster\.webp$/);
       await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-      await dialog.locator('header button[aria-pressed]').click();
-      await expect(dialog.locator('header button[aria-pressed]')).toHaveAttribute('aria-pressed', 'true');
+      const chinese = slug.endsWith('_zh');
+      await dialog.getByRole('button', { name: chinese ? '原图尺寸' : 'Original size' }).click();
+      await expect(dialog.getByRole('button', { name: chinese ? '适应窗口' : 'Fit to window' })).toBeVisible();
+      await expect(dialog.locator('[data-zoom] button')).toHaveAttribute('aria-pressed', 'true');
       await expect.poll(() => dialog.locator('img').evaluate(img => img.clientWidth === img.naturalWidth)).toBe(true);
       await page.keyboard.press('Escape');
       await expect(dialog).toHaveCount(0);

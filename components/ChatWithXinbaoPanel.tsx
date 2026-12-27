@@ -1,15 +1,10 @@
 'use client';
 
-import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ProfileLink } from '@/components/ProfileLink';
+import { type ComponentProps, type ComponentType, lazy, Suspense, FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import type { Root, RootContent } from 'mdast';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
-import ReactMarkdown from 'react-markdown';
 import { createPortal } from 'react-dom';
-import rehypeKatex from 'rehype-katex';
-import 'katex/dist/katex.min.css';
-import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
 import {
   alignArrivedSuggestion,
   canFlushComposerPredict,
@@ -20,7 +15,7 @@ import {
 
 type Language = 'en' | 'zh';
 type MessageRole = 'user' | 'assistant';
-type ChatSource = {
+export type ChatSource = {
   number: number;
   chunkId: string;
   slug: string;
@@ -28,7 +23,7 @@ type ChatSource = {
   section: string;
   href: string;
 };
-type Message = { role: MessageRole; content: string; sources?: ChatSource[] };
+type Message = { role: MessageRole; content: string; sources?: ChatSource[]; followUpSlugs?: string[]; followUpFocus?: string };
 type RetryRequest = { message: string; language: Language };
 type QuickPrompt = { id: string; message: string };
 
@@ -40,7 +35,8 @@ type Props = {
 };
 
 const MAX_INPUT_LENGTH = 1000;
-const CLIENT_REQUEST_TIMEOUT_MS = 25_000;
+// Retrieval and transport also take time around the 45-second provider budget.
+const CLIENT_REQUEST_TIMEOUT_MS = 55_000;
 
 const copy = {
   en: {
@@ -149,11 +145,11 @@ function parseRetryAfterSeconds(response: Response) {
   const raw = response.headers.get('Retry-After');
   if (!raw) return null;
   const asNumber = Number(raw);
-  if (Number.isFinite(asNumber) && asNumber > 0) return Math.min(3600, Math.ceil(asNumber));
+  if (Number.isFinite(asNumber) && asNumber > 0) return Math.min(86400, Math.ceil(asNumber));
   const asDate = Date.parse(raw);
   if (!Number.isFinite(asDate)) return null;
   const seconds = Math.ceil((asDate - Date.now()) / 1000);
-  return seconds > 0 ? Math.min(3600, seconds) : null;
+  return seconds > 0 ? Math.min(86400, seconds) : null;
 }
 
 function sanitizeSources(value: unknown): ChatSource[] {
@@ -186,34 +182,16 @@ function sanitizeSources(value: unknown): ChatSource[] {
   }).slice(0, 8);
 }
 
-// Transform only Markdown text. Numbers in formulae, code and existing links stay literal.
-function citationLinks(sources: ChatSource[]) {
-  function visit(children: RootContent[]) {
-    for (let i = children.length - 1; i >= 0; i--) {
-      const node = children[i];
-      if (node.type === 'link' || node.type === 'linkReference') continue;
-      if ('children' in node) visit(node.children);
-      if (node.type !== 'text') continue;
-      const pieces: RootContent[] = [];
-      let start = 0;
-      for (const match of node.value.matchAll(/\[(\d+)\]/g)) {
-        const source = sources.find(item => item.number === Number(match[1]));
-        if (!source) continue;
-        if (match.index > start) pieces.push({ type: 'text', value: node.value.slice(start, match.index) });
-        pieces.push({
-          type: 'link', url: source.href, title: source.title,
-          data: { hProperties: { className: ['chat-xinbao-citation'] } },
-          children: [{ type: 'text', value: match[0] }]
-        });
-        start = match.index + match[0].length;
-      }
-      if (!pieces.length) continue;
-      if (start < node.value.length) pieces.push({ type: 'text', value: node.value.slice(start) });
-      children.splice(i, 1, ...pieces);
-    }
-  }
-  return (tree: Root) => visit(tree.children);
+// The composer is usable before Markdown and math rendering have loaded.
+function PlainAnswer({ content }: { content: string }) {
+  return <p style={{ whiteSpace: 'pre-wrap' }}>{content}</p>;
 }
+
+// A failed formatting chunk must never discard a completed answer or its sources.
+type AnswerProps = ComponentProps<typeof import('@/components/ChatAnswerBody').default>;
+const loadAnswer = (): Promise<{ default: ComponentType<AnswerProps> }> =>
+  import('@/components/ChatAnswerBody').catch(() => ({ default: PlainAnswer }));
+const ChatAnswerBody = lazy(loadAnswer);
 
 function ChatMessageContent({ message, language, onAsk }: {
   message: Message;
@@ -243,18 +221,9 @@ function ChatMessageContent({ message, language, onAsk }: {
   if (message.role === 'assistant') {
     return (
       <>
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm, remarkMath, [citationLinks, message.sources || []]]}
-          rehypePlugins={[rehypeKatex]}
-          components={{
-            a: ({ className, href, title, children }) => className === 'chat-xinbao-citation' && href
-              ? <sup><WikiHrefLink href={href} className={className} title={title}
-                    aria-label={`${strings.cite} ${children} ${title}`}>{children}</WikiHrefLink></sup>
-              : <a href={href} title={title}>{children}</a>
-          }}
-        >
-          {message.content}
-        </ReactMarkdown>
+        <Suspense fallback={<PlainAnswer content={message.content} />}>
+          <ChatAnswerBody language={language} content={message.content} sources={message.sources} cite={strings.cite} />
+        </Suspense>
         <div className="chat-xinbao-notes">
           {message.sources && message.sources.length > 0 && (
             <details onToggle={event => {
@@ -315,6 +284,8 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [checkingService, setCheckingService] = useState(false);
+  const [retryDeadline, setRetryDeadline] = useState(0);
   const [retryAfterSeconds, setRetryAfterSeconds] = useState<number | null>(null);
   const [retryRequest, setRetryRequest] = useState<RetryRequest | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -399,7 +370,6 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     setPredictSpendId(0);
     setComposing(false);
     setError('');
-    setRetryAfterSeconds(null);
     setRetryRequest(null);
     setMessages([]);
     conversationIdRef.current = crypto.randomUUID();
@@ -511,24 +481,43 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
   }, [open, minimized, onClose, messages, loading, error, quotaExhausted]);
 
   useEffect(() => {
-    if (retryAfterSeconds === null || retryAfterSeconds <= 0) return;
-    const timer = window.setTimeout(() => {
-      setRetryAfterSeconds((current) => {
-        if (current === null || current <= 1) return null;
-        return current - 1;
-      });
-    }, 1000);
-    return () => window.clearTimeout(timer);
-  }, [retryAfterSeconds]);
+    if (!open || !retryDeadline) return;
+    let timer = 0;
+    function updateWait() {
+      window.clearTimeout(timer);
+      const left = Math.ceil((retryDeadline - Date.now()) / 1000);
+      setRetryAfterSeconds(left > 0 ? left : null);
+      if (left <= 0) {
+        setRetryDeadline(0);
+        setError('');
+        if (quotaExhausted) setRefresh(value => value + 1);
+      } else if (!document.hidden) {
+        // Mobile browsers pause timers in the background. Recompute from the
+        // server's deadline and avoid waking every second for a daily limit.
+        timer = window.setTimeout(updateWait, quotaExhausted ? left * 1000 : 1000);
+      }
+    }
+    updateWait();
+    document.addEventListener('visibilitychange', updateWait);
+    window.addEventListener('focus', updateWait);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', updateWait);
+      window.removeEventListener('focus', updateWait);
+    };
+  }, [retryDeadline, open, quotaExhausted]);
 
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
     const version = requestVersion.current;
+    const check = new AbortController();
+    const timer = window.setTimeout(() => check.abort(), 10_000);
+    setCheckingService(true);
 
     async function refreshQuota() {
       try {
-        const response = await fetch(chatEndpoint(), { method: 'GET' });
+        const response = await fetch(chatEndpoint(), { method: 'GET', signal: check.signal });
         const data = await response.json().catch(() => null) as {
           remaining?: unknown;
           limit?: unknown;
@@ -537,32 +526,25 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
         } | null;
         if (cancelled || version !== requestVersion.current) return;
         if (!response.ok) {
-          if (response.status === 503) {
-            setServiceAvailable(false);
-            setError(typeof data?.error === 'string' && data.error.trim() ? data.error : strings.genericError);
-          }
+          if (response.status === 503) setServiceAvailable(false);
           return;
         }
         if (typeof data?.limit === 'number') setLimit(data.limit);
         if (typeof data?.remaining === 'number') setRemaining(data.remaining);
-        const configured = data?.meta?.modelApiConfigured;
-        if (configured === false) {
-          setServiceAvailable(false);
-          setError(strings.genericError);
-          return;
-        }
-        if (configured === true) {
-          setServiceAvailable(true);
-          setError((current) => (current === strings.genericError ? '' : current));
-        }
+        if (data) setServiceAvailable(data.meta?.modelApiConfigured !== false);
       } catch {
-        // Keep the neutral quota label if the quota endpoint is temporarily unavailable.
+        // A transient quota read failure leaves the last known state intact.
+      } finally {
+        window.clearTimeout(timer);
+        if (!cancelled) setCheckingService(false);
       }
     }
 
     void refreshQuota();
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
+      check.abort();
     };
   }, [open, language, refresh]);
 
@@ -753,10 +735,10 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     }
 
     setError('');
-    setRetryAfterSeconds(null);
     setRetryRequest(null);
     setInput('');
     cancelComposerPredict();
+    void loadAnswer().catch(() => {});
     setLoading(true);
     let appended = false;
     if (appendUserMessage) {
@@ -765,11 +747,13 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       appended = true;
     }
 
-    // A single public article can anchor a short follow-up. Never send the transcript.
+    // Only the public article IDs survive a comparison. Never send the transcript.
     const previous = messages.at(-1);
     const citations = previous?.role === 'assistant' ? previous.sources : undefined;
     const followUpSlug = citations?.length && citations.every(source => source.slug === citations[0].slug)
       ? citations[0].slug : undefined;
+    const followUpFocus = previous?.role === 'assistant' ? previous.followUpFocus : undefined;
+    const followUpSlugs = previous?.role === 'assistant' ? previous.followUpSlugs : undefined;
     const controller = new AbortController();
     requestVersion.current++;
     activeRequestRef.current = controller;
@@ -785,11 +769,11 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       const response = await fetch(chatEndpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()), followUpSlug }),
+        body: JSON.stringify({ message, language, conversationId: conversationIdRef.current || (conversationIdRef.current = crypto.randomUUID()), followUpSlug, followUpSlugs, followUpFocus }),
         signal: controller.signal
       });
       const data = await response.json().catch(() => null) as
-        | { reply?: unknown; error?: unknown; remaining?: unknown; limit?: unknown; sources?: unknown }
+        | { reply?: unknown; error?: unknown; remaining?: unknown; limit?: unknown; sources?: unknown; followUpSlugs?: unknown; followUpFocus?: unknown }
         | null;
       if (activeRequestRef.current !== controller) return;
       controller.signal.throwIfAborted();
@@ -801,7 +785,10 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
         rollbackFailedUserMessage(message, appended);
         setInput(message);
         const retryAfter = parseRetryAfterSeconds(response);
-        if (retryAfter) setRetryAfterSeconds(retryAfter);
+        if (retryAfter) {
+          setRetryDeadline(Date.now() + retryAfter * 1000);
+          setRetryAfterSeconds(retryAfter);
+        }
         const serverError = typeof data?.error === 'string' ? data.error : '';
         const visibleError = serverError || (retryAfter ? '' : strings.genericError);
         setRetryRequest({ message, language });
@@ -823,10 +810,18 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
       }
 
       setServiceAvailable(true);
+      // Preserve the order in the question even if citations were renumbered.
+      // An ordinal follow-up may cite just one member of the previous group.
+      const sources = sanitizeSources(data?.sources);
+      const known = new Set([...sources.map(s => s.slug), ...(followUpSlugs || [])]);
+      const order = data?.followUpSlugs;
+      const subjects = Array.isArray(order) && order.length >= 2 && order.length <= 4 &&
+        order.every(slug => typeof slug === 'string' && known.has(slug)) ? order : undefined;
       setMessages((current) => [...current, {
         role: 'assistant',
         content: reply,
-        sources: sanitizeSources(data?.sources)
+        sources, followUpSlugs: subjects,
+        followUpFocus: subjects && typeof data?.followUpFocus === 'string' ? data.followUpFocus : undefined
       }]);
       shouldArmComposerPredict = true;
       remainingAfterQuotaSpend = typeof data?.remaining === 'number' ? data.remaining : remaining;
@@ -896,7 +891,6 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
     resetComposerPredictState();
     setComposing(false);
     setError('');
-    setRetryAfterSeconds(null);
     setRetryRequest(null);
     setMessages([]);
     setRefresh((value) => value + 1);
@@ -914,8 +908,8 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
           message: language === 'zh' ? '“' + label + '”主要研究什么？' : 'What does Xinbao study in ' + label + '?'
         }))]
       : strings.quickPrompts;
-  const waitHint = retryAfterSeconds ? strings.retryAfter(retryAfterSeconds) : '';
-  const baseError = error || (quotaExhausted ? strings.quotaExhausted : !serviceAvailable ? strings.genericError : '');
+  const waitHint = retryAfterSeconds && !quotaExhausted && serviceAvailable ? strings.retryAfter(retryAfterSeconds) : '';
+  const baseError = !serviceAvailable ? strings.genericError : quotaExhausted ? strings.quotaExhausted : error;
   const visibleError = baseError && waitHint && !baseError.includes(String(retryAfterSeconds))
     ? `${baseError} ${waitHint}`
     : (baseError || waitHint);
@@ -946,6 +940,10 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
         />
         <section
           aria-busy={loading || undefined}
+          onClick={(event) => {
+            const link = (event.target as Element).closest('a');
+            if (link && link.target !== '_blank' && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onClose();
+          }}
           aria-labelledby="chat-xinbao-heading"
           aria-modal="true"
           className="chat-xinbao-shell"
@@ -986,7 +984,7 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
               </button>
             </div>
           </header>
-          {!messages.length && <p className="chat-xinbao-intro">{strings.greeting}</p>}
+          {!messages.length && <p className="chat-xinbao-intro"><ProfileLink language={language} text={strings.greeting} /></p>}
           <div
             className="chat-xinbao-messages"
             ref={messagesRef}
@@ -999,10 +997,6 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
             role={messages.length ? 'log' : undefined}
             aria-label={messages.length ? strings.title : undefined}
             tabIndex={messages.length ? 0 : undefined}
-            onClick={(event) => {
-              const link = (event.target as Element).closest('a');
-              if (link && link.target !== '_blank' && !event.metaKey && !event.ctrlKey && !event.shiftKey) onClose();
-            }}
           >
             {!messages.length && showQuickPrompts && (
               <div className="chat-xinbao-welcome">
@@ -1034,9 +1028,14 @@ export function ChatWithXinbaoPanel({ language, onClose, open, restoreRequest }:
             {loading && <div className="chat-xinbao-typing" role="status">{strings.typing}</div>}
           </div>
           {visibleError && (
-            <div className="chat-xinbao-error" role="alert">
-              <span>{visibleError}</span>
-              {retryRequest && !quotaExhausted && (
+            <div className="chat-xinbao-error">
+              <span role="status" aria-live={waitHint ? 'off' : 'polite'}>{visibleError}</span>
+              {!serviceAvailable ? (
+                <button className="chat-xinbao-retry" disabled={checkingService} aria-busy={checkingService}
+                  onClick={() => setRefresh(value => value + 1)} type="button">
+                  {strings.retry}
+                </button>
+              ) : retryRequest && !quotaExhausted && (
                 <button className="chat-xinbao-retry" disabled={loading || Boolean(retryAfterSeconds)} onClick={retryLastRequest} type="button">
                   {strings.retry}
                 </button>

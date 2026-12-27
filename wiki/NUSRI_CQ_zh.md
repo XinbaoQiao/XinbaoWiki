@@ -8,10 +8,10 @@ tags:
   - research
   - 研究院
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T20:18:55.563Z'
-content_hash: 'sha256:a1e185ae3be7c028e665e1e7d64be083f0e317cc30817f479db67f96a149f1b0'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:48:33.353Z'
+content_hash: 'sha256:820981a46c0fbe2d5c0d7d4639d6ac5efa76f4052a54c3ac051c557cefa4ea31'
+reviewed_at: '2026-12-27T11:48:36.476Z'
+review_due: '2027-06-25'
 name: NUSRI-CQ
 language: zh
 summary: 乔鑫宝研究实习阶段所在机构。
@@ -37,15 +37,15 @@ NUSRI-CQ 指 NUS（重庆）研究院，[[Xinbao_Qiao|乔鑫宝]] 于 2025 年 6
 
 ## 研究实习
 
-乔鑫宝的实习工作聚焦于可信 LLM 系统与合成数据评估。NUSRI-CQ 将自身定位为重庆的研究、孵化、教育和创新平台。[^nusri-intro]
+他的实习研究涉及可信 LLM 系统和合成数据评估，重点考察大语言模型如何利用证据作出判断，以及如何筛选合成样本。NUSRI-CQ 将自身定位为重庆的研究、孵化、教育和创新平台。[^nusri-intro]
 
 ## 学术背景
 
 公开 NUS 材料将 NUSRI-CQ 描述为新加坡国立大学与重庆两江新区合作建立的研究平台；研究院英文站点也把它表述为 NUS 在中国西部的合作窗口。[^nus-news]
 
-## 与乔鑫宝的关系
+## 实习期间的研究
 
-乔鑫宝与合作者研究了[[Synthetic_Data_and_Model_Collapse|合成数据]]和[[LLM_Reliability|语言模型可靠性]]。他们在 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 论文]]中用 [[Wasserstein_Geometry|Wasserstein 几何]]汇集多个站点的信息，开展合成样本的[[Collaborative_Evaluation|协作评估]]。在 [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 论文]]中，他们比较了两个群体获得的报道数量不同时，人和语言模型如何权衡证据。
+[[Xinbao_Qiao|乔鑫宝]]与合作者研究了[[Synthetic_Data_and_Model_Collapse|合成数据]]和[[LLM_Reliability|语言模型可靠性]]。他们在 [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 论文]]中用 [[Wasserstein_Geometry|Wasserstein 几何]]汇集多个站点的信息，开展合成样本的[[Collaborative_Evaluation|协作评估]]。在 [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 论文]]中，他们比较了两个群体获得的报道数量不同时，人和语言模型如何权衡证据。
 
 ## 参见
 

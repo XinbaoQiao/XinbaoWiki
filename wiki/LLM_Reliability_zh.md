@@ -9,10 +9,10 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:19:54.129Z'
-content_hash: 'sha256:fde939117f21740c46da00491482dfb2c8872ac44e7350bec2f9e29dded9293d'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.716Z'
+content_hash: 'sha256:659371b68bf1e49ab0f6da218bfccc3e9dd1f31f01cef9803115241f8c9823fd'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: 大语言模型可靠性
 language: zh
 summary: 语言模型的回答依据、改答行为与基准评测的有效性。
@@ -40,7 +40,7 @@ TruthfulQA 检查模型是否会复述人们常有的误解。另有研究指出
 
 ## 代表性研究
 
-在[[NUSRI_CQ|新加坡国立大学重庆研究院]]实习期间，乔鑫宝研究了语言模型可靠性和[[Synthetic_Data_and_Model_Collapse|合成数据评估]]。其中两项研究分别考察了不同的错误来源。
+在[[NUSRI_CQ|新加坡国立大学重庆研究院]]实习期间，[[Xinbao_Qiao|乔鑫宝]]研究了语言模型可靠性和[[Synthetic_Data_and_Model_Collapse|合成数据评估]]。其中两项研究分别考察了不同的错误来源。
 
 - **初次判断** 研究者保持各群体的正面报道比例相同，改变报道数量，观察模型对各群体的偏好。
 - **后续改判** 研究者改变同伴建议所附的依据，分别统计模型改正的错误和新增的错误。

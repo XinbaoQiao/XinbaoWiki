@@ -9,9 +9,9 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:32.139Z'
-content_hash: 'sha256:77e89b6acae97d354273fe5b15b32e617498db1268b20d6bf069b73c97f6804f'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.721Z'
+content_hash: 'sha256:dfef5b17e9e73eafe2f7898a5219a1958ff0b655b65db772fd92cc67214cffdd'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: 模型坍缩
 language: zh
@@ -29,7 +29,7 @@ translation_of: Model_Collapse
 
 ## 局部筛选的放大效应
 
-原始记录分散在[[Data_Silos|数据孤岛]]中时，本地筛选器可能反复剔除其他站点常见的样本。乔鑫宝等人在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 论文]]中考察了这一机制。利用[[Wasserstein_Geometry|Wasserstein 几何]]中的分布距离，可以逐代衡量生成分布偏离参考分布的程度。
+原始记录分散在[[Data_Silos|数据孤岛]]中时，本地筛选器可能反复剔除其他站点常见的样本。[[Xinbao_Qiao|乔鑫宝]]等人在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 论文]]中考察了这一机制。利用[[Wasserstein_Geometry|Wasserstein 几何]]中的分布距离，可以逐代衡量生成分布偏离参考分布的程度。
 
 ## 参见
 

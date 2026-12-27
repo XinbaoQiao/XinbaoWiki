@@ -10,9 +10,9 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:31.911Z'
-content_hash: 'sha256:c014b212aa0da79a0ca6859ab312299e168b43b1969784acc4c64f16f2b73b22'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.682Z'
+content_hash: 'sha256:42e45a597998c106c2050cd5112af606a1c0b3a747a2421acf3839fd47726063'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -43,7 +43,7 @@ A low score may reflect an error, a difference in standards or a gap in one eval
 
 ## Representative research
 
-Qiao and coauthors studied verification of synthetic data across sites. They compared local and shared references to assess how rejecting unfamiliar but valid examples affects later generations of a model.
+[Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors studied verification of synthetic data across sites. They compared local and shared references to assess how rejecting unfamiliar but valid examples affects later generations of a model.
 
 | Paper | Conference |
 | --- | --- |

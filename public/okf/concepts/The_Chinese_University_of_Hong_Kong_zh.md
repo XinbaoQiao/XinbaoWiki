@@ -8,18 +8,18 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:13:49.563Z'
-content_hash: 'sha256:f1ec99a7a49d43459606c84e52165b5b72df36b9dc7742f6aece13ce6bb689b1'
-reviewed_at: '2026-12-26T18:13:51.952Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.745Z'
+content_hash: 'sha256:651d8195cfffddfc8593bc9d653428dc5bdbc6f44c96bfcf83b36f6669eda2e6'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:13:51.952Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,19 +34,19 @@ source_ids:
   - src-f6cb0623675b4752
 source_path: wiki/The_Chinese_University_of_Hong_Kong_zh.md
 ---
-**香港中文大学**（CUHK）是 [乔鑫宝](./Qiao_Xinbao_zh.md) 当前博士阶段所在机构；乔鑫宝隶属于其信息工程系。[^cuhk-intro]
+[乔鑫宝](./Qiao_Xinbao_zh.md)是**香港中文大学**（CUHK）信息工程系博士生。[^cuhk-intro]
 
 ## 学位项目
 
-乔鑫宝在香港中文大学工程学院攻读信息工程博士学位，导师为[张颖珺](./Angela_Yingjun_Zhang_zh.md)。信息工程硕博项目涵盖通信、网络、信息处理与安全等领域的基础和应用研究。[^cuhk-grad]
+他的博士导师是[张颖珺](./Angela_Yingjun_Zhang_zh.md)。信息工程硕博项目涵盖通信、网络、信息处理与安全等领域的基础和应用研究。[^cuhk-grad]
 
 ## 学术背景
 
 CUHK 信息工程系成立于 1989 年，并在官方介绍中称其为香港首个且唯一同类学系。[^cuhk-ie] 该系范围包括信息的生成、传输、存储和处理及其真实应用。
 
-## 与乔鑫宝的关系
+## 博士研究
 
-乔鑫宝的博士研究涵盖 [AI 与网络](./AI_and_Networks_zh.md)、[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)和[可信 AI](./Trustworthy_AI_zh.md)。硕士期间，他在[机器遗忘](./Machine_Unlearning_zh.md)研究中考察单条训练记录对模型的影响。博士期间，他进一步研究通信条件对跨[数据孤岛](./Data_Silos_zh.md)训练和评估模型的影响。
+[乔鑫宝](./Qiao_Xinbao_zh.md)的博士研究涵盖 [AI 与网络](./AI_and_Networks_zh.md)、[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)和[可信 AI](./Trustworthy_AI_zh.md)。硕士期间，他在[机器遗忘](./Machine_Unlearning_zh.md)研究中考察单条训练记录对模型的影响。博士期间，他进一步研究通信条件对跨[数据孤岛](./Data_Silos_zh.md)训练和评估模型的影响。
 
 以分布式计算 [Wasserstein 重心](./Distributed_Wasserstein_Barycenter_zh.md)为例，相邻设备通过交换代表点估计共同分布，原始观测数据保留在本地。通信成本和设备之间的估计差异都会影响这一分布在协作评估中的实际用途。
 

@@ -9,10 +9,10 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:29:47.249Z'
-content_hash: 'sha256:01785a44cdcb491659efc2f6148cf3c9d61b1e1eadb1ac2325e7b1b0936985a7'
-reviewed_at: '2026-12-26T18:29:48.843Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.698Z'
+content_hash: 'sha256:be4d644541b4eea9f5506d3d1b97a36350ed95f4b575a2fb6839f0be04454c69'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 aliases:
   - 分布式 Wasserstein barycenter
@@ -23,8 +23,8 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.843Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -60,7 +60,7 @@ $$
 
 ## 代表性研究
 
-乔鑫宝等人在去中心化重心计算中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
+[乔鑫宝](./Qiao_Xinbao_zh.md)等人在去中心化重心计算中固定各支撑点的质量，允许其位置随分布调整。每次更新只与邻居交换固定轮数的信息时，论文给出了节点间分歧的上界。仅凭这一上界还无法保证达到驻点。
 
 在另一项合成数据验证研究中，研究者用共同参照开展[协作评估](./Collaborative_Evaluation_zh.md)，帮助判断在一地较少见的样本。
 

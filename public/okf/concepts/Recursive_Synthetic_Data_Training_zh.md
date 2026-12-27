@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.903Z'
-content_hash: 'sha256:e6917ddee9b4df27c99dcf3d98d190222431405bf20d6899c506bdbfff0b9be0'
-reviewed_at: '2026-12-26T16:39:03.900Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.730Z'
+content_hash: 'sha256:41e181c2c30828cc98da00dcc7ed453e560f95351280d0ab54db427b8a253941'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T16:39:03.900Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -38,7 +38,7 @@ source_path: wiki/Recursive_Synthetic_Data_Training_zh.md
 
 ## 参考数据有限时的筛选
 
-乔鑫宝等人在[样本选择偏差与模型坍缩研究](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中比较了本地筛选与多方协作筛选。在[协作网络](./AI_and_Networks_zh.md)中，真实样本较少的站点可以利用其他站点的观测核验陌生的样本。
+[乔鑫宝](./Qiao_Xinbao_zh.md)等人在[样本选择偏差与模型坍缩研究](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中比较了本地筛选与多方协作筛选。在[协作网络](./AI_and_Networks_zh.md)中，真实样本较少的站点可以利用其他站点的观测核验陌生的样本。
 
 ## 参见
 

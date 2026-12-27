@@ -8,18 +8,18 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.242Z'
-content_hash: 'sha256:6dddbff54fad53b39ad2ae610916595d5c0fea544df5a48661114f35dc5934e0'
-reviewed_at: '2026-12-26T18:29:48.842Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.687Z'
+content_hash: 'sha256:e04925f46084f3b732a4f12951d62d3d60f5b3b3c8666cb94edd56d870591b06'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.842Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -42,7 +42,7 @@ source_path: wiki/Data_Selection_zh.md
 
 ## 代表性研究
 
-乔鑫宝等人研究了反复筛选如何缩小生成模型能再现的样本范围。在软加权机器遗忘中，他们考察了权重变化对公平性与鲁棒性的影响。仅仅降低权重无法证明一条记录已被删除。
+[乔鑫宝](./Qiao_Xinbao_zh.md)等人研究了反复筛选如何缩小生成模型能再现的样本范围。在软加权机器遗忘中，他们考察了权重变化对公平性与鲁棒性的影响。仅仅降低权重无法证明一条记录已被删除。
 
 | 论文 | 会议 |
 | --- | --- |

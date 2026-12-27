@@ -23,7 +23,28 @@ export function PublicationTable({ chinese, header, rows, years, cofirst }: Prop
   const visible = rows.map((_, i) => i).filter(i => !page.year || years[i] === page.year);
   const count = visible.length;
 
+  // A filter is part of the list's address, not an extra Back step.
+  useLayoutEffect(() => {
+    function restore() {
+      const year = new URLSearchParams(window.location.search).get('year');
+      const valid = year && years.includes(year) ? year : '';
+      selectYear(valid);
+      setPage(current => current.year === valid && !outgoing.current
+        ? current : { year: valid, height: 0, offset: 0 });
+    }
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [years]);
+
   function filter(year: string) {
+    const url = new URL(window.location.href);
+    if (year) url.searchParams.set('year', year);
+    else url.searchParams.delete('year');
+    if (url.href !== window.location.href) {
+      window.history.replaceState(null, '', url);
+      window.dispatchEvent(new Event('publicationyearchange'));
+    }
     selectYear(year);
     const root = list.current;
     const body = root?.querySelector('tbody');
@@ -95,7 +116,7 @@ export function PublicationTable({ chinese, header, rows, years, cofirst }: Prop
     <>
       <SlidingSelection className="publication-years" role="group" aria-label={chinese ? '按会议年份筛选' : 'Filter by conference year'}>
         {options.map(year => (
-          <button key={year} type="button" aria-pressed={year === selected} onClick={() => filter(year)}>
+          <button key={year} data-publication-year={year} type="button" aria-pressed={year === selected} onClick={() => filter(year)}>
             {year || (chinese ? '全部' : 'All')}
           </button>
         ))}

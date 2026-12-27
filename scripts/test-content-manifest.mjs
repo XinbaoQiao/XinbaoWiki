@@ -86,7 +86,7 @@ for (const slug of new Set(curatedSlugs.filter((slug) => !slug.endsWith('_zh')))
 assert.match(portalDirectorySource, /directorySections.+@\/lib\/site-navigation/s, 'homepage directory reuses curated shared navigation slugs');
 assert.match(portalDirectorySource, /getWikiManifestEntry\(slug\)/, 'homepage entries resolve through the public manifest');
 assert.match(portalDirectoryRouteSource, /buildPortalDirectorySections/, 'homepage directory is served from a static JSON route');
-assert.match(pageSource, /pathWithBasePath\('\/portal-directory\.json'\)/, 'homepage preloads the directory JSON instead of inlining it');
+assert.doesNotMatch(pageSource, /portal-directory/, 'the standalone directory is requested only when the reader approaches Browse');
 assert.doesNotMatch(pageSource, /directorySections/, 'homepage document no longer inlines the bilingual directory');
 assert.doesNotMatch(pageSource, /getWikiPageBySlug/, 'homepage no longer rereads wiki files per curated link');
 assert.match(sidebarSource, /getWikiManifestEntry/, 'sidebar server wrapper validates links against the public manifest');

@@ -22,6 +22,20 @@ const updateDates = {
 // Content/layout QA has no live analytics dependency. Match the real v2 path,
 // including any configured base path and the production trailing slash.
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
+// Native lazy images inside closed details have no load to decode. Exercise
+// the actual reader path and check every image, including those below the fold.
+async function checkSubareaArtwork(images) {
+  await expect(images).toHaveCount(8);
+  for (const image of await images.all()) {
+    await expect(image).toBeVisible();
+    if (!await image.evaluate(img => img.complete && img.naturalWidth > 0)) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
+    await image.evaluate(img => img.decode());
+  }
+}
+
 const activityPath = `${basePath}/api/site-activity/v2/`;
 test.beforeEach(async ({ page }) => {
   await page.route(url => url.pathname === activityPath, route => {
@@ -670,14 +684,19 @@ for (const zh of [false, true]) {
           await tools.locator('a').last().click({ trial: true });
           await expectNoPageOverflow(page);
         } else if (index === 1) {
+          const owner = page.locator('.wiki-body > p:first-child a').first();
+          await expect(owner).toHaveText(zh ? '乔鑫宝' : 'Xinbao Qiao');
+          await expect(owner).toHaveAttribute('href', basePath + (zh ? '/wiki/Qiao_Xinbao_zh/' : '/wiki/Xinbao_Qiao/'));
           const areas = page.locator('[data-guide-area]');
           await expect(areas).toHaveCount(3);
           await expect(areas.locator('h3 a')).toHaveCount(3);
           await expect(areas.locator('[data-subarea]')).toHaveCount(8);
           const illustrations = areas.locator('[data-subarea] img');
           await expect(illustrations).toHaveCount(8);
-          // Client navigation can finish before the subarea artwork has decoded.
-          await illustrations.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+          await expect(areas.locator('details[open]')).toHaveCount(0);
+          expect(await illustrations.evaluateAll(images => images.every(image => image.loading === 'lazy'))).toBe(true);
+          for (const summary of await areas.locator('summary').all()) await summary.click();
+          await checkSubareaArtwork(illustrations);
           expect(await illustrations.evaluateAll(images => images.every(image => image.naturalWidth > 0))).toBeTruthy();
         } else if (index === 2) {
           const papers = page.locator('.wiki-body tbody tr');
@@ -685,6 +704,12 @@ for (const zh of [false, true]) {
           const venues = await papers.locator('td:nth-child(2) a').allTextContents();
           const years = venues.map(v => v.match(/\d{4}/)[0]);
           expect(years.length).toBeGreaterThan(0);
+          const authors = papers.locator('.publication-author strong a');
+          await expect(authors).toHaveCount(years.length);
+          for (const author of await authors.all()) {
+            await expect(author).toHaveText(zh ? '乔鑫宝' : 'Xinbao Qiao');
+            await expect(author).toHaveAttribute('href', basePath + (zh ? '/wiki/Qiao_Xinbao_zh/' : '/wiki/Xinbao_Qiao/'));
+          }
           for (const year of new Set(years)) {
             const option = filters.getByRole('button', { name: year });
             await option.click();
@@ -760,22 +785,29 @@ for (const slug of ['CV', 'CV_zh']) {
       await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
       await expectResourceAlignment(cv.locator('[data-cv-paper] a.publication-resource-link'));
       await expectCvPublicationAlignment(cv, width);
-      const [name, download] = await Promise.all([cv.locator('h2').boundingBox(), cv.locator('a[download]').boundingBox()]);
-      expect(Math.abs(name.y + name.height / 2 - download.y - download.height / 2)).toBeLessThan(1);
+      const download = cv.locator('a[download]');
+      await expect(download).toHaveAccessibleName(slug === 'CV_zh' ? '下载英文简历 PDF' : 'Download PDF');
+      const [contents, pdf] = await Promise.all([cv.locator('header nav').boundingBox(), download.boundingBox()]);
+      expect(pdf.x).toBeGreaterThanOrEqual(contents.x + contents.width);
+      expect(pdf.height).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(contents.y + contents.height / 2 - pdf.y - pdf.height / 2)).toBeLessThan(1);
       for (let index = 2; index < 7; index++) {
         const row = cv.locator('[data-cv-paper]').nth(index);
         await expect(row.locator('a.publication-resource-link svg')).toHaveCount(3);
         const icons = await row.locator('a.publication-resource-link svg').evaluateAll(elements => elements.map(element => element.dataset.linkIcon));
         expect(icons).toEqual(['openreview', 'arxiv', index === 4 ? 'publisher' : 'code']);
       }
-      const destinations = await cv.locator('[data-cv-paper] a[href*="/wiki/"]').evaluateAll(links => links.map(a => a.pathname));
+      const profilePath = basePath + (slug === 'CV_zh' ? '/wiki/Qiao_Xinbao_zh/' : '/wiki/Xinbao_Qiao/');
+      await expect(cv.locator('header h2 a')).toHaveAttribute('href', profilePath);
+      await expect(cv.locator('[data-cv-paper] strong a[href="' + profilePath + '"]')).toHaveCount(8);
+      const destinations = await cv.locator('[data-cv-title] a[href*="/wiki/"]').evaluateAll(links => links.map(a => a.pathname));
       expect(new Set(destinations).size).toBe(7);
       expect(destinations.every(href => href.endsWith('_zh/') === (slug === 'CV_zh'))).toBe(true);
       const manuscript = cv.locator('[data-cv-paper="8"]');
       await expect(manuscript).toContainText('DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification');
       await expect(manuscript).toContainText(slug === 'CV_zh' ? '仅与邻居通信' : 'communicate only with neighbors');
       await expect(manuscript).toContainText(slug === 'CV_zh' ? '在审。' : 'Under review.');
-      await expect(manuscript.locator('a')).toHaveCount(0);
+      await expect(manuscript.locator('a:not(.wiki-profile-link)')).toHaveCount(0);
       for (const [number, id] of [[1, 'F6JfzMBdJT'], [2, 'hPMK4TNqK6']]) {
         const row = cv.locator('[data-cv-paper="' + number + '"]');
         await expect(row).toContainText('ICLR 2027');
@@ -966,8 +998,7 @@ for (const width of [320, 390, 768, 1440]) {
         // Back navigation remounts the overview. Confirm the images loaded
         // before following another link or switching languages.
         const images = guide.locator('[data-subarea] img');
-        await expect(images).toHaveCount(8);
-        await images.evaluateAll(items => Promise.all(items.map(img => img.decode())));
+        await checkSubareaArtwork(images);
       };
       await returnToGuide();
       const papers = new Set();
@@ -1003,8 +1034,9 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(switcher.last()).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#guide-steps img').first()).toHaveAttribute('src', first);
     const toggle = page.locator('a.lang-toggle:visible').first();
-    await expect(toggle).toHaveAttribute('href', basePath + '/wiki/Collaborative_Evaluation/?guide=Collaborative_Evaluation.alternate');
+    await expect(toggle).toHaveAttribute('href', basePath + '/wiki/Collaborative_Evaluation/?guide=Collaborative_Evaluation.alternate#problem-heading');
     await toggle.click();
+    await expect(page.locator('#problem-heading')).toBeInViewport();
     await expect(switcher.last()).toHaveAttribute('aria-pressed', 'true');
     await switcher.first().click();
     await expect(switcher.first()).toHaveAttribute('aria-pressed', 'true');

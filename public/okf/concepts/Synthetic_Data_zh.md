@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.286Z'
-content_hash: 'sha256:e4275dc5e428888b1971004e2ad445d5ad4934ba64ab3cf364657064bd8f8de7'
-reviewed_at: '2026-12-26T18:29:48.851Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.743Z'
+content_hash: 'sha256:c512d137e8ff9a754060ca5dd4a0cb4fe5932c614e439c1a3ebbe0eb214cf5b7'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.851Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,7 @@ source_path: wiki/Synthetic_Data_zh.md
 
 ## 合成样本的用途
 
-生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。乔鑫宝参与的[合成数据研究](./Synthetic_Data_and_Model_Collapse_zh.md)还考察了[样本的取舍](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)对后续模型所学分布的影响。
+生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。[乔鑫宝](./Qiao_Xinbao_zh.md)参与的[合成数据研究](./Synthetic_Data_and_Model_Collapse_zh.md)还考察了[样本的取舍](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)对后续模型所学分布的影响。
 
 ## 跨机构的数据覆盖
 

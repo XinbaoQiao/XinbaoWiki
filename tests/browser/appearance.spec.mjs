@@ -144,6 +144,7 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator('.wiki-portal-portrait, .wiki-portal-bio, .wiki-portal-profile-links')).toHaveCount(0);
       await expect(page.locator('.wiki-portal-search input')).toBeVisible();
       const primary = page.locator('.wiki-portal-primary a');
+      expect(await primary.evaluateAll(links => links.every(a => getComputedStyle(a, '::before').content === 'none'))).toBe(true);
       const destinations = zh ? ['Qiao_Xinbao_zh', 'Research_zh', 'Publications_zh', 'CV_zh'] : ['Xinbao_Qiao', 'Research', 'Publications', 'CV'];
       await expect(primary).toHaveCount(destinations.length);
       for (const [index, slug] of destinations.entries()) {

@@ -8,9 +8,9 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T05:59:32.006Z'
-content_hash: 'sha256:ab606a59a90f1388ce394d4e01e2fb141ae81a22c26f4df9e31a1014f6bbb062'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.706Z'
+content_hash: 'sha256:c4fb3df32adbf84dbbba8c98c9cb00a1fcaa951f094feef7f23f6da2e715d20b'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: 公平性与鲁棒性
 language: zh
@@ -36,7 +36,7 @@ translation_of: Fairness_and_Robustness
 
 ## 代表性研究
 
-在软加权遗忘研究中，乔鑫宝等人考察了[[Data_Selection|调整训练样本权重]]对群体差异、鲁棒性和模型整体效用的影响。这种[[Data_Centric_Machine_Learning|以数据为中心的方法]]使[[Machine_Unlearning|机器遗忘]]也能用于只需减弱样本影响的情形。
+在软加权遗忘研究中，[[Xinbao_Qiao|乔鑫宝]]等人考察了[[Data_Selection|调整训练样本权重]]对群体差异、鲁棒性和模型整体效用的影响。这种[[Data_Centric_Machine_Learning|以数据为中心的方法]]使[[Machine_Unlearning|机器遗忘]]也能用于只需减弱样本影响的情形。
 
 | 论文 | 会议 |
 | --- | --- |

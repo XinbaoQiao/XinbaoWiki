@@ -16,6 +16,118 @@
   },
   "cases": [
     {
+      "id": "en-link-three-areas",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "How do AI and Networks, Data-Centric ML and Trustworthy AI fit together?",
+      "expectedSlugs": ["AI_and_Networks", "Data_Centric_Machine_Learning", "Trustworthy_AI"]
+    },
+    {
+      "id": "zh-link-three-areas",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "AI 与网络、以数据为中心的机器学习和可信 AI 三个方向分别关注什么？",
+      "expectedSlugs": ["AI_and_Networks_zh", "Data_Centric_Machine_Learning_zh", "Trustworthy_AI_zh"]
+    },
+    {
+      "id": "en-link-two-areas",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "How are AI and Networks and Trustworthy AI related?",
+      "expectedSlugs": ["AI_and_Networks", "Trustworthy_AI"]
+    },
+    {
+      "id": "zh-link-two-areas",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "AI and Networks 和 Trustworthy AI 的差异是什么？",
+      "expectedSlugs": ["AI_and_Networks_zh", "Trustworthy_AI_zh"]
+    },
+    {
+      "id": "en-link-deletion",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "Compare DynFrs and Hessian-Free Online Certified Unlearning.",
+      "expectedSlugs": ["DynFrs", "Hessian_Free_Online_Certified_Unlearning"]
+    },
+    {
+      "id": "zh-link-deletion",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "DynFrs 和 Hessian-Free Online Certified Unlearning 分别如何处理删除请求？",
+      "expectedSlugs": ["DynFrs_zh", "Hessian_Free_Online_Certified_Unlearning_zh"]
+    },
+    {
+      "id": "en-link-paper-and-topic",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "How do DynFrs and Beyond Binary Erasure relate to machine unlearning?",
+      "expectedSlugs": ["DynFrs", "Soft_Weighted_Machine_Unlearning", "Machine_Unlearning"]
+    },
+    {
+      "id": "zh-link-paper-and-topic",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "DynFrs 与 Beyond Binary Erasure 在机器遗忘中的作用有什么不同？",
+      "expectedSlugs": ["DynFrs_zh", "Soft_Weighted_Machine_Unlearning_zh", "Machine_Unlearning_zh"]
+    },
+    {
+      "id": "en-link-evidence",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "How does illusory pattern perception differ from EviCon?",
+      "expectedSlugs": ["Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models", "EviCon"]
+    },
+    {
+      "id": "zh-link-evidence",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "两篇研究都在讨论语言模型怎样用证据，报道较多的公司更受青睐和听从同伴建议，错在同一步吗？",
+      "expectedSlugs": ["Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh", "EviCon_zh"]
+    },
+    {
+      "id": "en-link-networks-data",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "How do the studies of shared distributions and recursive filtering connect?",
+      "expectedSlugs": ["Decentralized_Free_Support_Wasserstein_Barycenter", "When_Sample_Selection_Bias_Precipitates_Model_Collapse"]
+    },
+    {
+      "id": "zh-link-networks-data",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "各医院不能合并影像，本院又总把别处常见的病例筛掉。关于分布估计和合成数据的两项工作能怎么接起来？",
+      "expectedSlugs": ["Decentralized_Free_Support_Wasserstein_Barycenter_zh", "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"]
+    },
+    {
+      "id": "en-link-three-papers",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "Compare EviCon, DynFrs and Decentralized Free-Support Wasserstein Barycenter.",
+      "expectedSlugs": ["EviCon", "DynFrs", "Decentralized_Free_Support_Wasserstein_Barycenter"]
+    },
+    {
+      "id": "zh-link-three-papers",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "比较 EviCon、DynFrs 和 Decentralized Free-Support Wasserstein Barycenter 的研究目标。",
+      "expectedSlugs": ["EviCon_zh", "DynFrs_zh", "Decentralized_Free_Support_Wasserstein_Barycenter_zh"]
+    },
+    {
+      "id": "en-link-abstract-link",
+      "language": "en",
+      "category": "multi-hop",
+      "query": "Two projects change which examples count. Why can strict filtering harm a generator while partial reweighting helps a classifier?",
+      "expectedSlugs": ["When_Sample_Selection_Bias_Precipitates_Model_Collapse", "Soft_Weighted_Machine_Unlearning"]
+    },
+    {
+      "id": "zh-link-abstract-link",
+      "language": "zh",
+      "category": "multi-hop",
+      "query": "反复筛选合成数据和软加权遗忘这两项工作，对保留训练样本的作用有什么不同？",
+      "expectedSlugs": ["When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh", "Soft_Weighted_Machine_Unlearning_zh"]
+    },
+    {
       "id": "en-profile-affiliation",
       "language": "en",
       "category": "profile",

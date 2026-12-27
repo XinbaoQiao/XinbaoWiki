@@ -9,9 +9,9 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:32.139Z'
-content_hash: 'sha256:cef47081a4d6e2862fc59ee94e14437a5b1568bf021fb8d79cc168fefc2ae162'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.721Z'
+content_hash: 'sha256:0c527a365f3ab59aefc4640452a6cf5e3a91f53249525b8765a3322352ec14f5'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 language: en
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -38,7 +38,7 @@ When models train repeatedly on [synthetic data](./Synthetic_Data_and_Model_Coll
 
 ## Amplification through local selection
 
-When records are held in [data silos](./Data_Silos.md), a local filter may repeatedly discard examples that occur elsewhere. Qiao and colleagues studied this mechanism in their [ICML 2026 paper](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md). Distances from [Wasserstein geometry](./Wasserstein_Geometry.md) quantify the drift between generated and reference distributions across generations.
+When records are held in [data silos](./Data_Silos.md), a local filter may repeatedly discard examples that occur elsewhere. [Xinbao Qiao](./Xinbao_Qiao.md) and colleagues studied this mechanism in their [ICML 2026 paper](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md). Distances from [Wasserstein geometry](./Wasserstein_Geometry.md) quantify the drift between generated and reference distributions across generations.
 
 ## See also
 

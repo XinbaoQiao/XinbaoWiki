@@ -11,10 +11,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.285Z'
-content_hash: 'sha256:fe049c92a7b52049db17a12fc25f464bbaf0097fff68146cfd8144b3be487670'
-reviewed_at: '2026-12-26T18:29:48.851Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.742Z'
+content_hash: 'sha256:48ae27c2dcc4bde3836c1f2d710709f90465d3d9162d49c41a84deaa818a8919'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Synthetic data and model collapse
 summary: >-
   Effects of repeated selection and reuse of generated examples on the diversity
@@ -47,7 +47,7 @@ Individual outputs may look convincing even as rare cases disappear from a batch
 
 ## Representative research
 
-Qiao and coauthors examined [[Sample_Selection_Bias|selection bias]] in synthetic data verification. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [[Collaborative_Evaluation|evidence from other sites]] can fill gaps in the verifier’s observations.
+[[Xinbao_Qiao|Xinbao Qiao]] and his coauthors examined [[Sample_Selection_Bias|selection bias]] in synthetic data verification. They studied how a local filter can repeatedly exclude unfamiliar examples and whether [[Collaborative_Evaluation|evidence from other sites]] can fill gaps in the verifier’s observations.
 
 | Paper | Conference |
 | --- | --- |

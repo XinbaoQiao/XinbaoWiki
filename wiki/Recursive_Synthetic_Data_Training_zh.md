@@ -9,10 +9,10 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.903Z'
-content_hash: 'sha256:e6917ddee9b4df27c99dcf3d98d190222431405bf20d6899c506bdbfff0b9be0'
-reviewed_at: '2026-12-26T16:39:03.900Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.730Z'
+content_hash: 'sha256:41e181c2c30828cc98da00dcc7ed453e560f95351280d0ab54db427b8a253941'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: 递归合成数据训练
 language: zh
 summary: 反复使用前代模型生成的数据进行训练。
@@ -29,7 +29,7 @@ translation_of: Recursive_Synthetic_Data_Training
 
 ## 参考数据有限时的筛选
 
-乔鑫宝等人在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差与模型坍缩研究]]中比较了本地筛选与多方协作筛选。在[[AI_and_Networks|协作网络]]中，真实样本较少的站点可以利用其他站点的观测核验陌生的样本。
+[[Xinbao_Qiao|乔鑫宝]]等人在[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差与模型坍缩研究]]中比较了本地筛选与多方协作筛选。在[[AI_and_Networks|协作网络]]中，真实样本较少的站点可以利用其他站点的观测核验陌生的样本。
 
 ## 参见
 

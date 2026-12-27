@@ -11,9 +11,9 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:32.293Z'
-content_hash: 'sha256:0abb6cd2b1a15cec1fd3fede7b410594d64b15d4c4055db1a9308893ea20dacb'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.753Z'
+content_hash: 'sha256:fbc0c8700d1fa541d361dddafc982b384d88081aafee1571af92d41407fccf1f'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-03-27'
 language: en
 aliases:
@@ -25,7 +25,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -49,33 +49,33 @@ source_path: wiki/Xinbao_Qiao.md
 ---
 **Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) aims to make advanced AI accessible to people and institutions with limited resources.
 
-[AI and Networks](./AI_and_Networks.md). He studies the interaction between learning algorithms and communication networks. **AI for Networks** uses learning and optimization to allocate resources efficiently and adapt to changes in network demand. **Networks for AI** uses communication-efficient methods for distributed learning and inference when bandwidth, computation and access to data are limited.
+[AI and Networks](./AI_and_Networks.md). Network design and machine learning influence each other. **AI for Networks** uses learning and optimization to allocate resources as demand changes. **Networks for AI** studies how devices can train and run models together when communication, computing power and access to data are limited.
 
-[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). He studies how training data shape what a model learns and retains. **Data Acquisition** focuses on the quality of synthetic data and its effects on privacy and generalization. **Data Use** focuses on data modeling, collaborative optimization and learning system design. **Data Deletion** focuses on measuring and removing the influence of individual training examples.
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). Training data shape what a model learns and retains. **Data Acquisition** examines the quality of synthetic data and its effects on privacy and generalization. **Data Use** covers data modeling, collaborative optimization and learning system design. **Data Deletion** examines how to measure and remove the influence of individual records.
 
-[Trustworthy AI](./Trustworthy_AI.md). He studies how to assess, explain and change model behavior. **Reliability** concerns performance across groups and conditions. **Interpretability** concerns the evidence and training examples behind predictions. **Controllability** concerns the ability to change specific behaviors while preserving other capabilities.
+[Trustworthy AI](./Trustworthy_AI.md). Trust in a model depends on the ability to assess, explain and correct its decisions. **Reliability** measures performance across groups and conditions. **Interpretability** traces predictions to evidence and training examples. **Controllability** targets specific behaviors while preserving other capabilities.
 
 ## Education
 
-On August 1, 2026, Qiao began his PhD in Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) under the supervision of [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).[^cuhk-ie]
+On August 1, 2026, Xinbao Qiao began his PhD in Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md) under the supervision of [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md).[^cuhk-ie]
 
-From 2022 to 2025, Qiao studied at [Zhejiang University](./Zhejiang_University.md) under the supervision of [Meng Zhang](./Meng_Zhang.md). He earned a Master of Engineering in Artificial Intelligence with a major GPA of 90/100 and ranked third out of 25.
+From 2022 to 2025, he studied at [Zhejiang University](./Zhejiang_University.md) under [Meng Zhang](./Meng_Zhang.md). He earned a Master of Engineering in Artificial Intelligence with a major GPA of 90/100, ranking third out of 25.
 
-From 2018 to 2022, Qiao studied at [Shandong University](./Shandong_University.md). He earned a Bachelor of Engineering in Communication Engineering.
+From 2018 to 2022, he studied at [Shandong University](./Shandong_University.md), earning a Bachelor of Engineering in Communication Engineering.
 
 ## Research experience
 
 ### Doctoral research at CUHK (2026–present)
 
-At [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), Xinbao Qiao studies how to train, evaluate, and maintain learning systems when data and computation are distributed. One challenge is to estimate a [shared distribution](./Distributed_Wasserstein_Barycenter.md) across a network while keeping each participant’s data local.
+At [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md), Xinbao Qiao studies how devices can jointly train, evaluate and maintain models while keeping data local. One example is estimating a [shared distribution](./Distributed_Wasserstein_Barycenter.md) from the information neighboring devices exchange.
 
 ### Research internship at NUSRI-CQ (2025)
 
-From June to December 2025, Xinbao Qiao worked as a full-time research intern at [NUSRI-CQ](./NUSRI_CQ.md). He studied language model reliability and how selection bias accumulates across training rounds when little real data is available.
+From June to December 2025, Xinbao Qiao was a full-time research intern at [NUSRI-CQ](./NUSRI_CQ.md). He studied language model reliability and the evaluation of synthetic data, including how selection bias accumulates over successive rounds of training when real data are scarce or spread across sites.
 
 ### Master’s research at Zhejiang University (2023–2025)
 
-From March 2023 to December 2025, Xinbao Qiao worked on data-centric machine learning systems at [Zhejiang University](./Zhejiang_University.md) under the supervision of [Meng Zhang](./Meng_Zhang.md). He studied how individual training examples influence a model and how changing that influence affects fairness, robustness, privacy, and model utility.
+From March 2023 to December 2025, Xinbao Qiao studied data-centric machine learning systems at [Zhejiang University](./Zhejiang_University.md) under [Meng Zhang](./Meng_Zhang.md). He traced model predictions to individual training examples and studied how changing their influence affects fairness, robustness, privacy and model utility.
 
 ## Academic service
 

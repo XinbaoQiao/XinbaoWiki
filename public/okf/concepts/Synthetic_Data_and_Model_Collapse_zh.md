@@ -9,10 +9,10 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.285Z'
-content_hash: 'sha256:37af3ca6dcd05b6a5a0257fac2a6a1cc467ca44f2349c27cc2180b4b9927f578'
-reviewed_at: '2026-12-26T18:29:48.850Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.741Z'
+content_hash: 'sha256:05dc5cb75721d45a2876f88e7c96225a45f39c0461b543517f1177c20a550533'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 aliases:
   - Synthetic Data and Model Collapse
@@ -25,8 +25,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.850Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -49,7 +49,7 @@ source_path: wiki/Synthetic_Data_and_Model_Collapse_zh.md
 
 ## 代表性研究
 
-乔鑫宝与合作者在合成数据验证中考察了[样本选择偏差](./Sample_Selection_Bias_zh.md)。他们研究本地筛选器如何反复排除陌生样本，以及[其他地点的观测](./Collaborative_Evaluation_zh.md)能否弥补验证者的经验空白。
+[乔鑫宝](./Qiao_Xinbao_zh.md)与合作者在合成数据验证中考察了[样本选择偏差](./Sample_Selection_Bias_zh.md)。他们研究本地筛选器如何反复排除陌生样本，以及[其他地点的观测](./Collaborative_Evaluation_zh.md)能否弥补验证者的经验空白。
 
 | 论文 | 会议 |
 | --- | --- |

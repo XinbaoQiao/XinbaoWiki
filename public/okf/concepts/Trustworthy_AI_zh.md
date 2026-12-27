@@ -9,9 +9,9 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T05:59:32.283Z'
-content_hash: 'sha256:5ae9afa240a6347a6c8b514005c05f10a0c1f7128529edea43f1f5899d0a1f20'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.747Z'
+content_hash: 'sha256:572fe9578f702d0201bade8b1a66ec5c9e4cd6b65000c9827f22a21f4bcaa575'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -32,7 +32,7 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Trustworthy_AI_zh.md
 ---
-**可信 AI** 研究模型判断的可靠性、可解释性和可控性。乔鑫宝关注模型在证据变化时的表现、影响判断的关键因素，以及干预能否改善目标行为并保留其他能力。
+**可信 AI** 研究模型判断的可靠性、可解释性和可控性。[乔鑫宝](./Qiao_Xinbao_zh.md)关注模型在证据变化时的表现、影响判断的关键因素，以及干预能否改善目标行为并保留其他能力。
 
 ## 可靠性
 
@@ -51,7 +51,7 @@ source_path: wiki/Trustworthy_AI_zh.md
 
 ## 论文
 
-乔鑫宝的语言模型研究考察模型初次判断的依据，以及同伴建议对改判的影响。他在训练数据方面的工作则考察调整样本权重能否在保持准确率的同时，缩小群体差距或提高鲁棒性。
+[乔鑫宝](./Qiao_Xinbao_zh.md)的语言模型研究考察模型初次判断的依据，以及同伴建议对改判的影响。他在训练数据方面的工作则考察调整样本权重能否在保持准确率的同时，缩小群体差距或提高鲁棒性。
 
 | 论文 | 会议 |
 | --- | --- |

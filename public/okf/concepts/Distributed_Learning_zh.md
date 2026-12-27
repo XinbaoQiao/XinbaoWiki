@@ -8,18 +8,18 @@ tags:
   - topic
   - 研究专题
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-26T18:29:47.247Z'
-content_hash: 'sha256:ad86fadcb30d264e80c38d1cb043ea5c74f307a64c55c938d6b9cfa11dee2412'
-reviewed_at: '2026-12-26T18:29:48.843Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.696Z'
+content_hash: 'sha256:2679e521ed27c215993ba1728c17acbaf9eedf9657763788d0025898c042f17d'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.843Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -41,7 +41,7 @@ source_path: wiki/Distributed_Learning_zh.md
 
 ## 代表性研究
 
-在去中心化重心计算研究中，乔鑫宝等人考察了相邻设备如何估计[共同的参考分布](./Distributed_Wasserstein_Barycenter_zh.md)。研究分别衡量了平均估计的质量和设备间的分歧。各方用自己的估计参与[协作评估](./Collaborative_Evaluation_zh.md)时，后一项尤其重要。
+在去中心化重心计算研究中，[乔鑫宝](./Qiao_Xinbao_zh.md)等人考察了相邻设备如何估计[共同的参考分布](./Distributed_Wasserstein_Barycenter_zh.md)。研究分别衡量了平均估计的质量和设备间的分歧。各方用自己的估计参与[协作评估](./Collaborative_Evaluation_zh.md)时，后一项尤其重要。
 
 | 论文 | 会议 |
 | --- | --- |

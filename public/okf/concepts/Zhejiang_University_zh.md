@@ -8,10 +8,10 @@ tags:
   - education
   - 公立研究型大学
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T17:57:21.051Z'
-content_hash: 'sha256:514f68dcb0939f39e85c9088043aee81ac4b80b55443ce903f6b87588185bfdc'
-reviewed_at: '2026-12-26T17:57:22.553Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.754Z'
+content_hash: 'sha256:8b9e26570c4d3fed2cc831e3180f6abf58c4cdd2f2d63b33dd92cce757ad32f3'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 aliases:
   - 浙大
@@ -21,8 +21,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T17:57:22.553Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,15 +37,15 @@ source_path: wiki/Zhejiang_University_zh.md
 
 ## 学位项目
 
-乔鑫宝在浙江大学攻读人工智能工学硕士，并于 2025 年毕业；硕士导师为 [张萌](./Meng_Zhang_zh.md)。其专业 GPA 为 90/100，排名 3/25。硕士研究主要关注影响模型行为的数据操作。
+他于 2025 年获人工智能工学硕士学位，导师为[张萌](./Meng_Zhang_zh.md)。其专业 GPA 为 90/100，排名 3/25。
 
 ## 学术背景
 
 浙江大学的历史可追溯至 1897 年创办的求是书院，总部位于杭州。[^zju-about] 公开介绍强调其综合性研究大学结构，以及在工程、计算机、医学、农业和交叉创新等方向的研究实力。
 
-## 与乔鑫宝的关系
+## 硕士研究
 
-在浙江大学阶段，乔鑫宝与 [张萌](./Meng_Zhang_zh.md) 合作开展 [无 Hessian 在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)、[超越二元擦除](./Soft_Weighted_Machine_Unlearning_zh.md) 及相关数据影响研究。这一时期的工作还包括 [DynFrs](./DynFrs_zh.md)，研究实际延迟约束下树集成模型的精确遗忘。
+在浙江大学，[乔鑫宝](./Qiao_Xinbao_zh.md)与[张萌](./Meng_Zhang_zh.md) 合作开展 [无 Hessian 在线认证遗忘](./Hessian_Free_Online_Certified_Unlearning_zh.md)、[超越二元擦除](./Soft_Weighted_Machine_Unlearning_zh.md) 及相关数据影响研究。这一时期的工作还包括 [DynFrs](./DynFrs_zh.md)，研究实际延迟约束下树集成模型的精确遗忘。
 
 ## 参见
 

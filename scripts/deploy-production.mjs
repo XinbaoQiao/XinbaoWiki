@@ -33,8 +33,8 @@ const project = 'xinbaopedia';
 const productionUrl = 'https://xinbaopedia.top';
 const EXPECTED_CHAT_CONTRACT = Object.freeze({
   backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v5',
-  promptVersion: 'xinbao-grounded-conversation-v9',
+  responsePolicyVersion: 'grounded-conversation-v6',
+  promptVersion: 'xinbao-grounded-conversation-v10',
 });
 const vercelCliVersion = '54.18.7';
 const vercelCliPackage = `vercel@${vercelCliVersion}`;
@@ -263,8 +263,8 @@ async function runStagedSmoke(vercelCommand, routes, stagedUrl) {
       path: '/api/chat-with-xinbao/?diagnostic=retrieval',
       patterns: [
         /"limit":10/,
-        /"retrievalAlgorithm":"wiki-heading-lexical-v2"/,
-        /"indexVersion":"wiki-heading-lexical-v2:/,
+        /"retrievalAlgorithm":"wiki-heading-lexical-v3"/,
+        /"indexVersion":"wiki-heading-lexical-v3:/,
         /"modelApiConfigured":true/,
         /"indexedChunks":\d+/,
       ],

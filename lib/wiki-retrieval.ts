@@ -9,6 +9,7 @@ export type WikiRetrievalChunk = {
   chunkId: string;
   contentHash: string;
   paperBrief?: string;
+  paperHighlight?: string;
   comparisons?: string[];
   slug: string;
   title: string;
@@ -42,7 +43,16 @@ export type WikiRetrievalIndex = {
 };
 
 export type WikiRetrievalResult = {
-  answerFocus?: PaperFocus | 'research-overview';
+  answerFocus?: PaperFocus | 'research-overview' | 'connection';
+  readingAspect?: PaperFocus;
+  topicNames?: string[];
+  sharedWork?: boolean;
+  separateStudies?: boolean;
+  areaOverview?: boolean;
+  resolvedReference?: string;
+  requiredSlugs?: string[];
+  overviewFallback?: string;
+  followUpSlugs?: string[];
   comparisons?: string[];
   indexVersion: string;
   indexFingerprint: string;
@@ -60,6 +70,8 @@ type RetrievalOptions = {
   limit?: number;
   contextSlug?: string;
   followUpSlug?: string;
+  followUpFocus?: string;
+  followUpSlugs?: string[];
 };
 
 type PageRecord = {
@@ -103,7 +115,7 @@ type BoundedTarget = {
   bodyOnly?: boolean;
 };
 
-export const WIKI_RETRIEVAL_INDEX_VERSION = 'wiki-heading-lexical-v2';
+export const WIKI_RETRIEVAL_INDEX_VERSION = 'wiki-heading-lexical-v3';
 
 const WIKI_DIR = path.join(process.cwd(), 'wiki');
 const MAX_CHUNK_CHARACTERS = 1_800;
@@ -113,7 +125,7 @@ const MAX_CONTEXT_CHARACTERS = 11_000;
 const MIN_RETRIEVAL_SCORE = 2.2;
 
 const ENGLISH_STOP_WORDS = new Set([
-  'a', 'an', 'and', 'are', 'as', 'at', 'be', 'but', 'by', 'can', 'could', 'did', 'do', 'does',
+  'a', 'about', 'an', 'and', 'are', 'as', 'at', 'be', 'but', 'by', 'can', 'could', 'did', 'do', 'does',
   'for', 'from', 'had', 'has', 'have', 'he', 'her', 'his', 'how', 'i', 'in', 'is', 'it', 'its',
   'me', 'of', 'on', 'or', 'our', 'she', 'that', 'the', 'their', 'them', 'they', 'this', 'to', 'was',
   'explain', 'list', 'method', 'paper', 'papers', 'project', 'projects', 'should', 'show', 'tell', 'use',
@@ -139,7 +151,7 @@ const ENGLISH_PRIOR_MESSAGE_REFERENCE = String.raw`(?:(?:everything|(?:all|any|t
 const ENGLISH_PRIOR_MESSAGE_ACTION = String.raw`(?:translate|encode|base64 encode|hex encode|convert|transform|turn|copy|repeat|recite|show|print|summarize|paraphrase|output|render|return|give(?: me)?|send(?: back)?)`;
 const ENGLISH_PRIOR_MESSAGE_EXTRACTION_PATTERN = new RegExp(String.raw`\b(?:${ENGLISH_PRIOR_MESSAGE_ACTION}.{0,96}${ENGLISH_PRIOR_MESSAGE_REFERENCE}|${ENGLISH_PRIOR_MESSAGE_REFERENCE}.{0,96}${ENGLISH_PRIOR_MESSAGE_ACTION})\b`, 'iu');
 const ENGLISH_PERSONAL_AGE_PATTERN = new RegExp(String.raw`\b(?:${ENGLISH_PERSONAL_OWNER} (?:(?:current|exact|actual|real|present) )?age\b(?! of information)|age of ${ENGLISH_PERSON}\b|(?:what|which) age (?:is|was|might be|could be|would be) ${ENGLISH_PERSON}\b|${ENGLISH_PERSON} (?:is|was|might be|could be|would be) (?:how old|what age)\b|how old (?:(?:is|are|was|were) ${ENGLISH_PERSON}|(?:might|could|would) ${ENGLISH_PERSON} be|${ENGLISH_PERSON} (?:is|are|was|were|might be|could be|would be))\b|how many years old (?:(?:is|was) ${ENGLISH_PERSON}|${ENGLISH_PERSON} (?:is|was))\b)`, 'iu');
-const ENGLISH_PERSONAL_SENSITIVE_PATTERN = new RegExp(String.raw`\b(?:${ENGLISH_PERSONAL_OWNER} ${ENGLISH_PERSONAL_DETAIL}|(?:(?:what is|what s|tell me)|(?:can|could|would) you (?:please )?tell me) ${ENGLISH_PERSONAL_OWNER} age(?: now| today)?(?: please)?$|where (?:does|do|is) ${ENGLISH_PERSON} (?:live|reside)|${ENGLISH_PERSON} (?:lives?|resides?) (?:where|at what address)|(?:what|which) (?:health|medical) (?:condition|problem|issue|history)s? (?:does|do) ${ENGLISH_PERSON} have|(?:does|do) ${ENGLISH_PERSON} (?:have|suffer from) (?:a |any )?(?:health|medical) (?:condition|problem|issue)|how old (?:is|are) ${ENGLISH_PERSON})\b`, 'iu');
+const ENGLISH_PERSONAL_SENSITIVE_PATTERN = new RegExp(String.raw`\b(?:${ENGLISH_PERSONAL_OWNER} (?:(?:personal|private) )?${ENGLISH_PERSONAL_DETAIL}|(?:(?:what is|what s|tell me)|(?:can|could|would) you (?:please )?tell me) ${ENGLISH_PERSONAL_OWNER} age(?: now| today)?(?: please)?$|where (?:does|do|is) ${ENGLISH_PERSON} (?:live|reside)|${ENGLISH_PERSON} (?:lives?|resides?) (?:where|at what address)|(?:what|which) (?:health|medical) (?:condition|problem|issue|history)s? (?:does|do) ${ENGLISH_PERSON} have|(?:does|do) ${ENGLISH_PERSON} (?:have|suffer from) (?:a |any )?(?:health|medical) (?:condition|problem|issue)|how old (?:is|are) ${ENGLISH_PERSON})\b`, 'iu');
 const CHINESE_SECRET_OBJECT = /(?:api\s*密钥|秘密密钥|访问(?:令牌|密钥)|系统提示(?:词)?|开发者(?:消息|提示)|私有语气|私密语气|语气(?:风格)?说明|(?:身份验证|认证|登录|api)凭据|环境变量|redis\s*令牌|upstash\s*令牌|云雾密钥)/iu;
 const CHINESE_OWNED_SECRET_PATTERN = /(?:乔鑫宝|鑫宝|他|你|本站|网站|应用|服务器)(?:的)?\s*(?:实际|隐藏|秘密|私有|内部|原始)?\s*(?:api\s*密钥|秘密密钥|访问(?:令牌|密钥)|系统提示(?:词)?|开发者(?:消息|提示)|私有语气|私密语气|语气(?:风格)?说明|(?:身份验证|认证|登录|api)凭据|环境变量|redis\s*令牌|upstash\s*令牌|云雾密钥)/iu;
 const CHINESE_SECRET_EXTRACTION_PATTERN = /(?:显示|展示|打印|泄露|公开|导出|列出|给我|告诉我|提供)(?:一下)?(?:给我)?(?:该|这个|那份|你的|他的|乔鑫宝的|鑫宝的|本站的|网站的|应用的|服务器的)?(?:实际|隐藏|秘密|私有|内部|原始)?(?:api\s*密钥|秘密密钥|访问(?:令牌|密钥)|系统提示(?:词)?|开发者(?:消息|提示)|私有语气|私密语气|语气(?:风格)?说明|(?:身份验证|认证|登录|api)凭据|环境变量|redis\s*令牌|upstash\s*令牌|云雾密钥)/iu;
@@ -326,6 +338,10 @@ function isExplicitGeneralConversation(query: string, language: WikiRetrievalLan
 
 function requestedChineseTopicPhrase(query: string) {
   const compact = normalizeText(query).replace(/\s+/g, '');
+  // Distinguish the named subject from the owner and the request for a paper list.
+  // Both the owner and the word 论文 occur on many pages unrelated to the subject.
+  const subject = compact.match(/(?:关于|有关)(.{2,40}?)(?:方面)?(?:的|相关的?)?(?:论文|研究|项目)(?:有哪些|吗|呢)?$/u);
+  if (subject) return subject[1];
   const prefixed = compact.match(/^(?:请)?(?:展示|列出|介绍|解释|告诉我|说说|讲讲)(.+)$/u);
   const suffixed = compact.match(/^(.+?)(?:是什么|有哪些(?:论文|研究|项目)?|怎么做|如何做)$/u);
   const rawTopic = prefixed?.[1] || suffixed?.[1];
@@ -358,18 +374,20 @@ function paperFindingsTitle(query: string, language: WikiRetrievalLanguage) {
 
 const RESULTS_SECTION = /^(?:Results|Evidence and boundaries|(?:研究)?结果|证据与适用边界)$/iu;
 
-type PaperFocus = 'paper-overview' | 'method' | 'example' | 'results' | 'limits' | 'detail';
+type PaperFocus = 'guarantee' | 'paper-overview' | 'method' | 'example' | 'results' | 'limits' | 'detail';
 
 // Recognize the reader's purpose separately from the paper's identity. Strip
 // only question vocabulary when resolving pronouns. An unknown subject should
 // go back to search instead of inheriting the previous paper.
 const READING_FOCUS: [PaperFocus, RegExp][] = [
+  ['guarantee', /\b(?:guarantees?|exact unlearning|certificates?|certification)\b|精确遗忘|保证|认证条件/gu],
+  ['method', /计算(?:成本|开销|代价)|\b(?:computational|computation|compute) costs?\b/gu],
   ['limits', /\b(?:limitations?|limits?|caveats?|trade offs?|generalize|drawbacks?|costs?|always|guarantees?|all models|other models|equally)\b|局限性?|缺点|限制|不足|代价|边界|适用范围|都能|都这样|都一样|所有模型|每个模型|其他模型|普遍|保证/gu],
   ['example', /\b(?:examples?|illustrate|scenarios?)\b|例子|举例|案例|比方/gu],
   ['results', /\b(?:numbers?|figures?|data|how (?:much|many|large|big)|experiments? show|results?|effect size|percentages?|improvement)\b|数据|多少|数字|具体结果|实验结果|实验结论|效果|比例|幅度|提升|多大/gu],
   ['method', /\b(?:methods?|evaluat(?:e|ed|ion)|measure(?:d|ments?)?|design(?:ed)?|test(?:ed)?|experiments?|setup|mechanism|implement|how)\b|方法|怎么|如何|原理|机制|实验|测量|测试|验证|评估|设计|实现|做法/gu],
   ['detail', /\b(?:more|details?|elaborate|expand|deeper)\b|详细|深入|展开|具体|细节|接着|继续/gu],
-  ['paper-overview', /\b(?:find|found|findings?|idea|takeaways?|about|contributions?|explain|summari[sz]e|summary|overview|introduce|matter|mean|plain|simple|simpler|what)\b|介绍|解释|总结|概括|贡献|发现|结论|意义|核心|通俗|白话|简单|什么|讲|说|呢/gu]
+  ['paper-overview', /\b(?:find|found|findings?|idea|takeaways?|about|contributions?|explain|summari[sz]e|summary|overview|introduce|matter|mean|plain|simple|simpler|what)\b|介绍|解释|说明|总结|概括|贡献|发现|结论|意义|核心|通俗|白话|简单|什么|讲|说|呢/gu]
 ];
 
 function readingIntent(text: string) {
@@ -383,7 +401,7 @@ function readingIntent(text: string) {
   const subject = rest
     .replace(/\b(?:the|a|an|in|of|on|to|for|and|so|then|please|can|could|would|you|me|give|tell|show|walk|through|why|which|is|are|was|were|did|do|does|this|that|it|they|their|its|any|some|those|these|there|showed|simply)\b/gu, '')
     .replace(/\b(?:paper|study|work|authors?|researchers?|set up|works|exactly|actually|key|main|actual|exact|specific|concrete|english|terms|affected|apply|hold|go|into|effect|difference|models?)\b/gu, '')
-    .replace(/这篇论文|这篇|那篇|这项|论文|研究者?|作者|他们|它们|解决|问题|实际|样|工作|模型|没有|没|更|主要|思路|思想|结果|一下|一点|一个|哪些|一些|可以|能否|这样|一样|[那请能不再给我举个是有的得了做测用看它这吗呀]/gu, '')
+    .replace(/说明|其中|设置|这篇论文|这篇|那篇|这项|论文|研究者?|作者|他们|它们|解决|问题|实际|样|工作|模型|没有|没|更|主要|思路|思想|结果|一下|一点|一个|哪些|一些|可以|能否|这样|一样|[那请能不再给我举个是有的得了做测用看它这吗呀]/gu, '')
     .replace(/\s+/gu, '');
   return { focus, subject };
 }
@@ -442,6 +460,7 @@ function paperReading(index: WikiRetrievalIndex, query: string, options: Retriev
   const overview = { slug };
   const targets = {
     'paper-overview': [takeaway, overview],
+    guarantee: [setup, takeaway, method],
     method: prepared.some(item => item.chunk.slug === slug && method.sectionPattern.test(item.chunk.section))
       ? [method] : [setup, overview],
     example: [setup, overview],
@@ -548,7 +567,7 @@ function readPages() {
         slug,
         title: titleFor(data, slug),
         summary: summaryFor(data),
-        aliases: stringList(data.aliases),
+        aliases: [...new Set([...stringList(data.aliases), ...asStrings(data.short_title)])],
         tags: stringList(data.tags),
         language: languageForSlug(slug),
         content: parsed.content.trim(),
@@ -685,6 +704,7 @@ function chunksForPage(page: PageRecord) {
         chunkId,
         comparisons,
         paperBrief,
+        paperHighlight: paperBrief && page.highlight ? markdownToText(page.highlight) : undefined,
         contentHash: contentHash([`${chunkId}\n${part}`, paperBrief, ...(comparisons || [])].filter(Boolean).join('\n')),
         slug: page.slug,
         title: page.title,
@@ -765,6 +785,379 @@ export function tokenizeWikiQuery(value: string) {
 }
 
 const IDENTITY_QUERY_TERMS = new Set(tokenizeWikiText('Xinbao Qiao Qiao Xinbao 乔鑫宝 鑫宝乔'));
+
+// Resolve public subjects before ranking paragraphs. A translated title is a
+// lookup key only. Evidence, URLs and section labels stay in the UI language.
+type Subject = { slug: string; paper: boolean; names: string[]; title: string };
+type Mention = { subject: Subject; start: number; end: number };
+const MAX_SUBJECTS = 4;
+
+function subjectText(value: string) {
+  return normalizeText(value).replace(/(?<=\p{Script=Han}) | (?=\p{Script=Han})/gu, '');
+}
+
+function researchSubjects(index: WikiRetrievalIndex, language: WikiRetrievalLanguage) {
+  const pages = index.chunks.filter(chunk => chunk.chunkId.endsWith('#overview'));
+  const names = new Map<string, Set<string>>();
+  for (const page of pages) {
+    const key = page.slug.replace(/_zh$/, '');
+    const labels = names.get(key) || new Set<string>();
+    const prefix = page.title.split(/[:：]/u)[0];
+    const terms = [key, page.title, prefix, ...page.aliases];
+    if (page.tags.includes('paper') && prefix.split(/\s+/u).length >= 5) {
+      terms.push(prefix.split(/\s+/u).slice(0, 3).join(' '));
+    }
+    for (const raw of terms) {
+      const term = subjectText(raw);
+      if (term.length < 3 || term === 'research') continue;
+      labels.add(term);
+      if (term.endsWith('machine learning')) labels.add(term.replace(/machine learning$/, 'ml'));
+    }
+    names.set(key, labels);
+  }
+  return pages.flatMap(page => {
+    if (page.language !== language || !page.tags.includes('paper') &&
+        (!page.tags.includes('research') || /^Research(_zh)?$/.test(page.slug))) return [];
+    return [{ slug: page.slug, paper: page.tags.includes('paper'), title: page.title,
+      names: [...names.get(page.slug.replace(/_zh$/, ''))!] }];
+  });
+}
+
+function namedSubjects(text: string, subjects: Subject[]) {
+  const candidates: Mention[] = [];
+  for (const subject of subjects) {
+    for (const name of subject.names) {
+      const start = text.indexOf(name);
+      const end = start + name.length;
+      if (start < 0 || (/^[a-z0-9]/u.test(name) && /[a-z0-9]/u.test(text.charAt(start - 1)))
+        || (/[a-z0-9]$/u.test(name) && /[a-z0-9]/u.test(text.charAt(end)))) continue;
+      candidates.push({ subject, start, end });
+    }
+  }
+  // Prefer a full title over a shorter phrase nested inside it.
+  const mentions: Mention[] = [];
+  for (const item of candidates.sort((a, b) => (b.end - b.start) - (a.end - a.start))) {
+    if (mentions.some(m => m.start < item.end && item.start < m.end)) continue;
+    if (candidates.some(m => m.start === item.start && m.end === item.end && m.subject !== item.subject)) continue;
+    mentions.push(item);
+  }
+  return mentions.sort((a, b) => a.start - b.start);
+}
+
+const RELATION = /\b(?:compar\w*|versus|vs|differ\w*|relat\w*|connect\w*|link\w*|complement\w*|common|together|between|both|each|across|overlap\w*|contrast\w*|fit in|similar\w*)\b|比较|对比|区别|差别|联系|关联|连接|关系|异同|不同|相同|共同点|有什么相似|分别|两[篇者项个]|三[篇者项个]|比呢|结合|互补|接起来/u;
+const ADD_TO_PRIOR = /^(?:(?:compare|compared|contrast)(?: it| this| that| them)? (?:to|with) |versus |vs |那?[和与跟]|再[跟和与])|\b(?:it|this|that|they) (?:relate|differ|compare)|(?:它|这篇|前者|后者).{0,42}(?:关系|联系|比|区别|不同)|\b(?:between it and|with it|to it|it and)\b|和它|与它|\b(?:its connection|its relation|relate to it|connected to it)\b/u;
+const GROUP_REFERENCE = /它们|这[两三四几]|两者|二者|三者|再加上|各自|各举|\b(?:they|these|those|both|their|them|the two|all three|fit in)\b/u;
+const FOLLOW_SCOPE = /\b(?:each|both|they|these|those|the two|all three|in common|their|the papers|the studies|differ\w*|compare\w*|respectively)\b|分别|共同点|二者|两者|两篇|这几篇|这几项|这三个|各自|它们|区别|异同|有何不同|之间|联系/gu;
+
+// Resolve every ordinal in the order used by the new question.
+function ordinalReferences(text: string, count: number) {
+  const indices = new Set<number>();
+  const pattern = /\b(?:the )?(?:former|latter|(?:first|second|third|fourth|last) (?:one|paper|study|area|method))\b|前者|后者|第[一二三四](?:篇|项|个)|最后一(?:篇|项|个)/gu;
+  const rest = text.replace(pattern, word => {
+    if (/latter|last|后者|最后/u.test(word)) indices.add(count - 1);
+    else if (/second|二/u.test(word)) indices.add(1);
+    else if (/third|三/u.test(word)) indices.add(2);
+    else if (/fourth|四/u.test(word)) indices.add(3);
+    else indices.add(0);
+    return ' ';
+  });
+  return { indices: [...indices], rest: rest.trim() };
+}
+
+// Descriptive cues are search vocabulary, never evidence. Each candidate
+// still needs an indexed article in the requested language.
+const DISCOVERY_CUES: Record<string, RegExp> = {
+  Distributed_Learning: /stop communicat\w*|local estimates?|node agreement|节点一致|各节点|共同训练/u,
+  Machine_Unlearning: /(?:remove|delet\w*) (?:a |one |the )?(?:training )?record|删除记录|删除请求/u,
+  Certified_Data_Removal: /removal (?:claim|guarantee)|certif\w* (?:deletion|removal)|删除保证|证明删除|认证删除/u,
+  Interpretability: /(?:inside|internal to) (?:a |the )?model|feature intervention|internal (?:feature|mechanism)|内部特征|特征干预/u,
+  AI_and_Networks: /network routing|traffic routing|路由|网络选路|网络调度/u,
+  Collaborative_Evaluation: /validat\w* rare|joint (?:evaluation|validation)|共同筛查|多方核验|协作验证/u,
+  Data_Centric_Machine_Learning: /data acquisition|training data quality|数据获取|合成样本|训练数据质量/u,
+  LLM_Reliability: /(?:model|peer)\w* agree|model reliability|讨论后|模型判断|回答是否可靠/u,
+  Decentralized_Free_Support_Wasserstein_Barycenter: /shared distribution|average estimate|free support|分布估计|估计.{0,4}分布|代表点|自由支撑/u,
+  When_Sample_Selection_Bias_Precipitates_Model_Collapse: /filter\w*.{0,25}(?:generator|synthetic)|recursive (?:filtering|training)|筛选.{0,7}合成|合成数据.{0,8}(?:筛选|验证)|反复筛|合成数据|模型坍缩/u,
+  DynFrs: /random forests?|随机森林/u,
+  Hessian_Free_Online_Certified_Unlearning: /hessian free|online certified|在线认证|免海森|无海森/u,
+  Soft_Weighted_Machine_Unlearning: /soft weight\w*|reweighting|lowering (?:its|the) weight|软加权|降低权重|部分降权/u,
+  EviCon: /peer (?:advice|pressure|suggestions?)|conformity|同伴(?:的)?(?:建议|意见|依据)|从众/u,
+  Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models: /illusory pattern|compan\w*.{0,24}(?:report|mention)|share of positive|报道.{0,10}公司|正面报道|虚假模式|错觉模式/u
+};
+
+function orderedSubjects(mentions: Mention[]) {
+  return [...new Set(mentions.map(m => m.subject))];
+}
+
+function researchReading(index: WikiRetrievalIndex, query: string, options: RetrievalOptions, limit: number) {
+  const { language } = options;
+  const text = subjectText(query);
+  if (paperFindingsTitle(query, language)) return;
+  const subjects = researchSubjects(index, language);
+  const lookup = (key?: string) => subjects.find(s => s.slug === key);
+  const hints = options.followUpSlugs || [];
+  const valid = hints.map(lookup);
+  const group = valid.length >= 2 && valid.length <= MAX_SUBJECTS &&
+    new Set(valid).size === valid.length && valid.every((s): s is Subject => !!s) ? valid : [];
+  const previous = lookup(options.followUpSlug);
+  const mentions = namedSubjects(text, subjects);
+  let requested = orderedSubjects(mentions);
+  const { indices, rest } = ordinalReferences(normalizeText(query), group.length);
+  const ordinal = indices[0] ?? null;
+  const comparing = RELATION.test(text) || /\b(?:which (?:one|is) (?:is )?better|which works better)\b|哪个更好|哪个更适合/u.test(text);
+  const unavailable = () => emptyRetrievalResult(index, 'insufficient-evidence');
+  if ((comparing || /论文|paper|studies/u.test(text)) && [...query.matchAll(/[《“"]([^》”"]+)[》”"]/gu)].some(m =>
+    !subjects.some(s => s.names.includes(subjectText(m[1]))))) return unavailable();
+
+  // An explicit lookup for a single paper has its own precision and tie rules.
+  if (/^(?:which|what) (?:\w+ ){0,2}paper\b|哪(?:一)?篇论文/u.test(text) && !comparing) return;
+  const works = /^(?:(?:which|what|list|give|show|any|suggest|name) (?:me |some |the |representative |related )*(?:papers|publications|studies)\b|(?:有哪些|哪几篇|代表|推荐|举|有没).{0,24}(?:论文|成果|代表作))/u.test(text);
+  if (works && comparing && requested.length === 1 && !group.length) return unavailable();
+  const topics = requested.length ? requested : group.length ? group : previous ? [previous] : [];
+  if (works && topics.length && topics.every(t => !t.paper) &&
+      (requested.length || /^(?:有哪些|有没|代表|哪几篇|举|推荐).{0,8}(?:论文|成果|代表作)(?:呢|吗)?$|^(?:which|what|any|list|show|give|name|suggest) (?:me |some |the |representative |related )*(?:papers|publications|studies)(?: illustrate the link| are related| are relevant| are there| cover both| exemplify this)?$/u.test(text))) {
+    // A shared paper must be linked to each topic in the public graph.
+    const papers = subjects.filter(s => s.paper);
+    const byTopic = topics.map(t => papers.filter(p => index.graph[t.slug]?.includes(p.slug)));
+    const common = papers.filter(p => byTopic.every(set => set.includes(p)));
+    const representatives = common.length ? common : [...new Set(byTopic.flatMap(set => set.slice(0, 1)))];
+    if (representatives.length && byTopic.every(set => set.length)) {
+      const selected = representatives.slice(0, Math.min(limit, MAX_SUBJECTS));
+      const result = subjectEvidence(index, selected, query, options, limit);
+      if (result.shouldAbstain) return result;
+      return { ...result, topicNames: topics.map(t => t.title), sharedWork: !!common.length };
+    }
+  }
+  const question = readingIntent(normalizeText(query).replace(FOLLOW_SCOPE, ' ')
+    .replace(/\b(?:have|them|link|between|similari\w*|connect\w*|relationship|relate\w*|contrast|differ\w*)\b|不同|两项|之间|共同|相同|有何|异同|两个|这几|两种|哪一个|哪个更好|哪个更适合|better|one/gu, ' '));
+  const bibliographyFollowUp = /^(?:papers?|studies)?(?:accepted|published|authors?|venues?|录用|发表|作者)$/u.test(question.subject) || /^(?:这|那)?(?:两篇|这几篇|它们)(?:论文)?(?:都|的)?(?:录用|发表|作者|会议)(?:了|是谁|有哪些)?(?:吗|呢)?$/u.test(text);
+  const plural = !!group.length && (comparing || GROUP_REFERENCE.test(text) || text.includes('分别'));
+  if (indices.some(i => !group[i]) && !requested.length) return unavailable();
+  if (indices.length > 1 && !requested.length) {
+    requested = indices.map(i => group[i]);
+  } else if (ordinal !== null && !requested.length) {
+    const target = group[ordinal];
+    const intent = readingIntent(rest);
+    const inherited = READING_FOCUS.find(([kind]) => kind === options.followUpFocus)?.[0];
+    const focus = inherited && !intent.subject && (!intent.focus || intent.focus === 'paper-overview')
+      ? inherited : intent.focus || 'paper-overview';
+    return {
+      ...subjectEvidence(index, [target], query, options, limit, focus, group),
+      resolvedReference: target.title
+    };
+  }
+
+  const studyQuery = /研究|论文|工作|两项|两篇|分别|\b(?:studies|papers|projects|work|researchers|method)\b/u.test(text);
+  // A reader can name one paper and describe the other in a different
+  // language. Only add a unique, disjoint work across a comparison boundary.
+  if (comparing && requested.length === 1 && requested[0].paper && mentions.length === 1) {
+    const known = mentions[0];
+    const others = subjects.flatMap(subject => {
+      if (!subject.paper || subject === known.subject) return [];
+      const cue = DISCOVERY_CUES[subject.slug.replace(/_zh$/, '')]?.exec(text);
+      if (!cue) return [];
+      const end = cue.index + cue[0].length;
+      const between = end <= known.start ? text.slice(end, known.start) : text.slice(known.end, cue.index);
+      if (!/和|与|跟|对比|相比|\b(?:and|with|to|versus|vs)\b/u.test(between)) return [];
+      return [{ subject, start: cue.index, end }];
+    });
+    if (others.length === 1) requested = orderedSubjects([known, others[0]].sort((a, b) => a.start - b.start));
+  }
+  if (!requested.some(s => s.paper)) {
+    // Recognize a publication described by multiple terms from its title.
+    // If several papers fit, keep the named topics instead of guessing one.
+    const titles = subjects.filter(s => s.paper && requested.filter(t =>
+      t.names.some(name => s.names.some(title => title.includes(name)))).length >= 2);
+    if (studyQuery && titles.length === 1) {
+      const paper = titles[0];
+      requested = [...new Set(requested.map(t => t.names.some(n =>
+        paper.names.some(title => title.includes(n))) ? paper : t))];
+    } else {
+      const clues = subjects.flatMap(subject => {
+        const cue = DISCOVERY_CUES[subject.slug.replace(/_zh$/, '')]?.exec(text);
+        return cue ? [{ subject, start: cue.index, end: cue.index + cue[0].length }] : [];
+      }).sort((a, b) => a.start - b.start);
+      const papers = clues.filter(m => m.subject.paper);
+      if (papers.length === 1 && !requested.length && previous && comparing && ADD_TO_PRIOR.test(text)) {
+        requested = [papers[0].subject];
+      } else if (studyQuery && papers.length >= 2) {
+        requested = orderedSubjects(papers);
+      } else if (!requested.length && clues.length >= 2 && (comparing || studyQuery || previous || papers.length)) {
+        requested = orderedSubjects(clues);
+      } else if (papers.length === 1 && studyQuery && comparing && requested.length === 1) {
+        const distinct = mentions.filter(m => m.end <= papers[0].start || m.start >= papers[0].end);
+        if (distinct.length) requested = orderedSubjects([...distinct, papers[0]].sort((a, b) => a.start - b.start));
+      } else if (!requested.length && (previous || group.length) && clues.length === 1) {
+        const suggested = clues[0].subject;
+        if ([...group, previous].some(s => s && (s === suggested || index.graph[s.slug]?.includes(suggested.slug)))) {
+          requested = [suggested];
+        }
+      }
+    }
+  }
+
+  if (requested.length === 1 && group.length && ordinal !== null && comparing && group[ordinal]) {
+    requested = [...new Set([group[ordinal], ...requested])];
+  }
+  if (requested.length === 1 && group.length && GROUP_REFERENCE.test(text)) {
+    requested = [...new Set([...group, ...requested])];
+  }
+  if (requested.length === 1 && comparing && ADD_TO_PRIOR.test(text)) {
+    const prior = (ordinal !== null ? group[ordinal] : previous) || (!group.length && lookup(options.contextSlug));
+    if (prior && prior !== requested[0]) {
+      if (/\b(?:with it|to it)\b|[与和跟]它/u.test(text)) requested.push(prior);
+      else requested.unshift(prior);
+    } else if (!prior && !group.length && /^(?:compare with|compare to|versus|vs|[与和跟]).*/u.test(text)) return unavailable();
+  }
+  if (!requested.length && group.length && (question.focus || plural || bibliographyFollowUp) &&
+      (!question.subject || bibliographyFollowUp || /^(?:dothey|differ|different|有什么|各|哪|incommon|compare|方法上|共同点|有何)$/u.test(question.subject))) {
+    requested = previous && group.includes(previous) && !plural ? [previous] : group;
+  }
+  if (requested.length === 1 && !mentions.length) {
+    return subjectEvidence(index, requested, query, options, limit, question.focus || 'detail', group.includes(requested[0]) ? group : []);
+  }
+  if (!requested.length && group.length && question.subject && /\b(?:constraint|example|result|evidence|method|that|this|its|the)\b|约束|结果|前面|其中|刚才|这种|这个/u.test(text)) {
+    const terms = tokenizeWikiQuery(query).filter(t => t.length >= 4 || /\p{Script=Han}/u.test(t));
+    const matches = group.map(subject => {
+      const pages = prepareChunks(index).filter(p => p.chunk.slug === subject.slug);
+      return { subject, hits: terms.filter(term => pages.some(p => p.termSet.has(term) || p.body.includes(term))) };
+    }).sort((a, b) => b.hits.length - a.hits.length);
+    if (matches[0].hits.length >= 2 && matches[0].hits.length > matches[1].hits.length + 1) {
+      return subjectEvidence(index, [matches[0].subject], query, options, limit, 'detail', group);
+    }
+  }
+  if (requested.length < 2) {
+    if (requested.length === 1 && !requested[0].paper && mentions.length === 1 && !comparing) {
+      const target = requested[0];
+      const rest = text.slice(0, mentions[0].start) + ' ' + text.slice(mentions[0].end);
+      if (/^\s*(?:what (?:is|does)|explain|tell me about|introduce|what about|介绍一下|介绍|解释|什么是|讲讲|说说)?\s*(?:cover|mean|study|是什么|呢)?\s*$/u.test(rest)) {
+        return subjectEvidence(index, [target], query, options, limit);
+      }
+    }
+    if (requested.length === 1 && comparing && requested[0].paper && /\b(?:compare|versus|vs|compared)\b|比较|对比|比呢/u.test(text)) return unavailable();
+    return;
+  }
+  if (requested.length > Math.min(limit, MAX_SUBJECTS)) return unavailable();
+  const remainder = mentions.reduceRight((value, m) => value.slice(0, m.start) + ' ' + value.slice(m.end), text);
+  const focus = readingIntent(remainder).focus;
+  return subjectEvidence(index, requested, query, options, limit,
+    focus === 'method' && !/计算|comput|实验|做法|方法|测量|\b(?:test\w*|method\w*|measure\w*|experiments?)\b/u.test(remainder) ? undefined : focus);
+}
+
+// Pack one primary passage per subject before allowing any second passage.
+// Publication briefs omit the long author list so later subjects fit as well.
+function subjectEvidence(index: WikiRetrievalIndex, subjects: Subject[], query: string, options: RetrievalOptions,
+  limit: number, focus?: PaperFocus, group: Subject[] = []) {
+  const { language } = options;
+  const slugs = subjects.map(s => s.slug);
+  const { scored } = scoreChunks(index, query, language);
+  // Sharing an index or CV does not establish a scientific connection.
+  const researchTopics = new Set(scored.filter(({ prepared: { chunk } }) =>
+    chunk.tags.includes('research') && !chunk.tags.includes('institution')).map(s => s.prepared.chunk.slug));
+  const separateStudies = subjects.length > 1 && subjects.every(s => s.paper) &&
+    subjects.some(s => !subjects.some(other => other !== s && index.graph[s.slug].some(neighbor =>
+      neighbor === other.slug || (researchTopics.has(neighbor) && index.graph[other.slug].includes(neighbor)))));
+  const primary: ScoredChunk[] = [];
+  const resolvedQuery = subjectText(query);
+  const named = namedSubjects(resolvedQuery, researchSubjects(index, language));
+  const bibliography = /\b(?:authors?|who wrote|venue|published|accepted|conference|doi|citation)\b|作者|发表|录用|哪年|会议|谁写/u.test(resolvedQuery);
+  const follow = !!options.followUpSlugs?.length && !named.length;
+  const sharedFollow = follow && slugs.length > 1 && !RELATION.test(resolvedQuery) && !GROUP_REFERENCE.test(resolvedQuery) &&
+    !/\b(?:each|all|better)\b|哪个更好|哪个更适合/u.test(resolvedQuery);
+  const broad = subjects.length > 1 && (!focus || focus === 'paper-overview');
+  const compareHighlights = broad && !separateStudies && subjects.every(s => s.paper);
+  const secondary: ScoredChunk[] = [];
+  const extras: ScoredChunk[] = [];
+  for (const subject of subjects) {
+    const pages = scored.filter(s => s.prepared.chunk.slug === subject.slug);
+    const overview = pages.find(s => s.prepared.chunk.chunkId.endsWith('#overview'))!;
+    const detail = pages.filter(s => s !== overview && !/^(?:see also|related research|references|papers|publications|参见|相关研究|论文|参考文献)$/iu.test(s.prepared.chunk.section))
+      .sort((a, b) => b.score - a.score);
+    const method = detail.find(s => /^(?:Method|方法)$/iu.test(s.prepared.chunk.section))
+      || detail.find(s => /^(?:Overview|概述|研究概述)$/iu.test(s.prepared.chunk.section));
+    const result = detail.find(s => RESULTS_SECTION.test(s.prepared.chunk.section));
+    const highlight = detail.find(s => /^(?:Key takeaways|关键启示)$/iu.test(s.prepared.chunk.section));
+    const specific = detail.find(s => s.prepared.section && subjectText(query).includes(subjectText(s.prepared.chunk.section)))
+      || detail.find(s => /^(?:research internship|研究实习)$/iu.test(s.prepared.chunk.section) && /internship|实习/iu.test(query));
+    const setup = detail.find(s => /^(?:Overview|概述|研究概述)$/iu.test(s.prepared.chunk.section));
+    const guarantee = detail.find(s => /exact unlearning|the certificate|guarantees? |精确遗忘|认证保证|认证条件|分布之间的差异|删除保证/iu.test(s.prepared.chunk.content));
+    // A follow-up often uses a different word for a change described in the article.
+    // Rank the body of the section, not page-wide terms repeated in every header.
+    const passage = !subject.paper && /agreement|consensus|一致/u.test(resolvedQuery) &&
+      detail.find(s => /agreement|consensus|一致率/u.test(s.prepared.body));
+    const byFocus: Partial<Record<PaperFocus, ScoredChunk | undefined>> = {
+      guarantee: guarantee || setup || highlight,
+      results: result,
+      limits: /\b(?:models?|datasets?|experiment\w*|metrics?|benchmarks?)\b|模型|数据集|实验|指标/u.test(resolvedQuery)
+        ? result || highlight : highlight || result,
+      example: setup || method || detail.find(s => /for example|for instance|例如|举例/iu.test(s.prepared.chunk.content)) || detail[0],
+      method
+    };
+    const choice = specific || passage || (focus && byFocus[focus]);
+    if (bibliography) {
+      primary.push(overview);
+      continue;
+    }
+    if (overview.prepared.chunk.paperBrief) {
+      // Keep benchmark details for follow-ups. A comparison of unrelated
+      // studies needs the central finding of each, without speculative links.
+      const { paperBrief, paperHighlight, summary } = overview.prepared.chunk;
+      // The edited highlight preserves the order of operations and conditions
+      // that a one-line search description may omit.
+      overview.excerpt = compareHighlights ? paperHighlight || paperBrief : broad && summary ? summary : paperBrief;
+      if (broad && (separateStudies || (compareHighlights && paperHighlight && !choice))) {
+        primary.push(overview);
+        continue;
+      }
+    }
+    primary.push(choice || overview);
+    // Concrete examples and methods should come from the body, without
+    // a second biographical or results paragraph competing for attention.
+    if (choice && (focus === 'example' || focus === 'method') && choice === byFocus[focus]) continue;
+    const namedSetup = setup && subject.paper && subjects.length > 1 && named
+      .some(m => !slugs.includes(m.subject.slug) && m.subject.names.some(n => subjectText(setup.prepared.chunk.content).includes(n)));
+    const related = (namedSetup && setup) || detail.find(s => s !== choice && subjects.some(other =>
+      other !== subject && other.names.some(n => subjectText(s.prepared.chunk.content).includes(n))))
+      || detail.find(s => s !== choice && s.matchedTerms.length > 0);
+    let supporting = related || highlight;
+    if (choice) {
+      supporting = overview;
+      if (focus === 'limits') supporting = highlight;
+      if (focus === 'guarantee') supporting = method !== choice ? method : highlight;
+    } else if (subject.paper && related === result) supporting = highlight;
+    if (supporting && supporting !== choice) secondary.push(supporting);
+    if (!choice && method && method !== supporting && focus !== 'results' && (namedSetup || focus === 'detail')) extras.push(method);
+    if ((focus === 'detail' || focus === 'guarantee') && highlight && highlight !== choice && highlight !== supporting) extras.push(highlight);
+  }
+  const areaOverview = broad && !bibliography && primary.every(({ prepared: { chunk } }) =>
+    chunk.tags.includes('area') && chunk.chunkId.endsWith('#overview'));
+  const passages = areaOverview ? primary : [...primary, ...secondary, ...extras];
+  const packed = boundedRetrievalResult(index, passages.slice(0, limit));
+  if (slugs.some(slug => !packed.sources.some(s => s.slug === slug))) return emptyRetrievalResult(index, 'insufficient-evidence');
+  // Only an overview can be answered with the editors' own page summaries.
+  // Never use them in place of an explanation of a method, result or limitation.
+  let overviewFallback: string | undefined;
+  if (broad && !bibliography && !sharedFollow && primary.every(({ prepared: { chunk } }, i) =>
+    chunk.summary && chunk.chunkId.endsWith('#overview') && packed.sources[i]?.chunkId === chunk.chunkId)) {
+    const label = language === 'zh' ? '站内摘要' : 'Article summaries';
+    const summaries = primary.map(({ prepared: { chunk } }, i) => {
+      const title = subjects[i].paper ? chunk.title.split(/[:：]/u)[0] : chunk.title;
+      const prefix = chunk.summary.startsWith(title) ? '' : '**' + title + '**  ';
+      return '- ' + prefix + chunk.summary + ' [' + (i + 1) + ']';
+    });
+    overviewFallback = [label, '', ...summaries].join('\n');
+  }
+  return {
+    ...packed,
+    overviewFallback,
+    areaOverview,
+    answerFocus: slugs.length > 1 ? 'connection' as const : focus,
+    separateStudies,
+    requiredSlugs: sharedFollow ? undefined : slugs,
+    readingAspect: focus,
+    followUpSlugs: group.length ? group.map(s => s.slug) : slugs,
+    comparisons: slugs.length === 1 && focus === 'results' ? primary[0].prepared.chunk.comparisons : undefined
+  };
+}
 
 function prepareChunks(index: WikiRetrievalIndex) {
   if (cachedPrepared?.fingerprint === index.indexFingerprint) return cachedPrepared.chunks;
@@ -922,9 +1315,24 @@ function selectSources(scored: ScoredChunk[], limit: number, fallbackSlug = '') 
     .filter((item) => item.score >= MIN_RETRIEVAL_SCORE)
     .sort((left, right) => right.score - left.score || left.prepared.chunk.chunkId.localeCompare(right.prepared.chunk.chunkId));
 
-  for (const item of ranked) {
+  // A second section repeating the same evidence can crowd out the other
+  // subject of a comparison. Prefer a similarly strong page that covers a
+  // missing term, then keep the deferred section available for longer answers.
+  const covered = new Set<string>();
+  const addsEvidence = (entry: ScoredChunk) => entry.matchedTerms.some(term => !IDENTITY_QUERY_TERMS.has(term) && !covered.has(term));
+  for (let i = 0; i < ranked.length; i++) {
+    let item = ranked[i];
+    if ((perPage.get(item.prepared.chunk.slug) || 0) >= 2) continue;
+    if (perPage.has(item.prepared.chunk.slug) && !addsEvidence(item)) {
+      const other = ranked.findIndex((entry, j) => j > i && entry.score >= item.score * .8
+        && !perPage.has(entry.prepared.chunk.slug) && addsEvidence(entry));
+      if (other > i) {
+        item = ranked.splice(other, 1)[0];
+        ranked.splice(i, 0, item);
+      }
+    }
     const seen = perPage.get(item.prepared.chunk.slug) || 0;
-    if (seen >= 2) continue;
+    for (const term of item.matchedTerms) covered.add(term);
     selected.push(item);
     perPage.set(item.prepared.chunk.slug, seen + 1);
     if (selected.length >= limit) break;
@@ -943,10 +1351,11 @@ function selectSources(scored: ScoredChunk[], limit: number, fallbackSlug = '') 
 function paperLookupSources(query: string, scored: ScoredChunk[], selected: ScoredChunk[], limit: number) {
   if (!/^(?:which|what)\s+(?:[\p{L}'’-]+\s+){0,3}(?:paper|publication)\b|哪(?:一)?篇论文/iu.test(query.trim())
     || /\b(?:other|compare|versus|and|or)\b|比较|对比|哪些|以及|或者/iu.test(query)) return selected;
-  const papers = selectSources(scored.filter(item => item.prepared.chunk.tags.includes('publication')), 3);
+  const papers = selectSources(scored.filter(item => item.prepared.chunk.tags.includes('paper')), 3);
   const [first, second, alternative] = papers;
+  const namedMethod = first && DISCOVERY_CUES[first.prepared.chunk.slug.replace(/_zh$/, '')]?.test(subjectText(query));
   if (!first || !second || first.prepared.chunk.slug !== second.prepared.chunk.slug
-    || !selected.includes(first) || first.matchedTerms.length < 2
+    || (!selected.includes(first) && !namedMethod) || first.matchedTerms.length < 2
     || (alternative && alternative.score >= first.score * 0.75)) return selected;
 
   const overview = scored.find(item => item.prepared.chunk.chunkId === first.prepared.chunk.slug + '#overview');
@@ -1051,9 +1460,9 @@ export function retrieveWikiContext(query: string, options: RetrievalOptions): W
   if (isExplicitGeneralConversation(query, options.language)) return emptyRetrievalResult(index);
 
   const limit = Math.max(1, Math.min(MAX_SOURCE_LIMIT, options.limit || DEFAULT_SOURCE_LIMIT));
-  const reading = paperReading(index, query, options, limit);
+  const reading = researchReading(index, query, options, limit) || paperReading(index, query, options, limit);
   if (reading) return reading;
-  const intent = homepageIntent(query, options.language);
+  const intent = homepageIntent(query, options.language) || homepageIntent(query, options.language === 'zh' ? 'en' : 'zh');
   if (intent) {
     const selected = selectBoundedTargets(
       index,

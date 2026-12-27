@@ -1,3 +1,4 @@
+import { ProfileLink } from '@/components/ProfileLink';
 import { PublicationLinkIcon, PublicationLinkLegend } from '@/components/PublicationLinkLegend';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { getCvDocument, type CvLanguage, type CvPublication } from '@/lib/cv-document-data';
@@ -83,17 +84,7 @@ export function CvDocument({ language }: Props) {
   return (
     <div className={`wiki-body ${styles.cvDocument}`} data-cv-document={language}>
       <header className={styles.header}>
-        <div className={styles.identity}>
-          <h2 className={styles.name}>
-            {cv.name}
-          </h2>
-          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download aria-label={language === 'zh' ? '下载英文简历 PDF' : 'Download PDF'}>
-            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
-            </svg>
-            <span><span className={styles.downloadText}>{language === 'zh' ? '下载英文简历 ' : 'Download '}</span>PDF</span>
-          </a>
-        </div>
+        <h2 className={styles.name}><ProfileLink language={language} text={cv.name} /></h2>
         <ul className={styles.contact}>
           {cv.contact.map((item) => (
             <li key={item.href}>
@@ -104,15 +95,23 @@ export function CvDocument({ language }: Props) {
             </li>
           ))}
         </ul>
-        <nav className={styles.jump} aria-label={language === 'zh' ? '简历目录' : 'CV sections'}>
-          <a href="#cv-education">{cv.sections.education}</a>
-          <a href="#cv-experience">{cv.sections.experience}</a>
-          <a href="#cv-service">{language === 'zh' ? '开源与服务' : 'Service'}</a>
-          <a href="#cv-publications">{language === 'zh' ? '精选论文' : 'Publications'}</a>
-        </nav>
+        <div className={styles.contents}>
+          <nav className={styles.jump} aria-label={language === 'zh' ? '简历目录' : 'CV sections'}>
+            <a href="#cv-education">{cv.sections.education}</a>
+            <a href="#cv-experience">{cv.sections.experience}</a>
+            <a href="#cv-service">{language === 'zh' ? '开源与服务' : 'Service'}</a>
+            <a href="#cv-publications">{language === 'zh' ? '精选论文' : 'Publications'}</a>
+          </nav>
+          <a className={styles.contactPdf} href={hrefWithBase(cv.pdfHref)} download title={language === 'zh' ? '下载英文简历 PDF' : 'Download PDF'} aria-label={language === 'zh' ? '下载英文简历 PDF' : 'Download PDF'}>
+            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            <span>{language === 'zh' ? '英文 PDF' : 'PDF'}</span>
+          </a>
+        </div>
       </header>
 
-      <p className={styles.profile}>{cv.profile}</p>
+      <p className={styles.profile}><ProfileLink language={language} text={cv.profile} /></p>
       <dl className={styles.researchAreas} aria-label={language === 'zh' ? '研究方向' : 'Research interests'} data-cv-areas>
         {cv.researchAreas.map(area => (
           <div key={area.label}>
@@ -221,7 +220,7 @@ export function CvDocument({ language }: Props) {
                     const name = author.replace(/[*†]+$/, '');
                     return (
                       <span key={index}>
-                        {name === cv.name ? <strong>{name}</strong> : name}{author.slice(name.length)}
+                        {name === cv.name ? <strong><ProfileLink language={language} text={name} /></strong> : name}{author.slice(name.length)}
                       </span>
                     );
                   })}

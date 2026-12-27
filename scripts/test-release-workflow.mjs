@@ -38,9 +38,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 assert.equal(Number.parseInt(process.versions.node, 10), 22, 'release workflow tests execute under Node 22');
 const CHAT_CONTRACT_META = Object.freeze({
   backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v5',
-  promptVersion: 'xinbao-grounded-conversation-v9',
-  indexVersion: 'wiki-heading-lexical-v2:test',
+  responsePolicyVersion: 'grounded-conversation-v6',
+  promptVersion: 'xinbao-grounded-conversation-v10',
+  indexVersion: 'wiki-heading-lexical-v3:test',
 });
 
 function run(command, args, options = {}) {
@@ -120,7 +120,7 @@ async function testSmokeRetry() {
         limit: 10,
         meta: {
           ...CHAT_CONTRACT_META,
-          retrievalAlgorithm: 'wiki-heading-lexical-v2',
+          retrievalAlgorithm: 'wiki-heading-lexical-v3',
           modelApiConfigured: true,
           indexFingerprint: '0'.repeat(64),
           indexedChunks: 1

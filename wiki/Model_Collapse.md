@@ -9,9 +9,9 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:32.139Z'
-content_hash: 'sha256:cef47081a4d6e2862fc59ee94e14437a5b1568bf021fb8d79cc168fefc2ae162'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.721Z'
+content_hash: 'sha256:0c527a365f3ab59aefc4640452a6cf5e3a91f53249525b8765a3322352ec14f5'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: Model Collapse
 summary: Distributional degradation during recursive model training.
@@ -27,7 +27,7 @@ When models train repeatedly on [[Synthetic_Data_and_Model_Collapse|synthetic da
 
 ## Amplification through local selection
 
-When records are held in [[Data_Silos|data silos]], a local filter may repeatedly discard examples that occur elsewhere. Qiao and colleagues studied this mechanism in their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 paper]]. Distances from [[Wasserstein_Geometry|Wasserstein geometry]] quantify the drift between generated and reference distributions across generations.
+When records are held in [[Data_Silos|data silos]], a local filter may repeatedly discard examples that occur elsewhere. [[Xinbao_Qiao|Xinbao Qiao]] and colleagues studied this mechanism in their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 paper]]. Distances from [[Wasserstein_Geometry|Wasserstein geometry]] quantify the drift between generated and reference distributions across generations.
 
 ## See also
 

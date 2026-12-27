@@ -8,9 +8,9 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:31.910Z'
-content_hash: 'sha256:c414c4cfc95b9a3889059cb80e5f7f2c70c6c0833510c6ce881768a04ceee9da'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.680Z'
+content_hash: 'sha256:067d958b467d4b4995905faafa1cb7a188a4e7a1aa72238f035da9a02f7eb57e'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: 协作评估
 language: zh
@@ -36,7 +36,7 @@ translation_of: Collaborative_Evaluation
 
 ## 代表性研究
 
-乔鑫宝等人在合成数据验证研究中比较了本地参照与多方参照，追踪误删罕见样本对后续几代模型的影响。
+[[Xinbao_Qiao|乔鑫宝]]等人在合成数据验证研究中比较了本地参照与多方参照，追踪误删罕见样本对后续几代模型的影响。
 
 | 论文 | 会议 |
 | --- | --- |

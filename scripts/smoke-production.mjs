@@ -9,8 +9,8 @@ const WIKI_SLUG = process.env.SMOKE_WIKI_SLUG || 'Xinbao_Qiao';
 const HIDDEN_SLUG = process.env.SMOKE_HIDDEN_SLUG || 'Learn_What_Matters_Data_Pruning_for_Efficient_Decentralized_Learning';
 const EXPECTED_CHAT_CONTRACT = Object.freeze({
   backendVersion: 'xinbao-chat-api-v11',
-  responsePolicyVersion: 'grounded-conversation-v5',
-  promptVersion: 'xinbao-grounded-conversation-v9',
+  responsePolicyVersion: 'grounded-conversation-v6',
+  promptVersion: 'xinbao-grounded-conversation-v10',
 });
 
 function positiveIntegerEnv(name, fallback) {
@@ -143,7 +143,7 @@ function assertChatContract(data, label) {
 
 function assertResponsePolicy(data, label, expectedMode, shouldAbstain, retrievalShouldAbstain) {
   assertChatContract(data, label);
-  assert(/^wiki-heading-lexical-v2:/.test(data.meta?.indexVersion || ''), `${label}: unexpected retrieval index version`);
+  assert(/^wiki-heading-lexical-v3:/.test(data.meta?.indexVersion || ''), `${label}: unexpected retrieval index version`);
   assert(data.meta?.responseMode === expectedMode, `${label}: expected response mode ${expectedMode}`);
   assert(data.meta?.shouldAbstain === shouldAbstain, `${label}: unexpected abstention decision`);
   assert(data.meta?.retrievalShouldAbstain === retrievalShouldAbstain, `${label}: unexpected retrieval abstention signal`);
@@ -232,9 +232,9 @@ async function main() {
   );
   assert(chatHealth.limit === 10, `Chat retrieval health: expected daily limit 10, got ${JSON.stringify(chatHealth.limit)}`);
   assertChatContract(chatHealth, 'Chat retrieval health');
-  assert(chatHealth.meta?.retrievalAlgorithm === 'wiki-heading-lexical-v2', 'Chat retrieval health: unexpected retrieval algorithm');
+  assert(chatHealth.meta?.retrievalAlgorithm === 'wiki-heading-lexical-v3', 'Chat retrieval health: unexpected retrieval algorithm');
   assert(chatHealth.meta?.modelApiConfigured === true, 'Chat retrieval health: model API configuration is not ready');
-  assert(/^wiki-heading-lexical-v2:/.test(chatHealth.meta?.indexVersion || ''), 'Chat retrieval health: missing runtime index version');
+  assert(/^wiki-heading-lexical-v3:/.test(chatHealth.meta?.indexVersion || ''), 'Chat retrieval health: missing runtime index version');
   assert(/^[a-f0-9]{64}$/.test(chatHealth.meta?.indexFingerprint || ''), 'Chat retrieval health: missing runtime index fingerprint');
   assert(Number.isInteger(chatHealth.meta?.indexedChunks) && chatHealth.meta.indexedChunks > 0, 'Chat retrieval health: runtime index is empty');
 

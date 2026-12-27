@@ -924,6 +924,15 @@ body:has(.wiki-search-panel, .chat-xinbao-shell) .wiki-home-scroll-intro {
   line-height: 1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .chat-xinbao-trigger[aria-busy="true"] svg {
+    animation: chat-trigger-spin .85s linear infinite;
+  }
+}
+@keyframes chat-trigger-spin {
+  to { transform: rotate(360deg); }
+}
+
 .chat-xinbao-trigger:hover,
 .chat-xinbao-trigger:focus {
   border-color: var(--site-theme-action-ink);
@@ -1761,11 +1770,14 @@ html[data-site-palette="text"] .chat-xinbao-shell {
   padding: clamp(20px, 4vh, 42px) 24px 72px;
 }
 
-/* Match the measured landing position while the first client scripts load. */
-.wiki-shell:has(.wiki-portal-collapsed:not([data-layout-ready])) {
-  align-items: center;
-  padding-top: 0;
-  padding-bottom: 0;
+/* Use the same top-anchored box before hydration. Only the transform changes
+   when JS takes over, so the main element never jumps from center to top. */
+.wiki-shell:has(.wiki-portal-collapsed) {
+  --portal-inset: clamp(20px, 4vh, 42px);
+  padding-top: var(--portal-inset);
+}
+.wiki-portal-collapsed:not([data-layout-ready]) {
+  transform: translateY(max(0px, min(50vh - 50%, 100vh - 100% - 120px - env(safe-area-inset-bottom, 0px)) - var(--portal-inset)));
 }
 
 .wiki-shell:has(.wiki-portal) .wiki-sidebar {
@@ -2971,20 +2983,9 @@ td:nth-child(2) > .publication-field:first-child a {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding-inline: clamp(6px, 9vw - 22px, 23px);
+  padding-inline: clamp(6px, 7.5vw - 17px, 17px);
   color: var(--site-theme-heading);
   text-underline-offset: .2em;
-}
-
-.wiki-portal-primary a + a::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: -1.5px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--site-theme-accent);
-  opacity: .7;
 }
 
 .wiki-portal-primary a:is(:hover, :focus-visible) {
@@ -7863,10 +7864,8 @@ html[data-site-custom-bg="on"] .wiki-topbar {
   -webkit-backdrop-filter: none;
 }
 
-/* Long wiki prose: skip offscreen layout/paint until near viewport. */
-.wiki-body > section,
-.wiki-body > h2,
-.wiki-body > h3 {
+/* A heading must have its real line height before the first paint. */
+.wiki-body > section:not(:first-of-type) {
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
 }
@@ -8029,7 +8028,8 @@ html[data-site-custom-bg="on"][data-site-custom-bg-ink="light"] a:visited {
 
   /* The landing page has no masthead. Leave the first row clear when expanded. */
   .wiki-shell:has(.wiki-portal) {
-    padding-top: 58px;
+    --portal-inset: 58px;
+    padding-top: var(--portal-inset);
   }
 }
 
@@ -8064,7 +8064,7 @@ html[data-site-custom-bg="on"][data-site-custom-bg-ink="light"] a:visited {
 }
 
 /* Reserve space for the introduction cue even on short landscape screens. */
-.wiki-shell:has(.wiki-portal[data-layout-ready]:not(.wiki-portal-name-only)) {
+.wiki-shell:has(.wiki-portal:not(.wiki-portal-name-only)) {
   padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
 }
 
@@ -8243,7 +8243,7 @@ body:has(.wiki-page) .site-character-ocean {
   scroll-margin-top: var(--wiki-sticky-toc-offset, 72px);
 }
 
-@media (max-width: 389px) {
+@media (max-width: 475px), (min-width: 721px) and (max-width: 850px) {
   .profile-contact .contact-address { display: none; }
   .profile-contact .contact-short { display: inline; }
 }
@@ -8253,9 +8253,8 @@ body:has(.wiki-page) .site-character-ocean {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 1em;
+    gap: 0 clamp(.7rem, 3.6vw, 1rem);
     font-size: .92rem;
-    padding-bottom: .35em;
   }
   .profile-contact a { display: inline-flex; min-height: 44px; align-items: center; }
   .wiki-page .paper-byline-fallback {
@@ -8286,6 +8285,11 @@ body:has(.wiki-page) .site-character-ocean {
 
 @media print {
   .wiki-page-tools { display: none; }
+}
+
+.wiki-profile-link,
+.wiki-body a:is([href$="/wiki/Xinbao_Qiao/"], [href$="/wiki/Qiao_Xinbao_zh/"]) {
+  white-space: nowrap;
 }
 
 .wiki-profile-portrait {
@@ -8349,7 +8353,7 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 .wiki-page[data-section="research"] .wiki-body:has(> [data-research-guide]) > p:first-child {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .wiki-body > ol:has(> .wiki-research-area, > .wiki-research-stage) {
@@ -8510,16 +8514,23 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 @media (max-width: 1100px) {
-  .wiki-page[data-section="profile"] .wiki-title {
+  .profile-heading {
     position: relative;
-    padding-left: 82px;
-    min-height: 72px;
+    min-width: 0;
+    padding-inline-start: 82px;
+  }
+
+  .wiki-page[data-section="profile"] .wiki-title {
+    min-height: 0;
+    line-height: 1.2;
+    padding-right: 0;
   }
 
   .wiki-title .wiki-profile-portrait {
     display: block;
     position: absolute;
-    top: 2px;
+    top: 50%;
+    transform: translateY(-50%);
     left: 3px;
     width: 62px;
     height: 62px;
@@ -8537,6 +8548,8 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 @media (max-width: 720px) {
+  .wiki-page[data-section="profile"] .wiki-heading-row { margin-bottom: 0; }
+
   .wiki-page[data-section]:not([data-section="profile"]) .wiki-title {
     min-height: 0;
     line-height: 1.35;
@@ -8583,12 +8596,9 @@ body:has(.wiki-page) .site-character-ocean {
     padding-inline: 6px;
   }
 
-  .wiki-page[data-section="profile"] .wiki-title {
-    font-size: 1.5rem;
-    padding-left: 68px;
-    min-height: 60px;
-    padding-right: 48px;
-  }
+  .profile-heading { padding-inline-start: 68px; }
+  .profile-contact { font-size: .875rem; }
+  .wiki-page[data-section="profile"] .wiki-title { font-size: 1.5rem; }
 
   .wiki-title .wiki-profile-portrait {
     width: 52px;
@@ -8596,8 +8606,8 @@ body:has(.wiki-page) .site-character-ocean {
   }
 }
 
-/* The publication list has one section. Keep its scope close to the year filter. */
-.wiki-page[data-section="publications"] .wiki-body > h2:only-of-type {
+/* Match as soon as the heading arrives. :only-of-type waits for the end of the streamed list. */
+.wiki-page[data-section="publications"] .wiki-body > h2:first-of-type {
   margin: .25rem 0 .6rem;
   padding: 0;
   border: 0;

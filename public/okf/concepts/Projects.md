@@ -10,9 +10,9 @@ tags:
   - overview
   - project-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:32.169Z'
-content_hash: 'sha256:b5ebc6d8d82b96b6f8437486373544b448c03c50fc6b8f2dd1d913254e793516'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.726Z'
+content_hash: 'sha256:9f1af6ab6de5ecc4b68f14f290c52f84d5d4d7fc7d13f16fc295c4b19b1cdc5b'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-03-27'
 language: en
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -36,11 +36,11 @@ source_ids:
   - src-ea6243f5808c707b
 source_path: wiki/Projects.md
 ---
-Xinbao Qiao and his collaborators study distributed estimation over networks, the verification of synthetic data, the removal and reweighting of training examples, and the reliability of language model judgments.
+[Xinbao Qiao](./Xinbao_Qiao.md) and his collaborators study distributed estimation over networks, the verification of synthetic data, the removal and reweighting of training examples, and the reliability of language model judgments.
 
 ## Decentralized Wasserstein barycenter estimation
 
-Since 2024, Qiao has studied the role of communication in networked learning. Sites estimate a [reference distribution](./Distributed_Wasserstein_Barycenter.md) by exchanging the positions of representative points with their neighbors. Each site keeps its observations local. The study measures the accuracy of the network average separately from the agreement among sites. [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
+Since 2024, he has studied the role of communication in networked learning. Sites estimate a [reference distribution](./Distributed_Wasserstein_Barycenter.md) by exchanging the positions of representative points with their neighbors. Each site keeps its observations local. The study measures the accuracy of the network average separately from the agreement among sites. [Code on GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)
 
 | Paper | Conference |
 | --- | --- |
@@ -48,7 +48,7 @@ Since 2024, Qiao has studied the role of communication in networked learning. Si
 
 ## Synthetic data verification in recursive training
 
-In 2025 and 2026, Qiao and his collaborators studied the verification of synthetic data across sites. When [generated examples](./Synthetic_Data_and_Model_Collapse.md) return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [verification across sites](./Collaborative_Evaluation.md) and traces which rare cases survive.
+In 2025 and 2026, the team studied the verification of synthetic data across sites. When [generated examples](./Synthetic_Data_and_Model_Collapse.md) return to the training set, a verifier’s decisions can persist for generations. The study compares filters based on local observations with [verification across sites](./Collaborative_Evaluation.md) and traces which rare cases survive.
 
 | Paper | Conference |
 | --- | --- |
@@ -56,7 +56,7 @@ In 2025 and 2026, Qiao and his collaborators studied the verification of synthet
 
 ## Training data removal and reweighting
 
-From 2023 to 2026, Qiao studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [deletion requests](./Machine_Unlearning.md). Soft-weighted unlearning adjusts sample weights to improve [fairness or robustness](./Fairness_and_Robustness.md). The optimization limits the estimated loss in predictive performance. Measuring the actual loss requires held-out data.
+From 2023 to 2026, he studied how to remove or adjust the influence of training examples. Online certified unlearning and local updates to random forests reduce the cost of successive [deletion requests](./Machine_Unlearning.md). Soft-weighted unlearning adjusts sample weights to improve [fairness or robustness](./Fairness_and_Robustness.md). The optimization limits the estimated loss in predictive performance. Measuring the actual loss requires held-out data.
 
 | Paper | Conference |
 | --- | --- |

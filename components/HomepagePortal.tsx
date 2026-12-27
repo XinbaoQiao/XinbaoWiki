@@ -1,5 +1,6 @@
 'use client';
 
+import { ProfileLink } from '@/components/ProfileLink';
 import type { SidebarNavItem } from '@/components/SidebarClient';
 import { VisitorAtlasDisclosure } from '@/components/VisitorAtlasDisclosure';
 import { PaperAcceptancePreview } from '@/components/PaperAcceptancePreview';
@@ -7,6 +8,7 @@ import { WikiLink } from '@/components/WikiLink';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { readingLanguage, rememberLanguage } from '@/lib/reading-language';
 import { WikiSearch, type SearchLanguage } from '@/components/WikiSearch';
 import { getRecentSiteUpdates } from '@/lib/site-updates';
 import { SlidingSelection } from '@/components/SlidingSelection';
@@ -126,9 +128,14 @@ async function fetchPortalDirectory() {
 }
 
 export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Props) {
-  const [language, setLanguage] = useState<SearchLanguage>('en');
+  const [language, setEdition] = useState<SearchLanguage>('en');
+  useLayoutEffect(() => { setEdition(readingLanguage()); }, []);
+  function setLanguage(next: SearchLanguage) {
+    rememberLanguage(next);
+    setEdition(next);
+  }
   const [directorySections, setDirectorySections] = useState<PortalSection[]>([]);
-  const [directoryStatus, setDirectoryStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [directoryStatus, setDirectoryStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [updatesAsOfDate, setUpdatesAsOfDate] = useState(updatesAsOf);
   const [browseView, setBrowseView] = useState<BrowseView>('list');
   const [activeCubeFace, setActiveCubeFace] = useState<CubeFace | null>(null);
@@ -672,35 +679,26 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   }, [language]);
 
+  // One request serves keyboard, touch and pointer entry, including rapid
+  // open/close. A failed attempt can be retried from the existing status row.
+  const directoryRequest = useRef<Promise<PortalSection[]> | null>(null);
   const reloadDirectory = useCallback(() => {
+    if (directoryRequest.current) return;
     setDirectoryStatus('loading');
-    void fetchPortalDirectory()
-      .then((payload) => {
-        setDirectorySections(payload);
-        setDirectoryStatus('ready');
-      })
-      .catch(() => {
-        setDirectoryStatus('error');
-      });
+    const pending = fetchPortalDirectory();
+    directoryRequest.current = pending;
+    pending.then(payload => {
+      setDirectorySections(payload);
+      setDirectoryStatus('ready');
+    }, () => {
+      directoryRequest.current = null;
+      setDirectoryStatus('error');
+    });
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    const loadDirectory = async () => {
-      try {
-        const payload = await fetchPortalDirectory();
-        if (cancelled) return;
-        setDirectorySections(payload);
-        setDirectoryStatus('ready');
-      } catch {
-        if (!cancelled) setDirectoryStatus('error');
-      }
-    };
-    void loadDirectory();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    if (browseOpen && directoryStatus === 'idle') reloadDirectory();
+  }, [browseOpen, directoryStatus, reloadDirectory]);
 
   useEffect(() => {
     try {
@@ -942,7 +940,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
         {navigation.length > 0 && (
           <nav className="wiki-portal-primary" aria-label={language === 'zh' ? '主导航' : 'Main navigation'}>
             {navigation.map(item => (
-              <WikiLink key={item.slug} href={withBasePath(item.href[language])}>{item.label[language]}</WikiLink>
+              <WikiLink primary key={item.slug} href={withBasePath(item.href[language])}>{item.label[language]}</WikiLink>
             ))}
           </nav>
         )}
@@ -1042,7 +1040,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
                             announcementHasTitle={item.papers.length === 1 && headline.includes(item.papers[0].title)}
                           />
                         : announcement}
-                      {!item.papers && item.detail && <p>{item.detail}</p>}
+                      {!item.papers && item.detail && <p><ProfileLink language={language} text={item.detail} /></p>}
                     </div>
                   </li>
                 );
@@ -1065,6 +1063,9 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
           open={browseOpen}
         >
           <summary
+            onFocus={reloadDirectory}
+            onPointerEnter={reloadDirectory}
+            onPointerDown={reloadDirectory}
             onMouseDown={(event) => {
               event.preventDefault();
             }}

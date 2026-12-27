@@ -11,9 +11,9 @@ tags:
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:32.203Z'
-content_hash: 'sha256:09a8419017cf5c027c119903d92edacf6f935288685e83c8e814ad526f0e00fc'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.735Z'
+content_hash: 'sha256:91627f47088975fb23b2d680106a613c7f05451fb5a87ef846977545d095c112'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-03-27'
 name: Research
 summary: >-
@@ -313,10 +313,10 @@ research_guide:
         final agreement rates can hide different proportions of these changes.
 show_summary: false
 ---
-Xinbao Qiao studies how to make AI accessible to people and institutions with limited resources and reliable at scale.
+[[Xinbao_Qiao|Xinbao Qiao]] studies how to make AI accessible to people and institutions with limited resources while keeping systems reliable at scale.
 
 ## Research areas
 
-1. **[[AI_and_Networks|AI and Networks]]** Learning algorithms help networks adapt to changes in demand. Network design shapes how devices train models and run inference together.
-2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** Decisions about which data to collect, how to use them and when to delete them shape what models learn and retain.
-3. **[[Trustworthy_AI|Trustworthy AI]]** Research on reliability, interpretability and controllability examines when models make errors, what guides their decisions and how to change specific behaviors.
+1. **[[AI_and_Networks|AI and Networks]]** Learning algorithms help networks adapt to changing demand. Network design determines how devices share the work of training and running models.
+2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** The way data are collected, used and deleted shapes what a model learns and how strongly individual records influence its predictions.
+3. **[[Trustworthy_AI|Trustworthy AI]]** Research on model behavior examines when predictions fail, which evidence shapes them and how to correct errors while preserving other capabilities.

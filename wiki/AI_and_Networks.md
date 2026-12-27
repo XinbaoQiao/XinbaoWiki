@@ -11,9 +11,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:31.886Z'
-content_hash: 'sha256:f764ae9303df35f5d6368d2c883b168e51ae47f7c2dd57c82329594bba3da0f3'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.676Z'
+content_hash: 'sha256:c9a67d69120c9f6683f6d9b63514df05f3a398bc6b4b7b61e3d145fbb429f785'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: AI and Networks
 summary: >-
@@ -37,7 +37,7 @@ Network operators make decisions with incomplete information about future demand
 
 ## Networks for AI
 
-Qiao’s doctoral research at [[The_Chinese_University_of_Hong_Kong|CUHK]] spans decentralized learning, data pruning and collaborative evaluation. In [[Distributed_Learning|distributed learning]], data placement, network topology and message exchange determine the information available to each node. Model performance, communication overhead and deployment costs all influence system design.
+[[Xinbao_Qiao|Xinbao Qiao]]’s doctoral research at [[The_Chinese_University_of_Hong_Kong|CUHK]] spans decentralized learning, data pruning and collaborative evaluation. In [[Distributed_Learning|distributed learning]], data placement, network topology and message exchange determine the information available to each node. Model performance, communication overhead and deployment costs all influence system design.
 
 For example, participants can compute a [[Distributed_Wasserstein_Barycenter|distributed Wasserstein barycenter]] to establish a shared reference distribution while keeping their records local. [[Collaborative_Evaluation|Collaborative evaluation]] draws on observations from multiple sites to fill gaps in local evidence.
 

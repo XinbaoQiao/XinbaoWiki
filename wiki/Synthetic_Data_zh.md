@@ -9,10 +9,10 @@ tags:
   - 研究概念
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.286Z'
-content_hash: 'sha256:e4275dc5e428888b1971004e2ad445d5ad4934ba64ab3cf364657064bd8f8de7'
-reviewed_at: '2026-12-26T18:29:48.851Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.743Z'
+content_hash: 'sha256:c512d137e8ff9a754060ca5dd4a0cb4fe5932c614e439c1a3ebbe0eb214cf5b7'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: 合成数据的定义与用途
 language: zh
 summary: 用于训练、评估与协作的生成数据。
@@ -25,7 +25,7 @@ translation_of: Synthetic_Data
 
 ## 合成样本的用途
 
-生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。乔鑫宝参与的[[Synthetic_Data_and_Model_Collapse|合成数据研究]]还考察了[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本的取舍]]对后续模型所学分布的影响。
+生成样本可以补充规模较小的训练集，也可以提供难以采集的测试案例。[[Xinbao_Qiao|乔鑫宝]]参与的[[Synthetic_Data_and_Model_Collapse|合成数据研究]]还考察了[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本的取舍]]对后续模型所学分布的影响。
 
 ## 跨机构的数据覆盖
 

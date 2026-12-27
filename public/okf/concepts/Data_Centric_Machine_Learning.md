@@ -8,9 +8,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:31.929Z'
-content_hash: 'sha256:568aaf635bf14698f7a1e49617ef92d13bd7d3ef53e4d4ffe8d86361c41349c8'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.686Z'
+content_hash: 'sha256:8d8dd9a98c97a9a2fba119fac31b10049704137501be8184aadfc845c2f110b4'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 language: en
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -35,19 +35,19 @@ source_ids:
   - src-998b6c4324199ad3
 source_path: wiki/Data_Centric_Machine_Learning.md
 ---
-**Data-Centric Machine Learning** studies how decisions about training data affect a model’s behavior. Xinbao Qiao studies data acquisition, data use and data deletion across the lifecycle of a model.
+**Data-Centric Machine Learning** studies how decisions about training data affect a model’s behavior. [Xinbao Qiao](./Xinbao_Qiao.md) examines how examples enter a training set, how they shape predictions and what it takes to remove their influence.
 
 ## Data Acquisition
 
-Qiao studies how [synthetic data generation](./Synthetic_Data.md) affects data quality, privacy and generalization. A local filter can measure the similarity of an example to familiar cases, but may have seen very few valid examples of a rare event. When other sites have seen similar cases, [collaborative evaluation](./Collaborative_Evaluation.md) can help the filter recognize a rare but valid example. Repeated rejection of rare cases can narrow the coverage of later training sets and contribute to [model collapse](./Synthetic_Data_and_Model_Collapse.md).
+[Synthetic data generation](./Synthetic_Data.md) can supplement scarce observations, but the quality of generated examples matters for privacy and generalization. A filter trained on local records may reject a valid example of a rare event. [Evidence from other sites](./Collaborative_Evaluation.md) can help distinguish unfamiliar cases from errors. Repeatedly excluding rare cases narrows the range of examples available for later training and can contribute to [model collapse](./Synthetic_Data_and_Model_Collapse.md).
 
 ## Data Use
 
-Qiao studies data modeling, collaborative optimization and learning system design. [Selection and weighting](./Data_Selection.md) determine which records enter training and their relative contributions. When data reside on different devices, [network conditions](./AI_and_Networks.md) also affect which information the devices can share and how often they can exchange updates.
+[Selection and weighting](./Data_Selection.md) determine which records enter training and how much each contributes. In a distributed system, [network conditions](./AI_and_Networks.md) also limit the information devices can share and how often they can exchange updates. These constraints shape the design of collaborative learning algorithms.
 
 ## Data Deletion
 
-Qiao studies the costs and guarantees of [machine unlearning](./Machine_Unlearning.md). Removing a record from storage leaves the model’s parameters unchanged. His studies of certified removal and random forests examine the updates needed to remove the record’s influence. Soft-weighted unlearning studies the effects of retaining part of a sample’s influence on fairness or robustness.
+Deleting a record from storage leaves the trained model unchanged. [Machine unlearning](./Machine_Unlearning.md) aims to remove its influence without retraining the entire model. Research on certified removal and random forests examines the cost and guarantees of these updates. Soft-weighted unlearning examines how retaining part of a record’s influence affects fairness and robustness.
 
 ## Publications
 

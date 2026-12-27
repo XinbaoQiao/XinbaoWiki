@@ -7,34 +7,19 @@ import { clearWikiTitleMorphPeers, ensureWikiTitleCache, installWikiTitleMorphHo
 
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, '');
 
-function collectWarmupHrefs(limit = 2): string[] {
-  if (typeof document === 'undefined') return [];
-  const seen = new Set<string>();
-  const out: string[] = [];
-  const add = (raw: string | null | undefined) => {
-    if (!raw || raw.startsWith('#') || out.length >= limit) return;
-    let path = raw;
-    try {
-      if (raw.includes('://')) path = new URL(raw).pathname;
-    } catch {
-      return;
-    }
-    const clean = path.split('?')[0].split('#')[0];
-    if (!clean || seen.has(clean)) return;
-    const isWiki = /\/wiki\//.test(clean);
-    const isUpdates = /\/updates\/?$/.test(clean);
-    if (!isWiki && !isUpdates) return;
-    seen.add(clean);
-    out.push(clean);
-  };
-
-  document
-    .querySelectorAll<HTMLAnchorElement>('aside.wiki-sidebar-desktop a.wiki-link-page, .wiki-main a.wiki-link-page')
-    .forEach((anchor) => {
-      const bounds = anchor.getBoundingClientRect();
-      if (bounds.width && bounds.height && bounds.bottom > 0 && bounds.top < window.innerHeight) add(anchor.getAttribute('href'));
-    });
-  return out;
+// At most two likely next articles. Navigation already has Next's viewport
+// prefetch. Never measure hidden sidebar links or traverse an entire long list.
+function collectWarmupHrefs(warmed: Set<string>) {
+  const out = new Set<string>();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.wiki-body a.wiki-link-page')) {
+    const path = link.pathname;
+    if (!path.includes('/wiki/') || path === location.pathname || warmed.has(path) || out.has(path)) continue;
+    const bounds = link.getBoundingClientRect();
+    if (!bounds.width || !bounds.height || bounds.bottom <= 0 || bounds.top >= innerHeight) continue;
+    out.add(path);
+    if (out.size === 2) break;
+  }
+  return Array.from(out);
 }
 
 /** Background collection only; no additional public analytics interface. */
@@ -66,9 +51,8 @@ export function SiteActivityRecorder() {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
       if (cancelled || document.hidden || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return;
       void ensureWikiTitleCache();
-      const hrefs = collectWarmupHrefs();
+      const hrefs = collectWarmupHrefs(warmed.current);
       hrefs.forEach((href, index) => {
-        if (warmed.current.has(href)) return;
         const id = window.setTimeout(() => {
           if (cancelled || document.hidden) return;
           try {

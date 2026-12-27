@@ -8,18 +8,18 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:13:49.563Z'
-content_hash: 'sha256:6ac93575380df83ff342b367f5033f4154a7dd7ac460c58f7a2dbd9f07283106'
-reviewed_at: '2026-12-26T18:13:51.952Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.746Z'
+content_hash: 'sha256:4a22f888c198febd461107ca926d3a213c1c0bb4bf5aa4fb72b8755c2e98059a'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:13:51.952Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -34,19 +34,19 @@ source_ids:
   - src-f6cb0623675b4752
 source_path: wiki/The_Chinese_University_of_Hong_Kong.md
 ---
-**The Chinese University of Hong Kong** (CUHK) is the current doctoral institution of [Xinbao Qiao](./Xinbao_Qiao.md), who is affiliated with its Department of Information Engineering.[^cuhk-intro]
+[Xinbao Qiao](./Xinbao_Qiao.md) is a PhD student in the Department of Information Engineering at **The Chinese University of Hong Kong** (CUHK).[^cuhk-intro]
 
 ## Degree program
 
-Qiao is a PhD student in Information Engineering under the supervision of [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md). The CUHK Graduate School describes the MPhil-PhD in Information Engineering as a research program for students pursuing fundamental and applied work in communications, networking, information processing, and security.[^cuhk-grad]
+His doctoral advisor is [Angela Yingjun Zhang](./Angela_Yingjun_Zhang.md). The CUHK Graduate School describes the MPhil-PhD in Information Engineering as a research program for students pursuing fundamental and applied work in communications, networking, information processing, and security.[^cuhk-grad]
 
 ## Academic context
 
 The Department of Information Engineering was established in 1989 and describes itself as the first and only academic department of its kind in Hong Kong.[^cuhk-ie] Its stated scope includes the generation, transmission, storage, and processing of information in real-world applications.
 
-## Connection to Qiao
+## Doctoral research
 
-Qiao’s doctoral research spans [AI and Networks](./AI_and_Networks.md), [Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md) and [Trustworthy AI](./Trustworthy_AI.md). His earlier research on [machine unlearning](./Machine_Unlearning.md) examined the influence of individual training records. At CUHK, he also studies the effect of communication constraints on models trained and evaluated across [data silos](./Data_Silos.md).
+[Xinbao Qiao](./Xinbao_Qiao.md)’s doctoral research spans [AI and Networks](./AI_and_Networks.md), [Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md) and [Trustworthy AI](./Trustworthy_AI.md). His earlier research on [machine unlearning](./Machine_Unlearning.md) examined the influence of individual training records. At CUHK, he also studies the effect of communication constraints on models trained and evaluated across [data silos](./Data_Silos.md).
 
 One example is the distributed computation of a [Wasserstein barycenter](./Distributed_Wasserstein_Barycenter.md). Neighboring devices exchange representative points to estimate a common distribution without pooling their original observations. The cost of communication and the agreement among devices both affect the usefulness of this estimate for collaborative evaluation.
 

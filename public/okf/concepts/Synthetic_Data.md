@@ -9,18 +9,18 @@ tags:
   - research-concept
   - synthetic-data
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.286Z'
-content_hash: 'sha256:d30416dffc2a2ecd6bb44ae0c05f1a48e8892325957d0054d159836dd41dbb7d'
-reviewed_at: '2026-12-26T18:29:48.852Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.744Z'
+content_hash: 'sha256:9ad2e01f989352f9d0465736ad683b6305d48f84d1d6b955b74c15c968938249'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T18:29:48.852Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -33,7 +33,7 @@ source_path: wiki/Synthetic_Data.md
 
 ## Uses of generated examples
 
-Generated examples can supplement a small training set or supply test cases that are difficult to collect. In Qiao’s [synthetic data research](./Synthetic_Data_and_Model_Collapse.md), [the selection of examples for reuse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) also affects the distribution learned by later models.
+Generated examples can supplement a small training set or supply test cases that are difficult to collect. In [Xinbao Qiao](./Xinbao_Qiao.md)’s [synthetic data research](./Synthetic_Data_and_Model_Collapse.md), [the selection of examples for reuse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse.md) also affects the distribution learned by later models.
 
 ## Distribution coverage across sites
 

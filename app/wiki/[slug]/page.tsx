@@ -1,3 +1,4 @@
+import { WikiLink } from '@/components/WikiLink';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { EntryFigures } from '@/components/EntryFigures';
@@ -169,6 +170,19 @@ export default async function WikiPage({ params }: Props) {
       </WikiTitleText>
     </h1>
   );
+  const heading = isProfile ? (
+    <div className="profile-heading">
+      {title}
+      <div className="profile-contact">
+        {page.data.links?.map(link => link.url.startsWith('mailto:') ? (
+          <a href={link.url} key={link.url} title={link.label}>
+            <span className="contact-address">{link.label}</span>
+            <span className="contact-short">{language === 'zh' ? '邮箱' : 'Email'}</span>
+          </a>
+        ) : <a href={link.url} key={link.url}>{link.title || link.label}</a>)}
+      </div>
+    </div>
+  ) : title;
   return (
     <article
       className={isCvPage ? 'wiki-page wiki-page-cv' : 'wiki-page'}
@@ -186,24 +200,16 @@ export default async function WikiPage({ params }: Props) {
             {trail.length > 0 && (
               <nav className="entry-trail" aria-label={language === 'zh' ? '所属研究方向' : 'Research hierarchy'}>
                 {trail.map(({ href, label }) => (
-                  <a key={href} href={href}>{label}</a>
+                  <WikiLink key={href} href={href}>{label}</WikiLink>
                 ))}
               </nav>
             )}
             {(!trail.length || paper) && <span>{entryType}</span>}
           </div>
-        ) : title}
+        ) : heading}
         <ArticleTools language={language} slug={page.slug} fileName={page.fileName} />
       </div>
       {showContext && title}
-      {isProfile && <div className="profile-contact">
-        {page.data.links?.map(link => link.url.startsWith('mailto:') ? (
-          <a href={link.url} key={link.url} title={link.label}>
-            <span className="contact-address">{link.label}</span>
-            <span className="contact-short">{language === 'zh' ? '邮箱' : 'Email'}</span>
-          </a>
-        ) : <a href={link.url} key={link.url}>{link.title || link.label}</a>)}
-      </div>}
       {byline ? (
         <div className="paper-byline" id={language === 'zh' ? 'section-发表信息' : 'section-publication'}>
           <WikiMarkdown language={language} markdown={byline[1]} section="byline" />

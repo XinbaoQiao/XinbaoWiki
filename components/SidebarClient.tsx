@@ -107,6 +107,7 @@ function SidebarSections({
             {section.links.map((item) => (
               <li key={item.slug}>
                 <WikiLink
+                  primary={section.key === 'navigation' && !currentPage(item)}
                   aria-current={currentPage(item)}
                   href={withBasePath(item.href[language])}
                   titleMorphSlug={item.localizedSlug[language]}

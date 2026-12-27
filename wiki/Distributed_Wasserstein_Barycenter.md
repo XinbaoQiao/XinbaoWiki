@@ -11,10 +11,10 @@ tags:
   - concept
   - research-concept
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-26T18:29:47.249Z'
-content_hash: 'sha256:aa405226980fdca3f5ecbd327e1cf8acf01846d295ee8891e980d23af73e6b1e'
-reviewed_at: '2026-12-26T18:29:48.844Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.699Z'
+content_hash: 'sha256:511c3fc6a0aa59f20111ce73b43ace4bdd6fe307673db90a74468f6bd1241513'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Distributed Wasserstein barycenters
 summary: >-
   Estimation of a shared distribution from local observations and the
@@ -54,7 +54,7 @@ Each weight specifies how much one site contributes to the objective.
 
 ## Representative research
 
-In decentralized barycenter computation, Qiao and coauthors held the mass of each support point fixed and updated its location. With a fixed number of neighbor exchanges per update, the analysis bounds disagreement. That bound alone cannot guarantee stationarity.
+In decentralized barycenter computation, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors held the mass of each support point fixed and updated its location. With a fixed number of neighbor exchanges per update, the analysis bounds disagreement. That bound alone cannot guarantee stationarity.
 
 A separate study of synthetic data verification used a shared reference for [[Collaborative_Evaluation|collaborative evaluation]] when a sample was uncommon at one site.
 

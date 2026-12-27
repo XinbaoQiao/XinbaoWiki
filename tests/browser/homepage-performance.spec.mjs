@@ -18,6 +18,71 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
+test('directory data waits for intent and is shared across focus, click and reopen', async ({ page }) => {
+  const requests = [];
+  page.on('request', req => {
+    if (new URL(req.url()).pathname === basePath + '/portal-directory.json') requests.push(req.url());
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const directory = page.locator('#portal-directory');
+  await expect(directory).toHaveAttribute('data-directory-status', 'idle');
+  expect(requests).toHaveLength(0);
+  const summary = directory.locator(':scope > summary');
+  await summary.focus();
+  await expect(directory).toHaveAttribute('data-directory-status', 'ready');
+  await summary.press('Enter');
+  await expect(directory).toHaveAttribute('open', '');
+  await summary.click();
+  await expect(directory).not.toHaveAttribute('open', '');
+  await summary.click();
+  await expect(directory).toHaveAttribute('open', '');
+  expect(requests).toHaveLength(1);
+});
+
+test('collapsed research sections do not transfer their illustrations', async ({ page }) => {
+  const paths = new Set();
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (req.resourceType() === 'image') paths.add(url.searchParams.get('url') || url.pathname + url.search);
+  });
+  await page.goto(basePath + '/wiki/Research/', { waitUntil: 'networkidle' });
+  const guide = page.locator('[data-research-guide]');
+  const hidden = await guide.locator('details:not([open]) img').evaluateAll(images =>
+    images.map(image => image.getAttribute('src')));
+  expect(hidden.length).toBeGreaterThan(0);
+  expect(hidden.filter(path => paths.has(path))).toEqual([]);
+  const first = guide.locator('details').first();
+  await first.locator('summary').click();
+  const image = first.locator('img').first();
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  expect(paths.has(hidden[0])).toBe(true);
+});
+
+test('inline illustrations reserve their final height while loading', async ({ page }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(url => url.pathname.startsWith(basePath + '/related/') && url.pathname.endsWith('.webp'), async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto(basePath + '/wiki/Wasserstein_Geometry/', { waitUntil: 'domcontentloaded' });
+  const image = page.locator('.entry-figure-inline img').first();
+  let before;
+  try {
+    await image.scrollIntoViewIfNeeded();
+    before = await image.evaluate(img => img.getBoundingClientRect().height);
+    expect(before).toBeGreaterThan(0);
+  } finally {
+    release();
+  }
+  const after = await image.evaluate(async img => {
+    await img.decode();
+    return img.getBoundingClientRect().height;
+  });
+  expect(Math.abs(after - before)).toBeLessThan(1);
+});
+
 for (const width of [1440, 390]) {
   test(`reversing a disclosure keeps the new animation's height pin at ${width}px`, async ({ page }, testInfo) => {
     const errors = [];

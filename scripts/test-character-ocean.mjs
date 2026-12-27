@@ -179,6 +179,9 @@ try {
   engine.setOptions({ reducedMotion: true });
   assert.equal(frames.size, 0, 'reduced motion keeps a still frame');
   const stillPaints = paints;
+  resizeObservers[0].fn();
+  engine.setOptions({ reducedMotion: true });
+  assert.equal(paints, stillPaints, 'unchanged sizes and preferences do not redraw the static canvas');
   parent.clientWidth = 1280;
   resizeObservers[0].fn();
   assert.equal(canvas.width, 1280);

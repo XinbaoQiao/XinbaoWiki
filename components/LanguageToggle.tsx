@@ -1,6 +1,7 @@
 'use client';
 
-import { useGuideLocation, useSubareaAnchor } from '@/lib/guide-location';
+import { rememberLanguage } from '@/lib/reading-language';
+import { useGuideLocation, useReadingPosition, useSubareaAnchor } from '@/lib/guide-location';
 import { useChineseArchive } from '@/components/useChineseArchive';
 
 
@@ -133,6 +134,7 @@ export function LanguageToggle() {
   const isWikiPage = decodeURIComponent(pathname).split('/').includes('wiki');
 
   const slug = activeSlug(pathname);
+  const position = useReadingPosition(englishSlug(slug));
 
   const isChinesePage = useChineseArchive() || isChineseSlug(slug);
 
@@ -142,6 +144,7 @@ export function LanguageToggle() {
     // Wiki articles use their slug, archive editions use the fragment. The homepage
     // is owned by HomepagePortal — do not force 'en' here or ZH ocean glyphs never arm.
     if (!isWikiPage && !pathname.includes('/updates')) return;
+    rememberLanguage(isChinesePage ? 'zh' : 'en');
     document.documentElement.lang = isChinesePage ? 'zh-CN' : 'en';
   }, [isChinesePage, isWikiPage, pathname]);
 
@@ -154,7 +157,7 @@ export function LanguageToggle() {
   const targetSlug = isChinesePage ? englishSlug(slug) : chineseSlug(slug);
 
   const selection = guide && (englishSlug(slug) === 'Research' || guide.split('.')[0] === englishSlug(slug)) ? `?guide=${encodeURIComponent(guide)}` : '';
-  const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}${englishSlug(slug) === 'Research' ? subarea : ''}`;
+  const href = `/wiki/${encodeURIComponent(targetSlug)}/${selection}${englishSlug(slug) === 'Research' ? subarea : position}`;
 
   const accessibleLabel = isChinesePage ? 'Switch to English' : '切换至中文';
 

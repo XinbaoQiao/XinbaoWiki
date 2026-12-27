@@ -10,10 +10,10 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T17:57:21.043Z'
-content_hash: 'sha256:2393f48dd98234857aafc272ddd3935b53ed9d073a7b93946733a25b3e7772de'
-reviewed_at: '2026-12-26T17:57:22.552Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.738Z'
+content_hash: 'sha256:40c06fbb7813ee3b39458d2e6ee1a88dd325496c4299df4e57a44b2fd4e6f9f6'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Shandong University
 summary: >-
   Xinbao Qiao completed his bachelor’s degree in Communication Engineering at
@@ -39,21 +39,21 @@ links:
     url: 'https://www.en.sdu.edu.cn/About.htm'
 show_summary: false
 ---
-[[Xinbao_Qiao|Xinbao Qiao]] completed his bachelor’s degree at **Shandong University** (SDU) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
+[[Xinbao_Qiao|Xinbao Qiao]] earned a Bachelor of Engineering in Communication Engineering at **Shandong University** (SDU) in 2022.[^sdu-about]
 
 ## Degree program
 
-Qiao studied Communication Engineering, providing a foundation for his later work on [[Distributed_Learning|distributed learning]], [[Data_Silos|data silos]], and data pruning for decentralized learning.
+His training in communication engineering laid the groundwork for his later research on [[Distributed_Learning|distributed learning]], [[Data_Silos|data silos]], and data pruning for decentralized learning.
 
 ## Academic context
 
 Shandong University identifies its main body, Shandong Imperial College, as established in 1901 and describes it as one of the first institutions of modern higher education in China. The university is a broad comprehensive institution with campuses across Jinan, Qingdao, and Weihai.
 
-## Connection to Qiao
+## Subsequent research
 
-[[AI_and_Networks|AI and Networks]]. Qiao studies how network topology and communication constraints affect learning across devices.
+[[AI_and_Networks|AI and Networks]]. He studies how network topology and communication constraints affect learning across devices.
 
-[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]. Qiao studies the latency and update costs of [[Machine_Unlearning|machine unlearning]] when a deployed model must respond to a request to delete training data.
+[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]. He studies the latency and update costs of [[Machine_Unlearning|machine unlearning]] when a deployed model must respond to a request to delete training data.
 
 ## See also
 

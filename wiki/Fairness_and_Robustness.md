@@ -10,9 +10,9 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T05:59:32.006Z'
-content_hash: 'sha256:48523bce513ab21fbbfa415e971c464ba2814dd284728b5f27779b625ae76897'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.706Z'
+content_hash: 'sha256:ee892ca063898ab960745a69327f53b7efa6323c46776dffe237cfae611d42e6'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: Fairness and Robustness
 summary: >-
@@ -42,7 +42,7 @@ A test might vary the quality of the input, introduce errors in training labels 
 
 ## Representative research
 
-In their study of soft-weighted unlearning, Qiao and his coauthors examined how [[Data_Selection|changing training weights]] affects group disparities, robustness and overall utility. This [[Data_Centric_Machine_Learning|data-centric approach]] extends [[Machine_Unlearning|machine unlearning]] to settings where an example’s influence should change by degrees.
+In their study of soft-weighted unlearning, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors examined how [[Data_Selection|changing training weights]] affects group disparities, robustness and overall utility. This [[Data_Centric_Machine_Learning|data-centric approach]] extends [[Machine_Unlearning|machine unlearning]] to settings where an example’s influence should change by degrees.
 
 | Paper | Conference |
 | --- | --- |

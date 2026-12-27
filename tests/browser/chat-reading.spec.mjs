@@ -4,6 +4,31 @@ const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
 const chat = `${base}/api/chat-with-xinbao/`;
 test.use({ userAgent: 'xinbaopedia-deployment-browser-qa/1' });
 
+test('first chat tap acknowledges input while its script is still in flight', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({ json: { enabled: false, cells: [] } }));
+  await page.route(url => url.pathname === chat, route => route.fulfill({ json: { limit: 10, remaining: 10 } }));
+  await page.goto(base + '/wiki/Research_zh/', { waitUntil: 'networkidle' });
+  let resume;
+  const gate = new Promise(resolve => { resume = resolve; });
+  await page.route(url => url.pathname.includes('/_next/static/chunks/') && url.pathname.endsWith('.js'), async route => {
+    await gate;
+    await route.continue();
+  });
+  const trigger = page.locator('.chat-xinbao-trigger');
+  try {
+    await trigger.evaluate(button => button.click());
+    await expect(trigger).toHaveAttribute('aria-busy', 'true');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger.locator('svg')).toBeVisible();
+  } finally {
+    resume();
+  }
+  await expect(page.locator('.chat-xinbao-shell textarea')).toBeEditable();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(trigger).not.toHaveAttribute('aria-busy');
+});
+
 for (const zh of [false, true]) {
   test(`Research chat follows the area order in ${zh ? 'Chinese' : 'English'}`, async ({ page }) => {
     await page.setViewportSize(zh ? { width: 320, height: 568 } : { width: 1440, height: 900 });
@@ -14,6 +39,9 @@ for (const zh of [false, true]) {
     const labels = await page.locator('[data-guide-area] h3 a').allTextContents();
     expect(labels).toHaveLength(3);
     await page.locator('.chat-xinbao-trigger').click();
+    const intro = page.locator('.chat-xinbao-intro a');
+    await expect(intro).toHaveText(zh ? '乔鑫宝' : 'Xinbao Qiao');
+    await expect(intro).toHaveAttribute('href', base + (zh ? '/wiki/Qiao_Xinbao_zh/' : '/wiki/Xinbao_Qiao/'));
     const examples = page.locator('.chat-xinbao-quick-reply');
     await expect(examples).toHaveCount(4);
     await expect(examples.first()).toContainText(zh ? '研究方向' : 'research interests');
@@ -44,7 +72,7 @@ for (const zh of [false, true]) {
       }
       requests.push(route.request().postDataJSON());
       return route.fulfill({ json: {
-        reply: '**Evidence [1]**. [2] [3]\n\n`code [1]` and $x[1]$',
+        reply: (zh ? '乔鑫宝' : 'Xinbao Qiao') + ' **Evidence [1]**. [2] [3]\n\n`code [1]` and $x[1]$',
         sources: [source, { ...source, href: '//outside.invalid/wiki/example', chunkId: 'bad' }, { ...source, chunkId: 'other', title: 'AI', href: base + '/wiki/Trustworthy_AI' + suffix + '/' }],
         limit: 10, remaining: 10 - requests.length
       } });
@@ -67,6 +95,7 @@ for (const zh of [false, true]) {
     await expect(notes).toBeVisible();
     expect(requests).toHaveLength(1);
     expect(requests[0].message).toBe(question + ' (EviCon)');
+    await expect(dialog.locator('.wiki-profile-link')).toHaveAttribute('href', base + (zh ? '/wiki/Qiao_Xinbao_zh/' : '/wiki/Xinbao_Qiao/'));
     await expect(dialog.locator('.chat-xinbao-citation')).toHaveCount(2);
     await expect(dialog.locator('.chat-xinbao-citation').first()).toHaveAttribute('href', href);
     await expect(dialog.locator('.chat-xinbao-citation').last()).toHaveText('[3]');
@@ -107,17 +136,20 @@ for (const zh of [false, true]) {
       if (route.request().method() === 'GET') return route.fulfill({ json: { limit: 10, remaining: 10 } });
       requests.push(route.request().postDataJSON());
       const sources = [source(paper)];
-      if (requests.length === 3) sources.push(source('DynFrs' + suffix));
+      const pair = [paper, 'DynFrs' + suffix];
+      if (requests.length === 3) sources.unshift(source(pair[1])); // citation order differs from the question
+      if (requests.length === 5) sources[0] = source(pair[1]);
       return route.fulfill({ json: {
         reply: (zh ? '纠正错误和放弃正确答案应分开统计。' : 'Count corrections and lost correct answers separately.') +
-          (sources.length === 1 ? ' [1]' : ' [1][2]'), sources, limit: 10, remaining: 10 - requests.length
+          (sources.length === 1 ? ' [1]' : ' [1][2]'), sources, limit: 10, remaining: 10 - requests.length,
+        followUpSlugs: requests.length >= 3 ? pair : undefined, followUpFocus: requests.length === 4 ? 'results' : undefined
       } });
     });
     await page.goto(base + '/wiki/Research' + suffix + '/', { waitUntil: 'networkidle' });
     await page.locator('.chat-xinbao-trigger').click();
     const dialog = page.locator('.chat-xinbao-shell');
-    const questions = zh ? ['介绍 EviCon', '实验怎么做的？', '和 DynFrs 比呢？', '具体数据呢？'] :
-      ['Tell me about EviCon', 'How did they test it?', 'Compare with DynFrs', 'What were the numbers?'];
+    const questions = zh ? ['介绍 EviCon', '实验怎么做的？', '和 DynFrs 比呢？', '前者的具体数据呢？', '后者呢？'] :
+      ['Tell me about EviCon', 'How did they test it?', 'Compare with DynFrs', 'What were the numbers for the first paper?', 'And the latter?'];
     const send = async (message, count) => {
       await dialog.locator('textarea').fill(message);
       await dialog.locator('button[type=submit]').click();
@@ -126,8 +158,13 @@ for (const zh of [false, true]) {
     for (const [i, question] of questions.entries()) await send(question, i + 1);
     await dialog.locator('.chat-xinbao-new-chat').click();
     await send(questions[0], 1);
-    expect(requests.map(item => item.followUpSlug)).toEqual([undefined, paper, paper, undefined, undefined]);
-    expect(requests[4].conversationId).not.toEqual(requests[0].conversationId);
+    expect(requests.map(item => item.followUpSlug)).toEqual([undefined, paper, paper, undefined, paper, undefined]);
+    expect(requests[3].followUpSlugs).toEqual([paper, 'DynFrs' + suffix]);
+    expect(requests[4].followUpSlugs).toEqual(requests[3].followUpSlugs);
+    expect(requests[4].followUpFocus).toBe('results');
+    expect(requests[5].followUpSlugs).toBeUndefined();
+    expect(requests[5].followUpFocus).toBeUndefined();
+    expect(requests[5].conversationId).not.toEqual(requests[0].conversationId);
     expect(Object.keys(requests[1]).sort()).toEqual(['conversationId', 'followUpSlug', 'language', 'message']);
     expect(requests[1].message).toBe(questions[1]);
   });

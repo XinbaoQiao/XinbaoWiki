@@ -8,10 +8,10 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T21:15:18+08:00'
-modified: '2026-12-26T17:49:23.230Z'
-content_hash: 'sha256:d3ab6d29fd88b9b4d06de70e38767403c635af9e6961abd75575e92be3733d3d'
-reviewed_at: '2026-12-26T17:49:25.389Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.678Z'
+content_hash: 'sha256:4074e0c6459f802d3f1da7f18388be63def634f42fd41a6f2325bc15eb3de65c'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Angela Yingjun Zhang
 summary: CUHK Information Engineering professor and doctoral advisor of Xinbao Qiao.
 occupation:
@@ -33,11 +33,11 @@ Zhang is a faculty member in [[The_Chinese_University_of_Hong_Kong|The Chinese U
 
 ## Research
 
-Her research pages list wireless communications and networking as the main area. The specific topics include machine learning and AI in wireless communication and networking, convex and non-convex optimization, reconfigurable intelligent surfaces, massive MIMO, semantic and task-oriented communications, and 5G and 6G wireless technologies. These topics form the institutional context for Qiao's [[AI_and_Networks|AI and Networks]] direction.
+Zhang studies wireless communications and networking, applying machine learning, convex optimization and non-convex optimization to 5G and 6G systems. Her research also covers reconfigurable intelligent surfaces, massive MIMO, and semantic and task-oriented communications.
 
-## Connection to Qiao
+## Doctoral supervision
 
-Zhang is [[Xinbao_Qiao|Xinbao Qiao]]'s doctoral advisor at CUHK, where his research focuses on networked AI systems, decentralized learning, and reliability under communication constraints.
+Zhang supervises [[Xinbao_Qiao|Xinbao Qiao]] at CUHK. His doctoral research in [[AI_and_Networks|AI and Networks]] examines how communication constraints affect decentralized learning and the reliability of networked AI systems.
 
 [^cuhk-profile]: Angela Yingjun Zhang's [official CUHK homepage](https://staff.ie.cuhk.edu.hk/~yjzhang/) lists her as Professor in the Department of Information Engineering at The Chinese University of Hong Kong and as an IEEE Fellow.
 

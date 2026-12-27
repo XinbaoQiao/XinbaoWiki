@@ -10,10 +10,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-06T06:22:22+08:00'
-modified: '2026-12-26T18:29:47.248Z'
-content_hash: 'sha256:6e80333311622db043d7f44836c21781670e7030a8f37e2601a980197f86ddca'
-reviewed_at: '2026-12-26T18:29:48.843Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.697Z'
+content_hash: 'sha256:ceb7707ec64db895cb6d617c648176ed32a7c513dab62ab22d62bdd60e8acdec'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Distributed Learning
 summary: >-
   Coordination of training across devices with separate data and computing
@@ -38,7 +38,7 @@ If everyone will use one shared model, the quality of that model matters. If eac
 
 ## Representative research
 
-In a study of decentralized barycenters, Qiao and coauthors examined how neighboring devices estimate a [[Distributed_Wasserstein_Barycenter|shared distribution]]. They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [[Collaborative_Evaluation|collaborative evaluation]].
+In a study of decentralized barycenters, [[Xinbao_Qiao|Xinbao Qiao]] and his coauthors examined how neighboring devices estimate a [[Distributed_Wasserstein_Barycenter|shared distribution]]. They measured both the quality of the average estimate and the disagreement between devices. The latter matters when a participant uses its own estimate for [[Collaborative_Evaluation|collaborative evaluation]].
 
 | Paper | Conference |
 | --- | --- |

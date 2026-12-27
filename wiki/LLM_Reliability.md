@@ -9,10 +9,10 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T20:19:54.129Z'
-content_hash: 'sha256:814022713bfc0cf2e17e0b415afe1b0265afb10814322433c37455b04a94617c'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.716Z'
+content_hash: 'sha256:c14012fd584c36c7fc3e445ed78e7ea613c0c647bc26848381e0cc1fb530fa6a'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: Language model reliability
 summary: 'Evidence behind language model answers, revisions and benchmark scores.'
 aliases:
@@ -38,7 +38,7 @@ TruthfulQA tests whether models reproduce common misconceptions. Separate work s
 
 ## Representative research
 
-Qiao worked on language model reliability and [[Synthetic_Data_and_Model_Collapse|synthetic data evaluation]] during his research internship at [[NUSRI_CQ|NUSRI-CQ]]. Two studies examine different sources of error.
+[[Xinbao_Qiao|Xinbao Qiao]] worked on language model reliability and [[Synthetic_Data_and_Model_Collapse|synthetic data evaluation]] during his research internship at [[NUSRI_CQ|NUSRI-CQ]]. Two studies examine different sources of error.
 
 - **Initial judgments** The researchers varied the number of reports about each group while holding the proportion of favorable reports constant.
 - **Revised judgments** The researchers varied the quality of a peer’s evidence and tracked corrections and new errors separately.

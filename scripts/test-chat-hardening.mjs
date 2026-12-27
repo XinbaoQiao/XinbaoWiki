@@ -13,7 +13,9 @@ function hasAll(text, needles, label) {
   }
 }
 
-assert.match(panel, /CLIENT_REQUEST_TIMEOUT_MS = 25_000/, 'client leaves headroom beyond the backend provider deadline');
+const clientTimeout = Number(panel.match(/CLIENT_REQUEST_TIMEOUT_MS = ([\d_]+)/)?.[1].replaceAll('_', ''));
+const providerTimeout = Number(route.match(/const REQUEST_TIMEOUT_MS = ([\d_]+)/)?.[1].replaceAll('_', ''));
+assert.ok(clientTimeout > providerTimeout, 'client leaves headroom beyond the backend provider deadline');
 assert.match(route, /REQUEST_TIMEOUT_MS = 45_000/, 'backend provider deadline accommodates the observed upstream latency');
 assert.ok(panel.includes('activeRequestRef = useRef<AbortController | null>(null)'), 'client keeps the active AbortController');
 hasAll(panel, ['const controller = new AbortController()', 'signal: controller.signal'], 'client passes AbortController.signal to fetch');

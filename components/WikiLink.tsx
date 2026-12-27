@@ -69,6 +69,8 @@ type Props = {
   titleMorphOrigin?: 'chrome' | 'body';
   onClick?: ComponentProps<'a'>['onClick'];
   onMouseEnter?: ComponentProps<'a'>['onMouseEnter'];
+  /** Reserve viewport prefetch for short primary navigation. */
+  primary?: boolean;
   'aria-current'?: ComponentProps<'a'>['aria-current'];
   'aria-label'?: string;
   'aria-selected'?: ComponentProps<'a'>['aria-selected'];
@@ -88,6 +90,7 @@ export function WikiLink({
   titleMorphOrigin = 'chrome',
   onClick,
   onMouseEnter,
+  primary = false,
   title,
   ...rest
 }: Props) {
@@ -113,15 +116,16 @@ export function WikiLink({
     ? wikiTitleViewTransitionName(morphSlug)
     : undefined;
 
-  const handleMouseEnter = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    onMouseEnter?.(event);
-    // Explicit prefetch on hover — helps first soft-nav after idle warmup window.
+  const prefetchOnIntent = useCallback(() => {
+    if (primary || href.startsWith('#')) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
     try {
       router.prefetch(href);
     } catch {
       /* ignore */
     }
-  }, [href, onMouseEnter, router]);
+  }, [href, primary, router]);
 
   const handleClick = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
@@ -175,7 +179,10 @@ export function WikiLink({
       className={mergedClassName}
       href={href}
       onClick={handleClick}
-      onMouseEnter={handleMouseEnter}
+      prefetch={primary ? undefined : false}
+      onMouseEnter={event => { onMouseEnter?.(event); prefetchOnIntent(); }}
+      onFocus={prefetchOnIntent}
+      onTouchStart={prefetchOnIntent}
       title={title}
       {...rest}
     >

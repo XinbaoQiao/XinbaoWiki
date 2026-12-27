@@ -1,5 +1,6 @@
 'use client';
 
+import { thumbnailSrcSet } from '@/lib/thumbnail';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { WikiLink } from '@/components/WikiLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationLinkTitle, publicationResourceLabel, isPdfHref } from '@/components/PublicationLinkLegend';
@@ -50,13 +51,15 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
   }
 
   function imageButton(image: PaperHighlightImage, paper: AcceptedPaper, className: string, kind: string, options?: { priority?: boolean; sizes?: string }) {
-    const sizes = options?.sizes ?? (detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px');
-    const srcSet = gallerySrcSet(withBasePath(image.image), image.width);
+    const src = withBasePath(image.image);
+    const compact = kind === 'first-page' && !detailed;
+    const sizes = compact ? undefined : options?.sizes;
+    const srcSet = compact ? thumbnailSrcSet(src) : gallerySrcSet(src, image.width);
     return <button className={className} type="button" aria-label={`${copy.figure}: ${image.image_alt}`} data-paper-image={kind} onClick={() => showImage(image, paper.title)}>
       <img
-        src={withBasePath(image.image)}
         srcSet={srcSet}
         sizes={sizes}
+        src={src}
         width={image.width}
         height={image.height}
         alt={image.image_alt}
@@ -131,7 +134,7 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
           return (
             <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={!isActive}>
               {((visible && open) || retainContent) && isActive && <>
-              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: true, sizes: detailed ? '(max-width: 1023px) 90vw, 420px' : '(max-width: 720px) 45vw, 260px' })}
+              {imageButton({ image: paper.image, width: paper.width, height: paper.height, image_alt: `${paper.title} — ${pageLabel}` }, paper, styles.imageLink, 'first-page', { priority: true, sizes: '(max-width: 1023px) 90vw, 420px' })}
               {detailed && highlight && <div className={styles.highlight} data-paper-highlight="">
                 <h3 className={styles.paperTitle} data-paper-title=""><WikiLink href={withBasePath(`/wiki/${slug}/`)} titleMorphSlug={slug} titleMorphDestTitle={paper.title}>{paper.title}</WikiLink></h3>
                 <p className={styles.tldr}><strong>TL;DR</strong><span>{highlight.tldr}</span></p>

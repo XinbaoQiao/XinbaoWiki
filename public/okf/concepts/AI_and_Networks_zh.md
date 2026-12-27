@@ -9,9 +9,9 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:31.884Z'
-content_hash: 'sha256:b68b57af42aa6b26b87e83e65ee95c800cf95364b35f0220fafcc429fed65e6f'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.674Z'
+content_hash: 'sha256:260a275a0c467d5e50c013f98677ee68fa92ace3909ebc4b851b1a9fb153dd51'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 language: zh
 lifecycle:
@@ -19,7 +19,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -40,7 +40,7 @@ source_path: wiki/AI_and_Networks_zh.md
 
 ## 用网络支撑 AI（Networks for AI）
 
-乔鑫宝在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)的博士研究涉及去中心化学习、数据剪枝和协作评估。在[分布式学习](./Distributed_Learning_zh.md)中，数据的位置、网络拓扑和消息传递方式共同决定了各节点能利用的信息。设计学习系统时，需要同时考虑模型表现、通信开销和部署成本。
+[乔鑫宝](./Qiao_Xinbao_zh.md)在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)的博士研究涉及去中心化学习、数据剪枝和协作评估。在[分布式学习](./Distributed_Learning_zh.md)中，数据的位置、网络拓扑和消息传递方式共同决定了各节点能利用的信息。设计学习系统时，需要同时考虑模型表现、通信开销和部署成本。
 
 例如，各方可以通过计算[分布式 Wasserstein 重心](./Distributed_Wasserstein_Barycenter_zh.md)，在本地保留原始记录的同时，共同建立一个用于比较样本的参考分布。跨机构的[协作评估](./Collaborative_Evaluation_zh.md)则利用不同来源的观测，补充单个站点缺失的证据。
 

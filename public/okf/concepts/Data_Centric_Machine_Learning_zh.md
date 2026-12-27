@@ -8,9 +8,9 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T05:59:31.928Z'
-content_hash: 'sha256:1031361c2cf56b3313402ed442d65c39d32c7026f72163a2a016ba14d44598a4'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:45:15.438Z'
+content_hash: 'sha256:39cb26921b012b2d63aca1b87a33a077054b2d865ed5d9e8e0ecf6a990b1e41e'
+reviewed_at: '2026-12-27T11:45:18.508Z'
 review_due: '2027-06-25'
 language: zh
 aliases:
@@ -22,7 +22,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:45:18.508Z'
   reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
@@ -35,19 +35,19 @@ source_ids:
   - src-998b6c4324199ad3
 source_path: wiki/Data_Centric_Machine_Learning_zh.md
 ---
-**以数据为中心的机器学习**研究训练数据的选择和处理对模型表现的影响。乔鑫宝的研究涵盖数据获取、数据使用和数据删除三个阶段。
+**以数据为中心的机器学习**研究训练数据的选择和处理对模型表现的影响。[乔鑫宝](./Qiao_Xinbao_zh.md)关注样本如何进入训练集、如何影响预测，以及消除这种影响需要付出的代价。
 
 ## 数据获取
 
-乔鑫宝研究[合成数据生成](./Synthetic_Data_zh.md)对数据质量、隐私和模型泛化能力的影响。本地筛选器可能因为缺少参照，把罕见但真实的样本当成错误。如果其他站点有类似记录，[协作评估](./Collaborative_Evaluation_zh.md)就能为筛选提供更多依据。反复误删罕见样本可能使后续训练集的覆盖范围逐渐缩小，加剧[模型坍缩](./Synthetic_Data_and_Model_Collapse_zh.md)。
+真实观测有限时，[合成数据生成](./Synthetic_Data_zh.md)技术可以补充训练样本。生成过程和样本质量会影响隐私保护与模型的泛化能力。只参考本地记录的筛选器可能把罕见但有效的样本当成错误。[多方协作评估](./Collaborative_Evaluation_zh.md)可以借助其他站点的记录核验这些样本。反复误删罕见样本会缩小后续训练集的覆盖范围，可能引发[模型坍缩](./Synthetic_Data_and_Model_Collapse_zh.md)。
 
 ## 数据使用
 
-乔鑫宝研究数据建模、协同优化和学习系统设计。[样本选择与加权](./Data_Selection_zh.md)决定了哪些记录参与训练以及各自的相对贡献。数据保存在不同设备上时，参与方还要根据[网络条件](./AI_and_Networks_zh.md)决定交换的信息和更新的频率。
+[样本选择与加权](./Data_Selection_zh.md)决定哪些记录参与训练，以及每条记录的相对贡献。数据分散在多台设备上时，[网络条件](./AI_and_Networks_zh.md)还会限制设备能交换的信息和更新频率。协同学习算法的设计需要考虑这些限制。
 
 ## 数据删除
 
-乔鑫宝研究[机器遗忘](./Machine_Unlearning_zh.md)的更新成本和删除保证。从存储系统删除一条记录，模型的参数并不会随之改变。他在认证删除和随机森林两项工作中考察了消除样本影响所需的模型更新。软加权遗忘则研究部分保留样本影响对公平性或鲁棒性的作用。
+从存储系统删除一条记录后，已训练的模型仍然保留着这条记录的影响。[机器遗忘](./Machine_Unlearning_zh.md)研究如何在不重新训练整个模型的情况下消除这种影响。认证删除和随机森林的相关研究考察更新成本与删除保证。软加权遗忘则考察部分保留样本影响对公平性和鲁棒性的作用。
 
 ## 论文
 

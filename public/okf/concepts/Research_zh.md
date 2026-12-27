@@ -10,9 +10,9 @@ tags:
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:32.201Z'
-content_hash: 'sha256:3c5964e9f348cfb8041321bf5aa8624cf314f05aad6aac04ed979253d917ce31'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.733Z'
+content_hash: 'sha256:73a680275a6227fd6dac355c2d623959485a9b30e25125b5c6eb3e787c2d279d'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-03-27'
 language: zh
 lifecycle:
@@ -20,7 +20,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -30,10 +30,10 @@ retrieval:
 source_ids: []
 source_path: wiki/Research_zh.md
 ---
-乔鑫宝研究如何让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
+[乔鑫宝](./Qiao_Xinbao_zh.md)研究如何让资源有限的个人和机构也能使用人工智能，并保障系统在大规模应用中的可靠性。
 
 ## 研究方向
 
-1. **[AI 与网络](./AI_and_Networks_zh.md)** 研究如何用机器学习优化网络资源分配，以及如何设计网络，让多台设备协同训练模型、完成推理。
-2. **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究数据的获取、使用与删除如何影响模型学到的规律和保留的信息。
-3. **[可信 AI](./Trustworthy_AI_zh.md)** 研究模型在不同条件下能否可靠地作出判断、判断依据能否解释、特定行为能否调节。
+1. **[AI 与网络](./AI_and_Networks_zh.md)** 研究如何用学习算法让网络适应需求变化，以及如何设计网络，让多台设备协同训练模型、完成推理。
+2. **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究数据的获取、使用与删除如何影响模型学到的规律，以及单条记录对预测的影响有多大。
+3. **[可信 AI](./Trustworthy_AI_zh.md)** 研究模型出错的条件、影响判断的证据，以及纠正特定错误时保留其他能力的方法。

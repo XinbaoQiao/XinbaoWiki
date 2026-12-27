@@ -8,10 +8,10 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.909Z'
-content_hash: 'sha256:58fd66b7ee292c81202eddd505f5ab330eed3e9b5403638cc5166c4ee30deec8'
-reviewed_at: '2026-12-26T16:39:03.902Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.737Z'
+content_hash: 'sha256:e9df9218aa10eedffcc8b604629f61cb5366acb457d6da44c2d148bcf8a6ef6d'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: 样本选择偏差
 language: zh
 summary: 训练或评测中所选样本与目标总体之间的系统性差异。
@@ -28,7 +28,7 @@ translation_of: Sample_Selection_Bias
 
 ## 合成数据的反复筛选
 
-乔鑫宝等人在 ICML 2026 的[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差与模型坍缩研究]]中考察了真实参考数据有限的筛选器。罕见样本一旦反复被剔除，后续模型生成这类样本的机会就会进一步减少。[[AI_and_Networks|网络]]中其他站点的观测可以补充本地参考数据。
+[[Xinbao_Qiao|乔鑫宝]]等人在 ICML 2026 的[[When_Sample_Selection_Bias_Precipitates_Model_Collapse|样本选择偏差与模型坍缩研究]]中考察了真实参考数据有限的筛选器。罕见样本一旦反复被剔除，后续模型生成这类样本的机会就会进一步减少。[[AI_and_Networks|网络]]中其他站点的观测可以补充本地参考数据。
 
 ## 参见
 

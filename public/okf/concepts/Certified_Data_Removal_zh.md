@@ -9,18 +9,18 @@ tags:
   - 研究概念
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T20:18:55.532Z'
-content_hash: 'sha256:31cc9ddbee1f3c2714dec567f7fcbac6a4259bce47e2291988255afe9f931dc0'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.679Z'
+content_hash: 'sha256:58618b75c8302a3ae512d5544559e3ff4b5ffa16a2225cf740a45e0acc2a39d9'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,7 +37,7 @@ source_path: wiki/Certified_Data_Removal_zh.md
 
 ## 无需显式求逆的在线删除
 
-训练结束后，乔鑫宝与合作者沿着已保存的参数更新轨迹，为每条记录估计一个修正向量。收到删除请求时，系统把相关的修正量相加，再按误差上界加入噪声。保存这些向量可以缩短响应时间，也增加了存储开销。
+训练结束后，[乔鑫宝](./Qiao_Xinbao_zh.md)与合作者沿着已保存的参数更新轨迹，为每条记录估计一个修正向量。收到删除请求时，系统把相关的修正量相加，再按误差上界加入噪声。保存这些向量可以缩短响应时间，也增加了存储开销。
 
 ## 参见
 

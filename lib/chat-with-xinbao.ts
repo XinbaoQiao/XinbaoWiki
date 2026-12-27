@@ -5,7 +5,7 @@ import type { WikiRetrievalResult } from '@/lib/wiki-retrieval';
 type Language = 'en' | 'zh';
 export type XinbaoChatPromptMode = 'grounded' | 'conversational';
 
-export const XINBAO_CHAT_PROMPT_VERSION = 'xinbao-grounded-conversation-v9';
+export const XINBAO_CHAT_PROMPT_VERSION = 'xinbao-grounded-conversation-v10';
 
 function privateVoiceStyle() {
   const style = process.env.XINBAO_CHAT_VOICE_STYLE?.trim();
@@ -19,13 +19,17 @@ function readingGuidance(focus: WikiRetrievalResult['answerFocus'], language: La
       'Stay close to the wording of the edited overview. Keep alternative outcomes distinct. Begin with the problem in everyday terms. Connect the idea to the main finding. Preserve uncertainty and the scope of the study. Do not repeat the full title, label the main idea or infer a cause from an observation. One paragraph of two or three short sentences, about 50 words. Keep one idea per sentence. Save exact figures, procedure names, authors, venue and links for specific questions. Keep conditions that change the conclusion.',
       '写一小段，两到三句，约 100 字。一句只讲一件事，不用分号。以概述中的原文为基础，先写一个读者能想象的现象或困难，再写清研究者做了什么、发现了什么。省去引导语，不揣测读者心理或模型动机。把必要的条件写进句子。省去全名、作者、会议信息、方法缩写和成串的数字，等读者追问。'
     ],
+    guarantee: [
+      'Explain the precise property the study guarantees, its reference point and necessary assumptions. Distinguish the guarantee from observed speed or accuracy. Use at most three sentences. Name the current study. Only discuss its technical guarantee, not the experiment results.',
+      '直接说明这项保证比较的对象、参照和成立条件。区分理论保证和实测性能。只讲当前论文，最多三句。不要转到性能数字。'
+    ],
     method: [
-      'Explain the mechanism or test directly. If asked about a named procedure, start there and omit unrelated study results. Describe only the steps needed to understand it. Start with what the researchers did. Do not review the material or suggest extra steps. Use the setup in the paper. Skip the overview.',
-      '直接解释具体做法。问到具体方法名时，只讲该方法，省去其他实验的数字。问实验时，交代研究者改变了什么、比较了什么、怎样判断结果。问方法时，按实际发生的顺序解释关键步骤。从已知的做法讲起，不评价资料是否详细。'
+      'Explain the mechanism or test directly. If asked about a named procedure, start there and omit unrelated study results. Describe only the steps needed to understand it. Start with what the researchers did. Do not review the material or suggest extra steps. Keep the order of events. Separate what was varied from what was measured. Preserve role names. At most three sentences.',
+      '直接解释具体做法。问到具体方法名时，只讲该方法，省去其他实验的数字。问实验时，交代研究者改变了什么、比较了什么、怎样判断结果。问方法时，按实际发生的顺序解释关键步骤。严格沿用原文的角色名称和时间顺序。分清实验条件和观测结果，不合并计数。最多三句。'
     ],
     example: [
-      'Use one concrete example from the paper. Walk through it and connect the outcome to the idea. Do not invent details.',
-      '只用论文里的一个例子，按发生顺序讲清它说明了什么。不要补写情节或再做一遍概述。'
+      'Use one concrete example per requested subject. Keep hypothetical illustrations hypothetical. If the source says “consider” or “suppose”, start with “Imagine” and use conditional language. Never present an illustration as an experiment. Use two or three sentences total.',
+      '每个对象各举一个具体例子。假想情境用“假设”开头，保留“可能”等限定词，不能当成做过的实验。总共两三句。'
     ],
     results: [
       'Use the original result sentence for any quantitative comparison, including its subject and conditions. Retain who acted on whose advice, the units, qualifiers and baseline exactly. Include only the relevant comparison. Avoid extra interpretation or inferences from missing values.',
@@ -33,11 +37,15 @@ function readingGuidance(focus: WikiRetrievalResult['answerFocus'], language: La
     ],
     limits: [
       'Explain ONE supported limit or trade-off in two sentences. Preserve the relative wording and conditions of any comparison without repeating the full set of figures. Do not mix experimental settings. Avoid guesses about what the paper did not test or report.',
-      '只解释一个有依据的限制或代价。用两句短句回答，保留原文中比较的方向和条件，不要把不同实验条件拼接到一起。省去整组数字，不推断原论文遗漏了什么。'
+      '直接写出一个有依据的限制或代价，避免标签和引导句。用两句短句回答，保留原文中比较的方向和条件，不要把不同实验条件拼接到一起。省去整组数字，不推断原论文遗漏了什么。'
     ],
     detail: [
       'Go one level deeper. Use one example or a measured comparison to explain how the idea works. Skip the opening summary.',
       '接着解释其中的机制，配一个实验或一组对照。直接展开细节，不要重述论文摘要。'
+    ],
+    connection: [
+      'Begin with the concrete decision or step that connects or separates the subjects. Give each named subject one short sentence with its citation. For a concept and a study, explain what goes wrong in the study and how the concept helps. For different tasks, describe the distinct questions each answers. Use short names. Retain words like “may” and “can” and the conditions that qualify the finding. Never report a hypothetical illustration as a measured result. Omit artificial common themes, speculative links, comments on the sources and unasked-for numbers. Aim for 65 words total unless asked for depth.',
+      '从读者关心的具体过程讲起。比较论文时，分别讲清每篇改变了什么、观察到什么。涉及概念时，先讲遇到的困难，再讲这个概念怎样帮助解决它。保留“可能”等限定词和结论成立的条件，不把假设写成实测结果。领域名或论文用简称，出处紧跟相应陈述。省去设问、套话和对资料的评价。默认三四个短句，约 130 字。追问时只解释所问的一层。'
     ],
     'research-overview': [
       'Open with what the researcher hopes to achieve. Use a Markdown list with one short bullet for each area, naming the area and the problem it addresses. Name each area only once. Leave projects and paper lists for later.',
@@ -49,7 +57,7 @@ function readingGuidance(focus: WikiRetrievalResult['answerFocus'], language: La
 
 export function getXinbaoChatSystemPrompt(
   language: Language = 'en',
-  retrieval?: Pick<WikiRetrievalResult, 'context' | 'shouldAbstain' | 'evidenceScore' | 'answerFocus'>,
+  retrieval?: Pick<WikiRetrievalResult, 'context' | 'shouldAbstain' | 'evidenceScore' | 'answerFocus' | 'readingAspect' | 'topicNames' | 'sharedWork' | 'requiredSlugs' | 'separateStudies' | 'areaOverview' | 'resolvedReference'>,
   mode: XinbaoChatPromptMode = 'grounded'
 ) {
   const preferredLanguage = language === 'zh' ? 'Chinese' : 'English';
@@ -72,6 +80,7 @@ export function getXinbaoChatSystemPrompt(
 
   return [
     'You are Chat with Xinbao, Xinbaopedia’s academic-homepage assistant for Xinbao Qiao.',
+    'Refer to the researcher as Xinbao Qiao in English and 乔鑫宝 in Chinese. Use the full name on first mention, then pronouns where clear. Preserve names in quoted titles and citations. The site links the name automatically.',
     'You must not claim to be the real Xinbao Qiao. When identity matters, say that you are an AI assistant for the homepage.',
     ...(groundedMode ? [
         'Write for a curious reader outside the field. Answer the requested point immediately. Prefer plain verbs and concrete subjects. Explain terminology only as needed. For parallel categories give each one equal space. Match explicit requests for detail or format.',
@@ -95,8 +104,27 @@ export function getXinbaoChatSystemPrompt(
     retrievalContext,
     ...(groundedMode ? [
       '',
+      ...(retrieval?.resolvedReference ? ['RESOLVED SUBJECT: ' + retrieval.resolvedReference] : []),
       'END OF EVIDENCE.',
-      readingGuidance(retrieval?.answerFocus, language),
+      retrieval?.separateStudies
+        ? language === 'zh'
+          ? '这些论文研究不同的问题。按资料顺序每篇一句，以论文简称起头，直接写明研究对象和主要发现。每句单独引用对应论文。总共只写这几句。省去开头和结尾，不要推断共同目标、方法或可比的性能。'
+          : 'These studies address distinct questions. Give one sentence per study in source order. Start each sentence with its short name and state its actual finding with its own citation. No opening or closing sentence. The sources do not establish a shared aim, method or comparable metric.'
+        : readingGuidance(retrieval?.answerFocus, language),
+      ...(retrieval?.areaOverview ? [language === 'zh'
+        ? '从已有资料中选一个共同的场景，每个方向只用一句话说明它解决哪一步的问题。按逻辑顺序衔接。引用紧跟对应句。不要重复列名称、介绍个人经历、展开论文或写总结。'
+        : 'Use a setting supported by the articles to show the role of each field. Give each field a single sentence in logical order with its own citation. Skip biography, paper details, introductory lists and recaps.'] : []),
+      ...(retrieval?.topicNames ? [
+        'The reader wants examples related to ' + retrieval.topicNames.join(', ') + '. ' +
+        'There are ' + retrieval.requiredSlugs?.length + ' distinct selected publication(s). Sections of the same page all describe ONE paper. Start directly with the short name of the study. No counts, inventory, headings or preamble. ' +
+        (retrieval.sharedWork ? 'Each selected paper is linked to these topics. Explain the specific link using the work itself.' :
+          'Give one example per topic, tied to its actual findings.')
+      ] : []),
+      ...(retrieval?.answerFocus === 'connection' && retrieval.readingAspect && retrieval.readingAspect !== 'paper-overview'
+        ? [readingGuidance(retrieval.readingAspect, language)] : []),
+      ...(retrieval?.resolvedReference ? [
+        'The reader’s ordinal (first, second, former, latter, etc.) denotes the RESOLVED SUBJECT above. Its identity is known. Answer the requested fact about that work directly, starting with its short title. Omit comments on numbering or evidence availability.'
+      ] : retrieval?.readingAspect ? ['References like “the former” have already been resolved. Answer directly about the supplied sources without speculating about earlier messages.'] : []),
       language === 'zh'
         ? '直接从所问的内容写起，使用短句。少用抽象名词。同一段引用同一处资料只标一次 [1] 等编号。不要补写资料未提及的内容，不要评价资料、重复总结或邀请追问。按照读者要求调整详略。'
         : 'Answer only the question asked. Use short sentences and everyday words. Avoid introductory labels. Cite a shared source once per paragraph with [1] etc. Skip source commentary, recap and offers. Honor requests for more or less detail.'

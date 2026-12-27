@@ -165,6 +165,8 @@ export class CharacterOceanEngine {
   }
 
   setOptions(partial: Partial<OceanEngineOptions>) {
+    const keys = Object.keys(partial) as (keyof OceanEngineOptions)[];
+    if (keys.every(key => partial[key] === this.opts[key])) return;
     const prevDens = this.opts.density ?? DEFAULT_CHARACTER_OCEAN.density;
     this.opts = { ...this.opts, ...partial };
     this.applyThemeFilter();
@@ -202,8 +204,9 @@ export class CharacterOceanEngine {
 
   private bind() {
     this.ro = new ResizeObserver(() => {
+      const mobile = this.mobile;
       this.detectMobile();
-      this.resize();
+      if (!this.resize(mobile === this.mobile)) return;
       // Resizing clears the bitmap, including when the animation is paused.
       if (this.opts.reducedMotion && this.visible && !document.hidden) this.drawStill();
     });
@@ -357,17 +360,19 @@ export class CharacterOceanEngine {
     this.applyFieldOpacity();
   }
 
-  private resize() {
+  private resize(skipUnchanged = false) {
+    const parent = this.canvas.parentElement || this.canvas;
+    const w = Math.max(1, parent.clientWidth || window.innerWidth);
+    const h = Math.max(1, parent.clientHeight || window.innerHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (skipUnchanged && this.viewW === w && this.viewH === h && this.dpr === dpr) return false;
     this.contentRectsDirty = true;
     this.contentRectsAt = 0;
     this.textWidths.clear();
     this.sharkRasterDirty = true;
-    const parent = this.canvas.parentElement || this.canvas;
-    const w = Math.max(1, parent.clientWidth || window.innerWidth);
-    const h = Math.max(1, parent.clientHeight || window.innerHeight);
     this.viewW = w;
     this.viewH = h;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    this.dpr = dpr;
 
     // Density pulls cell pitch: higher = finer grid (busier field), lower = chunkier glyphs.
     const dens = clamp(this.opts.density ?? DEFAULT_CHARACTER_OCEAN.density, 0.35, 2);
@@ -407,6 +412,7 @@ export class CharacterOceanEngine {
     if (!had) {
       for (let i = 0; i < 60; i++) this.world.step(STEP);
     }
+    return true;
   }
 
   private syncAnimation() {

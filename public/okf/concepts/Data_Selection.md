@@ -10,18 +10,18 @@ tags:
   - topic
   - research-topic
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T18:29:47.243Z'
-content_hash: 'sha256:544e5383b56940f0ccb0689fbccdfb33ab94b75f7ed5dfc498c3ee5f41c0ad20'
-reviewed_at: '2026-12-26T18:29:48.843Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.689Z'
+content_hash: 'sha256:893e8a517242ccb152a38e90d9bd2836dc4694152326fdddd0679689447c0e38'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:29:48.843Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -44,7 +44,7 @@ A hard filter keeps or discards an example. A weighting rule can give less influ
 
 ## Representative research
 
-Qiao and coauthors studied how repeated filtering can narrow the range of examples a generator produces. In soft-weighted unlearning, they examined how changing sample weights affects fairness and robustness. Lowering a weight alone cannot certify deletion.
+[Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors studied how repeated filtering can narrow the range of examples a generator produces. In soft-weighted unlearning, they examined how changing sample weights affects fairness and robustness. Lowering a weight alone cannot certify deletion.
 
 | Paper | Conference |
 | --- | --- |

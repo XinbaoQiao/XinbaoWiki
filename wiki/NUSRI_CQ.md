@@ -8,10 +8,10 @@ tags:
   - research
   - research-institute
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T20:18:55.564Z'
-content_hash: 'sha256:a1661d8f3a87de5e461f6944e3ae0d98dee45c1b4b31a61622793861bdd74ca1'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:45:15.464Z'
+content_hash: 'sha256:32c2ad58941f23ffb17405868b6c721ed00ca85d8933c994543a26d28a63d243'
+reviewed_at: '2026-12-27T11:45:18.508Z'
+review_due: '2027-06-25'
 name: NUSRI-CQ
 summary: Research internship institution of Xinbao Qiao.
 person:
@@ -35,15 +35,15 @@ NUSRI-CQ refers to the NUS (Chongqing) Research Institute, where [[Xinbao_Qiao|X
 
 ## Research internship
 
-Qiao's internship work focused on trustworthy LLM systems and synthetic-data evaluation. NUSRI-CQ presents itself as a platform for research, technology transfer, education, and innovation in Chongqing.[^nusri-intro]
+His internship focused on trustworthy LLM systems and synthetic-data evaluation. NUSRI-CQ presents itself as a platform for research, technology transfer, education, and innovation in Chongqing.[^nusri-intro]
 
 ## Academic context
 
 Public NUS material describes NUSRI-CQ as a joint effort between the National University of Singapore and Chongqing Liangjiang New Area, while the institute's own English site frames it as NUS's cooperation window in western China.[^nus-news]
 
-## Connection to Qiao
+## Research during the internship
 
-Qiao and his collaborators studied [[Synthetic_Data_and_Model_Collapse|synthetic data]] and [[LLM_Reliability|language model reliability]]. Their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 study]] used [[Wasserstein_Geometry|Wasserstein geometry]] to combine evidence from several sites for [[Collaborative_Evaluation|sample verification]]. Their [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 study]] compared how people and language models weigh evidence when one group receives more coverage than another.
+[[Xinbao_Qiao|Xinbao Qiao]] and his collaborators studied [[Synthetic_Data_and_Model_Collapse|synthetic data]] and [[LLM_Reliability|language model reliability]]. Their [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|ICML 2026 study]] used [[Wasserstein_Geometry|Wasserstein geometry]] to combine evidence from several sites for [[Collaborative_Evaluation|sample verification]]. Their [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|NeurIPS 2026 study]] compared how people and language models weigh evidence when one group receives more coverage than another.
 
 ## See also
 

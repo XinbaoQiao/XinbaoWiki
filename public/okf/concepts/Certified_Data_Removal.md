@@ -9,18 +9,18 @@ tags:
   - research-concept
   - machine-unlearning
 timestamp: '2026-05-05T19:52:29+08:00'
-modified: '2026-12-26T20:18:55.533Z'
-content_hash: 'sha256:eac1e9a84e7b4237798e19e2902c1be9700f89c8abf9ee7463961a70c3168996'
-reviewed_at: '2026-12-26T20:20:48.972Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.680Z'
+content_hash: 'sha256:3e8220d0fcedd546c206b752e1f6749fdce9bec32d58dadc5915ee276d8e26f8'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T20:20:48.972Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,7 +37,7 @@ The guarantee specifies a quantity to compare, such as a difference between para
 
 ## Hessian-free online deletion
 
-After training, Qiao and his coauthors use the saved sequence of model updates to estimate a correction vector for each record. A deletion request then requires adding the relevant corrections and noise calibrated to the error bound. Storing these vectors reduces response time at the cost of memory.
+After training, [Xinbao Qiao](./Xinbao_Qiao.md) and his coauthors use the saved sequence of model updates to estimate a correction vector for each record. A deletion request then requires adding the relevant corrections and noise calibrated to the error bound. Storing these vectors reduces response time at the cost of memory.
 
 ## See also
 

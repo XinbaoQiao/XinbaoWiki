@@ -10,10 +10,10 @@ tags:
   - education
   - public-research-university
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-26T17:57:21.043Z'
-content_hash: 'sha256:2393f48dd98234857aafc272ddd3935b53ed9d073a7b93946733a25b3e7772de'
-reviewed_at: '2026-12-26T17:57:22.552Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.738Z'
+content_hash: 'sha256:40c06fbb7813ee3b39458d2e6ee1a88dd325496c4299df4e57a44b2fd4e6f9f6'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: en
 aliases:
   - SDU
@@ -24,8 +24,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T17:57:22.552Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,21 +37,21 @@ source_ids:
   - src-8207d2b85f96e6cb
 source_path: wiki/Shandong_University.md
 ---
-[Xinbao Qiao](./Xinbao_Qiao.md) completed his bachelor’s degree at **Shandong University** (SDU) in 2022. He received a Bachelor of Engineering in Communication Engineering.[^sdu-about]
+[Xinbao Qiao](./Xinbao_Qiao.md) earned a Bachelor of Engineering in Communication Engineering at **Shandong University** (SDU) in 2022.[^sdu-about]
 
 ## Degree program
 
-Qiao studied Communication Engineering, providing a foundation for his later work on [distributed learning](./Distributed_Learning.md), [data silos](./Data_Silos.md), and data pruning for decentralized learning.
+His training in communication engineering laid the groundwork for his later research on [distributed learning](./Distributed_Learning.md), [data silos](./Data_Silos.md), and data pruning for decentralized learning.
 
 ## Academic context
 
 Shandong University identifies its main body, Shandong Imperial College, as established in 1901 and describes it as one of the first institutions of modern higher education in China. The university is a broad comprehensive institution with campuses across Jinan, Qingdao, and Weihai.
 
-## Connection to Qiao
+## Subsequent research
 
-[AI and Networks](./AI_and_Networks.md). Qiao studies how network topology and communication constraints affect learning across devices.
+[AI and Networks](./AI_and_Networks.md). He studies how network topology and communication constraints affect learning across devices.
 
-[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). Qiao studies the latency and update costs of [machine unlearning](./Machine_Unlearning.md) when a deployed model must respond to a request to delete training data.
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). He studies the latency and update costs of [machine unlearning](./Machine_Unlearning.md) when a deployed model must respond to a request to delete training data.
 
 ## See also
 

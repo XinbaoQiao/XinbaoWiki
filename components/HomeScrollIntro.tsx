@@ -438,10 +438,9 @@ export function HomeScrollIntro({ language, withBasePath }: Props) {
 
     const onTouchMove = (event: TouchEvent) => {
       if (touchIgnored || navigatingRef.current || touchStartY.current == null || event.touches.length !== 1) return;
+      // Ordinary reading swipes never need to walk the DOM for scroll containers.
+      if (!touchGestureFromBottom || performance.now() < cooldownUntil) return;
       if (isNestedScrollableTarget(event.target, 1)) return;
-      // Reaching the bottom is still reading. Only a new swipe may navigate.
-      if (!touchGestureFromBottom) return;
-      if (performance.now() < cooldownUntil) return;
       const touch = event.touches[0];
       const currentX = touch.clientX;
       const currentY = touch.clientY;

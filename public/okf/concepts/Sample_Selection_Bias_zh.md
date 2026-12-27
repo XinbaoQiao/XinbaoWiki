@@ -8,18 +8,18 @@ tags:
   - concept
   - 研究概念
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-26T16:39:00.909Z'
-content_hash: 'sha256:58fd66b7ee292c81202eddd505f5ab330eed3e9b5403638cc5166c4ee30deec8'
-reviewed_at: '2026-12-26T16:39:03.902Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.737Z'
+content_hash: 'sha256:e9df9218aa10eedffcc8b604629f61cb5366acb457d6da44c2d148bcf8a6ef6d'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 language: zh
 lifecycle:
   status: active
   confidence: 0.8
   review: periodic or when linked evidence changes
   retention: semantic memory with quality warnings
-  reviewedAt: '2026-12-26T16:39:03.902Z'
-  reviewDue: '2027-06-24'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
+  reviewDue: '2027-06-25'
   pendingReview: false
   overdue: false
 retrieval:
@@ -36,7 +36,7 @@ source_path: wiki/Sample_Selection_Bias_zh.md
 
 ## 合成数据的反复筛选
 
-乔鑫宝等人在 ICML 2026 的[样本选择偏差与模型坍缩研究](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中考察了真实参考数据有限的筛选器。罕见样本一旦反复被剔除，后续模型生成这类样本的机会就会进一步减少。[网络](./AI_and_Networks_zh.md)中其他站点的观测可以补充本地参考数据。
+[乔鑫宝](./Qiao_Xinbao_zh.md)等人在 ICML 2026 的[样本选择偏差与模型坍缩研究](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)中考察了真实参考数据有限的筛选器。罕见样本一旦反复被剔除，后续模型生成这类样本的机会就会进一步减少。[网络](./AI_and_Networks_zh.md)中其他站点的观测可以补充本地参考数据。
 
 ## 参见
 

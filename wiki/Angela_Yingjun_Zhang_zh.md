@@ -8,10 +8,10 @@ tags:
   - advisor
   - academic-advisor
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-26T15:55:35.480Z'
-content_hash: 'sha256:c3aef5eb56524b237be2bf32fd3437870ce70698394f6a93362da948c20fca0c'
-reviewed_at: '2026-12-26T15:56:28.043Z'
-review_due: '2027-06-24'
+modified: '2026-12-27T11:36:31.677Z'
+content_hash: 'sha256:18adf14f309c24a1aada009850d8a62ca6c02dd5728058f42ee73051268fab2e'
+reviewed_at: '2026-12-27T11:37:02.924Z'
+review_due: '2027-06-25'
 name: 张颖珺
 language: zh
 summary: 香港中文大学信息工程系教授，乔鑫宝博士导师。
@@ -35,11 +35,11 @@ translation_of: Angela_Yingjun_Zhang
 
 ## 研究
 
-其研究页面列出无线通信与网络作为主要方向，具体包括无线通信和网络中的机器学习与 AI、凸与非凸优化、可重构智能表面、大规模 MIMO、语义与任务导向通信，以及 5G/6G 无线技术。这些主题构成乔鑫宝 [[AI_and_Networks|AI 与网络]] 方向的机构背景。
+张颖珺研究无线通信与网络，包括机器学习、凸优化与非凸优化在 5G 和 6G 系统中的应用。她的研究还涵盖可重构智能表面、大规模 MIMO、语义通信与面向任务的通信。
 
-## 与乔鑫宝的关系
+## 博士生指导
 
-张颖珺是[[Xinbao_Qiao|乔鑫宝]]在香港中文大学的博士导师。乔鑫宝的博士研究关注网络化 AI 系统、去中心化学习，以及通信约束下的可靠性。
+张颖珺是[[Xinbao_Qiao|乔鑫宝]]在香港中文大学的博士导师。他在[[AI_and_Networks|AI 与网络]]方向的研究关注通信约束对去中心化学习和网络化 AI 系统可靠性的影响。
 
 [^cuhk-profile]: 张颖珺的 [CUHK 官方主页](https://staff.ie.cuhk.edu.hk/~yjzhang/)列出其为香港中文大学信息工程系教授和 IEEE Fellow。
 

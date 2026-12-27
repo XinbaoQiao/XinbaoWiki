@@ -142,7 +142,7 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   {
     dateTime: '2026-08-01',
     en: {
-      detail: 'Qiao joined the Department of Information Engineering, where Angela Yingjun Zhang supervises his research.',
+      detail: 'Xinbao Qiao joined the Department of Information Engineering under the supervision of Angela Yingjun Zhang.',
       href: '/wiki/The_Chinese_University_of_Hong_Kong/',
       title: 'Started PhD studies at CUHK'
     },
@@ -191,7 +191,7 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
   }),
   {
     dateTime: '2025-06',
-    en: { detail: 'During his six months at NUS (Chongqing) Research Institute, Qiao studied synthetic data selection and the reliability of language model judgments.', href: '/wiki/NUSRI_CQ/', title: 'Started full-time research internship' },
+    en: { detail: 'Xinbao Qiao spent six months at NUS (Chongqing) Research Institute studying synthetic data selection and the reliability of language model judgments.', href: '/wiki/NUSRI_CQ/', title: 'Started full-time research internship' },
     zh: { detail: '乔鑫宝在新加坡国立大学重庆研究院实习六个月，研究合成数据筛选和语言模型判断的可靠性。', href: '/wiki/NUSRI_CQ_zh/', title: '开始全职研究实习' }
   },
   paperAcceptance({

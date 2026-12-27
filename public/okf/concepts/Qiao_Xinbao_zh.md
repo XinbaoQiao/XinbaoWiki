@@ -1,16 +1,16 @@
 ---
 type: 博士生
 title: 乔鑫宝
-description: 香港中文大学信息工程系博士生，研究方向为AI 与网络、以数据为中心的机器学习和可信 AI。
+description: 香港中文大学信息工程系博士生，研究方向为 AI 与网络、以数据为中心的机器学习和可信 AI。
 tags:
   - zh
   - person
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T05:59:32.176Z'
-content_hash: 'sha256:e493ef88301c8bb4583ca73bca805cca765f87e8229c5008a0d7d3eb5718ff01'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.728Z'
+content_hash: 'sha256:9097e90915c336d1846c93d223f47514cea46536fb62d05f2abac854b83106e1'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-03-27'
 language: zh
 aliases:
@@ -23,7 +23,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T05:59:55.442Z'
+  reviewedAt: '2026-12-27T11:37:02.924Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -47,25 +47,25 @@ source_path: wiki/Qiao_Xinbao_zh.md
 ---
 **乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生。他的[研究](./Research_zh.md)旨在让资源有限的用户和机构也能使用先进的人工智能技术。
 
-[AI 与网络](./AI_and_Networks_zh.md)。乔鑫宝研究学习算法与通信网络之间的相互作用。**用 AI 优化网络**（AI for Networks）利用机器学习与优化方法分配网络资源，使网络适应需求变化。**用网络支撑 AI**（Networks for AI）研究如何在通信、算力和数据访问受限时，让多台设备协同训练模型、完成推理。
+[AI 与网络](./AI_and_Networks_zh.md)。机器学习与网络设计相互影响。**用 AI 优化网络**（AI for Networks）通过学习和优化算法，随需求变化调整网络资源分配。**用网络支撑 AI**（Networks for AI）研究在通信、算力和数据访问受限时，多台设备如何协同训练模型、完成推理。
 
-[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。乔鑫宝研究训练数据如何影响模型学到的规律和保留的信息。**数据获取**关注合成数据的质量及其对隐私和模型泛化能力的影响。**数据使用**关注数据建模、协同优化与学习系统设计。**数据删除**关注如何衡量并消除单条训练记录对模型的影响。
+[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。训练数据影响模型学到的规律和保留的信息。**数据获取**考察合成数据的质量及其对隐私和模型泛化能力的影响。**数据使用**涵盖数据建模、协同优化与学习系统设计。**数据删除**研究如何衡量并消除单条记录对模型的影响。
 
-[可信 AI](./Trustworthy_AI_zh.md)。乔鑫宝研究如何评估、解释和调节模型行为。**可靠性**关注模型在不同群体和条件下的表现。**可解释性**关注影响预测的证据和训练样本。**可控性**关注有针对性地改变模型行为并保留其他能力的方法。
+[可信 AI](./Trustworthy_AI_zh.md)。模型的可信度取决于人们能否评估、解释和纠正它的判断。**可靠性**考察模型在不同群体和条件下的表现。**可解释性**追溯影响预测的证据和训练样本。**可控性**研究如何有针对性地调整模型行为，同时保留其他能力。
 
 ## 教育经历
 
 2026年8月1日，乔鑫宝成为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生，导师为[张颖珺](./Angela_Yingjun_Zhang_zh.md)。[^cuhk-ie-zh]
 
-2022年至2025年，乔鑫宝在[浙江大学](./Zhejiang_University_zh.md)攻读人工智能工学硕士学位，导师为[张萌](./Meng_Zhang_zh.md)。硕士阶段专业 GPA 为 90/100，在 25 人中排名第 3。
+2022年至2025年，他在[浙江大学](./Zhejiang_University_zh.md)师从[张萌](./Meng_Zhang_zh.md)，获人工智能工学硕士学位。硕士阶段专业 GPA 为 90/100，在 25 人中排名第 3。
 
-2018年至2022年，乔鑫宝在[山东大学](./Shandong_University_zh.md)攻读通信工程工学学士学位。
+2018年至2022年，他在[山东大学](./Shandong_University_zh.md)学习，获通信工程工学学士学位。
 
 ## 研究经历
 
 ### 香港中文大学的博士研究（2026 至今）
 
-在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)，乔鑫宝研究数据和计算分散在不同节点时，如何训练、评估和维护模型。其中一个问题是各节点能否通过交换少量信息，构建一个能代表各方数据的[共享分布](./Distributed_Wasserstein_Barycenter_zh.md)。
+在[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)，乔鑫宝研究各节点如何在保留本地数据的同时，协同训练、评估和维护模型。例如，相邻节点可以通过交换信息，共同估计一个能代表各方数据的[共享分布](./Distributed_Wasserstein_Barycenter_zh.md)。
 
 ### 新加坡国立大学重庆研究院的科研实习（2025）
 
@@ -88,6 +88,7 @@ source_path: wiki/Qiao_Xinbao_zh.md
 - [OpenReview](https://openreview.net/profile?id=~Xinbao_Qiao1)
 - [ORCID](https://orcid.org/0009-0007-8359-7701)
 - [DBLP](https://dblp.org/pid/374/6619.html)
+- [Hugging Face](https://huggingface.co/MrCiao)
 
 [^xinbao-name-zh]: “Xinbao”这一拼写也用于[圣地亚哥动物园的大熊猫 Xin Bao](https://zoo.sandiegozoo.org/giant-pandas)；动物园将该熊猫名字解释为“precious treasure of prosperity and abundance”。此处为同名脚注，并非传记关联。
 

@@ -63,7 +63,7 @@ function softGroundedFallbackReply(language: ChatLanguage) {
 }
 type ChatResponseMode = 'model-grounded' | 'model-conversational' | 'deterministic-abstention';
 type ProviderReservationPolicy = 'release' | 'retain';
-type ParsedChatBody = { message?: unknown; language?: ChatLanguage; conversationId?: unknown; followUpSlug?: unknown };
+type ParsedChatBody = { message?: unknown; language?: ChatLanguage; conversationId?: unknown; followUpSlug?: string; followUpFocus?: string; followUpSlugs?: string[] };
 type CompletionResponse = {
   choices?: Array<{ message?: { content?: unknown } }>;
   usage?: ProviderUsage;
@@ -372,6 +372,9 @@ async function parseBody(request: NextRequest) {
       message: body.message,
       language: body.language === 'en' || body.language === 'zh' ? body.language : undefined,
       conversationId: body.conversationId,
+      followUpFocus: typeof body.followUpFocus === 'string' && body.followUpFocus.length <= 16 ? body.followUpFocus : undefined,
+      followUpSlugs: Array.isArray(body.followUpSlugs) && body.followUpSlugs.length <= 4 &&
+        body.followUpSlugs.every(s => typeof s === 'string' && s.length <= 200) ? body.followUpSlugs : undefined,
       followUpSlug: typeof body.followUpSlug === 'string' && body.followUpSlug.length <= 200 ? body.followUpSlug : undefined,
     } satisfies ParsedChatBody;
   } catch {
@@ -733,6 +736,8 @@ export async function POST(request: NextRequest) {
     retrieval = retrieveWikiContext(message, {
       language,
       followUpSlug: body.followUpSlug,
+      followUpSlugs: body.followUpSlugs,
+      followUpFocus: body.followUpFocus,
       contextSlug: contextSlugFromPagePath(pagePath)
     });
   } catch {
@@ -813,7 +818,8 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  function responseMetadata(citedChunks: number, providerAttempts: number, retryReason?: CitationRetryReason) {
+  function responseMetadata(citedChunks: number, providerAttempts: number, retryReason?: CitationRetryReason,
+    fallbackReason?: CitationRetryReason) {
     return {
       traceId,
       backendVersion: CHAT_BACKEND_VERSION,
@@ -828,7 +834,8 @@ export async function POST(request: NextRequest) {
       citedChunks,
       providerAttempts,
       retryReason: retryReason ?? null,
-      retryOutcome: retryReason ? 'succeeded' : 'not-attempted',
+      retryOutcome: retryReason ? (fallbackReason || !citedChunks ? 'failed' : 'succeeded') : 'not-attempted',
+      ...(fallbackReason && { fallback: 'article-summaries', finalValidationFailure: fallbackReason }),
       evidenceScore: retrieval.evidenceScore,
       queryCoverage: retrieval.queryCoverage,
       shouldAbstain: responseMode === 'deterministic-abstention',
@@ -985,6 +992,8 @@ export async function POST(request: NextRequest) {
       signal: providerAbort.signal,
       sources: retrieval.sources,
       comparisons: retrieval.comparisons,
+      requiredSlugs: retrieval.requiredSlugs,
+      overviewFallback: retrieval.overviewFallback,
       systemPrompt
     });
     accumulatedUsage = groundedResult.usage ?? accumulatedUsage;
@@ -992,7 +1001,7 @@ export async function POST(request: NextRequest) {
     const retryOutcome: ChatObservation['retryOutcome'] = groundedResult.kind === 'retry-rate-limited'
       ? 'rate-limited'
       : groundedResult.retryReason
-        ? groundedResult.kind === 'ok' ? 'succeeded' : 'failed'
+        ? groundedResult.kind === 'ok' && !groundedResult.fallbackReason ? 'succeeded' : 'failed'
         : 'not-attempted';
 
     if (
@@ -1040,6 +1049,7 @@ export async function POST(request: NextRequest) {
     await observe('ok', {
       providerAttempts,
       retryOutcome,
+      finalValidationFailure: groundedResult.fallbackReason,
       retryReason: groundedResult.retryReason,
       usage: accumulatedUsage,
       reply,
@@ -1048,9 +1058,12 @@ export async function POST(request: NextRequest) {
       {
         reply,
         sources: groundedResult.response.sources,
+        followUpSlugs: retrieval.followUpSlugs,
+        followUpFocus: retrieval.readingAspect,
         remaining: Math.max(0, DAILY_LIMIT - dailyCount),
         limit: DAILY_LIMIT,
-        meta: responseMetadata(groundedResult.response.sources.length, providerAttempts, groundedResult.retryReason)
+        meta: responseMetadata(groundedResult.response.sources.length, providerAttempts, groundedResult.retryReason,
+          groundedResult.fallbackReason)
       },
       200,
       visitorCookie

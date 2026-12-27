@@ -9,9 +9,9 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T05:59:32.283Z'
-content_hash: 'sha256:29a801318426de46c28920efc448c86ddbc44d1d8d3dc50302e9bb6352a7d2ba'
-reviewed_at: '2026-12-27T05:59:55.442Z'
+modified: '2026-12-27T11:36:31.748Z'
+content_hash: 'sha256:094336cb32cabda9d73a85f0778dcac0440666666697ad068707310cfd5b6cdb'
+reviewed_at: '2026-12-27T11:37:02.924Z'
 review_due: '2027-06-25'
 name: Trustworthy AI
 summary: 'Reliability, interpretability and controllability of AI systems.'
@@ -25,7 +25,7 @@ research_parent: Research
 short_title: Trustworthy AI
 show_summary: false
 ---
-**Trustworthy AI** studies the reliability, interpretability and controllability of AI systems. Xinbao Qiao examines how models respond to changing evidence, which factors shape their judgments and how targeted interventions affect other capabilities.
+**Trustworthy AI** studies the reliability, interpretability and controllability of AI systems. [[Xinbao_Qiao|Xinbao Qiao]] examines how models respond to changing evidence, which factors shape their judgments and how targeted interventions affect other capabilities.
 
 ## Reliability
 
@@ -44,7 +44,7 @@ Controllability concerns the ability to change a specific behavior while preserv
 
 ## Publications
 
-Qiao’s studies of language models examine the evidence behind an initial judgment and the advice that changes it. His work on training data examines whether adjusting sample weights can narrow group disparities or improve robustness while preserving accuracy.
+[[Xinbao_Qiao|Xinbao Qiao]]’s studies of language models examine the evidence behind an initial judgment and the advice that changes it. His work on training data examines whether adjusting sample weights can narrow group disparities or improve robustness while preserving accuracy.
 
 | Paper | Conference |
 | --- | --- |

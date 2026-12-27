@@ -1,7 +1,6 @@
 'use client';
 
-import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 type Language = 'en' | 'zh';
 type Props = { language: Language };
@@ -9,11 +8,10 @@ type Props = { language: Language };
 const loadChatWithXinbaoPanel = () =>
   import('@/components/ChatWithXinbaoPanel').then((module) => module.ChatWithXinbaoPanel);
 
-const ChatWithXinbaoPanel = dynamic(loadChatWithXinbaoPanel, { ssr: false });
+type ChatPanel = Awaited<ReturnType<typeof loadChatWithXinbaoPanel>>;
 
 function prefetchChatPanelAssets() {
-  // The panel imports the renderer's stylesheet and its matching font assets.
-  void loadChatWithXinbaoPanel();
+  void loadChatWithXinbaoPanel().catch(() => {});
 }
 
 const openLabels: Record<Language, string> = {
@@ -22,25 +20,32 @@ const openLabels: Record<Language, string> = {
 };
 
 export function ChatWithXinbao({ language }: Props) {
-  const [hasOpened, setHasOpened] = useState(false);
+  const [ChatWithXinbaoPanel, setPanel] = useState<ChatPanel | null>(null);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [open, setOpen] = useState(false);
   const [restoreRequest, setRestoreRequest] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    let idleId = 0;
-    let fallback = 0;
-    const arm = () => prefetchChatPanelAssets();
-    if (typeof requestIdleCallback === 'function') {
-      idleId = requestIdleCallback(arm, { timeout: 2500 });
-    } else {
-      fallback = window.setTimeout(arm, 400);
+  async function openChat() {
+    if (status === 'loading') return;
+    if (!ChatWithXinbaoPanel) {
+      setStatus('loading');
+      try {
+        const Panel = await loadChatWithXinbaoPanel();
+        setPanel(() => Panel);
+        setStatus('idle');
+      } catch {
+        setStatus('error');
+        return;
+      }
     }
-    return () => {
-      if (idleId && typeof cancelIdleCallback === 'function') cancelIdleCallback(idleId);
-      if (fallback) window.clearTimeout(fallback);
-    };
-  }, []);
+    setOpen(true);
+    setRestoreRequest((current) => current + 1);
+  }
+
+  const label = status === 'loading' ? (language === 'zh' ? '正在打开问答' : 'Opening chat')
+    : status === 'error' ? (language === 'zh' ? '问答加载失败，点击重试' : 'Chat failed to load. Retry')
+    : openLabels[language];
 
   function closeChat() {
     setOpen(false);
@@ -54,21 +59,25 @@ export function ChatWithXinbao({ language }: Props) {
       <button
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={openLabels[language]}
+        aria-busy={status === 'loading' || undefined}
+        aria-label={label}
+        title={status === 'error' ? label : undefined}
         className="chat-xinbao-trigger"
-        onClick={() => {
-          setHasOpened(true);
-          setOpen(true);
-          setRestoreRequest((current) => current + 1);
-        }}
+        onClick={openChat}
+        onPointerDown={prefetchChatPanelAssets}
         onFocus={prefetchChatPanelAssets}
         onPointerEnter={prefetchChatPanelAssets}
         ref={triggerRef}
         type="button"
       >
-        <span aria-hidden="true">AI</span>
+        {status === 'loading' ? (
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="10" cy="10" r="8" opacity=".25" />
+            <path d="M10 2a8 8 0 0 1 8 8" />
+          </svg>
+        ) : <span aria-hidden="true">{status === 'error' ? '↻' : 'AI'}</span>}
       </button>
-      {hasOpened && (
+      {ChatWithXinbaoPanel && (
         <ChatWithXinbaoPanel
           language={language}
           onClose={closeChat}

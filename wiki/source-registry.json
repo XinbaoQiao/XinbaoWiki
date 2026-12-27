@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:bd57458ffdf43754d415dc8a7044e889348e14f28856d8de87cb6da443ea4705",
+  "contentHash": "sha256:7656973b1670ab34964f93d87d205dd617a6f966e7583866db8dd2e472eb4387",
   "sources": [
     {
       "id": "src-03b02edf8ea59d6e",
@@ -636,6 +636,7 @@
         {
           "slug": "Qiao_Xinbao_zh",
           "locations": [
+            "body",
             "body.footnote"
           ],
           "citation": true,
