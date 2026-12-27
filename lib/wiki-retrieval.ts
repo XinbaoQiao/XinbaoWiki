@@ -338,6 +338,16 @@ function isContextReference(query: string, language: WikiRetrievalLanguage) {
     : CHINESE_CONTEXT_REFERENCE_PATTERN.test(normalized.replace(/\s+/g, ''));
 }
 
+// A question about a named paper can be asked from any page. Match the title
+// alone so the Chinese question suffix never becomes part of the search term.
+function paperFindingsTitle(query: string, language: WikiRetrievalLanguage) {
+  const question = query.trim();
+  const match = language === 'zh'
+    ? question.match(/^《([^《》]+)》\s*的(?:主要|核心|关键)?(?:发现|结论|贡献)(?:是什么|有哪些)[?？]?$/u)
+    : question.match(/^what did the paper [“"]([^“”"]+)[”"] find\??$/iu);
+  return match && normalizeText(match[1]);
+}
+
 function markdownToText(markdown: string) {
   return markdown
     .replace(/```[\s\S]*?```/g, ' ')
@@ -909,6 +919,20 @@ export function retrieveWikiContext(query: string, options: RetrievalOptions): W
   if (isExplicitGeneralConversation(query, options.language)) return emptyRetrievalResult(index);
 
   const limit = Math.max(1, Math.min(MAX_SOURCE_LIMIT, options.limit || DEFAULT_SOURCE_LIMIT));
+  const paperTitle = paperFindingsTitle(query, options.language);
+  if (paperTitle) {
+    const matches = prepareChunks(index).filter(item =>
+      item.chunk.language === options.language && item.chunk.tags.includes('paper')
+      && item.chunk.chunkId.endsWith('#overview')
+      && (item.title === paperTitle || normalizeText(item.chunk.slug.replace(/_zh$/, '')) === paperTitle));
+    if (matches.length !== 1) return emptyRetrievalResult(index, 'insufficient-evidence');
+    const { slug } = matches[0].chunk;
+    return boundedRetrievalResult(index, selectBoundedTargets(index, [
+      { slug, sectionPattern: /^(?:Key takeaways|关键启示)$/iu },
+      { slug, sectionPattern: /^(?:Results|Evidence and boundaries|(?:研究)?结果|证据与适用边界)$/iu },
+      { slug }
+    ], options.language, limit, 'paper-findings'));
+  }
   const intent = homepageIntent(query, options.language);
   if (intent) {
     const selected = selectBoundedTargets(
