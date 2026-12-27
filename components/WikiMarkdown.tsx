@@ -1,3 +1,6 @@
+import { ProfileLink } from '@/components/ProfileLink';
+import path from 'node:path';
+import sharp from 'sharp';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import rehypeKatex from 'rehype-katex';
@@ -5,10 +8,12 @@ import 'katex/dist/katex.min.css';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import { EntryFigures, type ReadingImage } from '@/components/EntryFigures';
+import { thumbnailSrcSet } from '@/lib/thumbnail';
 import type { PaperHighlight } from '@/lib/paper-highlights';
 import { ArticleContents } from '@/components/ArticleContents';
 import { ProblemIllustration, ResearchGuide } from '@/components/ResearchGuide';
 import type { Diagram, Guide, ResearchProject } from '@/lib/research-guide';
+import { WikiLink } from '@/components/WikiLink';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, PublicationLinkLegend, publicationLinkLegendTexts, publicationLinkKind, publicationLinkTitle } from '@/components/PublicationLinkLegend';
 import { getWikiPageBySlug, pathWithBasePath, wikiSubjectClass } from '@/lib/wiki';
@@ -113,6 +118,18 @@ function publicationMetadata(table: Element) {
   });
 }
 
+// Inline Markdown does not carry dimensions. Read the local image header
+// during server rendering so lazy loading cannot move the following text.
+async function InlineFigure({ src, alt, language }: { src: string; alt: string; language: 'en' | 'zh' }) {
+  const local = /^\/(papers|related)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/i.test(src);
+  const { width, height } = local
+    ? await sharp(path.join(process.cwd(), 'public', src)).metadata()
+    : { width: 0, height: 0 };
+  return <EntryFigures kind="inline" language={language} images={[
+    { image: pathWithBasePath(src), image_alt: alt, width, height }
+  ]} />;
+}
+
 export function WikiMarkdown({ language, markdown, section, highlight, guide, projects, topicContext }: Props) {
   // Keep the full poster available while using its smaller preview in the strip.
   const poster = highlight?.poster;
@@ -214,10 +231,10 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
                 {project.image && <img src={project.image} width="92" height="92" alt="" decoding="async" />}
                 <div>
                   <div className="project-path">
-                    <a className="wiki-subject-research" href={project.area.href}>{project.area.title}</a>
+                    <WikiLink className="wiki-subject-research" href={project.area.href}>{project.area.title}</WikiLink>
                     <span aria-hidden="true">›</span>
-                    {project.subarea && <><a className="wiki-subject-research" href={project.subarea.href}>{project.subarea.title}</a><span aria-hidden="true">›</span></>}
-                    <a className="wiki-subject-research" href={project.topicLink.href}>{project.topicLink.title}</a>
+                    {project.subarea && <><WikiLink className="wiki-subject-research" href={project.subarea.href}>{project.subarea.title}</WikiLink><span aria-hidden="true">›</span></>}
+                    <WikiLink className="wiki-subject-research" href={project.topicLink.href}>{project.topicLink.title}</WikiLink>
                   </div>
                   {heading}
                 </div>
@@ -229,9 +246,9 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
                 {heading}
                 <div className="topic-path">
                   {topicContext.projects.map(item =>
-                    <a className="wiki-subject-paper" key={item.id} href={pathWithBasePath(item.href)}>
+                    <WikiLink className="wiki-subject-paper" key={item.id} href={pathWithBasePath(item.href)}>
                       {language === 'zh' ? '项目 · ' : 'Project · '}{item.label}
-                    </a>)}
+                    </WikiLink>)}
                 </div>
               </>;
             }
@@ -246,9 +263,7 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
               const { src, alt } = image.properties;
               if (original && src === original) return null;
               if (typeof src === 'string' && src.startsWith('/') && !src.startsWith('//') && typeof alt === 'string' && alt) {
-                return <EntryFigures kind="inline" language={language} images={[
-                  { image: pathWithBasePath(src), image_alt: alt, width: 0, height: 0 }
-                ]} />;
+                return <InlineFigure src={src} alt={alt} language={language} />;
               }
             }
             if (children === publicationLinkLegendTexts.en) return <PublicationLinkLegend language="en" />;
@@ -270,7 +285,8 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
             if (typeof image !== 'string' || !image.startsWith('/topics/')) return <li {...attributes}>{children}</li>;
             return (
               <li className={section === 'research' ? 'wiki-research-area' : 'wiki-research-stage'}>
-                <img width="108" height="108" src={pathWithBasePath(image)} alt="" decoding="async" />
+                <img width="108" height="108" loading="lazy" decoding="async" fetchPriority="low"
+                  srcSet={thumbnailSrcSet(pathWithBasePath(image))} src={pathWithBasePath(image)} alt="" />
                 <div>{children}</div>
               </li>
             );
@@ -293,6 +309,9 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
             return <td>{section === 'publications' ? publicationFields(children) : renderTableLineBreaks(children)}</td>;
           },
           strong({ children }) {
+            if (section === 'publications' && typeof children === 'string' && (children === 'Your Name' || children === '你的名字')) {
+              return <strong><ProfileLink language={language} text={children} /></strong>;
+            }
             return <strong className={children === 'Oral' ? 'publication-oral' : undefined}>{children}</strong>;
           }
         }}

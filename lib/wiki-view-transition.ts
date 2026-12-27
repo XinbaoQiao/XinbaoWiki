@@ -466,6 +466,10 @@ export function clearWikiTitleMorphPeers() {
     // wiki-sidebar snapshot — mute them too or the origin shows a ghost under the flight.
     const sameSlug = Boolean(morphTo) && node.dataset.vtSlug === morphTo;
 
+    // Most links are ordinary text. Avoid invalidating every chip's style on
+    // each route, especially when there is no title flight.
+    if (!wasSource && !sameSlug && !node.hasAttribute('data-wiki-vt-muted') &&
+        !node.hasAttribute('data-wiki-vt-active')) return;
     node.style.viewTransitionName = 'none';
     delete node.dataset.wikiVtSource;
     delete node.dataset.wikiVtActive;
@@ -561,8 +565,13 @@ export function installWikiTitleMorphHooks() {
     return () => {};
   }
   const original = current.bind(doc);
+  // A second navigation can skip the first animation before its promise settles.
+  // Only the newest transition owns the active title and matched sidebar links.
+  let latest = 0;
   const wrapped = ((callback: unknown) => {
+    const generation = ++latest;
     const muteSourcesNow = () => {
+      if (generation !== latest) return;
       const morphTo = document.documentElement.dataset.wikiMorphTo || null;
       // Old snapshot already captured. Hide live origin chips / whole sidebar
       // rows before the new snapshot so pinned wiki-sidebar cannot ghost.
@@ -607,10 +616,12 @@ export function installWikiTitleMorphHooks() {
       return result;
     });
     transition.ready.then(muteSourcesNow).catch(() => {});
-    transition.finished.finally(() => {
+    const restore = () => {
+      if (generation !== latest) return;
       restoreWikiTitleMorphSources();
       clearWikiMorphIntent();
-    });
+    };
+    void transition.finished.then(restore, restore);
     return transition;
   }) as typeof doc.startViewTransition & { __wikiVtBound?: boolean };
   wrapped.__wikiVtBound = true;

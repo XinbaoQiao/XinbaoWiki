@@ -1,3 +1,4 @@
+import { ProfileLink } from '@/components/ProfileLink';
 import { WikiLink } from '@/components/WikiLink';
 import { WikiTitleText } from '@/components/WikiTitleText';
 import { PaperAcceptancePreview } from '@/components/PaperAcceptancePreview';
@@ -48,7 +49,7 @@ export default function UpdatesPage() {
                       <time dateTime={item.dateTime}>{item.date}</time>
                       <div>
                         <WikiLink className={styles.headline} href={pathWithBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{item.headline ?? item.title}</WikiLink>
-                        {item.detail && (!item.papers || item === latestAcceptance) && <p>{item.detail}</p>}
+                        {item.detail && (!item.papers || item === latestAcceptance) && <p><ProfileLink language={language} text={item.detail} /></p>}
                         {item.papers && <PaperAcceptancePreview papers={item.papers} acceptanceLinks={item.acceptanceLinks} language={language} defaultOpen={item === latestAcceptance} />}
                       </div>
                     </li>

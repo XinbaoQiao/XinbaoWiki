@@ -1,5 +1,6 @@
 'use client';
 
+import { thumbnailSrcSet } from '@/lib/thumbnail';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { WikiLink } from '@/components/WikiLink';
@@ -63,7 +64,7 @@ export function ResearchGuide({ guide, language, introductions }: {
         return (
           <li className={s.area} key={area.slug} data-guide-area={area.slug}>
             <div className={s.intro}>
-              {entry.image && <img src={entry.image} alt={entry.alt} width="112" height="112" decoding="async" />}
+              {entry.image && <img fetchPriority="low" srcSet={thumbnailSrcSet(entry.image)} src={entry.image} alt={entry.alt} width="112" height="112" decoding="async" />}
               <h3><WikiLink href={entry.href} className="wiki-subject-research">{area.label}</WikiLink></h3>
               <p>{introductions[index]}</p>
             </div>
@@ -74,7 +75,7 @@ export function ResearchGuide({ guide, language, introductions }: {
               {area.subareas.map(row => {
                 const art = entries[row.image];
                 return <section className={s.subarea} id={row.id} key={row.id} data-subarea={row.id}>
-                  {art.image && <img src={art.image} alt={art.alt} width="104" height="104" decoding="async" />}
+                  {art.image && <img loading="lazy" fetchPriority="low" srcSet={thumbnailSrcSet(art.image)} src={art.image} alt={art.alt} width="104" height="104" decoding="async" />}
                   <div>
                     <h4>{row.label}</h4>
                     <p>{row.overview}</p>
@@ -118,7 +119,7 @@ export function ProblemIllustration({ diagram, slug, language }: { diagram: Diag
           const art = artwork[step.image];
           return (
             <div className={s.frame} key={step.image}>
-              {art.image && <img src={art.image} alt={art.alt} width="144" height="144" decoding="async" loading="lazy" />}
+              {art.image && <img fetchPriority="low" srcSet={thumbnailSrcSet(art.image)} src={art.image} alt={art.alt} width="144" height="144" decoding="async" loading="lazy" />}
               <div><strong>{step.title}</strong><span>{step.text}</span></div>
               {!problem.parallel && index < steps.length - 1 &&
                 <svg className={s.arrow} viewBox="0 0 32 16" fill="none" aria-hidden="true">

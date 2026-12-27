@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 
-export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v5';
+export const WIKI_CHAT_RESPONSE_POLICY_VERSION = 'grounded-conversation-v6';
 
 export type WikiChatResponseLanguage = 'en' | 'zh';
 
@@ -23,7 +23,7 @@ export type ProviderCompletionAttempt =
   | { kind: 'empty'; usage?: ProviderUsage }
   | { kind: 'upstream-error'; status: number };
 
-export type CitationRetryReason = 'missing-citations' | 'invalid-citation-number';
+export type CitationRetryReason = 'missing-citations' | 'invalid-citation-number' | 'missing-subject';
 export type GroundedValidationFailure = CitationRetryReason | 'protected-output';
 export type ConversationalValidationFailure = 'empty-output' | 'unexpected-citation-marker' | 'protected-output';
 export type ProviderValidationFailure = GroundedValidationFailure | ConversationalValidationFailure;
@@ -39,7 +39,7 @@ type GroundedProviderTelemetry = {
 };
 
 export type GroundedProviderResult<T extends CitableWikiSource> =
-  | ({ kind: 'ok'; response: { reply: string; sources: T[] } } & GroundedProviderTelemetry)
+  | ({ kind: 'ok'; response: { reply: string; sources: T[] }; fallbackReason?: CitationRetryReason } & GroundedProviderTelemetry)
   | ({ kind: 'empty' } & GroundedProviderTelemetry)
   | ({ kind: 'invalid-citations'; finalValidationFailure: CitationRetryReason } & GroundedProviderTelemetry)
   | ({ kind: 'protected-output'; finalValidationFailure: 'protected-output' } & GroundedProviderTelemetry)
@@ -251,12 +251,16 @@ function measuredReply(reply: string, comparisons?: string[]) {
 export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>({
   beforeRetry,
   comparisons,
+  requiredSlugs,
+  overviewFallback,
   requestCompletion,
   signal,
   sources,
   systemPrompt,
 }: {
   comparisons?: string[];
+  requiredSlugs?: string[];
+  overviewFallback?: string;
   beforeRetry?: (reason: CitationRetryReason) => boolean | Promise<boolean>;
   requestCompletion: (prompt: string, temperature: number, signal: AbortSignal) => Promise<ProviderCompletionAttempt>;
   signal: AbortSignal;
@@ -265,9 +269,27 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
 }): Promise<GroundedProviderResult<T>> {
   function validate(reply: string, prompt: string) {
     const original = validateGroundedReply(reply, sources, prompt);
-    if (original.kind !== 'ok' || sources.length !== 1) return original;
+    if (original.kind !== 'ok') return original;
+    const cited = new Set(original.response.sources.map(source => source.slug));
+    if (requiredSlugs?.some(slug => !cited.has(slug))) return { kind: 'missing-subject' as const };
+    // A final uncited generalization can change the meaning of an otherwise
+    // well-supported comparison. Reuse the citation retry without editing it.
+    if (overviewFallback && !/\[\d+\][\s\p{P}*]*$/u.test(reply)) return { kind: 'missing-citations' as const };
+    if (sources.length !== 1) return original;
     const measured = measuredReply(original.response.reply, comparisons);
     return measured === original.response.reply ? original : validateGroundedReply(measured, sources, prompt);
+  }
+  // Require one supported explanation per subject, not every retrieved section.
+  // Source numbers are the uncompressed numbers in this request's evidence.
+  if (requiredSlugs && requiredSlugs.length > 1) {
+    // Keep public titles in the evidence. Repeating long titles in the
+    // instructions would make the prompt-disclosure check flag public prose.
+    const groups = requiredSlugs.map((slug, i) => {
+      const markers = sources.flatMap((s, i) => s.slug === slug ? ['[' + (i + 1) + ']'] : []);
+      return 'Subject ' + (i + 1) + ' → ' + markers.join(' or ');
+    });
+    systemPrompt += '\nWrite a short, connected explanation. Include one sentence per subject, ' +
+      'with a citation from that subject on the same sentence. End on the last cited point. Use this mapping silently:\n' + groups.join('\n');
   }
   const firstAttempt = await requestCompletion(systemPrompt, 0.3, signal);
   if (firstAttempt.kind === 'upstream-error') {
@@ -315,6 +337,15 @@ export async function resolveGroundedReplyWithRetry<T extends CitableWikiSource>
       usage
     };
   }
+  // Do not append missing citations to an unsupported model answer. Discard
+  // both attempts and check the public summaries under the same policy.
+  if (overviewFallback && requiredSlugs && requiredSlugs.length > 1) {
+    const fallback = validate(overviewFallback, retryPrompt);
+    if (fallback.kind === 'ok') {
+      return { kind: 'ok', response: fallback.response, fallbackReason: retryValidation.kind,
+        providerAttempts: 2, retryReason, usage };
+    }
+  }
   return {
     kind: 'invalid-citations',
     finalValidationFailure: retryValidation.kind,
@@ -356,8 +387,8 @@ export function deterministicAbstentionReply(
 ) {
   if (blockedReason === 'insufficient-evidence') {
     return language === 'zh'
-      ? '公开 wiki 里我还不能足够有把握地回答这一点，所以不会编造研究方向或论文列表。可以打开研究/论文页面，或问得更具体一些（比如研究方向、先看哪些论文、有哪些项目）'
-      : 'I do not have enough public MyWiki wiki evidence to answer that confidently, so I will not invent research directions or paper lists. Open the Research or Publications pages, or ask more specifically (for example: research interests, which papers to start with, or projects).';
+      ? '站内资料不足以确认这一点。请补充论文标题或研究方向的名称。'
+      : 'I couldn’t verify this from the public articles. Please specify the paper title or research area.';
   }
   return language === 'zh'
     ? '这个请求涉及我不能提供的非公开、敏感或受保护信息；可以改问公开的研究、论文、项目、学术经历或联系方式'

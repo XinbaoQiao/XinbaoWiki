@@ -7,7 +7,7 @@ import { WikiLink } from '@/components/WikiLink';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
+import { usePathname, useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { ChatWithOwner } from '@/components/ChatWithOwner';
 import { toEnglishSlug } from '@/lib/wiki-metadata';
 import type { SearchIndexItem } from '@/lib/wiki';
@@ -199,6 +199,7 @@ export function WikiSearch({
   const [items, setItems] = useState<SearchIndexItem[]>([]);
   const [loadState, setLoadState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [composing, setComposing] = useState(false);
+  const pendingSearch = useRef<string | null>(null);
 
   const preferredLanguage: SearchLanguage = useChineseArchive() || pathname?.includes('_zh') || pathname?.includes('/Your_Name_zh/') ? 'zh' : 'en';
   const activeLanguage = language ?? preferredLanguage;
@@ -228,6 +229,7 @@ export function WikiSearch({
       .filter((item) => item.score > 0)
       .sort((a, b) => b.exact - a.exact || b.score - a.score || a.title.localeCompare(b.title));
   }, [languageItems, counterparts, normalizedQuery, terms]);
+  const searchKey = JSON.stringify([pathname, activeLanguage, normalizedQuery]);
   const showResults = open && Boolean(normalizedQuery);
   const activeResult = showResults && results.length ? results[active] : undefined;
   const activeOptionId = activeResult ? `${generatedId}-option-${activeResult.slug}` : undefined;
@@ -252,17 +254,18 @@ export function WikiSearch({
   }, [active, results.length]);
 
   useEffect(() => {
+    pendingSearch.current = null;
     setOpen(false);
     setActive(0);
   }, [activeLanguage, pathname]);
 
   useEffect(() => {
     function onPointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!rootRef.current?.contains(event.target as Node)) dismiss();
     }
     function onFocus(event: FocusEvent) {
       if (!rootRef.current?.querySelector('form')?.contains(event.target as Node) &&
-          !rootRef.current?.querySelector('.wiki-search-panel')?.contains(event.target as Node)) setOpen(false);
+          !rootRef.current?.querySelector('.wiki-search-panel')?.contains(event.target as Node)) dismiss();
     }
     document.addEventListener('focusin', onFocus);
     document.addEventListener('pointerdown', onPointerDown);
@@ -322,20 +325,61 @@ export function WikiSearch({
   }, [activeOptionId, normalizedQuery]);
 
   const router = useTransitionRouter();
+  const plainRouter = useRouter();
+
+  function dismiss() {
+    pendingSearch.current = null;
+    setActive(0);
+    setOpen(false);
+  }
+
+  function leaveSearch() {
+    dismiss();
+    rootRef.current?.querySelector('input')?.blur();
+  }
 
   function goTo(item: SearchIndexItem | undefined) {
     if (!item) return;
-    setOpen(false);
+    leaveSearch();
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('startViewTransition' in document)) {
+      try { plainRouter.push(item.href); } catch { window.location.assign(item.href); }
+      return;
+    }
     const chip = document.querySelector<HTMLElement>(
       `[data-wiki-title-vt][data-vt-slug="${typeof CSS !== 'undefined' && 'escape' in CSS ? CSS.escape(item.slug) : item.slug}"]`
     );
     prepareWikiTitleMorph(item.slug, chip, { labelText: item.title, destTitle: item.title });
-    if (reduceMotion || !('startViewTransition' in document)) {
-      window.location.assign(item.href);
+    router.push(item.href);
+  }
+
+  // An explicit submit can arrive before the first index request finishes.
+  // Only honor it while the same query and edition are still open.
+  useEffect(() => {
+    if (!pendingSearch.current) return;
+    if (!showResults || pendingSearch.current !== searchKey || loadState === 'error') {
+      pendingSearch.current = null;
+    } else if (loadState === 'ready') {
+      pendingSearch.current = null;
+      goTo(results[0]);
+    }
+  }, [loadState, searchKey, showResults, results]);
+
+  function submitSearch() {
+    if (composing) return;
+    if (!showResults) {
+      rootRef.current?.querySelector('input')?.focus({ preventScroll: true });
+      setActive(0);
+      setOpen(true);
+      void loadItems();
       return;
     }
-    router.push(item.href);
+    if (loadState !== 'ready') {
+      pendingSearch.current = searchKey;
+      void loadItems();
+      return;
+    }
+    goTo(activeResult ?? results[0]);
   }
 
   if (hideOnPortal && segment === null) return null;
@@ -354,9 +398,7 @@ export function WikiSearch({
         className="wiki-search-form"
         onSubmit={(event) => {
           event.preventDefault();
-          if (composing) return;
-          if (!showResults && normalizedQuery) setOpen(true);
-          else goTo(results[active] || results[0]);
+          submitSearch();
         }}
       >
         <div className="wiki-search-fields">
@@ -369,12 +411,13 @@ export function WikiSearch({
             autoComplete="off"
             id={comboboxId}
             onChange={(event) => {
+              pendingSearch.current = null;
               setQuery(event.target.value);
               setOpen(true);
               void loadItems();
             }}
             onCompositionEnd={() => setComposing(false)}
-            onCompositionStart={() => setComposing(true)}
+            onCompositionStart={() => { pendingSearch.current = null; setComposing(true); }}
             onClick={() => setOpen(true)}
             onFocus={() => {
               setOpen(true);
@@ -382,26 +425,22 @@ export function WikiSearch({
             }}
             onKeyDown={(event) => {
               const isIme = event.nativeEvent.isComposing || event.key === 'Process' || event.keyCode === 229;
-              if (isIme) return;
+              if (isIme || composing) return;
               if (event.key === 'Escape' && showResults) {
                 event.preventDefault();
-                setOpen(false);
+                dismiss();
                 return;
               }
               if (!results.length) return;
               if (event.key === 'ArrowDown') {
                 event.preventDefault();
                 setOpen(true);
-                setActive((index) => (index + 1) % results.length);
+                setActive(index => showResults ? (index + 1) % results.length : 0);
               }
               if (event.key === 'ArrowUp') {
                 event.preventDefault();
                 setOpen(true);
-                setActive((index) => (index - 1 + results.length) % results.length);
-              }
-              if (event.key === 'Enter' && results.length) {
-                event.preventDefault();
-                goTo(results[active] || results[0]);
+                setActive(index => showResults ? (index - 1 + results.length) % results.length : results.length - 1);
               }
             }}
             placeholder={copy.placeholder}
@@ -442,7 +481,7 @@ export function WikiSearch({
             </span>
             <button type="button" aria-label={copy.close} onClick={() => {
               if (window.matchMedia('(pointer: fine)').matches) rootRef.current?.querySelector('input')?.focus({ preventScroll: true });
-              setOpen(false);
+              dismiss();
             }}>×</button>
           </div>
           {loadState === 'error' && <button className="wiki-search-retry" type="button" onClick={loadItems}>{copy.retry}</button>}
@@ -455,7 +494,9 @@ export function WikiSearch({
                 href={item.href}
                 id={`${generatedId}-option-${item.slug}`}
                 key={item.slug}
-                onClick={() => setOpen(false)}
+                onClick={event => {
+                  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) leaveSearch();
+                }}
                 role="option"
                 tabIndex={-1}
                 titleMorphLabel={<span className="wiki-search-result-title">{highlighted(item.title, terms)}</span>}

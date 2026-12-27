@@ -8,7 +8,17 @@ const securityHeaders = [
 ];
 const nextConfig = {
   trailingSlash: true,
-  images: { unoptimized: true },
+  // Only small, local figure previews use the optimizer. Article figures,
+  // lightboxes and downloads keep their original URLs and resolution.
+  images: {
+    localPatterns: [
+      { pathname: basePath + '/topics/**' },
+      { pathname: basePath + '/papers/**' },
+    ],
+    imageSizes: [128, 160, 256, 320, 384],
+    qualities: [88],
+    minimumCacheTTL: 86400,
+  },
   experimental: {
     cpus: 1,
     staticGenerationMaxConcurrency: 1,

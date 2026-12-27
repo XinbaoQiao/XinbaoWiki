@@ -1,9 +1,12 @@
 'use client';
 
+import { thumbnailSrcSet } from '@/lib/thumbnail';
 import { useRef, useState } from 'react';
 import { PaperImageLightbox } from '@/components/PaperImageLightbox';
 import { gallerySrcSet, type PaperHighlightImage } from '@/lib/paper-highlights';
 import type { SiteLanguage } from '@/lib/site-navigation';
+
+const figureSizes = '(max-width: 720px) 92vw, 780px';
 
 export type ReadingImage = PaperHighlightImage & { original?: string };
 
@@ -35,9 +38,11 @@ export function EntryFigures({ images, language, caption, kind }: {
         aria-label={`${label} · ${active.image_alt}`} aria-haspopup="dialog">
         {/* Update candidates before src so switching does not refetch the previous image. */}
         <img alt={active.image_alt} width={active.width || undefined} height={active.height || undefined}
+          style={kind === 'inline' && active.width ? { width: active.width } : undefined}
           decoding="async" loading={kind === 'inline' ? 'lazy' : 'eager'}
+          fetchPriority={kind === 'paper' ? 'low' : undefined}
           srcSet={kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
-          sizes="(max-width: 720px) 92vw, 780px" src={active.image}
+          sizes={figureSizes} src={active.image}
           onLoad={({ currentTarget }) => {
             const from = direction.current;
             direction.current = 0;
@@ -69,8 +74,10 @@ export function EntryFigures({ images, language, caption, kind }: {
                   show(next, event.key === 'ArrowRight' ? 1 : -1);
                   event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
                 }}>
-                <img src={item.image} srcSet={gallerySrcSet(item.image, item.width)} sizes="112px"
-                  alt="" loading="lazy" decoding="async" />
+                {/* The first preview reuses the initial figure at the same resolution. */}
+                <img srcSet={i === 0 ? (kind === 'paper' ? gallerySrcSet(item.image, item.width) : undefined) : thumbnailSrcSet(item.image)}
+                  sizes={i === 0 && kind === 'paper' ? figureSizes : undefined} src={item.image}
+                  alt="" loading="lazy" decoding="async" fetchPriority="low" />
               </button>
             ))}
           </div>

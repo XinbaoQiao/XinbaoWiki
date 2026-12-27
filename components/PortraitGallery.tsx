@@ -24,13 +24,16 @@ export function PortraitGallery({ items, language }: Props) {
 
   useEffect(() => {
     if (items.length < 2) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /(^|-)[23]g$/.test(connection?.effectiveType ?? '')) return;
     const warm = () => {
       const next = items[(index + 1) % items.length];
       const prev = items[(index - 1 + items.length) % items.length];
-      for (const item of [next, prev]) {
+      for (const item of new Set([next, prev])) {
         if (!item?.src) continue;
         const img = new Image();
         img.decoding = 'async';
+        img.fetchPriority = 'low';
         img.src = item.src;
       }
     };
