@@ -375,6 +375,25 @@
   font-size: .9em;
 }
 
+.pubMain:has(> .pubLocation) .pubVenue {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.pubLocation {
+  float: right;
+  display: grid;
+  margin: .35em 0 0 1em;
+  color: color-mix(in srgb, var(--cv-muted) 84%, var(--wiki-bg));
+  font-size: .8em;
+  line-height: 1.55;
+  text-align: right;
+}
+
+.locationSeparator {
+  display: none;
+}
+
 /* Each CV entry has up to three resources. Keep OpenReview in the same column. */
 .pubLinks {
   display: flex;
@@ -472,6 +491,17 @@
 
   .pubLinks {
     min-inline-size: 0;
+  }
+
+  .pubLocation {
+    float: none;
+    display: block;
+    margin: 0 0 .3em;
+    text-align: left;
+  }
+
+  .locationSeparator {
+    display: inline;
   }
 
   .cvDocument .pubAuthors {

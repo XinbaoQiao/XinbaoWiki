@@ -33,6 +33,7 @@ export type CvPublication = {
   authors: string;
   summary: string;
   venue: string;
+  location?: { place: string; country: string };
   links: CvLink[];
 };
 
