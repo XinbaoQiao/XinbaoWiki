@@ -9,7 +9,41 @@
   line-height: 1.55;
   clear: both;
 }
-.area { margin: 1.3em 0 1.7em; }
+ol.guide[data-research-guide] {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.guide li.area {
+  --art: clamp(88px, 14cqw, 120px);
+  --indent: calc(var(--art) + clamp(16px, 3cqw, 32px));
+  display: flow-root;
+  margin: 0;
+  padding: 1.12rem 0 .68rem;
+}
+.area + .area { border-top: 1px solid var(--rule); }
+.intro { padding-inline-start: var(--indent); }
+.guide .intro img {
+  width: var(--art);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  float: left;
+  margin: 0 0 0 calc(-1 * var(--indent));
+  border: 0;
+}
+.area summary {
+  margin-inline-start: var(--indent);
+  width: fit-content;
+  padding: .45em .65em .45em 0;
+  font: 500 .96rem/1.45 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+.area summary::marker { font-size: .8em; }
+.area summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.area details[open] summary { color: var(--wiki-text); }
+.area details[open] { padding-bottom: .7rem; }
 .guide h2 { scroll-margin-top: var(--wiki-sticky-toc-offset, 7rem); }
 .guide h2, .guide h3, .guide h4 {
   font: 700 1.4rem/1.35 var(--font-academic);
@@ -28,13 +62,14 @@
 .guide a:hover { text-decoration-color: currentColor; }
 .subarea {
   display: grid;
-  grid-template-columns: clamp(86px, 13cqw, 122px) minmax(0, 1fr);
+  grid-template-columns: var(--art) minmax(0, 1fr);
   gap: clamp(16px, 3cqw, 32px);
-  margin: 1.1em 0 0;
+  clear: both;
+  margin: .9em 0 0;
   scroll-margin-top: 6rem;
   align-items: start;
 }
-.guide .subarea p {
+.guide :is(.intro, .subarea) p {
   margin: .25em 0;
   line-height: 1.62;
   text-wrap: pretty;
@@ -49,19 +84,26 @@
   object-fit: contain;
   border: 0;
 }
+@container (min-width: 561px) {
+  .guide .subarea img { width: 74%; justify-self: center; margin-top: .28rem; }
+  .area details[open] .subarea:first-of-type { padding-top: .6rem; }
+}
 .problems { display: flex; gap: 0 1.2rem; flex-wrap: wrap; font-size: .94rem; }
 .problems a { display: inline-block; padding: .28rem 0; }
 .guide button { font: inherit; min-height: 44px; cursor: pointer; background: none; border: 0; }
-.guide :is(button,a):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide :is(button,a,summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .guide[data-problem] { margin: 1.8em 0; }
 @media (pointer: coarse), (max-width: 760px) {
+  .area summary { min-height: 44px; padding-block: 11px; }
   .problems a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @container (max-width: 560px) {
   .guide h2, .guide h3 { font-size: 1.26rem; }
+  .guide li.area { --indent: 0px; padding: .95rem 0 .48rem; }
   .subarea { display: flow-root; }
-  .guide .subarea img { float: right; width: 24%; margin: 0 0 .3rem .75rem; }
-  .guide .subarea p { font-size: 1rem; }
+  .guide :is(.intro, .subarea) img { float: right; width: 24%; margin: 0 0 .3rem .75rem; }
+  .guide .subarea img { width: 20%; }
+  .guide :is(.intro, .subarea) p { font-size: 1rem; }
   .problems { clear: both; }
 }
 .scenarios {

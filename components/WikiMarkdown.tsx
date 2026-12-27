@@ -159,10 +159,8 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
                 return link?.type === 'element' && link.tagName === 'a' &&
                   wikiSlugFromHref(String(link.properties.href)) === wikiSlugFromHref(href);
               })) {
-                return <>
-                  <ResearchGuide guide={guide} />
-                  <noscript><ol {...props}>{children}</ol></noscript>
-                </>;
+                const introductions = rows.map(row => row.children.slice(1).map(textContent).join('').trim());
+                return <ResearchGuide guide={guide} language={language} introductions={introductions} />;
               }
             }
             return <ol {...props}>{children}</ol>;
@@ -216,7 +214,7 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
                 {project.image && <img src={project.image} width="92" height="92" alt="" decoding="async" />}
                 <div>
                   <div className="project-path">
-                    <span>{project.area.title}</span>
+                    <a className="wiki-subject-research" href={project.area.href}>{project.area.title}</a>
                     <span aria-hidden="true">›</span>
                     {project.subarea && <><a className="wiki-subject-research" href={project.subarea.href}>{project.subarea.title}</a><span aria-hidden="true">›</span></>}
                     <a className="wiki-subject-research" href={project.topicLink.href}>{project.topicLink.title}</a>

@@ -418,7 +418,7 @@ assert.match(panel, /onCompositionEnd/);
 assert.match(panel, /chat-owner-composer-ghost/);
 assert.match(panel, /aria-hidden="true"/);
 assert.match(panel, /acceptSuggestionHint/);
-assert.match(panel, /placeholder=\{suggestion \? '' : strings\.placeholder\}/);
+assert.match(panel, /placeholder=\{suggestion \? '' : messages\.length \? strings\.followUp : strings\.placeholder\}/);
 assert.match(panel, /recentTurns/);
 assert.doesNotMatch(panel, /JSON\.stringify\(\{ message, history|const history = messages/);
 assert.doesNotMatch(panel, /YUNWU_API_KEY|YUNWU_PREDICT_MODEL|Bearer /);

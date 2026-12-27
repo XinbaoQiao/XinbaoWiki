@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import type { Root, RootContent } from 'mdast';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { siteConfig } from '@/lib/site-config';
 import ReactMarkdown from 'react-markdown';
@@ -21,6 +22,7 @@ import {
 type Language = 'en' | 'zh';
 type MessageRole = 'user' | 'assistant';
 type ChatSource = {
+  number: number;
   chunkId: string;
   slug: string;
   title: string;
@@ -29,7 +31,7 @@ type ChatSource = {
 };
 type Message = { role: MessageRole; content: string; sources?: ChatSource[] };
 type RetryRequest = { message: string; language: Language };
-type QuickPrompt = { id: string; label: string; message: string };
+type QuickPrompt = { id: string; message: string };
 
 type Props = {
   language: Language;
@@ -48,8 +50,17 @@ const copy = {
     restore: 'Restore Ask MyWiki',
     newChat: 'New chat',
     title: 'Ask MyWiki',
-    intro: 'Suggested topics',
+    intro: 'Example questions',
     privacy: 'Keep personal details private.',
+    copy: 'Copy answer',
+    copied: 'Copied',
+    copyFailed: 'Select the answer to copy it.',
+    cite: 'Source',
+    askAbout: 'Follow up',
+    about: (title: string) => `Regarding ${title}, `,
+    paper: (title: string) => `What did the paper “${title}” find?`,
+    insert: 'Insert question',
+    followUp: 'Ask about a topic…',
     greeting: siteConfig.chat.en.greeting,
     quickPrompts: [...siteConfig.chat.en.quickPrompts] as QuickPrompt[],
     quickPromptsLabel: 'Quick starts',
@@ -62,7 +73,7 @@ const copy = {
     genericError: 'Site AI is temporarily unavailable. Please try again later.',
     networkError: 'Network connection failed. Check your connection and retry.',
     timeoutError: 'The answer took too long. Please retry.',
-    cancelledError: 'Request cancelled. Your question is ready to retry.',
+    cancelledError: 'Cancelled. This question may still count toward today’s limit.',
     quotaExhausted: 'Daily limit reached. Please come back tomorrow.',
     retryAfter: (seconds: number) => `Please wait ${seconds}s before trying again.`,
     typing: 'Preparing an answer…',
@@ -79,8 +90,17 @@ const copy = {
     restore: '恢复站内问答',
     newChat: '新对话',
     title: '站内问答',
-    intro: '常用主题',
+    intro: '提问示例',
     privacy: '请勿输入敏感个人信息。',
+    copy: '复制回答',
+    copied: '已复制',
+    copyFailed: '请选中回答后复制。',
+    cite: '来源',
+    askAbout: '就此追问',
+    about: (title: string) => `关于${/^[A-Za-z]/.test(title) ? ' ' : ''}${title}，`,
+    paper: (title: string) => `《${title}》的主要发现是什么？`,
+    insert: '填入问题',
+    followUp: '输入论文名或研究主题…',
     greeting: siteConfig.chat.zh.greeting,
     quickPrompts: [...siteConfig.chat.zh.quickPrompts] as QuickPrompt[],
     quickPromptsLabel: '快捷提问',
@@ -93,7 +113,7 @@ const copy = {
     genericError: 'Site AI 暂时不可用，请稍后重试。',
     networkError: '网络连接失败，请检查连接后重试。',
     timeoutError: '回答超时，请重试。',
-    cancelledError: '请求已取消，当前问题可以直接重试。',
+    cancelledError: '已取消，这次提问仍可能计入今日用量。',
     quotaExhausted: '今日消息次数已用完，请明天再来。',
     retryAfter: (seconds: number) => `请等待 ${seconds} 秒后再试。`,
     typing: '正在生成回答…',
@@ -130,7 +150,7 @@ function parseRetryAfterSeconds(response: Response) {
 function sanitizeSources(value: unknown): ChatSource[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
-  return value.flatMap((item): ChatSource[] => {
+  return value.flatMap((item, index): ChatSource[] => {
     if (!item || typeof item !== 'object') return [];
     const source = item as Partial<ChatSource>;
     if (
@@ -141,11 +161,13 @@ function sanitizeSources(value: unknown): ChatSource[] {
       typeof source.href !== 'string' ||
       !source.href.startsWith('/') ||
       source.href.startsWith('//') ||
+      source.href.includes('\\') ||
       !source.href.includes('/wiki/') ||
       seen.has(source.chunkId)
     ) return [];
     seen.add(source.chunkId);
     return [{
+      number: index + 1,
       chunkId: source.chunkId.slice(0, 180),
       slug: source.slug.slice(0, 120),
       title: source.title.slice(0, 180),
@@ -155,30 +177,113 @@ function sanitizeSources(value: unknown): ChatSource[] {
   }).slice(0, 8);
 }
 
-function ChatMessageContent({ message, sourcesLabel }: { message: Message; sourcesLabel: string }) {
+// Transform only Markdown text. Numbers in formulae, code and existing links stay literal.
+function citationLinks(sources: ChatSource[]) {
+  function visit(children: RootContent[]) {
+    for (let i = children.length - 1; i >= 0; i--) {
+      const node = children[i];
+      if (node.type === 'link' || node.type === 'linkReference') continue;
+      if ('children' in node) visit(node.children);
+      if (node.type !== 'text') continue;
+      const pieces: RootContent[] = [];
+      let start = 0;
+      for (const match of node.value.matchAll(/\[(\d+)\]/g)) {
+        const source = sources.find(item => item.number === Number(match[1]));
+        if (!source) continue;
+        if (match.index > start) pieces.push({ type: 'text', value: node.value.slice(start, match.index) });
+        pieces.push({
+          type: 'link', url: source.href, title: source.title,
+          data: { hProperties: { className: ['chat-owner-citation'] } },
+          children: [{ type: 'text', value: match[0] }]
+        });
+        start = match.index + match[0].length;
+      }
+      if (!pieces.length) continue;
+      if (start < node.value.length) pieces.push({ type: 'text', value: node.value.slice(start) });
+      children.splice(i, 1, ...pieces);
+    }
+  }
+  return (tree: Root) => visit(tree.children);
+}
+
+function ChatMessageContent({ message, language, onAsk }: {
+  message: Message;
+  language: Language;
+  onAsk?: (draft: string) => void;
+}) {
+  const strings = copy[language];
+  const [feedback, setFeedback] = useState('');
+  useEffect(() => {
+    if (!feedback) return;
+    const id = window.setTimeout(() => setFeedback(''), 2200);
+    return () => window.clearTimeout(id);
+  }, [feedback]);
+
+  async function copyAnswer() {
+    const notes = (message.sources || []).map(source =>
+      `[${source.number}] ${source.title} ${new URL(source.href, window.location.origin).href}`
+    );
+    try {
+      await navigator.clipboard.writeText([message.content, notes.join('\n')].filter(Boolean).join('\n\n'));
+      setFeedback(strings.copied);
+    } catch {
+      setFeedback(strings.copyFailed);
+    }
+  }
+
   if (message.role === 'assistant') {
     return (
       <>
         <ReactMarkdown
-          remarkPlugins={[remarkGfm, remarkMath]}
+          remarkPlugins={[remarkGfm, remarkMath, [citationLinks, message.sources || []]]}
           rehypePlugins={[rehypeKatex]}
+          components={{
+            a: ({ className, href, title, children }) => className === 'chat-owner-citation' && href
+              ? <sup><WikiHrefLink href={href} className={className} title={title}
+                    aria-label={`${strings.cite} ${children} ${title}`}>{children}</WikiHrefLink></sup>
+              : <a href={href} title={title}>{children}</a>
+          }}
         >
           {message.content}
         </ReactMarkdown>
-        {message.sources && message.sources.length > 0 && (
-          <nav aria-label={sourcesLabel}>
-            <strong>{sourcesLabel}</strong>
-            <ol>
-              {message.sources.map((source) => (
-                <li key={source.chunkId}>
-                  <WikiHrefLink href={source.href}>
-                    {source.title}{source.section ? ` — ${source.section}` : ''}
-                  </WikiHrefLink>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+        <div className="chat-owner-notes">
+          {message.sources && message.sources.length > 0 && (
+            <details onToggle={event => {
+              const notes = event.currentTarget;
+              const log = notes.closest<HTMLElement>('.chat-owner-messages');
+              if (!notes.open || !log) return;
+              // Reveal the links on small screens while keeping the disclosure in reach.
+              const box = notes.getBoundingClientRect();
+              const viewport = log.getBoundingClientRect();
+              log.scrollTop += Math.max(0, Math.min(box.bottom - viewport.bottom + 6, box.top - viewport.top));
+            }}>
+              <summary>{strings.sources} ({message.sources.length})</summary>
+              <nav aria-label={strings.sources}>
+                <ol>
+                  {message.sources.map(source => (
+                    <li key={source.chunkId} value={source.number}>
+                      <div>
+                        <WikiHrefLink href={source.href}>
+                          {source.title}{source.section && source.section !== source.title ? ` — ${source.section}` : ''}
+                        </WikiHrefLink>
+                        {onAsk && (
+                          <button type="button" onClick={() => onAsk(strings.about(source.title))}
+                            aria-label={`${strings.askAbout} · ${source.title}`}>{strings.askAbout}</button>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
+          <button type="button" className="chat-owner-copy" onClick={copyAnswer} aria-live="polite">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <rect x="7" y="6" width="10" height="12" rx="1.5" /><path d="M13 6V3.5A1.5 1.5 0 0 0 11.5 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14H7" />
+            </svg>
+            {feedback || strings.copy}
+          </button>
+        </div>
       </>
     );
   }
@@ -196,6 +301,8 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
   const strings = copy[language];
   const [minimized, setMinimized] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [paperTitle, setPaperTitle] = useState('');
+  const [researchAreas, setResearchAreas] = useState<string[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -222,6 +329,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
   const pagePathRef = useRef('');
   const drag = useRef<{ id: number; y: number } | null>(null);
   const readingPosition = useRef(0);
+  const keepReading = useRef(false);
   const lastSeen = useRef<Message[]>([]);
   const requestVersion = useRef(0);
   const [refresh, setRefresh] = useState(0);
@@ -231,6 +339,14 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
   const pathname = usePathname() || '';
   const quotaExhausted = remaining === 0;
   const composerDisabled = loading || quotaExhausted || !serviceAvailable;
+
+  useLayoutEffect(() => {
+    if (!open || minimized) return;
+    const title = document.querySelector('article[data-page-type="publication"] h1.wiki-title');
+    setPaperTitle(title?.textContent?.trim() || '');
+    const labels = document.querySelectorAll('[data-research-guide] [data-guide-area] h3 a');
+    setResearchAreas(Array.from(labels, link => link.textContent?.trim() || '').filter(Boolean));
+  }, [open, minimized, pathname]);
   inputValueRef.current = input;
   suggestionRef.current = suggestion;
 
@@ -285,7 +401,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     const scroller = messagesRef.current;
     if (!scroller) return;
     if (!messages.length) scroller.scrollTop = 0;
-    else if (messages !== lastSeen.current) {
+    else if (messages !== lastSeen.current && !keepReading.current) {
       const question = scroller.querySelectorAll<HTMLElement>('.chat-owner-message.user');
       const latest = question[question.length - 1];
       if (latest) {
@@ -300,16 +416,24 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     readingPosition.current = scroller.scrollTop;
   }, [messages, open, minimized]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open || minimized) return;
     const html = document.documentElement;
     const previous = html.style.overflow;
+    const background = Array.from(document.body.children).filter((child): child is HTMLElement =>
+      child instanceof HTMLElement && !child.inert && !child.matches('script, style, link, .chat-owner-backdrop')
+      && child !== shellRef.current
+    );
+    background.forEach(child => { child.inert = true; });
     html.style.overflow = 'hidden';
-    return () => { html.style.overflow = previous; };
-  }, [open, minimized]);
+    return () => {
+      html.style.overflow = previous;
+      background.forEach(child => { child.inert = false; });
+    };
+  }, [open, minimized, mounted]);
 
   useEffect(() => {
-    if (!open || minimized) return;
+    if (!open || minimized || !mounted) return;
     const coarse = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 720px)').matches;
     if (coarse || inputRef.current?.disabled) {
       shellRef.current?.focus({ preventScroll: true });
@@ -319,7 +443,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       inputRef.current?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, minimized, restoreRequest]);
+  }, [open, minimized, restoreRequest, mounted]);
 
   useEffect(() => {
     if (!open || minimized) return;
@@ -341,7 +465,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       viewport.removeEventListener('scroll', apply);
       shellRef.current?.style.removeProperty('--chat-keyboard-inset');
     };
-  }, [open, minimized]);
+  }, [open, minimized, mounted]);
 
   useEffect(() => {
     if (!open || minimized) return;
@@ -454,7 +578,9 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
   function syncComposerGhostLayout() {
     syncComposerFieldSize();
     const textarea = inputRef.current;
-    if (textarea && textarea.selectionStart === textarea.value.length) textarea.scrollTop = textarea.scrollHeight;
+    if (textarea && textarea.selectionStart === textarea.value.length) {
+      textarea.scrollTop = textarea.value || suggestionRef.current ? textarea.scrollHeight : 0;
+    }
     syncGhostScroll();
   }
 
@@ -625,6 +751,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     setLoading(true);
     let appended = false;
     if (appendUserMessage) {
+      keepReading.current = false;
       setMessages((current) => [...current, { role: 'user', content: message }]);
       appended = true;
     }
@@ -695,6 +822,8 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       setInput(message);
       setRetryRequest({ message, language });
       const aborted = requestError instanceof DOMException && requestError.name === 'AbortError';
+      // The server can already have reserved a turn when a request is interrupted.
+      setRefresh(value => value + 1);
       setError(aborted ? (timedOut ? strings.timeoutError : strings.cancelledError) : strings.networkError);
     } finally {
       clearTimeout(timeout);
@@ -702,7 +831,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
         activeRequestRef.current = null;
         setLoading(false);
         if (shouldArmComposerPredict) armComposerPredictAfterQuotaSpend(remainingAfterQuotaSpend);
-        if (open && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        if (!keepReading.current && open && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
           requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
         }
       }
@@ -734,13 +863,17 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     void sendMessage(retryRequest.message, retryRequest.language, true);
   }
 
-  function sendQuickPrompt(message: string) {
-    const trimmed = message.trim();
-    if (!trimmed || composerDisabled) return;
-    void sendMessage(trimmed, language, true);
+  function insertDraft(message: string) {
+    if (composerDisabled || input.trim() || composing) return;
+    cancelComposerPredict();
+    setInput(message);
+    // Focus during the tap so the mobile keyboard opens with the draft.
+    inputRef.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => inputRef.current?.setSelectionRange(message.length, message.length));
   }
 
   function startNewChat() {
+    keepReading.current = false;
     conversationIdRef.current = crypto.randomUUID();
     activeRequestRef.current?.abort();
     activeRequestRef.current = null;
@@ -758,7 +891,15 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     }
   }
 
-  const showQuickPrompts = !input.trim() && !loading && !quotaExhausted && serviceAvailable && !retryAfterSeconds;
+  const showQuickPrompts = !input.trim() && !composerDisabled && !retryAfterSeconds && !composing;
+  const prompts = paperTitle
+    ? [{ id: 'paper', message: strings.paper(paperTitle) }, ...strings.quickPrompts.filter(item => item.id !== 'projects')]
+    : researchAreas.length
+      ? [...strings.quickPrompts.slice(0, 1), ...researchAreas.map(label => ({
+          id: label,
+          message: language === 'zh' ? '“' + label + '”涵盖哪些研究问题？' : 'What topics fall under ' + label + '?'
+        }))]
+      : strings.quickPrompts;
   const waitHint = retryAfterSeconds ? strings.retryAfter(retryAfterSeconds) : '';
   const baseError = error || (quotaExhausted ? strings.quotaExhausted : !serviceAvailable ? strings.genericError : '');
   const visibleError = baseError && waitHint && !baseError.includes(String(retryAfterSeconds))
@@ -772,6 +913,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
       {open && minimized && (
         <button
           aria-label={strings.restore}
+          autoFocus
           className="chat-owner-minimized"
           onClick={() => setMinimized(false)}
           type="button"
@@ -793,6 +935,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
           aria-labelledby="chat-owner-heading"
           aria-modal="true"
           className="chat-owner-shell"
+          data-empty={!messages.length || undefined}
           tabIndex={-1}
           lang={language === 'zh' ? 'zh-CN' : 'en'}
           onPointerDown={(event) => {
@@ -814,53 +957,64 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
         >
           <div aria-hidden="true" className="chat-owner-grab"><span /></div>
           <header className="chat-owner-header">
-            <div>
-              <h2 id="chat-owner-heading">{strings.title}</h2>
-              <p>{remaining === null ? strings.quotaUnknown : strings.quota(remaining, limit)}</p>
-            </div>
+            <h2 id="chat-owner-heading">{strings.title}</h2>
             <div className="chat-owner-actions">
-              <button aria-label={strings.newChat} className="chat-owner-new-chat" onClick={startNewChat} type="button">{strings.newChat}</button>
-              <button aria-label={strings.minimize} onClick={() => setMinimized(true)} type="button">−</button>
-              <button aria-label={strings.close} onClick={onClose} type="button">×</button>
+              {messages.length > 0 && (
+                <button aria-label={strings.newChat} className="chat-owner-new-chat" onClick={startNewChat} type="button">
+                  {strings.newChat}
+                </button>
+              )}
+              <button aria-label={strings.minimize} title={strings.minimize} onClick={() => setMinimized(true)} type="button">
+                <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 14h14" /></svg>
+              </button>
+              <button aria-label={strings.close} title={strings.close} onClick={onClose} type="button">
+                <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4" /></svg>
+              </button>
             </div>
           </header>
+          {!messages.length && <p className="chat-owner-intro">{strings.greeting}</p>}
           <div
             className="chat-owner-messages"
             ref={messagesRef}
-            onScroll={(event) => { readingPosition.current = event.currentTarget.scrollTop; }}
-            role="log"
-            aria-label={strings.title}
-            tabIndex={0}
+            onScroll={(event) => {
+              const scroller = event.currentTarget;
+              if (loading && scroller.scrollTop < readingPosition.current) keepReading.current = true;
+              if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 8) keepReading.current = false;
+              readingPosition.current = scroller.scrollTop;
+            }}
+            role={messages.length ? 'log' : undefined}
+            aria-label={messages.length ? strings.title : undefined}
+            tabIndex={messages.length ? 0 : undefined}
             onClick={(event) => {
               const link = (event.target as Element).closest('a');
               if (link && link.target !== '_blank' && !event.metaKey && !event.ctrlKey && !event.shiftKey) onClose();
             }}
           >
-            {!messages.length && (
+            {!messages.length && showQuickPrompts && (
               <div className="chat-owner-welcome">
                 <h3>{strings.intro}</h3>
-                <p>{strings.greeting}</p>
-                {showQuickPrompts && (
-                  <div aria-label={strings.quickPromptsLabel} className="chat-owner-quick-replies" role="group">
-                    {strings.quickPrompts.map((prompt) => (
-                      <button
-                        className="chat-owner-quick-reply"
-                        disabled={composerDisabled}
-                        key={prompt.id}
-                        title={prompt.message}
-                        onClick={() => sendQuickPrompt(prompt.message)}
-                        type="button"
-                      >
-                        {prompt.label}<span aria-hidden="true">↗</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                <div aria-label={strings.quickPromptsLabel} className="chat-owner-quick-replies" role="group">
+                  {prompts.map(prompt => (
+                    <button
+                      className="chat-owner-quick-reply"
+                      key={prompt.id}
+                      title={strings.insert}
+                      aria-label={`${strings.insert} · ${prompt.message}`}
+                      onClick={() => insertDraft(prompt.message)}
+                      type="button"
+                    >
+                      {prompt.message}
+                      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                        <path d="M16 4v6a2 2 0 0 1-2 2H4m5-5-5 5 5 5" />
+                      </svg>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             {messages.map((message, index) => (
               <div className={`chat-owner-message ${message.role}`} key={`${message.role}-${index}`}>
-                <ChatMessageContent message={message} sourcesLabel={strings.sources} />
+                <ChatMessageContent message={message} language={language} onAsk={showQuickPrompts ? insertDraft : undefined} />
               </div>
             ))}
             {loading && <div className="chat-owner-typing" role="status">{strings.typing}</div>}
@@ -902,7 +1056,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
                 </div>
                 <textarea
                   disabled={composerDisabled}
-                  enterKeyHint="send"
+                  enterKeyHint="enter"
                   id="chat-with-owner-input"
                   maxLength={MAX_INPUT_LENGTH}
                   onChange={(event) => {
@@ -958,7 +1112,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
                       event.currentTarget.form?.requestSubmit();
                     }
                   }}
-                  placeholder={suggestion ? '' : strings.placeholder}
+                  placeholder={suggestion ? '' : messages.length ? strings.followUp : strings.placeholder}
                   ref={inputRef}
                   rows={1}
                   value={input}
@@ -974,9 +1128,16 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
                     cancelRequest();
                   }}
                   type="button"
-                >{strings.cancel}</button>
+                  title={strings.cancel} aria-label={strings.cancel}
+                >
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="1" /></svg>
+                </button>
               ) : (
-                <button key="send" disabled={!input.trim() || composerDisabled || Boolean(retryAfterSeconds)} type="submit">{strings.send}</button>
+                <button key="send" disabled={!input.trim() || composerDisabled || Boolean(retryAfterSeconds)} type="submit" title={strings.send} aria-label={strings.send}>
+                  <svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                    <path d="M10 17V3m-6 6 6-6 6 6" />
+                  </svg>
+                </button>
               )}
             </div>
             <div className="chat-owner-composer-footer">
@@ -995,7 +1156,8 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
                   </>
                 ) : strings.privacy}
               </span>
-              <span>{input.length > 0 && MAX_INPUT_LENGTH - Math.min(MAX_INPUT_LENGTH, input.length + suggestion.length)}</span>
+              <span>{input.length >= MAX_INPUT_LENGTH - 100 ? ` ${input.length}/${MAX_INPUT_LENGTH}` :
+                remaining === null ? strings.quotaUnknown : strings.quota(remaining, limit)}</span>
             </div>
           </form>
         </section>
