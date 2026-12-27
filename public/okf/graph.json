@@ -693,7 +693,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
+      "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -703,12 +703,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:30:38.507Z",
+        "reviewedAt": "2026-12-27T16:25:53.507Z",
         "reviewDue": "2027-03-27",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:30:34.054Z",
+      "modifiedAt": "2026-12-27T16:25:35.067Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -765,12 +765,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-12-27T14:30:38.507Z",
+      "reviewedAt": "2026-12-27T16:25:53.507Z",
       "reviewDue": "2027-03-27",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
+        "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
         "textFields": [
           "title",
           "aliases",
@@ -821,7 +821,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
+      "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -831,12 +831,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:30:38.507Z",
+        "reviewedAt": "2026-12-27T16:25:53.507Z",
         "reviewDue": "2027-03-27",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:30:34.052Z",
+      "modifiedAt": "2026-12-27T16:25:35.066Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -893,12 +893,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-12-27T14:30:38.507Z",
+      "reviewedAt": "2026-12-27T16:25:53.507Z",
       "reviewDue": "2027-03-27",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
+        "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
         "textFields": [
           "title",
           "aliases",
@@ -8112,7 +8112,7 @@
     },
     {
       "from": "CV",
-      "label": "Data-Centric Machine Learning",
+      "label": "Data-Centric ML",
       "relation": "wikilink",
       "source": "body",
       "to": "Data_Centric_Machine_Learning"

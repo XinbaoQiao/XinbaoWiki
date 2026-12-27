@@ -618,16 +618,16 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:30:34.054Z",
-        "reviewedAt": "2026-12-27T14:30:38.507Z",
+        "modifiedAt": "2026-12-27T16:25:35.067Z",
+        "reviewedAt": "2026-12-27T16:25:53.507Z",
         "reviewDue": "2027-03-27"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:30:34.052Z",
-        "reviewedAt": "2026-12-27T14:30:38.507Z",
+        "modifiedAt": "2026-12-27T16:25:35.066Z",
+        "reviewedAt": "2026-12-27T16:25:53.507Z",
         "reviewDue": "2027-03-27"
       },
       {

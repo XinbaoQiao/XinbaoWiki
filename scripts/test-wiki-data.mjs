@@ -3350,7 +3350,7 @@ assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Ningning Ding, Yushi Cheng, Meng Z
 assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Meng Zhang\\corrauthor, Ming Tang, Ermin Wei/, 'CV Paper #6 marks Meng Zhang as corresponding author');
 assert.match(cvTex, /Shurong Wang, Zhuoyang Shen, \\textbf\{Xinbao Qiao\}, Tongning Zhang, Meng Zhang\\corrauthor/, 'CV Paper #7 marks Meng Zhang as corresponding author');
 assert.match(cvTex, /\\textbf\{Xinbao Qiao\}, Wenjing Yan\\corrauthor, Ying-Jun Angela Zhang/, 'CV Paper #8 marks Wenjing Yan as corresponding author');
-assert.match(cvTex, /Illusory Pattern Perception[\s\S]*\{NeurIPS 2026\.\}/, 'downloadable CV source records Paper #3 as NeurIPS 2026');
+assert.match(cvTex, /Illusory Pattern Perception[\s\S]*\\conference\{NeurIPS 2026\}\{Sydney \(main site\)\}\{Australia\}/, 'downloadable CV source records Paper #3 as NeurIPS 2026');
 assert.match(cvTex, /scholar\.google\.com\/citations\?view_op=search_authors\\&mauthors=Xinbao\+Qiao/, 'CV PDF source links Google Scholar without exposing the author ID');
 const cvPublicationBlock = cvTex.slice(cvTex.indexOf('\\cvsection{Selected Publications}'));
 assert.doesNotMatch(cvPublicationBlock, /icml\.cc|iclr\.cc|underline\.io|Distributed_Wasserstein_Barycenter|LLM_Reliability/, 'CV publication icons only link arXiv, GitHub, OpenReview, or official paper pages');
@@ -3513,7 +3513,9 @@ for (const language of ['en', 'zh']) {
   checkCopy(doc.profile);
   const guide = frontmatterData('Research' + suffix + '.md').research_guide;
   const areaName = ({ slug, label }) => ({ slug, label });
-  assert.deepEqual(doc.researchAreas.map(areaName), guide.areas.map(areaName), 'CV follows the research guide in ' + language);
+  assert.deepEqual(doc.researchAreas.map(areaName), guide.areas.map(area =>
+    language === 'en' && area.slug === 'Data_Centric_Machine_Learning'
+      ? { slug: area.slug, label: 'Data-Centric ML' } : areaName(area)), 'CV follows the research guide in ' + language);
   for (const { slug, label, focus } of doc.researchAreas) {
     assert.equal(source.split('**[[' + slug + '|' + label + ']]** ' + focus).length, 2, label + ' appears once with its scope');
     if (language === 'en') assert.ok(cvTex.includes('\\researcharea{' + label + '}{' + focus + '}'));
@@ -3535,7 +3537,29 @@ for (const language of ['en', 'zh']) {
       if (language === 'en') assert.ok(cvTex.includes('\\paperitem{' + id + '}{' + text + '}'));
     }
   }
-  for (const publication of doc.publications) checkCopy(publication.summary);
+  const entries = source.split('\n- **Paper #').slice(1);
+  for (const publication of doc.publications) {
+    checkCopy(publication.summary);
+    const entry = entries[publication.number - 1];
+    const slug = entry.match(/^\d+: \[\[([^|\]]+)\|/)?.[1];
+    if (!slug) {
+      assert.equal(publication.venue, language === 'en' ? 'Under review.' : '在审。');
+      assert.equal(publication.location, undefined, 'No conference location for a manuscript under review');
+      continue;
+    }
+    const paper = frontmatterData(slug + '.md');
+    assert.equal(publication.venue, paper.venue);
+    assert.ok(entry.includes(publication.venue));
+    const { place, country } = publication.location;
+    assert.ok(entry.includes(place) && entry.includes(country), 'CV venue matches the localized article for ' + slug);
+    if (language === 'en') {
+      const printed = cvPublicationBlock.slice(cvPublicationPositions[publication.number - 1], cvPublicationPositions[publication.number]);
+      assert.ok(printed.includes('\\conference{' + publication.venue + '}{' + place + '}{' + country + '}'));
+      const city = place.replace(' (main site)', '').replace(' EXPO', '');
+      assert.ok(paper.location.includes(city), slug + ' agrees with the published city');
+      assert.ok(paper.location.includes(country === 'United States' ? 'USA' : country));
+    }
+  }
 }
 const cvTexUris = sortedUrls([...cvTex.matchAll(/\\(?:blackhref|linkish|iconlink|namediconlink)\{([^{}]+)\}/g)].map((match) => match[1]));
 const cvPdfUriOutput = execFileSync('pdfinfo', ['-url', 'public/files/XinbaoQiao_CV.pdf'], { cwd: root, encoding: 'utf8' });

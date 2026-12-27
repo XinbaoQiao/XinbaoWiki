@@ -33,6 +33,7 @@ export type CvPublication = {
   authors: string;
   summary: string;
   venue: string;
+  location?: { place: string; country: string };
   links: CvLink[];
 };
 
@@ -60,9 +61,9 @@ const en: CvDocumentModel = {
   name: 'Xinbao Qiao',
   profile: 'Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. He studies distributed learning, the influence of individual training records and the reliability of language model judgments.',
   researchAreas: [
-    { slug: 'AI_and_Networks', label: 'AI and Networks', focus: 'AI for network optimization and network design for distributed learning and inference' },
-    { slug: 'Data_Centric_Machine_Learning', label: 'Data-Centric Machine Learning', focus: 'Acquisition, use and deletion of training data' },
-    { slug: 'Trustworthy_AI', label: 'Trustworthy AI', focus: 'Reliability, interpretability and controllability of AI systems' }
+    { slug: 'AI_and_Networks', label: 'AI and Networks', focus: 'Using AI to optimize networks and designing networks for efficient distributed training and inference.' },
+    { slug: 'Data_Centric_Machine_Learning', label: 'Data-Centric ML', focus: 'Studying how the acquisition, use and deletion of training data shape what models learn and retain.' },
+    { slug: 'Trustworthy_AI', label: 'Trustworthy AI', focus: 'Assessing the reliability of AI systems, explaining their decisions and controlling their behavior.' }
   ],
   pdfLabel: 'résumé',
   pdfHref: '/files/XinbaoQiao_CV.pdf',
@@ -143,7 +144,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
       summary: 'Introduces ITG to optimize barycenter support locations via local optimal transport and neighbor averaging.',
-      venue: 'ICLR 2027.',
+      venue: 'ICLR 2027',
+      location: { place: 'San Francisco, CA', country: 'United States' },
       links: [
         { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
         { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
@@ -158,7 +160,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Xin Liu, Hao Zheng, Peihua Mai, Xinbao Qiao, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren',
       summary: 'Shows that ARBITER reduces harmful conformity by assessing peer answers and evidence separately.',
-      venue: 'ICLR 2027.',
+      venue: 'ICLR 2027',
+      location: { place: 'San Francisco, CA', country: 'United States' },
       links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     },
     {
@@ -169,7 +172,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Peihua Mai*, Zhuoyan Shao*, Xinbao Qiao*, Meng Zhang, Xinyue Zhou†, Yan Pang†',
       summary: 'Finds greater susceptibility to spurious inference in LLMs than in humans across several tasks.',
-      venue: 'NeurIPS 2026.',
+      venue: 'NeurIPS 2026',
+      location: { place: 'Sydney (main site)', country: 'Australia' },
       links: [
         { href: 'https://openreview.net/forum?id=VLcmdFfRQc', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2610.07791', label: 'arXiv' },
@@ -184,7 +188,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Xinbao Qiao†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†',
       summary: 'Shows how biased filtering can accelerate model collapse and how a shared reference limits diversity loss.',
-      venue: 'ICML 2026.',
+      venue: 'ICML 2026',
+      location: { place: 'Seoul', country: 'South Korea' },
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
@@ -199,7 +204,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Xinbao Qiao, Ningning Ding, Yushi Cheng, Meng Zhang†',
       summary: 'Optimizes continuous sample weights via a convex quadratic program that bounds estimated utility loss.',
-      venue: 'AAAI 2026.',
+      venue: 'AAAI 2026',
+      location: { place: 'Singapore EXPO', country: 'Singapore' },
       links: [
         { href: 'https://openreview.net/forum?id=bCPJ6Jiqv7', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2505.18783', label: 'arXiv' },
@@ -214,7 +220,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Xinbao Qiao, Meng Zhang†, Ming Tang, Ermin Wei',
       summary: 'Enables certified online unlearning via trajectory-based parameter corrections and calibrated noise.',
-      venue: 'ICLR 2025.',
+      venue: 'ICLR 2025',
+      location: { place: 'Singapore EXPO', country: 'Singapore' },
       links: [
         { href: 'https://openreview.net/forum?id=C3TrHWanh5', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2404.01712', label: 'arXiv' },
@@ -229,7 +236,8 @@ const en: CvDocumentModel = {
       ],
       authors: 'Shurong Wang, Zhuoyang Shen, Xinbao Qiao, Tongning Zhang, Meng Zhang†',
       summary: 'Accelerates exact unlearning by restricting each record to a subset of trees and rebuilding subtrees on demand.',
-      venue: 'ICLR 2025.',
+      venue: 'ICLR 2025',
+      location: { place: 'Singapore EXPO', country: 'Singapore' },
       links: [
         { href: 'https://openreview.net/forum?id=nsCOeCLR8e', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2410.01588', label: 'arXiv' },
@@ -253,9 +261,9 @@ const zh: CvDocumentModel = {
   name: '乔鑫宝',
   profile: '乔鑫宝是香港中文大学信息工程系博士生。他研究分布式学习、单条训练记录对模型预测的影响，以及语言模型判断的可靠性。',
   researchAreas: [
-    { slug: 'AI_and_Networks', label: 'AI 与网络', focus: '面向网络优化的机器学习与面向分布式训练和推理的网络设计' },
-    { slug: 'Data_Centric_Machine_Learning', label: '以数据为中心的机器学习', focus: '训练数据的获取、使用与删除' },
-    { slug: 'Trustworthy_AI', label: '可信 AI', focus: '人工智能系统的可靠性、可解释性与可控性' }
+    { slug: 'AI_and_Networks', label: 'AI 与网络', focus: '研究如何用 AI 优化网络性能，以及如何设计支持分布式训练与推理的网络。' },
+    { slug: 'Data_Centric_Machine_Learning', label: '以数据为中心的机器学习', focus: '研究训练数据的获取、使用与删除如何影响模型学到和保留的知识。' },
+    { slug: 'Trustworthy_AI', label: '可信 AI', focus: '研究如何评估 AI 系统的可靠性、解释其决策依据并调控其行为。' }
   ],
   pdfLabel: 'résumé',
   pdfHref: '/files/XinbaoQiao_CV.pdf',
@@ -336,7 +344,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
       summary: '提出 ITG 算法，交替执行局部最优传输和邻居平均，优化 Wasserstein 重心的支撑点位置。',
-      venue: 'ICLR 2027.',
+      venue: 'ICLR 2027',
+      location: { place: '加州旧金山', country: '美国' },
       links: [
         { href: 'https://openreview.net/forum?id=F6JfzMBdJT', label: 'OpenReview' },
         { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
@@ -351,7 +360,8 @@ const zh: CvDocumentModel = {
       ],
       authors: 'Xin Liu、Hao Zheng、麦佩华、乔鑫宝、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren',
       summary: '提出 EviCon 量化有益与有害从众，并设计 ARBITER 分开评估同伴答案和证据，减少错误传播。',
-      venue: 'ICLR 2027.',
+      venue: 'ICLR 2027',
+      location: { place: '加州旧金山', country: '美国' },
       links: [{ href: 'https://openreview.net/forum?id=hPMK4TNqK6', label: 'OpenReview' }]
     },
     {
@@ -362,7 +372,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '麦佩华*、邵卓妍*、乔鑫宝*、张萌、周欣悅†、庞严†',
       summary: '通过三项人机对照实验揭示语言模型更易推断虚假关联的倾向，并检验频次敏感特征对判断的影响。',
-      venue: 'NeurIPS 2026.',
+      venue: 'NeurIPS 2026',
+      location: { place: '悉尼（主会场）', country: '澳大利亚' },
       links: [
         { href: 'https://openreview.net/forum?id=VLcmdFfRQc', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2610.07791', label: 'arXiv' },
@@ -377,7 +388,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '乔鑫宝†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†',
       summary: '揭示局部筛选偏差加速递归训练中模型坍缩的机制，构建跨站点 Wasserstein 参考分布以缓解多样性流失。',
-      venue: 'ICML 2026.',
+      venue: 'ICML 2026',
+      location: { place: '首尔', country: '韩国' },
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
@@ -392,7 +404,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '乔鑫宝、丁宁宁、程雨诗、张萌†',
       summary: '将二元样本删除推广为连续重加权，通过凸二次规划在预估效用损失约束下优化公平性或鲁棒性。',
-      venue: 'AAAI 2026.',
+      venue: 'AAAI 2026',
+      location: { place: '新加坡博览中心', country: '新加坡' },
       links: [
         { href: 'https://openreview.net/forum?id=bCPJ6Jiqv7', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2505.18783', label: 'arXiv' },
@@ -407,7 +420,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '乔鑫宝、张萌†、唐茗、魏尔敏',
       summary: '沿训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需 Hessian 矩阵求逆的在线认证遗忘。',
-      venue: 'ICLR 2025.',
+      venue: 'ICLR 2025',
+      location: { place: '新加坡博览中心', country: '新加坡' },
       links: [
         { href: 'https://openreview.net/forum?id=C3TrHWanh5', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2404.01712', label: 'arXiv' },
@@ -422,7 +436,8 @@ const zh: CvDocumentModel = {
       ],
       authors: '汪树荣、沈卓洋、乔鑫宝、Tongning Zhang、张萌†',
       summary: '限制每条样本参与训练的决策树数量，并按需重建受影响的子树，加速随机森林的精确遗忘。',
-      venue: 'ICLR 2025.',
+      venue: 'ICLR 2025',
+      location: { place: '新加坡博览中心', country: '新加坡' },
       links: [
         { href: 'https://openreview.net/forum?id=nsCOeCLR8e', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2410.01588', label: 'arXiv' },

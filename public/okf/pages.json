@@ -260,9 +260,9 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-27T14:30:34.054Z",
-      "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
-      "reviewedAt": "2026-12-27T14:30:38.507Z",
+      "modifiedAt": "2026-12-27T16:25:35.067Z",
+      "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
+      "reviewedAt": "2026-12-27T16:25:53.507Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -320,7 +320,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e",
+        "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
         "textFields": [
           "title",
           "aliases",
@@ -4085,9 +4085,9 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-27T14:30:34.052Z",
-      "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
-      "reviewedAt": "2026-12-27T14:30:38.507Z",
+      "modifiedAt": "2026-12-27T16:25:35.066Z",
+      "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
+      "reviewedAt": "2026-12-27T16:25:53.507Z",
       "reviewDue": "2027-03-27",
       "sourceIds": [
         "src-03bf1b2f9af65762",
@@ -4145,7 +4145,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985",
+        "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
         "textFields": [
           "title",
           "aliases",

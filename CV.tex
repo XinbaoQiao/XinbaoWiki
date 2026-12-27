@@ -60,6 +60,7 @@
 
 \definecolor{cvblack}{HTML}{0D0D0D}
 \definecolor{cvtext}{HTML}{575757}
+\definecolor{cvlocation}{HTML}{757575}
 \definecolor{cvexptext}{HTML}{2F2F2F}
 \definecolor{cvmuted}{HTML}{58606B}
 \definecolor{cvauthor}{HTML}{515860}
@@ -74,7 +75,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 27, 2026}}}
+\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 28, 2026}}}
 \fancyfoot[R]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont 1}}
 \setlength{\footskip}{12.0pt}
 \setlength{\parindent}{0pt}
@@ -173,6 +174,21 @@
 }
 \newcommand{\plinksep}{}
 \newcommand{\pubiconbox}[1]{\raisebox{-0.45pt}[0pt][0pt]{\fontsize{7.05}{7.55}\selectfont #1}}
+% Keep the same left edge as the conference name. Fit only overlong
+% locations to the venue column without changing their height.
+\newsavebox{\locationbox}
+\newcommand{\locationline}[2]{%
+  \sbox{\locationbox}{\color{cvlocation}\upshape\fontsize{7.1}{8.55}\selectfont #2}%
+  \rlap{\raisebox{-#1}[0pt][0pt]{%
+    \ifdim\wd\locationbox>50pt
+      \resizebox{50pt}{\height}{\usebox{\locationbox}}%
+    \else
+      \usebox{\locationbox}%
+    \fi}}%
+}
+\newcommand{\conference}[3]{%
+  \rlap{\upshape\bfseries\hbox to 50pt{#1.\hfill}}\locationline{12pt}{#2}\locationline{22.45pt}{#3}%
+}
 \newcommand{\pubright}[2]{%
   \raisebox{-7.95pt}[0pt][0pt]{%
     \makebox[\linewidth][r]{%
@@ -208,9 +224,9 @@
 \contactline
 {\fontsize{9.65}{11.65}\selectfont\raggedright Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. He studies distributed learning, the influence of individual training records and the reliability of language model judgments.\par}
 \vspace{3.5pt}
-\researcharea{AI and Networks}{AI for network optimization and network design for distributed learning and inference}
-\researcharea{Data-Centric Machine Learning}{Acquisition, use and deletion of training data}
-\researcharea{Trustworthy AI}{Reliability, interpretability and controllability of AI systems}
+\researcharea{AI and Networks}{Using AI to optimize networks and designing networks for efficient distributed training and inference.}
+\researcharea{Data-Centric ML}{Studying how the acquisition, use and deletion of training data shape what models learn and retain.}
+\researcharea{Trustworthy AI}{Assessing the reliability of AI systems, explaining their decisions and controlling their behavior.}
 \vspace{8pt}
 
 \cvsection{Education}
@@ -254,37 +270,37 @@
 {\textbf{Xinbao Qiao}, Bokai Hou, Peihua Mai\corrauthor, Wenqian Li, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
 {Introduces ITG to optimize barycenter support locations via local optimal transport and neighbor averaging.}
 {\namediconlink{https://openreview.net/forum?id=F6JfzMBdJT}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter}{Code (GitHub)}{\icongithub{cvblue}}}
-{ICLR 2027.}
+{\conference{ICLR 2027}{San Francisco, CA}{United States}}
 \pubentry{\red{EviCon}: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems}
 {Xin Liu, Hao Zheng, Peihua Mai, \textbf{Xinbao Qiao}, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren}
 {Shows that ARBITER reduces harmful conformity by assessing peer answers and evidence separately.}
 {\namediconlink{https://openreview.net/forum?id=hPMK4TNqK6}{OpenReview}{\iconopenreview{cvblue}}}
-{ICLR 2027.}
+{\conference{ICLR 2027}{San Francisco, CA}{United States}}
 \pubentry{\red{Illusory Pattern Perception} Drives Spurious Inference in Large Language Models}
 {Peihua Mai\cofirst, Zhuoyan Shao\cofirst, \textbf{Xinbao Qiao}\cofirst, Meng Zhang, Xinyue Zhou\corrauthor, Yan Pang\corrauthor}
 {Finds greater susceptibility to spurious inference in LLMs than in humans across several tasks.}
 {\namediconlink{https://openreview.net/forum?id=VLcmdFfRQc}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2610.07791}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/NusIoraPrivacy/illusory}{Code (GitHub)}{\icongithub{cvblue}}}
-{NeurIPS 2026.}
+{\conference{NeurIPS 2026}{Sydney (main site)}{Australia}}
 \pubentry{When \red{Sample Selection Bias} Precipitates \red{Model Collapse}}
 {\textbf{Xinbao Qiao}\corrauthor, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang\corrauthor, Yan Pang\corrauthor}
 {Shows how biased filtering can accelerate model collapse and how a shared reference limits diversity loss.}
 {\namediconlink{https://openreview.net/forum?id=FFXvnzM254}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2606.13732}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse}{Code (GitHub)}{\icongithub{cvblue}}}
-{ICML 2026.}
+{\conference{ICML 2026}{Seoul}{South Korea}}
 \pubentry{Beyond Binary Erasure: \red{Soft-Weighted Unlearning} for Fairness and Robustness}
 {\textbf{Xinbao Qiao}, Ningning Ding, Yushi Cheng, Meng Zhang\corrauthor}
 {Optimizes continuous sample weights via a convex quadratic program that bounds estimated utility loss.}
 {\namediconlink{https://openreview.net/forum?id=bCPJ6Jiqv7}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2505.18783}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://ojs.aaai.org/index.php/AAAI/article/view/39681}{Publisher}{\iconpaperlink{cvblue}}}
-{AAAI 2026.}
+{\conference{AAAI 2026}{Singapore EXPO}{Singapore}}
 \pubentry{\red{Hessian-Free} Online Certified Unlearning}
 {\textbf{Xinbao Qiao}, Meng Zhang\corrauthor, Ming Tang, Ermin Wei}
 {Enables certified online unlearning via trajectory-based parameter corrections and calibrated noise.}
 {\namediconlink{https://openreview.net/forum?id=C3TrHWanh5}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2404.01712}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning}{Code (GitHub)}{\icongithub{cvblue}}}
-{ICLR 2025.}
+{\conference{ICLR 2025}{Singapore EXPO}{Singapore}}
 \pubentry{\red{DynFrs}: An Efficient Framework for Machine Unlearning in Random Forest}
 {Shurong Wang, Zhuoyang Shen, \textbf{Xinbao Qiao}, Tongning Zhang, Meng Zhang\corrauthor}
 {Accelerates exact unlearning by restricting each record to a subset of trees and rebuilding subtrees on demand.}
 {\namediconlink{https://openreview.net/forum?id=nsCOeCLR8e}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2410.01588}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/shurongwang/DynFrs}{Code (GitHub)}{\icongithub{cvblue}}}
-{ICLR 2025.}
+{\conference{ICLR 2025}{Singapore EXPO}{Singapore}}
 \pubentry{\red{DeCenter}: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification}
 {\textbf{Xinbao Qiao}, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
 {Learns multiple prototypes per class via Wasserstein barycenters while nodes communicate only with neighbors.}

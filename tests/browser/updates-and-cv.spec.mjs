@@ -215,11 +215,13 @@ async function expectCvPublicationAlignment(cv, width) {
     const icons = [...item.querySelectorAll('a.publication-resource-link')].map(link => {
       const icon = link.querySelector('svg').getBoundingClientRect();
       const target = link.getBoundingClientRect();
-      return { y: center(icon), x: icon.left, size: Math.min(target.width, target.height) };
+      return { y: center(icon), x: icon.left, size: Math.min(target.width, target.height),
+        top: target.top, bottom: target.bottom };
     });
     return {
       first: center(first), number: center(textRect(item.querySelector('[data-cv-number]'))),
       titleBottom: title.getBoundingClientRect().bottom, titleLeft: first.left,
+      locationTop: item.querySelector('[data-cv-location]')?.getBoundingClientRect().top,
       venue: center(venue), venueLeft: venue.left, venueRight: venue.right, icons
     };
   }));
@@ -237,6 +239,10 @@ async function expectCvPublicationAlignment(cv, width) {
     for (const icon of row.icons) {
       expect(Math.abs(icon.y - (desktop ? row.first : row.venue))).toBeLessThanOrEqual(1.5);
       if (width <= 960) expect(icon.size).toBeGreaterThanOrEqual(44);
+      if (!desktop) {
+        expect(icon.top).toBeGreaterThanOrEqual(row.titleBottom - 1);
+        if (row.locationTop != null) expect(icon.bottom).toBeLessThanOrEqual(row.locationTop + 1);
+      }
     }
   }
 }
@@ -784,6 +790,24 @@ for (const slug of ['CV', 'CV_zh']) {
       );
       await expect(cv.locator('[data-cv-paper]')).toHaveCount(8);
       await expectResourceAlignment(cv.locator('[data-cv-paper] a.publication-resource-link'));
+      await expect(cv.locator('[data-cv-location]')).toHaveCount(7);
+      await expect(cv.locator('[data-cv-paper="8"] [data-cv-location]')).toHaveCount(0);
+      for (const location of await cv.locator('[data-cv-location]').all()) {
+        await location.scrollIntoViewIfNeeded();
+        const layout = await location.evaluate(el => {
+          const venue = el.closest('[data-cv-paper]').querySelector('[data-cv-venue]');
+          const line = venue.getBoundingClientRect();
+          const place = el.firstElementChild.getBoundingClientRect();
+          const country = el.lastElementChild.getBoundingClientRect();
+          return { below: place.top >= line.bottom - 1,
+            smaller: parseFloat(getComputedStyle(el).fontSize) < parseFloat(getComputedStyle(venue).fontSize),
+            stacked: place.bottom <= country.top + 1 && Math.abs(place.right - country.right) < 1,
+            inline: Math.abs(place.top - country.top) < 1 && country.left > place.right };
+        });
+        expect(layout.below).toBe(true);
+        expect(layout.smaller).toBe(true);
+        expect(width > 720 ? layout.stacked : layout.inline).toBe(true);
+      }
       await expectCvPublicationAlignment(cv, width);
       const download = cv.locator('a[download]');
       await expect(download).toHaveAccessibleName(slug === 'CV_zh' ? '下载英文简历 PDF' : 'Download PDF');
@@ -828,7 +852,7 @@ for (const slug of ['CV', 'CV_zh']) {
         await expect(cv.locator('[data-cv-paper="7"]')).not.toContainText('Zhuoyang Shen');
       } else {
         await expect(cv).toContainText('Full-Time Research Internship at NUS (Chongqing) Research Institute');
-        await expect(areas).toHaveText(['AI and Networks', 'Data-Centric Machine Learning', 'Trustworthy AI']);
+        await expect(areas).toHaveText(['AI and Networks', 'Data-Centric ML', 'Trustworthy AI']);
       }
       await expectNoPageOverflow(page);
       if (width === 1440 && slug === 'CV_zh') {

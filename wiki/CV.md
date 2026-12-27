@@ -10,9 +10,9 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-27T14:30:34.054Z'
-content_hash: 'sha256:a32e45b8ec1ec9dd3b9f476f70fedf81394cad4c626fabff1e552a040c34fd2e'
-reviewed_at: '2026-12-27T14:30:38.507Z'
+modified: '2026-12-27T16:25:35.067Z'
+content_hash: 'sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7'
+reviewed_at: '2026-12-27T16:25:53.507Z'
 review_due: '2027-03-27'
 name: Curriculum Vitae
 summary: >-
@@ -36,9 +36,9 @@ Download the English [résumé](/files/XinbaoQiao_CV.pdf) (PDF).
 
 ## Research interests
 
-- **[[AI_and_Networks|AI and Networks]]** AI for network optimization and network design for distributed learning and inference.
-- **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** Acquisition, use and deletion of training data.
-- **[[Trustworthy_AI|Trustworthy AI]]** Reliability, interpretability and controllability of AI systems.
+- **[[AI_and_Networks|AI and Networks]]** Using AI to optimize networks and designing networks for efficient distributed training and inference.
+- **[[Data_Centric_Machine_Learning|Data-Centric ML]]** Studying how the acquisition, use and deletion of training data shape what models learn and retain.
+- **[[Trustworthy_AI|Trustworthy AI]]** Assessing the reliability of AI systems, explaining their decisions and controlling their behavior.
 
 ## Education
 
@@ -75,37 +75,37 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
 - **Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**.\
   **Xinbao Qiao**, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang.\
   Introduces ITG to optimize barycenter support locations via local optimal transport and neighbor averaging.\
-  ICLR 2027.\
+  ICLR 2027, San Francisco, CA, United States.\
   Links: [OpenReview](https://openreview.net/forum?id=F6JfzMBdJT), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 - **Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**.\
   Xin Liu, Hao Zheng, Peihua Mai, **Xinbao Qiao**, Tianqi Shan, Fei Ma, Li Liu, Wenqi Ren.\
   Shows that ARBITER reduces harmful conformity by assessing peer answers and evidence separately.\
-  ICLR 2027.\
+  ICLR 2027, San Francisco, CA, United States.\
   Links: [OpenReview](https://openreview.net/forum?id=hPMK4TNqK6).
 - **Paper #3: [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**.\
   Peihua Mai\*, Zhuoyan Shao\*, **Xinbao Qiao**\*, Meng Zhang, Xinyue Zhou†, Yan Pang†.\
   Finds greater susceptibility to spurious inference in LLMs than in humans across several tasks.\
-  NeurIPS 2026, accepted.\
+  NeurIPS 2026, accepted. Sydney (main site), Australia.\
   Links: [OpenReview](https://openreview.net/forum?id=VLcmdFfRQc), [arXiv](https://arxiv.org/abs/2610.07791), [GitHub](https://github.com/NusIoraPrivacy/illusory).
 - **Paper #4: [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**.\
   **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
   Shows how biased filtering can accelerate model collapse and how a shared reference limits diversity loss.\
-  ICML 2026.\
+  ICML 2026, Seoul, South Korea.\
   Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**.\
   **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
   Optimizes continuous sample weights via a convex quadratic program that bounds estimated utility loss.\
-  AAAI 2026.\
+  AAAI 2026, Singapore EXPO, Singapore.\
   Links: [OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7), [arXiv](https://arxiv.org/abs/2505.18783), [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681).
 - **Paper #6: [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**.\
   **Xinbao Qiao**, Meng Zhang†, Ming Tang, Ermin Wei.\
   Enables certified online unlearning via trajectory-based parameter corrections and calibrated noise.\
-  ICLR 2025.\
+  ICLR 2025, Singapore EXPO, Singapore.\
   Links: [OpenReview](https://openreview.net/forum?id=C3TrHWanh5), [arXiv](https://arxiv.org/abs/2404.01712), [GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning).
 - **Paper #7: [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**.\
   Shurong Wang, Zhuoyang Shen, **Xinbao Qiao**, Tongning Zhang, Meng Zhang†.\
   Accelerates exact unlearning by restricting each record to a subset of trees and rebuilding subtrees on demand.\
-  ICLR 2025.\
+  ICLR 2025, Singapore EXPO, Singapore.\
   Links: [OpenReview](https://openreview.net/forum?id=nsCOeCLR8e), [arXiv](https://arxiv.org/abs/2410.01588), [GitHub](https://github.com/shurongwang/DynFrs).
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**.\
   **Xinbao Qiao**, Wenjing Yan†, Ying-Jun Angela Zhang.\

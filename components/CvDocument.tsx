@@ -211,9 +211,16 @@ export function CvDocument({ language }: Props) {
                         ))}
                       </span>
                     ) : null}
-                    <span className={styles.pubVenue} data-cv-venue>{pub.venue}</span>
+                    <span className={styles.pubVenue} data-cv-venue>{pub.location ? `${pub.venue}.` : pub.venue}</span>
                   </div>
                 </div>
+                {pub.location && (
+                  <span className={styles.pubLocation} data-cv-location>
+                    <span>{pub.location.place}</span>
+                    <span className={styles.locationSeparator}>{language === 'zh' ? '，' : ', '}</span>
+                    <span>{pub.location.country}</span>
+                  </span>
+                )}
                 <p className={styles.pubAuthors}>
                   {pub.authors.split(/([,、] ?)/).map((author, index) => {
                     if (index % 2) return author;

@@ -8,9 +8,9 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-27T14:30:34.052Z'
-content_hash: 'sha256:7a6063925fd5b2b4ecbca9d26a252178150d2d5d617c354f57219dc8264cd985'
-reviewed_at: '2026-12-27T14:30:38.507Z'
+modified: '2026-12-27T16:25:35.066Z'
+content_hash: 'sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade'
+reviewed_at: '2026-12-27T16:25:53.507Z'
 review_due: '2027-03-27'
 language: zh
 lifecycle:
@@ -18,7 +18,7 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:30:38.507Z'
+  reviewedAt: '2026-12-27T16:25:53.507Z'
   reviewDue: '2027-03-27'
   pendingReview: false
   overdue: false
@@ -67,9 +67,9 @@ source_path: wiki/CV_zh.md
 
 ## 研究兴趣
 
-- **[AI 与网络](./AI_and_Networks_zh.md)** 面向网络优化的机器学习与面向分布式训练和推理的网络设计。
-- **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 训练数据的获取、使用与删除。
-- **[可信 AI](./Trustworthy_AI_zh.md)** 人工智能系统的可靠性、可解释性与可控性。
+- **[AI 与网络](./AI_and_Networks_zh.md)** 研究如何用 AI 优化网络性能，以及如何设计支持分布式训练与推理的网络。
+- **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究训练数据的获取、使用与删除如何影响模型学到和保留的知识。
+- **[可信 AI](./Trustworthy_AI_zh.md)** 研究如何评估 AI 系统的可靠性、解释其决策依据并调控其行为。
 
 ## 教育经历
 
@@ -106,37 +106,37 @@ source_path: wiki/CV_zh.md
 - **Paper #1: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
   **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
   提出 ITG 算法，交替执行局部最优传输和邻居平均，优化 Wasserstein 重心的支撑点位置。\
-  ICLR 2027。\
+  ICLR 2027，美国加州旧金山。\
   链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #2: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
   Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。\
   提出 EviCon 量化有益与有害从众，并设计 ARBITER 分开评估同伴答案和证据，减少错误传播。\
-  ICLR 2027。\
+  ICLR 2027，美国加州旧金山。\
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
 - **Paper #3: [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
   通过三项人机对照实验揭示语言模型更易推断虚假关联的倾向，并检验频次敏感特征对判断的影响。\
-  NeurIPS 2026，已录用。\
+  NeurIPS 2026，已录用。澳大利亚悉尼（主会场）。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
 - **Paper #4: [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)**。\
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
   揭示局部筛选偏差加速递归训练中模型坍缩的机制，构建跨站点 Wasserstein 参考分布以缓解多样性流失。\
-  ICML 2026。\
+  ICML 2026，韩国首尔。\
   链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
 - **Paper #5: [Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness](./Soft_Weighted_Machine_Unlearning_zh.md)**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
   将二元样本删除推广为连续重加权，通过凸二次规划在预估效用损失约束下优化公平性或鲁棒性。\
-  AAAI 2026。\
+  AAAI 2026，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
 - **Paper #6: [Hessian-Free Online Certified Unlearning](./Hessian_Free_Online_Certified_Unlearning_zh.md)**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
   沿训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需 Hessian 矩阵求逆的在线认证遗忘。\
-  ICLR 2025。\
+  ICLR 2025，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
 - **Paper #7: [DynFrs: An Efficient Framework for Machine Unlearning in Random Forest](./DynFrs_zh.md)**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
   限制每条样本参与训练的决策树数量，并按需重建受影响的子树，加速随机森林的精确遗忘。\
-  ICLR 2025。\
+  ICLR 2025，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**。\
   **乔鑫宝**、闫文静†、张颖珺。\
