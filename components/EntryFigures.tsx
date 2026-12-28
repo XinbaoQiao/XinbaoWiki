@@ -41,8 +41,9 @@ export function EntryFigures({ images, language, caption, kind }: {
           style={kind === 'inline' && active.width ? { width: active.width } : undefined}
           decoding="async" loading={kind === 'inline' ? 'lazy' : 'eager'}
           fetchPriority={kind === 'paper' ? 'low' : undefined}
-          srcSet={kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
-          sizes={figureSizes} src={active.image}
+          srcSet={kind === 'topic' ? thumbnailSrcSet(active.image, 300)
+            : kind === 'paper' ? gallerySrcSet(active.image, active.width) : undefined}
+          sizes={kind === 'paper' ? figureSizes : undefined} src={active.image}
           onLoad={({ currentTarget }) => {
             const from = direction.current;
             direction.current = 0;
@@ -75,7 +76,8 @@ export function EntryFigures({ images, language, caption, kind }: {
                   event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
                 }}>
                 {/* The first preview reuses the initial figure at the same resolution. */}
-                <img srcSet={i === 0 ? (kind === 'paper' ? gallerySrcSet(item.image, item.width) : undefined) : thumbnailSrcSet(item.image)}
+                <img srcSet={i === 0 && kind === 'paper' ? gallerySrcSet(item.image, item.width)
+                  : thumbnailSrcSet(item.image, i === 0 && kind === 'topic' ? 300 : 160)}
                   sizes={i === 0 && kind === 'paper' ? figureSizes : undefined} src={item.image}
                   alt="" loading="lazy" decoding="async" fetchPriority="low" />
               </button>

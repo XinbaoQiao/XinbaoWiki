@@ -898,13 +898,21 @@ for (const width of [320, 390, 1440]) {
           await expect(summary).toHaveText(data.summary);
           await expect(entry.locator('a[href$="/wiki/' + localized + '/"]')).toHaveCount(1);
           await expect(reader.locator('img')).toHaveCount(1);
+          await figure.locator('img').evaluate(image => image.decode());
           const layout = await figure.evaluate(el => {
             const image = el.querySelector('img').getBoundingClientRect().toJSON();
             const summary = el.querySelector('[data-paper-summary]').getBoundingClientRect().toJSON();
             const title = el.querySelector('figcaption > a')?.getBoundingClientRect().toJSON();
-            return { image, summary, title };
+            const caption = el.querySelector('[data-paper-summary]').parentElement.getBoundingClientRect().toJSON();
+            const thumbnail = el.querySelector('img').parentElement.getBoundingClientRect();
+            const img = el.querySelector('img');
+            return { image, summary, title, caption, cardBottom: thumbnail.bottom, ratio: img.width / img.height, natural: img.naturalWidth / img.naturalHeight };
           });
           const besideImage = layout.summary.left > layout.image.right;
+          const lastLine = besideImage ? layout.caption.bottom : layout.title.bottom;
+          expect(Math.abs(layout.cardBottom - lastLine), slug + ' bottom alignment').toBeLessThanOrEqual(1);
+          expect(Math.abs(layout.image.bottom - lastLine), slug + ' visible page edge').toBeLessThanOrEqual(2);
+          expect(Math.abs(layout.ratio - layout.natural), slug + ' intact first page').toBeLessThan(0.02);
           if (width === 390 && slug === 'Decentralized_Free_Support_Wasserstein_Barycenter') expect(besideImage).toBe(true);
           if (layout.title && width <= 480 && !besideImage) {
             expect(layout.summary.top).toBeGreaterThanOrEqual(Math.max(layout.title.bottom, layout.image.bottom) - 1);
@@ -1016,6 +1024,12 @@ for (const width of [320, 390, 768, 1440]) {
         return h.getBoundingClientRect().top >= bottom - 1 && h.id === decodeURIComponent(location.hash.slice(1));
       })).toBe(true);
       const returnToGuide = async () => {
+        // Check the destination artwork before Back can abort an in-flight preview.
+        const preview = page.locator('.entry-figure-topic .entry-visual img');
+        if (await preview.count()) {
+          await preview.first().evaluate(image => image.decode());
+          expect(await preview.first().evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+        }
         await page.goBack();
         await expect(guide).toBeVisible();
         await expect(guide.locator('details[open]')).toHaveCount(3);
@@ -1078,6 +1092,21 @@ for (const [width, suffix] of [[390, '_zh'], [1440, '']]) {
     await expect(note).toBeVisible();
     const year = value => filters.getByRole('button', { name: value, exact: true });
     const rows = page.locator('.publication-results tbody tr');
+    if (width <= 720) {
+      // Simulate a network chunk boundary between a title and its venue.
+      const state = await rows.first().evaluate(row => {
+        const partial = row.cloneNode(false);
+        const title = row.cells[0].cloneNode(true);
+        partial.append(title);
+        row.after(partial);
+        const pending = title.getClientRects().length;
+        partial.append(row.cells[1].cloneNode(true));
+        const complete = title.getBoundingClientRect().top >= partial.cells[1].getBoundingClientRect().bottom;
+        partial.remove();
+        return { pending, complete };
+      });
+      expect(state).toEqual({ pending: 0, complete: true });
+    }
     const start = await filters.boundingBox();
     const sample = async button => button.evaluate(async control => {
       const filters = control.parentElement;

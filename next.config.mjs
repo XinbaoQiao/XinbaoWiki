@@ -8,14 +8,15 @@ const securityHeaders = [
 ];
 const nextConfig = {
   trailingSlash: true,
-  // Only small, local figure previews use the optimizer. Article figures,
-  // lightboxes and downloads keep their original URLs and resolution.
+  // Optimize local previews. Lightboxes and downloads keep the original resolution.
   images: {
     localPatterns: [
       { pathname: basePath + '/topics/**' },
       { pathname: basePath + '/papers/**' },
     ],
-    imageSizes: [128, 160, 256, 320, 384],
+    // Keep the 300px topic figure distinct from a thumbnail's 320px 2x
+    // candidate. Back navigation can otherwise re-request both thumbnail sizes.
+    imageSizes: [128, 160, 256, 300, 320, 384, 600],
     qualities: [88],
     minimumCacheTTL: 86400,
   },
@@ -38,6 +39,8 @@ const nextConfig = {
       { source: '/readme/:path*', headers: [{ key: 'Cache-Control', value: day }] },
       { source: '/institutions/:path*', headers: [{ key: 'Cache-Control', value: day }] },
       { source: '/files/:path*', headers: [{ key: 'Cache-Control', value: day }] },
+      // The CV is updated in place. Reuse the cached PDF only after validating its ETag.
+      { source: '/files/:name(.*_CV).pdf', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
       { source: '/xinbaopedia-icon.png', headers: [{ key: 'Cache-Control', value: year }] },
       { source: '/xinbaopedia-icon.webp', headers: [{ key: 'Cache-Control', value: year }] },
       { source: '/okf/:path*', headers: [{ key: 'Cache-Control', value: day }] },

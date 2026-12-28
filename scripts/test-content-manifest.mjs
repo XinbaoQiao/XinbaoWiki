@@ -89,7 +89,7 @@ assert.match(portalDirectoryRouteSource, /buildPortalDirectorySections/, 'homepa
 assert.doesNotMatch(pageSource, /portal-directory/, 'the standalone directory is requested only when the reader approaches Browse');
 assert.doesNotMatch(pageSource, /directorySections/, 'homepage document no longer inlines the bilingual directory');
 assert.doesNotMatch(pageSource, /getWikiPageBySlug/, 'homepage no longer rereads wiki files per curated link');
-assert.match(sidebarSource, /getWikiManifestEntry/, 'sidebar server wrapper validates links against the public manifest');
+assert.match(source('lib/sidebar-manifest.ts'), /getWikiManifestEntry/, 'sidebar server wrapper validates links against the public manifest');
 assert.match(sidebarSource, /<SidebarClient sections=\{sidebarManifest\(\)\}/, 'sidebar keeps the layout import stable while passing manifest-derived data to the client');
 assert.ok(sidebarClientSource.includes("href={withBasePath(language === 'zh' ? '/updates/#updates-zh' : '/updates/')}"), 'sidebar sends ordinary visitors to the readable updates archive');
 

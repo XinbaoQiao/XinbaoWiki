@@ -127,15 +127,19 @@ try {
   assert.equal(rasters, 1, 'the first frame samples the shark geometry');
   assert.ok(measurements > 0, 'school glyphs are rendered and measured');
   const initialMeasurements = measurements;
-  advance(1); // Same simulation pose: all glyph widths must come from the cache.
+  advance(1); // Same simulation pose and shading.
   assert.equal(measurements, initialMeasurements, 'identical glyphs reuse font measurements');
-  assert.equal(rectReads, 2, 'canvas origin is refreshed once per frame');
+  assert.equal(rectReads, 1, 'an unchanged frame avoids layout reads');
   assert.equal(rasters, 1, 'a frame with no simulation or flicker change reuses the raster');
-  assert.equal(paints, 2, 'raster reuse preserves the display-frame cadence');
+  assert.equal(paints, 1, 'an unchanged frame retains its pixels without repainting');
   assert.equal(fontReads, 0, 'drawing does not repeatedly read native font state');
   assert.equal(engine.fadeAt(200, 200), 0.04, 'text cores retain only four percent of fish ink');
   assert.ok(Math.abs(engine.fadeAt(169.9, 220) - engine.fadeAt(170, 220)) < 0.0001, 'text halo meets its core continuously');
   assert.equal(engine.fadeAt(1000, 600), 1, 'open water retains full ink');
+  windowEvents.emit('scroll');
+  advance(1);
+  assert.equal(paints, 1, 'scrolling between text measurements does not repaint an identical frame');
+  assert.equal(engine.contentRectsDirty, true, 'the pending text measurement is retained');
   fonts.emit('loadingdone');
   advance(1);
   assert.ok(measurements > initialMeasurements, 'loaded fonts invalidate cached widths');
@@ -148,6 +152,7 @@ try {
   const speed = engine.speed;
   engine.speed = 0;
   advance(160);
+  assert.equal(engine.contentRectsDirty, false, 'the pending scroll is measured on the next eligible frame');
   assert.equal(rasters, 3, 'flicker still updates when geometry has not moved');
   snapshot = rasterSnapshot();
   rasterize(now);

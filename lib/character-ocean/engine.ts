@@ -439,7 +439,13 @@ export class CharacterOceanEngine {
     }
     if (steps === MAX_STEPS) this.acc = 0;
     if (steps > 0) this.sharkRasterDirty = true;
-    this.draw(now);
+    // A display refresh can fall between fixed simulation steps. Keep the
+    // existing bitmap unless geometry, shading, text or an overlay has changed.
+    if (this.sharkRasterDirty || this.opts.wash === false || this.splashLife.length ||
+        Math.floor(now / 160) !== this.sharkFlickerFrame || !this.textWidths.size ||
+        this.contentRectsDue(now)) {
+      this.draw(now);
+    }
     this.raf = requestAnimationFrame(this.loop);
   };
 
@@ -862,14 +868,17 @@ export class CharacterOceanEngine {
     ctx.globalAlpha = 1;
   }
 
+  private contentRectsDue(now: number) {
+    // The fixed canvas needs new text bounds at most once per 100ms of
+    // scrolling. Still check occasionally for layout shifts without scrolling.
+    const age = now - this.contentRectsAt;
+    return (this.contentRectsDirty && age >= 100) || age > 700;
+  }
+
   private refreshContentRects() {
     if (typeof document === 'undefined') return;
     const now = performance.now();
-    // Idle frames skip DOM work entirely. Scroll/resize/open mark dirty;
-    // a soft max-age catches layout shifts that never scrolled.
-    const stale = now - this.contentRectsAt > 700;
-    if (!this.contentRectsDirty && !stale) return;
-    if (now - this.contentRectsAt < 100) return;
+    if (!this.contentRectsDue(now)) return;
     this.contentRectsDirty = false;
     this.contentRectsAt = now;
     // Real homepage / article *text* chrome — keep vicinity quiet.

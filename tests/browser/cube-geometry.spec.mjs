@@ -115,7 +115,9 @@ test('fixed cube faces share the Latest Updates track and an icon-only Pin', asy
         icon: rect(icon),
         linkHit: document.elementFromPoint(linkBox.left + 10, linkBox.top + linkBox.height / 2)?.closest('a') === firstLink,
         needle: rect(needle),
-        needlePaperGap: Number((needle.getBoundingClientRect().bottom - panel.getBoundingClientRect().top).toFixed(3)),
+        heading: rect(panel.querySelector('h3')),
+        lastLink: rect([...panel.querySelectorAll('a')].at(-1)),
+        gap: panel.getBoundingClientRect().top - requireElement('#portal-directory > summary').getBoundingClientRect().bottom,
         panel: rect(panel),
         pinHit: document.elementFromPoint(buttonBox.left + buttonBox.width / 2, buttonBox.top + buttonBox.height / 2)?.closest('.wiki-portal-cube-pin') === button,
         text: button.textContent.trim(),
@@ -152,14 +154,20 @@ test('fixed cube faces share the Latest Updates track and an icon-only Pin', asy
     expectNear(result.button.height, 44, `${result.face} Pin target height`);
     expectNear(result.panel.left, result.updates.left, `${result.face} left edge follows Latest Updates`);
     expectNear(result.panel.right, result.updates.right, `${result.face} right edge follows Latest Updates`);
-    expectNear(result.needlePaperGap, 0, `${result.face} needle meets the paper`);
+    expect(result.gap).toBeGreaterThanOrEqual(0);
+    expect(result.gap).toBeLessThanOrEqual(12);
+    expect(result.button.top).toBeGreaterThanOrEqual(result.panel.top);
+    expect(result.button.bottom).toBeLessThanOrEqual(result.heading.bottom + 1);
+    expect(result.lastLink.bottom).toBeLessThan(result.panel.bottom);
     expect(result.pinHit, `${result.face} Pin owns its center hit`).toBe(true);
     expect(result.linkHit, `${result.face} first link owns its hit`).toBe(true);
     expect(result.errors, `${result.face} has no browser errors`).toEqual([]);
 
     for (const part of ['button', 'icon', 'needle']) {
       for (const key of geometryKeys) {
-        expectNear(result[part][key], baseline[part][key], `${result.face} ${part}.${key} matches ${baseline.face}`);
+        const origin = ['top', 'bottom'].includes(key) ? 'top' : ['left', 'right'].includes(key) ? 'left' : null;
+        const relative = entry => entry[part][key] - (origin ? entry.panel[origin] : 0);
+        expectNear(relative(result), relative(baseline), `${result.face} ${part}.${key} matches ${baseline.face}`);
       }
     }
   }

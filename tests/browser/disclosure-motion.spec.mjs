@@ -49,6 +49,31 @@ for(const width of [1440,390]) test(`measured disclosure opening, closing and re
 });
 
 for (const width of [1440, 390]) {
+  test(`project previews reserve space and avoid full-size requests at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const suffix of ['', '_zh']) {
+      await page.goto(`${basePath}/wiki/Projects${suffix}/`);
+      const previews = page.locator('.project-heading img');
+      await expect(previews.first()).toBeVisible();
+      for (const img of await previews.all()) {
+        await img.scrollIntoViewIfNeeded();
+        const size = await img.evaluate(async el => {
+          await el.decode();
+          return new URL(el.currentSrc).searchParams.get('w');
+        });
+        expect(['160', '320']).toContain(size);
+        await expect(img).toHaveAttribute('loading', 'lazy');
+      }
+      const oversized = await page.evaluate(() => performance.getEntriesByType('resource').filter(entry => {
+        const url = new URL(entry.name);
+        if (url.pathname.includes('/topics/')) return true;
+        const source = url.searchParams.get('url');
+        return source?.includes('/topics/') && !['160', '320'].includes(url.searchParams.get('w'));
+      }).map(entry => entry.name));
+      expect(oversized).toEqual([]);
+    }
+  });
+
   test(`research topic images load in both languages at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const slug of ['AI_and_Networks', 'Machine_Unlearning', 'Synthetic_Data_and_Model_Collapse', 'Data_Centric_Machine_Learning', 'Trustworthy_AI']) {
@@ -57,7 +82,14 @@ for (const width of [1440, 390]) {
         const figure = page.locator('.entry-figure-topic');
         const img = figure.locator(`img[src^="${basePath}/topics/"]`);
         await expect(img).toBeVisible();
-        await expect.poll(() => img.evaluate(el => [el.naturalWidth, el.naturalHeight])).toEqual([1000, 1000]);
+        const preview = await img.evaluate(async el => {
+          await el.decode();
+          return { size: new URL(el.currentSrc).searchParams.get('w'), width: el.naturalWidth,
+            height: el.naturalHeight, display: el.clientWidth, original: el.src };
+        });
+        expect(['300', '600']).toContain(preview.size);
+        expect(preview.width).toBe(preview.height);
+        expect(preview.width).toBeGreaterThanOrEqual(preview.display - 1);
         await expect(img).toHaveCSS('object-fit', 'contain');
         await expect(img).toHaveCSS('padding', '0px');
         const box = await img.boundingBox();
@@ -68,6 +100,8 @@ for (const width of [1440, 390]) {
         await figure.locator('button').click();
         const dialog = page.locator('dialog[data-paper-image-dialog]');
         await expect(dialog).toBeVisible();
+        await expect.poll(() => dialog.locator('img').first().evaluate(el =>
+          [el.currentSrc, el.naturalWidth, el.naturalHeight])).toEqual([preview.original, 1000, 1000]);
         await dialog.getByRole('button', { name: suffix ? '关闭' : 'Close', exact: true }).click();
         await expect(dialog).toHaveCount(0);
         await expect(figure.locator('button')).toBeFocused();

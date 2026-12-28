@@ -1,15 +1,16 @@
 'use client';
 
 import { profileHref } from '@/components/ProfileLink';
-import { memo } from 'react';
+import { lazy, memo } from 'react';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import type { ChatSource } from '@/components/ChatWithXinbaoPanel';
 import type { Root, RootContent } from 'mdast';
 import ReactMarkdown from 'react-markdown';
-import rehypeKatex from 'rehype-katex';
-import 'katex/dist/katex.min.css';
 import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
+
+const MathMarkdown = lazy(() =>
+  import('@/components/ChatMathMarkdown').catch(() => ({ default: ReactMarkdown }))
+);
 
 // Transform only Markdown text. Numbers in formulae, code and existing links stay literal.
 function citationLinks(sources: ChatSource[], language: 'en' | 'zh') {
@@ -46,10 +47,11 @@ export default memo(function ChatAnswerBody({ content, sources, cite, language }
   sources?: ChatSource[];
   cite: string;
 }) {
+  const hasMath = content.includes('$') || /(?:`{3,}|~{3,})\s*math\b/i.test(content);
+  const Markdown = hasMath ? MathMarkdown : ReactMarkdown;
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkMath, [citationLinks, sources || [], language]]}
-      rehypePlugins={[rehypeKatex]}
+    <Markdown
+      remarkPlugins={[remarkGfm, [citationLinks, sources || [], language]]}
       components={{
         a: ({ className, href, title, children }) => className === 'wiki-profile-link' && href
           ? <WikiHrefLink href={href} className={className}>{children}</WikiHrefLink>
@@ -60,6 +62,6 @@ export default memo(function ChatAnswerBody({ content, sources, cite, language }
       }}
     >
       {content}
-    </ReactMarkdown>
+    </Markdown>
   );
 });

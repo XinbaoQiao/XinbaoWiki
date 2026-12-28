@@ -174,3 +174,23 @@ for (const zh of [false, true]) {
     expect(requests[1].message).toBe(questions[1]);
   });
 }
+
+test('a quick edit to a suggested question keeps the reader’s selection', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.route(url => url.pathname === base + '/api/site-activity/v2/', route => route.fulfill({ json: { enabled: false, cells: [] } }));
+  await page.route(url => url.pathname === chat, route => route.fulfill({ json: { remaining: 10, limit: 10 } }));
+  await page.goto(base + '/wiki/EviCon_zh/', { waitUntil: 'networkidle' });
+  await page.locator('.chat-xinbao-trigger').click();
+  const starter = page.locator('.chat-xinbao-quick-reply').first();
+  await expect(starter).toBeEnabled();
+  const selection = await starter.evaluate(async button => {
+    button.click();
+    await Promise.resolve();
+    const draft = document.querySelector('#chat-with-xinbao-input');
+    const end = draft.selectionStart === draft.value.length && draft.value.length > 0;
+    draft.setSelectionRange(0, 2);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return [end, draft.selectionStart, draft.selectionEnd];
+  });
+  expect(selection).toEqual([true, 0, 2]);
+});
