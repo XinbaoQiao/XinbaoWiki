@@ -44,7 +44,17 @@ for (const width of [1440, 390]) {
       const ys = frames.map(frame => frame.y);
       expect(Math.max(...ys) - Math.min(...ys), 'the title must not recenter against a transient empty stage').toBeLessThan(2);
       expect(frames.at(-1).pin, 'the view switch must release its height pin').toBe('');
-      if (mode === 'Cube') expect(frames.at(-1).stageHeight).toBeCloseTo(width === 390 ? 320 : 820, 0);
+      if (mode === 'Cube') {
+        const projection = await page.locator('.wiki-portal-cube-stage').evaluate(stage => {
+          const bounds = stage.getBoundingClientRect();
+          return [...stage.querySelectorAll('[data-cube-face]')].map(face => {
+            const box = face.getBoundingClientRect();
+            return Math.min(box.top - bounds.top, box.left - bounds.left, bounds.bottom - box.bottom, bounds.right - box.right);
+          });
+        });
+        expect(projection).toHaveLength(3);
+        expect(Math.min(...projection), 'all projected corners fit inside the stage').toBeGreaterThanOrEqual(-1);
+      }
     }
     const reversed = await page.locator('.wiki-portal-cube-stage').evaluate(async stage => {
       const panel = stage.closest('details');
@@ -181,4 +191,68 @@ test('intro navigation and browser back leave a visible, stable title', async ({
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('.wiki-portal-name')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('a pinned face survives reload and can be released without an animation event', async ({ page }) => {
+  const header = page.locator('#portal-directory > summary');
+  const stage = page.locator('.wiki-portal-cube-stage');
+  const pin = stage.locator('.wiki-portal-cube-pin');
+  await page.goto('/');
+  await header.click();
+  await page.getByRole('group', { name: 'Browse view' }).getByRole('button', { name: 'Cube', exact: true }).click();
+  const top = stage.locator('[data-cube-hover-face="top"]');
+  await top.hover();
+  await expect(pin).toHaveAttribute('aria-pressed', 'false');
+  await pin.click();
+  await page.mouse.move(1, 1);
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await header.click();
+  await expect(stage).toHaveAttribute('data-active-face', 'top');
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await pin.click();
+  await expect(top).toBeVisible();
+  await expect.poll(() => stage.locator('.wiki-portal-grid').evaluate(grid => grid.getAnimations().length)).toBe(0);
+  await expect(stage).not.toHaveAttribute('data-active-face');
+  expect(await page.evaluate(() => localStorage.getItem('mywiki-cube-pinned-face'))).toBeNull();
+  await page.mouse.move(1, 1);
+  await top.press('Enter');
+  await expect(stage.locator('[data-cube-face="top"] a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(top).toBeFocused();
+});
+
+test.describe('touch directory', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('all viewing angles and the last directory links remain reachable', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#portal-directory > summary').tap();
+    await page.getByRole('group', { name: 'Browse view' }).getByRole('button', { name: 'Cube', exact: true }).tap();
+    const stage = page.locator('.wiki-portal-cube-stage');
+    const grid = stage.locator('.wiki-portal-grid');
+    for (const face of ['right', 'top', 'front']) {
+      await stage.getByRole('button', { name: 'Switch to ' + face + ' view' }).tap();
+      await expect.poll(() => grid.evaluate(el => el.getAnimations().length)).toBe(0);
+      const margins = await stage.evaluate(el => {
+        const stage = el.getBoundingClientRect();
+        const dots = el.querySelector('.wiki-portal-cube-touch-angles').getBoundingClientRect();
+        return [...el.querySelectorAll('[data-cube-face]')].map(face => {
+          const r = face.getBoundingClientRect();
+          return Math.min(r.left - stage.left, stage.right - r.right, r.top - stage.top, dots.top - r.bottom);
+        });
+      });
+      expect(Math.min(...margins)).toBeGreaterThanOrEqual(-1);
+      await stage.locator('[data-cube-hover-face="' + face + '"]').tap();
+      await expect(stage).toHaveAttribute('data-active-face', face);
+      await expect(stage).toHaveAttribute('data-face-settled');
+      await expect(grid.locator('section:visible')).toHaveCount(1);
+      const last = grid.locator('section:visible a').last();
+      await last.scrollIntoViewIfNeeded();
+      await last.tap({ trial: true });
+      await stage.locator('.wiki-portal-cube-touch-return').tap();
+      await expect(stage).not.toHaveAttribute('data-active-face');
+      await expect(stage).toHaveAttribute('data-touch-cube-angle', 'front');
+    }
+  });
 });

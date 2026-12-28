@@ -228,7 +228,8 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
             const project = projects?.find(item => item.heading === title);
             if (project) return (
               <header className="project-heading" id={'project-' + project.id}>
-                {project.image && <img src={project.image} width="92" height="92" alt="" decoding="async" />}
+                {project.image && <img width="92" height="92" alt="" loading="lazy" fetchPriority="low" decoding="async"
+                  srcSet={thumbnailSrcSet(project.image)} src={project.image} />}
                 <div>
                   <div className="project-path">
                     <WikiLink className="wiki-subject-research" href={project.area.href}>{project.area.title}</WikiLink>

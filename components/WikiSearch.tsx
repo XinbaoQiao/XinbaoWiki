@@ -6,7 +6,7 @@ import { SlidingSelection } from '@/components/SlidingSelection';
 import { WikiLink } from '@/components/WikiLink';
 import { prepareWikiTitleMorph } from '@/lib/wiki-view-transition';
 import { useTransitionRouter } from 'next-view-transitions';
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { ChatWithOwner } from '@/components/ChatWithOwner';
 import { toEnglishSlug } from '@/lib/wiki-metadata';
@@ -177,6 +177,37 @@ function resultType(item: SearchIndexItem) {
   return item.type;
 }
 
+// Moving the selection only changes the two rows whose selected state flips.
+const SearchOption = memo(function SearchOption({ item, terms, selected, generatedId, leaveSearch }: {
+  item: SearchResult;
+  terms: string[];
+  selected: boolean;
+  generatedId: string;
+  leaveSearch: () => void;
+}) {
+  return (
+    <WikiLink
+      aria-selected={selected}
+      className="wiki-search-result"
+      href={item.href}
+      id={`${generatedId}-option-${item.slug}`}
+      onClick={event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) leaveSearch();
+      }}
+      role="option"
+      tabIndex={-1}
+      titleMorphLabel={<span className="wiki-search-result-title">{highlighted(item.title, terms)}</span>}
+      titleMorphSlug={item.slug}
+      titleMorphDestTitle={item.title}
+    >
+      <span className="wiki-search-result-excerpt">
+        <span className="wiki-search-result-meta">{resultType(item)} · </span>
+        {highlighted(resultExcerpt(item, terms), terms)}
+      </span>
+    </WikiLink>
+  );
+});
+
 export function WikiSearch({
   hideOnPortal = false,
   language,
@@ -327,16 +358,16 @@ export function WikiSearch({
   const router = useTransitionRouter();
   const plainRouter = useRouter();
 
-  function dismiss() {
+  const dismiss = useCallback(() => {
     pendingSearch.current = null;
     setActive(0);
     setOpen(false);
-  }
+  }, []);
 
-  function leaveSearch() {
+  const leaveSearch = useCallback(() => {
     dismiss();
     rootRef.current?.querySelector('input')?.blur();
-  }
+  }, [dismiss]);
 
   function goTo(item: SearchIndexItem | undefined) {
     if (!item) return;
@@ -488,26 +519,8 @@ export function WikiSearch({
           {loadState === 'ready' && !results.length && <p className="wiki-search-empty">{copy.hint}</p>}
           <div aria-label={copy.inputAria} className="wiki-search-list" id={listboxId} ref={listRef} role="listbox">
             {results.map((item, index) => (
-              <WikiLink
-                aria-selected={index === active}
-                className="wiki-search-result"
-                href={item.href}
-                id={`${generatedId}-option-${item.slug}`}
-                key={item.slug}
-                onClick={event => {
-                  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) leaveSearch();
-                }}
-                role="option"
-                tabIndex={-1}
-                titleMorphLabel={<span className="wiki-search-result-title">{highlighted(item.title, terms)}</span>}
-                titleMorphSlug={item.slug}
-                titleMorphDestTitle={item.title}
-              >
-                <span className="wiki-search-result-excerpt">
-                  <span className="wiki-search-result-meta">{resultType(item)} · </span>
-                  {highlighted(resultExcerpt(item, terms), terms)}
-                </span>
-              </WikiLink>
+              <SearchOption key={item.slug} item={item} terms={terms} selected={index === active}
+                generatedId={generatedId} leaveSearch={leaveSearch} />
             ))}
           </div>
         </div>

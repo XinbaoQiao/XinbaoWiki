@@ -1,7 +1,7 @@
 'use client';
 
 import { ProfileLink } from '@/components/ProfileLink';
-import { type ComponentProps, type ComponentType, lazy, Suspense, FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type ComponentProps, type ComponentType, lazy, memo, Suspense, FormEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { siteConfig } from '@/lib/site-config';
@@ -184,7 +184,7 @@ const loadAnswer = (): Promise<{ default: ComponentType<AnswerProps> }> =>
   import('@/components/ChatAnswerBody').catch(() => ({ default: PlainAnswer }));
 const ChatAnswerBody = lazy(loadAnswer);
 
-function ChatMessageContent({ message, language, onAsk }: {
+const ChatMessageContent = memo(function ChatMessageContent({ message, language, onAsk }: {
   message: Message;
   language: Language;
   onAsk?: (draft: string) => void;
@@ -258,7 +258,7 @@ function ChatMessageContent({ message, language, onAsk }: {
   }
 
   return message.content;
-}
+});
 
 function getFocusableElements(root: HTMLElement) {
   return [...root.querySelectorAll<HTMLElement>(
@@ -611,14 +611,7 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     suggestionRef.current = '';
     setSuggestion('');
     pendingPredictRef.current = 0;
-    requestAnimationFrame(() => {
-      const textarea = inputRef.current;
-      if (!textarea) return;
-      const end = next.length;
-      textarea.focus();
-      textarea.setSelectionRange(end, end);
-      syncGhostScroll();
-    });
+    inputRef.current?.focus({ preventScroll: true });
   }
 
   function updateCaretFromTextarea(textarea: HTMLTextAreaElement) {
@@ -870,9 +863,9 @@ export function ChatWithOwnerPanel({ language, onClose, open, restoreRequest }: 
     if (composerDisabled || input.trim() || composing) return;
     cancelComposerPredict();
     setInput(message);
-    // Focus during the tap so the mobile keyboard opens with the draft.
+    // Focus during the tap. Assigning the new value places the caret at the
+    // end. A later selection write could undo the reader’s first edit.
     inputRef.current?.focus({ preventScroll: true });
-    requestAnimationFrame(() => inputRef.current?.setSelectionRange(message.length, message.length));
   }
 
   function startNewChat() {

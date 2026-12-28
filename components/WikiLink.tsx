@@ -5,6 +5,7 @@ import { Link as TransitionLink } from 'next-view-transitions';
 import { useRouter } from 'next/navigation';
 import {
   useCallback,
+  useRef,
   useSyncExternalStore,
   type ComponentProps,
   type MouseEvent,
@@ -116,7 +117,9 @@ export function WikiLink({
     ? wikiTitleViewTransitionName(morphSlug)
     : undefined;
 
+  const hoverTimer = useRef<number | undefined>(undefined);
   const prefetchOnIntent = useCallback(() => {
+    window.clearTimeout(hoverTimer.current);
     if (primary || href.startsWith('#')) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) return;
@@ -180,7 +183,17 @@ export function WikiLink({
       href={href}
       onClick={handleClick}
       prefetch={primary ? undefined : false}
-      onMouseEnter={event => { onMouseEnter?.(event); prefetchOnIntent(); }}
+      onMouseEnter={event => {
+        onMouseEnter?.(event);
+        if (primary || href.startsWith('#')) return;
+        // Passing over a list of links should not fetch every destination.
+        const link = event.currentTarget;
+        const destination = link.href;
+        hoverTimer.current = window.setTimeout(() => {
+          if (link.isConnected && link.href === destination) prefetchOnIntent();
+        }, 100);
+      }}
+      onMouseLeave={() => window.clearTimeout(hoverTimer.current)}
       onFocus={prefetchOnIntent}
       onTouchStart={prefetchOnIntent}
       title={title}

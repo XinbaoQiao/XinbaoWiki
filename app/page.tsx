@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/site-config';
-import { sidebarManifest } from '@/components/Sidebar';
+import { sidebarManifest } from '@/lib/sidebar-manifest';
 import { HomepagePortal } from '@/components/HomepagePortal';
 import { getPaperHighlights } from '@/lib/paper-highlights.server';
 import { staticHomepageUpdatesAsOf } from '@/lib/site-updates';

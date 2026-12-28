@@ -440,13 +440,16 @@
 
 /* In the compact feed the page is a thumbnail beside its citation. */
 .gallery:not(.detailedGallery) {
+  container-type: inline-size;
   padding: 4px 0 8px;
 }
 
 .gallery:not(.detailedGallery) .paper:not([hidden]) {
   display: grid;
   grid-template-columns: clamp(68px, 21%, 98px) minmax(0, 1fr);
-  align-items: start;
+  /* Keep the page at its native ratio. The caption determines the baseline
+     even when a long title wraps or an optional resource adds another line. */
+  align-items: end;
   gap: 14px;
   padding: 0;
   margin: 0;
@@ -486,25 +489,30 @@
   margin-top: 6px;
 }
 
-@media (max-width: 480px) {
-  /* Keeping title and description in separate formatting contexts lets each
-     use the full width once it clears the thumbnail. */
+/* Keep a readable column on phones. Let the title span the row when the
+   synopsis still fits beside the page, then stack the synopsis on narrow cards. */
+@container (width < 375px) {
   .gallery:not(.detailedGallery) .paper:not([hidden]):has(figcaption > a + .brief .summary) {
-    display: flow-root;
+    gap: 8px 12px;
   }
 
-  .paper:has(figcaption > a + .brief .summary) .imageLink {
-    float: left;
-    width: clamp(60px, 18vw, 76px);
-    margin: 0 12px 0 0;
-  }
-
-  .paper:has(.summary) figcaption > a,
-  .paper figcaption > a + .brief:has(.summary) {
-    display: flow-root;
+  .gallery:not(.detailedGallery) figcaption:has(> a + .brief .summary) {
+    display: contents;
   }
 
   .paper figcaption > a + .brief:has(.summary) {
-    min-width: min(100%, 16em);
+    margin: 0;
+  }
+}
+
+@container (305px < width < 375px) {
+  .paper figcaption:has(.summary) > a {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+}
+
+@container (max-width: 305px) {
+  .paper figcaption > a + .brief:has(.summary) {
+    grid-column: 1 / -1;
   }
 }

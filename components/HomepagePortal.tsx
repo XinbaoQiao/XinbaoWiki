@@ -7,7 +7,7 @@ import { PaperAcceptancePreview } from '@/components/PaperAcceptancePreview';
 import { WikiLink } from '@/components/WikiLink';
 import { siteConfig } from '@/lib/site-config';
 import { wikiSlugFromHref } from '@/lib/wiki-view-transition';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { readingLanguage, rememberLanguage } from '@/lib/reading-language';
 import { WikiSearch, type SearchLanguage } from '@/components/WikiSearch';
@@ -58,8 +58,8 @@ const browseStatusLabels = {
 } satisfies Record<SearchLanguage, { error: string; loading: string; retry: string }>;
 
 const cubePinLabels = {
-  en: { pin: 'Pin current face', unpin: 'Pin: unpin current face' },
-  zh: { pin: 'Pin：固定当前面', unpin: 'Pin：取消固定当前面' }
+  en: { pin: 'Pin current face', unpin: 'Unpin current face' },
+  zh: { pin: '固定当前面', unpin: '取消固定当前面' }
 } satisfies Record<SearchLanguage, { pin: string; unpin: string }>;
 
 const cubeReturnLabels = {
@@ -74,9 +74,7 @@ const touchCubeDragThresholdPx = 10;
 const touchCubeSwipeThresholdPx = 34;
 
 type TouchCubeGesture = {
-  face: CubeFace | null;
   lastX: number;
-  lastY: number;
   mode: 'pending' | 'rotate' | 'scroll';
   pointerId: number;
   startX: number;
@@ -143,8 +141,11 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
   const [cubeFaceSettled, setCubeFaceSettled] = useState(false);
   const [pinnedCubeFace, setPinnedCubeFace] = useState<CubeFace | null>(null);
   const [touchCubeAngle, setTouchCubeAngle] = useState<TouchCubeAngle>('front');
-  const [touchCubeDragging, setTouchCubeDragging] = useState(false);
-  const [touchCubeDragDegrees, setTouchCubeDragDegrees] = useState(0);
+  const cubeGridRef = useRef<HTMLDivElement>(null);
+  const dragFrameRef = useRef<number | null>(null);
+  const draggedCubeRef = useRef(false);
+  const suppressHoverRef = useRef(false);
+  const focusCubeRef = useRef<CubeFace | null>(null);
   const [browseOpen, setBrowseOpen] = useState(false);
   const [newsOpen, setNewsOpen] = useState(false);
   const [updatesView, setUpdatesView] = useState<UpdatesView>('compact');
@@ -717,18 +718,38 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
 
   useEffect(() => () => {
     if (cubeHoverIntentRef.current !== null) window.clearTimeout(cubeHoverIntentRef.current);
+    if (dragFrameRef.current !== null) cancelAnimationFrame(dragFrameRef.current);
   }, []);
 
-  useEffect(() => {
+  // A restored or already open face may never emit transitionend. Only wait
+  // for the grid's own live turn, and ignore completions from previous views.
+  useLayoutEffect(() => {
+    const grid = cubeGridRef.current;
+    if (!activeCubeFace || !grid || !browseOpen) {
+      setCubeFaceSettled(false);
+      return;
+    }
+    const turn = grid.getAnimations().find(animation =>
+      'transitionProperty' in animation && animation.transitionProperty === 'transform'
+    );
+    if (!turn) {
+      setCubeFaceSettled(true);
+      return;
+    }
     setCubeFaceSettled(false);
-    if (!activeCubeFace) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setCubeFaceSettled(true);
-  }, [activeCubeFace]);
+    let current = true;
+    const settle = () => { if (current) setCubeFaceSettled(true); };
+    void turn.finished.then(settle, settle);
+    return () => { current = false; };
+  }, [activeCubeFace, browseOpen]);
 
-  const completeCubeFaceTurn = (event: ReactTransitionEvent<HTMLDivElement>) => {
-    if (!activeCubeFace || event.target !== event.currentTarget || event.propertyName !== 'transform') return;
-    setCubeFaceSettled(true);
-  };
+  useLayoutEffect(() => {
+    const face = focusCubeRef.current;
+    if (!face || (activeCubeFace && !cubeFaceSettled)) return;
+    const selector = activeCubeFace ? `[data-cube-face="${face}"] a` : `[data-cube-hover-face="${face}"]`;
+    cubeGridRef.current?.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+    focusCubeRef.current = null;
+  }, [activeCubeFace, cubeFaceSettled]);
 
   const clearCubeHoverIntent = () => {
     if (cubeHoverIntentRef.current === null) return;
@@ -738,7 +759,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
 
   const scheduleCubeFace = (face: CubeFace) => {
     clearCubeHoverIntent();
-    if (pinnedCubeFace || face === activeCubeFace) return;
+    if (suppressHoverRef.current || pinnedCubeFace || activeCubeFace) return;
     cubeHoverIntentRef.current = window.setTimeout(() => {
       setActiveCubeFace(face);
       cubeHoverIntentRef.current = null;
@@ -747,6 +768,9 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
 
   const selectBrowseView = (nextView: BrowseView) => {
     clearCubeHoverIntent();
+    resetTouchCubeGesture();
+    suppressHoverRef.current = false;
+    focusCubeRef.current = null;
     const stage = cubeStageRef.current;
     const updateView = () => {
       setBrowseView(nextView);
@@ -769,29 +793,18 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
     }
   };
 
-  const togglePinnedCubeFace = (face: CubeFace) => {
-    clearCubeHoverIntent();
-    const nextPinnedFace = pinnedCubeFace === face ? null : face;
-    setPinnedCubeFace(nextPinnedFace);
-    setActiveCubeFace(face);
-    try {
-      if (nextPinnedFace) {
-        window.localStorage.setItem('mywiki-cube-pinned-face', nextPinnedFace);
-      } else {
-        window.localStorage.removeItem('mywiki-cube-pinned-face');
-      }
-    } catch {
-      // Pinning still works for this session when persistence is unavailable.
-    }
-  };
-
   const resetTouchCubeGesture = () => {
     touchCubeGestureRef.current = null;
-    setTouchCubeDragging(false);
-    setTouchCubeDragDegrees(0);
+    if (dragFrameRef.current !== null) cancelAnimationFrame(dragFrameRef.current);
+    dragFrameRef.current = null;
+    cubeStageRef.current?.removeAttribute('data-touch-cube-dragging');
+    cubeGridRef.current?.style.removeProperty('--portal-touch-drag-y');
   };
 
-  const returnTouchCubeToInitial = () => {
+  const returnToInitialCube = () => {
+    // Restoring the cube under a stationary mouse must not reopen a face.
+    suppressHoverRef.current = true;
+    if (cubeStageRef.current?.contains(document.activeElement)) focusCubeRef.current = activeCubeFace;
     clearCubeHoverIntent();
     resetTouchCubeGesture();
     setActiveCubeFace(null);
@@ -800,82 +813,114 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
     try {
       window.localStorage.removeItem('mywiki-cube-pinned-face');
     } catch {
-      // Returning to the touch cube remains available without storage access.
+      // Returning to the cube remains available without storage access.
+    }
+  };
+
+  const togglePinnedCubeFace = (face: CubeFace) => {
+    if (pinnedCubeFace === face) {
+      returnToInitialCube();
+      return;
+    }
+    clearCubeHoverIntent();
+    setPinnedCubeFace(face);
+    try {
+      window.localStorage.setItem('mywiki-cube-pinned-face', face);
+    } catch {
+      // Pinning still works for this session when persistence is unavailable.
     }
   };
 
   useEffect(() => {
-    if (!activeCubeFace) return;
+    if (!activeCubeFace || !browseOpen) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented &&
+          (cubeStageRef.current?.contains(document.activeElement) || cubeStageRef.current?.matches(':hover'))) {
+        returnToInitialCube();
+      }
+    };
     const returnToCube = (event: PointerEvent) => {
       if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
       if (cubeStageRef.current?.contains(event.target as Node)) return;
-      returnTouchCubeToInitial();
+      returnToInitialCube();
     };
+    // A shorter reading face can move the stage edge past the stationary
+    // mouse without firing pointerleave. Check the next real movement too.
+    const outsideMove = (event: PointerEvent) => {
+      const stage = cubeStageRef.current;
+      if (event.pointerType === 'mouse' && stage && !stage.contains(event.target as Node) &&
+          !stage.querySelector(':focus-visible')) {
+        suppressHoverRef.current = true;
+        setActiveCubeFace(null);
+      }
+    };
+    if (!pinnedCubeFace) document.addEventListener('pointermove', outsideMove, { passive: true });
     document.addEventListener('pointerdown', returnToCube, true);
-    return () => document.removeEventListener('pointerdown', returnToCube, true);
-  }, [activeCubeFace]);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointermove', outsideMove);
+      document.removeEventListener('pointerdown', returnToCube, true);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [activeCubeFace, browseOpen, pinnedCubeFace]);
 
   const isDirectPointer = (event: ReactPointerEvent) => event.pointerType === 'touch' || event.pointerType === 'pen';
 
   const beginTouchCubeGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
+    draggedCubeRef.current = false;
     if (!isDirectPointer(event) || !event.isPrimary || browseView !== 'cube') return;
-    if ((event.target as HTMLElement).closest('button')) return;
+    if ((event.target as HTMLElement).closest('button:not([data-cube-hover-face])')) return;
     if (activeCubeFace) {
       const targetPanel = (event.target as HTMLElement).closest<HTMLElement>('.wiki-portal-cube-panel');
-      if (!targetPanel) returnTouchCubeToInitial();
+      if (!targetPanel) returnToInitialCube();
       return;
     }
-    const targetFace = (event.target as HTMLElement).closest<HTMLElement>('[data-cube-hover-face]')?.dataset.cubeHoverFace as CubeFace | undefined;
+    // Native clicks open faces. Opening on pointerup can send the subsequent
+    // click through to a newly exposed link.
     touchCubeGestureRef.current = {
-      face: targetFace && cubeFaceNames.includes(targetFace) ? targetFace : null,
       lastX: event.clientX,
-      lastY: event.clientY,
       mode: 'pending',
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
     };
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      // Some embedded browsers provide implicit capture without exposing the method.
-    }
   };
 
   const moveTouchCubeGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
     const gesture = touchCubeGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     gesture.lastX = event.clientX;
-    gesture.lastY = event.clientY;
     const deltaX = event.clientX - gesture.startX;
     const deltaY = event.clientY - gesture.startY;
     if (gesture.mode === 'pending') {
       if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < touchCubeDragThresholdPx) return;
+      draggedCubeRef.current = true;
       if (Math.abs(deltaY) > Math.abs(deltaX) * 1.1) {
         gesture.mode = 'scroll';
         return;
       }
       gesture.mode = 'rotate';
-      setTouchCubeDragging(true);
+      if (event.isTrusted) event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.touchCubeDragging = '';
     }
     if (gesture.mode !== 'rotate') return;
     event.preventDefault();
-    setTouchCubeDragDegrees(Math.max(-15, Math.min(15, deltaX * .12)));
+    if (dragFrameRef.current !== null) return;
+    dragFrameRef.current = requestAnimationFrame(() => {
+      dragFrameRef.current = null;
+      const degrees = Math.max(-15, Math.min(15, (gesture.lastX - gesture.startX) * .12));
+      cubeGridRef.current?.style.setProperty('--portal-touch-drag-y', `${degrees}deg`);
+    });
   };
 
   const finishTouchCubeGesture = (event: ReactPointerEvent<HTMLDivElement>) => {
     const gesture = touchCubeGestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     const deltaX = gesture.lastX - gesture.startX;
-    if (gesture.mode === 'rotate') {
-      if (Math.abs(deltaX) >= touchCubeSwipeThresholdPx) {
-        const currentIndex = touchCubeAngles.indexOf(touchCubeAngle);
-        const direction = deltaX < 0 ? 1 : -1;
-        setTouchCubeAngle(touchCubeAngles[(currentIndex + direction + touchCubeAngles.length) % touchCubeAngles.length]);
-      }
-    } else if (gesture.mode === 'pending' && gesture.face) {
-      clearCubeHoverIntent();
-      setActiveCubeFace(gesture.face);
+    if (gesture.mode === 'rotate' && Math.abs(deltaX) >= touchCubeSwipeThresholdPx) {
+      const currentIndex = touchCubeAngles.indexOf(touchCubeAngle);
+      const direction = deltaX < 0 ? 1 : -1;
+      setTouchCubeAngle(touchCubeAngles[(currentIndex + direction + touchCubeAngles.length) % touchCubeAngles.length]);
     }
     resetTouchCubeGesture();
   };
@@ -886,7 +931,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
         <span>{section.title[language]}</span>
       </h3>
       {section.groups.map((group) => (
-        <div className="wiki-portal-group" key={group.label.en}>
+        <div className="wiki-portal-group" inert={browseView === 'cube' && !activeCubeFace} key={group.label.en}>
           <p className="wiki-portal-group-label">{group.label[language]}</p>
           <ul>
             {group.links[language].map((item) => (
@@ -1099,34 +1144,28 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
             data-active-face={browseView === 'cube' ? activeCubeFace ?? undefined : undefined}
             data-face-settled={browseView === 'cube' && activeCubeFace && cubeFaceSettled ? '' : undefined}
             data-touch-cube-angle={browseView === 'cube' ? touchCubeAngle : undefined}
-            data-touch-cube-dragging={browseView === 'cube' && touchCubeDragging ? '' : undefined}
             onBlurCapture={(event) => {
               if (!pinnedCubeFace && !event.currentTarget.contains(event.relatedTarget as Node | null)) {
                 clearCubeHoverIntent();
                 setActiveCubeFace(null);
               }
             }}
-            onFocusCapture={(event) => {
-              if (pinnedCubeFace) return;
-              clearCubeHoverIntent();
-              const face = (event.target as HTMLElement).closest<HTMLElement>('[data-cube-face]')?.dataset.cubeFace as CubeFace | undefined;
-              if (face && cubeFaceNames.includes(face)) setActiveCubeFace(face);
-            }}
+            onFocusCapture={clearCubeHoverIntent}
             onPointerCancel={resetTouchCubeGesture}
             onPointerDown={beginTouchCubeGesture}
             onPointerLeave={(event) => {
               if (isDirectPointer(event)) return;
               clearCubeHoverIntent();
-              if (!pinnedCubeFace) setActiveCubeFace(null);
+              suppressHoverRef.current = false;
+              if (!pinnedCubeFace && !event.currentTarget.querySelector(':focus-visible')) setActiveCubeFace(null);
             }}
-            onPointerMove={moveTouchCubeGesture}
-            onPointerOver={(event) => {
-              if (event.pointerType !== 'mouse' || browseView !== 'cube' || activeCubeFace || pinnedCubeFace) return;
-              const targetFace = (event.target as HTMLElement).closest<HTMLElement>('[data-cube-face]');
-              const relatedFace = (event.relatedTarget as HTMLElement | null)?.closest?.<HTMLElement>('[data-cube-face]');
-              const face = targetFace?.dataset.cubeFace as CubeFace | undefined;
-              if (targetFace === relatedFace || !face || !cubeFaceNames.includes(face)) return;
-              scheduleCubeFace(face);
+            onPointerMove={(event) => {
+              if (event.pointerType === 'mouse' && suppressHoverRef.current) {
+                suppressHoverRef.current = false;
+                const face = (event.target as HTMLElement).dataset.cubeHoverFace as CubeFace | undefined;
+                if (face) scheduleCubeFace(face);
+              }
+              moveTouchCubeGesture(event);
             }}
             onPointerUp={finishTouchCubeGesture}
             ref={cubeStageRef}
@@ -1138,41 +1177,42 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
               data-face-settled={cubeFaceSettled ? '' : undefined}
               data-pinned-face={pinnedCubeFace ?? undefined}
               data-touch-cube-angle={touchCubeAngle}
-              onTransitionEnd={completeCubeFaceTurn}
-              style={browseView === 'cube' && !activeCubeFace ? {
-                '--portal-touch-drag-y': `${touchCubeDragDegrees}deg`,
-              } as CSSProperties : undefined}
+              ref={cubeGridRef}
             >
               {directorySections.map((section, sectionIndex) => {
                 const sectionId = `portal-${section.title.en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
                 const cubeFace = cubeFaceNames[sectionIndex];
                 return (
-                <section
-                  className={'wiki-portal-block wiki-portal-cube-panel wiki-portal-cube-face-' + cubeFace}
-                  aria-labelledby={sectionId}
-                  data-cube-face={cubeFace}
-                  key={section.title.en}
-                >
-                  {renderPortalSectionContent(section, sectionId)}
-                </section>
+                  <section
+                    className={'wiki-portal-block wiki-portal-cube-panel wiki-portal-cube-face-' + cubeFace}
+                    aria-labelledby={sectionId}
+                    data-cube-face={cubeFace}
+                    inert={browseView === 'cube' && !!activeCubeFace && cubeFace !== activeCubeFace}
+                    key={section.title.en}
+                  >
+                    {renderPortalSectionContent(section, sectionId)}
+                    {browseView === 'cube' && !activeCubeFace && (
+                      <button
+                        aria-labelledby={sectionId}
+                        className="wiki-portal-cube-hover-zone"
+                        data-cube-hover-face={cubeFace}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === 'mouse') scheduleCubeFace(cubeFace);
+                        }}
+                        onPointerLeave={clearCubeHoverIntent}
+                        onClick={(event) => {
+                          clearCubeHoverIntent();
+                          if (event.detail && draggedCubeRef.current) return;
+                          if (event.detail === 0) focusCubeRef.current = cubeFace;
+                          setActiveCubeFace(cubeFace);
+                        }}
+                        type="button"
+                      />
+                    )}
+                  </section>
                 );
               })}
             </div>
-            {browseView === 'cube' && !activeCubeFace && (
-              <div aria-hidden="true" className="wiki-portal-cube-hover-zones">
-                {cubeFaceNames.map((face) => (
-                  <span
-                    className={'wiki-portal-cube-hover-zone wiki-portal-cube-hover-zone-' + face}
-                    data-cube-hover-face={face}
-                    key={'cube-hover-' + face}
-                    onPointerEnter={(event) => {
-                      if (event.pointerType === 'mouse') scheduleCubeFace(face);
-                    }}
-                    onPointerLeave={clearCubeHoverIntent}
-                  />
-                ))}
-              </div>
-            )}
             {browseView === 'cube' && !activeCubeFace && (
               <SlidingSelection className="wiki-portal-cube-touch-angles wiki-sliding-selection-dots" role="group" aria-label={language === 'zh' ? '魔方观察角度' : 'Cube viewing angle'}>
                 {touchCubeAngles.map((angle) => (
@@ -1190,7 +1230,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
               <button
                 aria-label={cubeReturnLabels[language].ariaLabel}
                 className="wiki-portal-cube-touch-return"
-                onClick={returnTouchCubeToInitial}
+                onClick={returnToInitialCube}
                 type="button"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -1204,6 +1244,7 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
                 aria-label={pinnedCubeFace === activeCubeFace ? cubePinLabels[language].unpin : cubePinLabels[language].pin}
                 aria-pressed={pinnedCubeFace === activeCubeFace}
                 className="wiki-portal-cube-pin"
+                title={pinnedCubeFace === activeCubeFace ? cubePinLabels[language].unpin : cubePinLabels[language].pin}
                 data-cube-face={activeCubeFace}
                 onClick={() => togglePinnedCubeFace(activeCubeFace)}
                 type="button"
