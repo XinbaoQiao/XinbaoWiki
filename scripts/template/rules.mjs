@@ -18,7 +18,7 @@ export const deletePaths = [
   'scripts/template/', 'scripts/deploy-production.mjs', 'scripts/release-production.mjs', 'scripts/release-contract.mjs',
   'scripts/push-main.mjs', 'scripts/smoke-production.mjs', 'scripts/submit-indexnow.mjs', 'scripts/verify-publish-set.mjs',
   'scripts/test-release-workflow.mjs', 'scripts/lib/deployment-identity.mjs', 'scripts/lib/github-publish.mjs',
-  'scripts/lib/release-orchestrator.mjs', 'scripts/lib/release-state.mjs', 'scripts/test-wiki-data.mjs',
+  'scripts/lib/release-cleanup.mjs', 'scripts/lib/release-orchestrator.mjs', 'scripts/lib/release-state.mjs', 'scripts/test-wiki-data.mjs',
   'scripts/evaluate-wiki-chat.mjs', 'scripts/audit-wiki-maintenance.mjs', 'scripts/test-content-manifest.mjs',
   'scripts/test-publication-resources.mjs', 'scripts/test-site-updates.mjs', 'scripts/test-publication-link-legend.mjs',
   'scripts/report-site-activity.mjs',

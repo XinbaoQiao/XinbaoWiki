@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
+import { isRegistered, retryFileLock, withReleaseWorktree } from './lib/release-cleanup.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -261,6 +262,7 @@ async function testSmokeRetry() {
 async function testExternalProcessTimeoutKillsTree() {
   const tempRoot = join(root, '.codex', 'tmp');
   mkdirSync(tempRoot, { recursive: true });
+  await testReleaseCleanup(tempRoot);
   const temp = mkdtempSync(join(tempRoot, 'process-timeout-test-'));
   const pidPath = join(temp, 'grandchild.pid');
   const script = [
@@ -1019,6 +1021,89 @@ function testStagedControlFileGate() {
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }
+  }
+}
+
+async function testReleaseCleanup(tempRoot) {
+  const parent = mkdtempSync(join(tempRoot, 'cleanup test '));
+  const head = 'a'.repeat(40);
+  const primary = new Error('staged verification failed');
+  const busy = Object.assign(new Error('busy'), { code: 'EBUSY' });
+  const warnings = [];
+  const operations = {
+    add() {},
+    registered: () => false,
+    remove: () => assert.fail('unregistered directory must never go through git remove'),
+    warn: message => warnings.push(message),
+    wait: async () => {},
+  };
+  let calls = 0;
+  try {
+    assert.equal(await retryFileLock(() => {
+      if (++calls < 4) throw busy;
+      return 1;
+    }, operations.wait), 1);
+    await assert.rejects(retryFileLock(() => { throw busy; }, operations.wait), busy);
+    assert.equal(calls, 4);
+    const path = join(parent, 'checkout');
+    assert(isRegistered('worktree ' + path + '\0HEAD ' + head + '\0\0', path));
+    assert(!isRegistered('worktree ' + path + '-other\0', path));
+    let registered = false;
+    let attempts = 0;
+    const first = await withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), {
+      ...operations,
+      add() { registered = true; },
+      registered: () => registered,
+      remove() {
+        if (++attempts === 1) throw busy;
+        registered = false;
+        throw new Error('Git removed the registration before returning an error');
+      },
+    }, async dir => dir);
+    assert.equal(attempts, 2);
+    assert(!existsSync(first));
+    await assert.rejects(withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), {
+      ...operations,
+      add() { throw primary; },
+    }, () => assert.fail('partial add must not deploy')), primary);
+    assert.deepEqual(readdirSync(parent), []);
+    const pending = join(parent, 'aaaaaaaaaaaa-1-abcdef');
+    const unrelated = join(parent, 'bbbbbbbbbbbb-2-abcdef');
+    mkdirSync(pending);
+    mkdirSync(unrelated);
+    writeFileSync(pending + '.pending', '');
+    await withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), operations, () => {});
+    assert(!existsSync(pending) && !existsSync(pending + '.pending'));
+    assert(existsSync(unrelated));
+    if (process.platform === 'win32') {
+      const cwd = process.cwd();
+      try {
+        const locked = await withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), operations, dir => {
+          process.chdir(dir);
+          return dir;
+        });
+        assert(existsSync(locked + '.pending'));
+        process.chdir(cwd);
+        await withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), operations, () => {});
+        assert(!existsSync(locked) && !existsSync(locked + '.pending'));
+        assert.equal(warnings.length, 1);
+        warnings.length = 0;
+      } finally {
+        process.chdir(cwd);
+      }
+    }
+    let leftover;
+    await assert.rejects(withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), operations, async dir => {
+      leftover = join(dir, 'keep');
+      writeFileSync(leftover, 'unowned');
+      throw primary;
+    }), primary);
+    assert.equal(readFileSync(leftover, 'utf8'), 'unowned');
+    assert.equal(warnings.length, 1);
+    await assert.rejects(withReleaseWorktree(join(parent, head.slice(0, 12) + '-123'), operations,
+      dir => writeFileSync(join(dir, 'keep'), 'unexpected')), /checkout cleanup failed/);
+  } finally {
+    rmSync(parent, { force: true, recursive: true, maxRetries: 3 });
   }
 }
 

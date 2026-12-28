@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { retryFileLock } from './lib/release-cleanup.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -636,6 +637,7 @@ async function main() {
   process.once('SIGINT', () => cleanupOnSignal(130));
   process.once('SIGTERM', () => cleanupOnSignal(143));
 
+  let releaseFailed = false;
   try {
     const result = await runReleaseOrchestrator({
       checkpoint,
@@ -702,10 +704,20 @@ async function main() {
     }
     console.log(`deploy-production: production verified for ${commit}`);
   } catch (error) {
-    checkpointFailure(error);
+    releaseFailed = true;
+    try {
+      checkpointFailure(error);
+    } catch (checkpointError) {
+      console.warn('deploy-production: failed to record release failure: ' + checkpointError.message);
+    }
     throw error;
   } finally {
-    cleanupGeneratedEnvFile(hadLocalEnv);
+    try {
+      await retryFileLock(() => cleanupGeneratedEnvFile(hadLocalEnv));
+    } catch (cleanupError) {
+      if (!releaseFailed) throw cleanupError;
+      console.warn('deploy-production: generated environment cleanup failed: ' + cleanupError.code);
+    }
   }
 }
 

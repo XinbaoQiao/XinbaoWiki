@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { isRegistered, withReleaseWorktree } from './lib/release-cleanup.mjs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runExternal } from './lib/external-process.mjs';
 import {
@@ -27,7 +28,8 @@ async function run(command, commandArgs, options = {}) {
     cwd: options.cwd || root,
     displayCommand: [command, ...commandArgs].join(' '),
     env: options.env || process.env,
-    mirrorStderr: options.capture !== false,
+    mirrorStderr: options.mirrorStderr ?? (options.capture !== false),
+    shell: command === 'git' ? false : undefined,
     timeoutMs: options.timeoutMs || 60_000,
   });
   return result.stdout;
@@ -73,19 +75,16 @@ async function main() {
     console.log('release-production: local working-tree changes are excluded; deploying the pushed HEAD commit in an isolated worktree');
   }
 
-  const worktree = join(root, '.codex', 'tmp', 'release-worktrees', `${head.slice(0, 12)}-${process.pid}`);
-  const statePath = join(root, '.codex', 'tmp', 'release-state', `${head}.json`);
-  mkdirSync(dirname(worktree), { recursive: true });
-  let registered = false;
-  try {
-    await git(['worktree', 'add', '--detach', worktree, head], {
-      capture: false,
-      timeoutMs: 60_000,
-    });
-    registered = true;
+  const worktree = join(root, '.tmp', 'release-worktrees', `${head.slice(0, 12)}-${process.pid}`);
+  const statePath = join(root, '.tmp', 'release-state', `${head}.json`);
+  await withReleaseWorktree(worktree, {
+    add: path => git(['worktree', 'add', '--detach', path, head], { timeoutMs: 60_000 }),
+    registered: async path => isRegistered(await git(['worktree', 'list', '--porcelain', '-z']), path),
+    remove: path => git(['worktree', 'remove', '--force', path], { mirrorStderr: false, timeoutMs: 15_000 }),
+  }, async checkout => {
     await run('npm', ['run', 'verify:publish'], {
       capture: false,
-      cwd: worktree,
+      cwd: checkout,
       timeoutMs: 2 * 60_000,
     });
     if (dryRun) {
@@ -95,7 +94,7 @@ async function main() {
       if (resume) deployArgs.push('--', '--resume');
       await run('npm', deployArgs, {
         capture: false,
-        cwd: worktree,
+        cwd: checkout,
         env: {
           ...process.env,
           RELEASE_COMMIT: head,
@@ -109,20 +108,7 @@ async function main() {
       });
       console.log(`release-production: deployed and verified ${head}`);
     }
-  } finally {
-    if (registered) {
-      try {
-        await git(['worktree', 'remove', '--force', worktree], {
-          capture: false,
-          timeoutMs: 60_000,
-        });
-      } catch (error) {
-        console.warn(`release-production: automatic worktree cleanup failed: ${error.message}`);
-      }
-    }
-    rmSync(worktree, { recursive: true, force: true });
-    await git(['worktree', 'prune']);
-  }
+  });
 }
 
 main().catch((error) => {
