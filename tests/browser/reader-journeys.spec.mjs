@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const base = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
@@ -204,3 +205,70 @@ test('a backgrounded chat catches up with the retry deadline without resending',
   await expect(input).toHaveValue('Compare the research areas');
   expect(posts).toBe(1);
 });
+
+const institutions = fs.readdirSync('wiki')
+  .filter(file => file.endsWith('.md') && /^image: \/institutions\//m.test(fs.readFileSync('wiki/' + file, 'utf8')))
+  .map(file => file.slice(0, -3));
+
+for (const width of [375, 1440]) {
+  test('delayed images preserve the reading position and original poster size at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const bounds = element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return [x, y, width, height];
+    };
+    async function holdImage(match, show, image, neighbors) {
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      const handler = async route => {
+        await gate;
+        await route.continue();
+      };
+      await page.route(match, handler);
+      try {
+        await show();
+        await expect(image).toBeVisible();
+        expect(await image.evaluate(img => img.naturalWidth)).toBe(0);
+        const measure = () => Promise.all([image, ...neighbors].map(item => item.evaluate(bounds)));
+        const before = await measure();
+        release();
+        await image.evaluate(img => img.decode());
+        const after = await measure();
+        for (const [i, box] of before.entries()) {
+          expect(box[2]).toBeGreaterThan(30);
+          expect(box[3]).toBeGreaterThan(0);
+          box.forEach((value, j) => expect(Math.abs(after[i][j] - value)).toBeLessThan(1));
+        }
+      } finally {
+        release();
+        await page.unroute(match, handler);
+      }
+    }
+
+    const facts = page.locator('.wiki-article-facts');
+    expect(institutions.length).toBeGreaterThan(0);
+    for (const slug of institutions) {
+      await holdImage('**/institutions/**', async () => {
+        await page.goto(base + '/wiki/' + slug + '/', { waitUntil: 'domcontentloaded' });
+        if (width < 1101) await facts.locator('summary').click();
+        await expect(facts.locator('table').first()).toBeVisible();
+      }, facts.locator('.wiki-infobox-image > img'), [facts.locator('table').first()]);
+    }
+
+    await page.goto(base + '/wiki/DynFrs/');
+    const gallery = page.locator('.entry-figure-paper');
+    await gallery.locator('.entry-thumbnails button').last().click();
+    const dialog = page.locator('[data-paper-image-dialog]');
+    const poster = dialog.locator('img');
+    await holdImage('**/poster.webp', async () => {
+      await gallery.locator('.entry-visual').click();
+      await expect(dialog).toBeVisible();
+      // Measure the image independently of the intentional dialog opening animation.
+      await dialog.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+    }, poster, [dialog, dialog.locator('header')]);
+    await dialog.getByRole('button', { name: 'Original size' }).click();
+    expect(await poster.evaluate(img => img.clientWidth)).toEqual(await poster.evaluate(img => img.naturalWidth));
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+}

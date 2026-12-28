@@ -8,7 +8,7 @@ import type { SiteLanguage } from '@/lib/site-navigation';
 
 const figureSizes = '(max-width: 720px) 92vw, 780px';
 
-export type ReadingImage = PaperHighlightImage & { original?: string };
+export type ReadingImage = PaperHighlightImage & { original?: Omit<PaperHighlightImage, 'image_alt'> };
 
 export function EntryFigures({ images, language, caption, kind }: {
   images: ReadingImage[];
@@ -79,7 +79,7 @@ export function EntryFigures({ images, language, caption, kind }: {
                 <img srcSet={i === 0 && kind === 'paper' ? gallerySrcSet(item.image, item.width)
                   : thumbnailSrcSet(item.image, i === 0 && kind === 'topic' ? 300 : 160)}
                   sizes={i === 0 && kind === 'paper' ? figureSizes : undefined} src={item.image}
-                  alt="" loading="lazy" decoding="async" fetchPriority="low" />
+                  width={item.width} height={item.height} alt="" loading="lazy" decoding="async" fetchPriority="low" />
               </button>
             ))}
           </div>
@@ -90,7 +90,7 @@ export function EntryFigures({ images, language, caption, kind }: {
         {multiple && <b>{index + 1} / {images.length}</b>}
         {title}
       </figcaption>
-      <PaperImageLightbox image={open ? { ...active, image: active.original || active.image, title } : null}
+      <PaperImageLightbox image={open ? { ...active, ...active.original, title } : null}
         onClose={() => setOpen(false)} closeLabel={zh ? '关闭' : 'Close'} language={language} />
     </figure>
   );

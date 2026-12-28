@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { PaperHighlightImage } from '@/lib/paper-highlights';
 import styles from './PaperImageLightbox.module.css';
@@ -94,7 +94,12 @@ export function PaperImageLightbox({ image, closeLabel, onClose, language }: {
           toggleZoom((event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height);
         }}
           aria-label={language === 'zh' ? '切换图片缩放' : 'Toggle image zoom'}>
-          <img src={image.image} alt={image.image_alt} />
+          <img src={image.image} alt={image.image_alt}
+            width={image.width || undefined} height={image.height || undefined}
+            style={image.width && image.height ? {
+              '--image-width': image.width + 'px',
+              '--image-ratio': image.width / image.height
+            } as CSSProperties : undefined} />
         </button>
       </div>
     </dialog>, document.body

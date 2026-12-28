@@ -115,12 +115,17 @@
 }
 
 .visual img {
+  --fit-height: calc(100dvh - 120px);
   display: block;
-  width: auto;
   max-width: 100%;
   height: auto;
-  max-height: calc(100dvh - 120px);
+  max-height: var(--fit-height);
+  aspect-ratio: var(--image-ratio, auto);
   object-fit: contain;
+}
+
+.visual:not([data-zoom]) img[width] {
+  width: min(var(--image-width), calc(var(--fit-height) * var(--image-ratio)));
 }
 
 @keyframes image-open {
