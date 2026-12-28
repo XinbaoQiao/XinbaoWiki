@@ -1,6 +1,5 @@
 import { ProfileLink } from '@/components/ProfileLink';
-import path from 'node:path';
-import sharp from 'sharp';
+import { localImageSize } from '@/lib/local-image';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import rehypeKatex from 'rehype-katex';
@@ -121,20 +120,25 @@ function publicationMetadata(table: Element) {
 // Inline Markdown does not carry dimensions. Read the local image header
 // during server rendering so lazy loading cannot move the following text.
 async function InlineFigure({ src, alt, language }: { src: string; alt: string; language: 'en' | 'zh' }) {
-  const local = /^\/(papers|related)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/i.test(src);
-  const { width, height } = local
-    ? await sharp(path.join(process.cwd(), 'public', src)).metadata()
-    : { width: 0, height: 0 };
+  const { width, height } = await localImageSize(src) ?? { width: 0, height: 0 };
   return <EntryFigures kind="inline" language={language} images={[
     { image: pathWithBasePath(src), image_alt: alt, width, height }
   ]} />;
 }
 
-export function WikiMarkdown({ language, markdown, section, highlight, guide, projects, topicContext }: Props) {
+async function MarkdownImage({ src, alt }: { src: string; alt: string }) {
+  const size = await localImageSize(src);
+  return <img src={pathWithBasePath(src)} alt={alt} loading="lazy" decoding="async"
+    width={size && Math.round(size.width)} height={size && Math.round(size.height)}
+    style={size && { width: size.width, height: 'auto', aspectRatio: String(size.width / size.height) }} />;
+}
+
+export async function WikiMarkdown({ language, markdown, section, highlight, guide, projects, topicContext }: Props) {
   // Keep the full poster available while using its smaller preview in the strip.
   const poster = highlight?.poster;
   const posterPath = poster?.image.replace(/poster-preview\.webp$/, 'poster.webp');
   const original = posterPath && markdown.includes(`](${posterPath})`) ? posterPath : undefined;
+  const originalSize = original ? await localImageSize(original) : undefined;
   const figures: ReadingImage[] = [];
   if (highlight) {
     const seen = new Set<string>();
@@ -142,7 +146,9 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
       if (seen.has(image)) continue;
       seen.add(image);
       figures.push({ image: pathWithBasePath(image), image_alt, width, height,
-        original: image === poster?.image && original ? pathWithBasePath(original) : undefined });
+        original: image === poster?.image && original
+          ? { image: pathWithBasePath(original), ...(originalSize ?? { width, height }) }
+          : undefined });
     }
   }
   const legendLanguage = markdown.includes(publicationLinkLegendTexts.zh) ? 'zh' : markdown.includes(publicationLinkLegendTexts.en) ? 'en' : undefined;
@@ -211,8 +217,7 @@ export function WikiMarkdown({ language, markdown, section, highlight, guide, pr
             );
           },
           img({ src, alt }) {
-            const safeSrc = typeof src === 'string' ? pathWithBasePath(src) : '';
-            return <img src={safeSrc} alt={alt || ''} loading="lazy" decoding="async" />;
+            return typeof src === 'string' && src ? <MarkdownImage src={src} alt={alt || ''} /> : alt;
           },
           h2({ node, id, tabIndex, children }) {
             const title = node && textContent(node);

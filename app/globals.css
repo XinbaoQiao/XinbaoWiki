@@ -2261,6 +2261,16 @@ body:has(.wiki-portal) .wiki-toc-return {
   object-position: center;
 }
 
+/* Size the artwork independently of its frame. The height cap must constrain
+   the width too, so a tall seal has the same footprint before and after decode. */
+.wiki-infobox-image > img[width] {
+  --frame: 26px; /* 12px padding + 1px border on both sides */
+  box-sizing: content-box;
+  width: min(var(--image-width), calc((var(--image-limit, 330px) - var(--frame)) * var(--image-ratio)));
+  max-width: calc(100% - var(--frame));
+  aspect-ratio: var(--image-ratio);
+}
+
 .wiki-portrait-gallery-frame {
   position: relative;
   overflow: hidden;
@@ -2348,6 +2358,7 @@ body:has(.wiki-portal) .wiki-toc-return {
 
 /* The topic artwork extends to the edge of its square canvas. */
 .wiki-infobox-image > img[src*="/topics/"] {
+  --frame: 0px;
   width: min(100%, 330px);
   aspect-ratio: 1;
   padding: 0;
@@ -5950,7 +5961,8 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   }
 
   .wiki-article-facts .wiki-infobox-image > img {
-    max-height: 240px;
+    --image-limit: 240px;
+    max-height: var(--image-limit);
   }
 
   .wiki-article-facts .wiki-portrait-gallery-frame img {

@@ -1,4 +1,5 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
+import { localImageSize } from '@/lib/local-image';
 import { PortraitGallery } from '@/components/PortraitGallery';
 import { WikiHrefLink } from '@/components/WikiHrefLink';
 import { PublicationLinkIcon, publicationLinkKind, publicationResourceLabel } from '@/components/PublicationLinkLegend';
@@ -210,7 +211,7 @@ export function PaperResources({ data, language = 'en' }: Props) {
   );
 }
 
-export function Infobox({ data, language = 'en' }: Props) {
+export async function Infobox({ data, language = 'en' }: Props) {
   const title = typeof data.name === 'string' ? data.name : 'Infobox';
   const image = typeof data.image === 'string' ? data.image : '';
   const imageAlt = data.image_alt || data.image_caption || title;
@@ -224,6 +225,7 @@ export function Infobox({ data, language = 'en' }: Props) {
         })) : [])
       ]
     : [];
+  const size = galleryItems.length === 1 ? await localImageSize(image) : undefined;
   const rowLabels = language === 'zh' ? zhLabels : labels;
   const paper = data.type === 'publication';
   const rows = order
@@ -244,7 +246,12 @@ export function Infobox({ data, language = 'en' }: Props) {
         <PortraitGallery items={galleryItems} language={language} />
       ) : image && (
         <div className="wiki-infobox-image">
-          <img src={pathWithBasePath(image)} alt={imageAlt} loading="eager" decoding="async" fetchPriority="high" sizes="(max-width: 720px) 42vw, 280px" />
+          <img src={pathWithBasePath(image)} alt={imageAlt} loading="eager" decoding="async" fetchPriority="high"
+            width={size && Math.round(size.width)} height={size && Math.round(size.height)}
+            style={size && {
+              '--image-width': size.width + 'px',
+              '--image-ratio': size.width / size.height
+            } as CSSProperties} />
           {caption && <div className="wiki-infobox-caption">{caption}</div>}
         </div>
       )}
