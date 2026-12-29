@@ -261,7 +261,7 @@ hasAll(component, [
   'setRequestVersion((version) => version + 1)'
 ], 'homepage retries transport and transient server failures before exposing a bilingual manual retry');
 assert.doesNotMatch(component.match(/<svg[\s\S]*?<\/svg>/)?.[0] || '', /country|region ranking|latitude|longitude|raw IP address|ownerReceipt/i, 'public map exposes neither owner metadata nor raw geographic fields');
-assert.match(component, /summaryFallback: 'All history'[\s\S]*uniqueBrowsers: \(count: number\) => `≈ \$\{count\.toLocaleString\('en'\)\} browsers · all history`/, 'homepage summary presents the complete collected history rather than a rolling window');
+assert.match(component, /summaryFallback: 'All history'[\s\S]*uniqueBrowsers: \(count: number\) => `≈ \$\{count\.toLocaleString\('en'\)\} browsers in total`/, 'homepage summary presents the complete collected history rather than a rolling window');
 assert.doesNotMatch(component, /Cells appear|Approximate IP|No map cell|30 complete|\u8fd1 30|wiki-visitor-atlas-note/, 'homepage removes visible threshold, approximation, empty-state, and rolling-window explanations');
 assert.match(map, /world-atlas 2\.0\.2 \/ Natural Earth/, 'generated neutral map records its source geometry');
 assert.match(map, /<pattern id="dots"[\s\S]*<path[\s\S]*fill="url\(#dots\)"/, 'neutral map is a static dotted SVG silhouette');

@@ -105,12 +105,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <FooterNote />
             <p className={footer.links}>
               <SiteIndexLink />
-              {' · '}
-              {siteConfig.footerLinks.map((link, index) => (
-                <span key={link.href}>
-                  {index > 0 ? ' · ' : null}
-                  <a className="external" href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{link.label}</a>
-                </span>
+              {siteConfig.footerLinks.map(link => (
+                <a key={link.href} className="external" href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{link.label}</a>
               ))}
             </p>
           </footer>

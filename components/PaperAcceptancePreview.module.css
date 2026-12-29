@@ -494,7 +494,8 @@
 /* Reserve the same columns across the feed, including single-paper entries
    where the headline already contains the title. */
 .gallery:not(.detailedGallery) .paper:has(.summary) {
-  --cover-width: min(28%, 112px);
+  /* Match a title, two lines of copy and a resource in the wider feed. */
+  --cover-width: min(28%, 86px);
 }
 
 .gallery:not(.detailedGallery) figcaption:has(.summary),

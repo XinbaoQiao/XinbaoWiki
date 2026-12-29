@@ -15,11 +15,13 @@ ol.guide[data-research-guide] {
   padding: 0;
 }
 .guide li.area {
-  --art: clamp(88px, 14cqw, 120px);
-  --indent: calc(var(--art) + clamp(16px, 3cqw, 32px));
+  --art: clamp(80px, 12cqw, 104px);
+  --gap: clamp(16px, 2.6cqw, 26px);
+  --indent: calc(var(--art) + var(--gap));
   display: flow-root;
+  max-width: calc(760px + var(--indent));
   margin: 0;
-  padding: 1.12rem 0 .68rem;
+  padding: 1.25rem 0 .85rem;
 }
 .area + .area { border-top: 1px solid var(--rule); }
 .intro { padding-inline-start: var(--indent); }
@@ -29,20 +31,59 @@ ol.guide[data-research-guide] {
   aspect-ratio: 1;
   object-fit: contain;
   float: left;
-  margin: 0 0 0 calc(-1 * var(--indent));
+  margin: .25rem 0 0 calc(-1 * var(--indent));
   border: 0;
 }
 .area summary {
-  margin-inline-start: var(--indent);
-  width: fit-content;
-  padding: .45em .65em .45em 0;
-  font: 500 .96rem/1.45 var(--font-sans);
-  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: .85rem 0 .55rem var(--indent);
+  width: calc(100% - var(--indent));
+  padding: .65rem 1.25rem .65rem .3rem;
+  font: 600 max(14px, .96rem)/1.3 var(--font-sans);
+  color: var(--wiki-text);
+  background: color-mix(in srgb, var(--link-research) 5%, var(--wiki-bg));
+  border-radius: 6px;
   cursor: pointer;
+  list-style: none;
 }
-.area summary::marker { font-size: .8em; }
-.area summary:hover { text-decoration: underline; text-underline-offset: .18em; }
-.area details[open] summary { color: var(--wiki-text); }
+.area summary::-webkit-details-marker { display: none; }
+.area summary::after {
+  content: "";
+  flex: none;
+  width: .58em;
+  height: .58em;
+  color: var(--link-research);
+  border: solid currentColor;
+  border-width: 0 .14em .14em 0;
+  transform: translateY(-.15em) rotate(45deg);
+}
+.area details[open] summary::after { transform: translateY(.15em) rotate(225deg); }
+.topics {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.topics > span {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  text-wrap: balance;
+  gap: .25rem;
+  padding-inline: .3rem;
+}
+.symbol {
+  display: block;
+  width: clamp(40px, 6cqw, 52px);
+  height: auto;
+  color: var(--link-research);
+}
+.area summary:is(:hover, :focus-visible), .area details[open] summary {
+  background: color-mix(in srgb, var(--link-research) 9%, var(--wiki-bg));
+}
 .area details[open] { padding-bottom: .7rem; }
 .guide h2 { scroll-margin-top: var(--wiki-sticky-toc-offset, 7rem); }
 .guide h2, .guide h3, .guide h4 {
@@ -54,6 +95,7 @@ ol.guide[data-research-guide] {
   text-wrap: pretty;
 }
 .guide h4 { font-size: max(17px, 1.14rem); }
+.guide .intro h3 { font-size: clamp(20px, 2.6cqw, 22px); }
 .guide a {
   text-decoration: underline;
   text-underline-offset: .18em;
@@ -63,17 +105,18 @@ ol.guide[data-research-guide] {
 .subarea {
   display: grid;
   grid-template-columns: var(--art) minmax(0, 1fr);
-  gap: clamp(16px, 3cqw, 32px);
+  gap: var(--gap);
   clear: both;
   margin: .9em 0 0;
   scroll-margin-top: 6rem;
   align-items: start;
 }
 .guide :is(.intro, .subarea) p {
-  margin: .25em 0;
+  margin: .32em 0 .15em;
+  font-size: max(16px, 1.06rem);
   line-height: 1.62;
   text-wrap: pretty;
-  max-width: 80ch;
+  max-width: 88ch;
 }
 .guide :is(.subarea, .frame) img {
   display: block;
@@ -85,26 +128,42 @@ ol.guide[data-research-guide] {
   border: 0;
 }
 @container (min-width: 561px) {
-  .guide .subarea img { width: 74%; justify-self: center; margin-top: .28rem; }
+  .guide .subarea img { width: 80%; justify-self: center; margin-top: .28rem; }
   .area details[open] .subarea:first-of-type { padding-top: .6rem; }
 }
-.problems { display: flex; gap: 0 1.2rem; flex-wrap: wrap; font-size: .94rem; }
+.problems { display: flex; gap: 0 1.2rem; flex-wrap: wrap; font-size: max(14px, .94rem); }
 .problems a { display: inline-block; padding: .28rem 0; }
 .guide button { font: inherit; min-height: 44px; cursor: pointer; background: none; border: 0; }
 .guide :is(button,a,summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .guide[data-problem] { margin: 1.8em 0; }
 @media (pointer: coarse), (max-width: 760px) {
-  .area summary { min-height: 44px; padding-block: 11px; }
   .problems a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @container (max-width: 560px) {
   .guide h2, .guide h3 { font-size: 1.26rem; }
-  .guide li.area { --indent: 0px; padding: .95rem 0 .48rem; }
+  .guide li.area { --indent: 0px; padding: 1.05rem 0 .5rem; }
   .subarea { display: flow-root; }
-  .guide :is(.intro, .subarea) img { float: right; width: 24%; margin: 0 0 .3rem .75rem; }
-  .guide .subarea img { width: 20%; }
-  .guide :is(.intro, .subarea) p { font-size: 1rem; }
+  .guide :is(.intro, .subarea) img { float: right; width: clamp(50px, 18cqw, 76px); margin: 0 0 .2rem .75rem; }
+  .guide :is(.intro, .subarea) p { font-size: 16px; }
+  .area summary { clear: both; padding-inline: .25rem .8rem; gap: .3rem; }
+  .topics > span { padding-inline: .15rem; }
   .problems { clear: both; }
+}
+/* Long English labels need different widths on a phone. Keep the symbol
+   centered over the whole name, with clear space between neighboring words. */
+@container (max-width: 440px) {
+  .topics:lang(en) {
+    display: flex;
+    justify-content: space-around;
+    gap: .65em;
+  }
+  .topics:lang(en) > span { padding-inline: 0; min-width: min-content; }
+}
+@container (max-width: 350px) {
+  .area summary:lang(en) { font-size: 13px; padding-inline: .32em .6em; gap: .4em; }
+}
+@container (max-width: 280px) {
+  .topics:lang(en) { flex-wrap: wrap; }
 }
 .scenarios {
   display: flex;

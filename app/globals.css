@@ -772,8 +772,9 @@ body:has(.wiki-search-panel, .chat-owner-shell) .wiki-home-scroll-intro {
 }
 
 .wiki-search-result-meta {
+  margin-inline-end: .3em;
   color: var(--wiki-text-soft);
-  font-weight: 500;
+  font-weight: 650;
 }
 
 .wiki-search-result-excerpt {
@@ -2957,6 +2958,7 @@ td:nth-child(2) > .publication-field:first-child a {
 }
 
 .wiki-portal {
+  --portal-search-width: 690px;
   width: 100%;
   color: var(--wiki-text);
   font-family: var(--font-sans);
@@ -2999,8 +3001,8 @@ td:nth-child(2) > .publication-field:first-child a {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 5px;
-  font: 500 clamp(14px, 3.85vw, 17px)/1.35 var(--font-serif);
+  margin-top: 9px;
+  font: 500 clamp(14px, 3.92vw, 19px)/1.35 var(--font-serif);
 }
 
 .wiki-portal-primary a {
@@ -3010,7 +3012,7 @@ td:nth-child(2) > .publication-field:first-child a {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
-  padding-inline: clamp(6px, 7.5vw - 17px, 17px);
+  padding-inline: clamp(6px, 7.5vw - 17px, 23px);
   color: var(--site-theme-heading);
   text-underline-offset: .2em;
 }
@@ -3021,7 +3023,7 @@ td:nth-child(2) > .publication-field:first-child a {
 }
 
 .wiki-portal-primary + .wiki-portal-search {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 /* Keep hero bottom margin identical in collapsed/expanded so layoutMode flips do not jump. */
@@ -4013,7 +4015,7 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   --portal-search-submit-width: 96px;
   position: relative;
   z-index: 40;
-  max-width: 690px;
+  max-width: var(--portal-search-width);
   margin: 18px auto 0;
 }
 
@@ -4092,19 +4094,15 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   --portal-gutter: clamp(10px, 3vw, 16px);
   --news-title-size: 16px;
   --news-line: 23px;
-  --portal-search-width: 690px;
-  --portal-search-leading-width: 50px;
-  --portal-search-submit-width: 96px;
-  --portal-updates-track-width: min(
-    calc(var(--portal-search-width) - var(--portal-search-leading-width) - var(--portal-search-submit-width)),
-    calc(100% - var(--portal-search-leading-width) - var(--portal-search-submit-width))
-  );
+  --portal-updates-track-width: min(100%, var(--portal-search-width));
   --portal-updates-track-offset: calc((100% - var(--portal-updates-track-width)) / 2);
+  --portal-panel: color-mix(in srgb, var(--site-theme-accent) 2%, var(--wiki-bg));
+  --portal-panel-hover: color-mix(in srgb, var(--site-theme-accent) 5%, var(--wiki-bg));
   display: grid;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   max-width: 920px;
-  margin: 16px auto 0;
+  margin: 20px auto 0;
 }
 
 .wiki-portal-disclosures > details {
@@ -4128,6 +4126,7 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   transform: translateY(0);
 }
 
+.wiki-portal-directory:not([open]) > summary,
 .wiki-portal-timeline {
   position: relative;
   overflow: hidden;
@@ -4137,16 +4136,17 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   border: 1px solid var(--wiki-border-light);
   border-left: 4px solid var(--site-theme-accent);
   border-radius: 2px;
-  background: color-mix(in srgb, var(--site-theme-accent) 3%, var(--wiki-bg-alt));
+  background: var(--portal-panel);
   color: var(--wiki-text);
   text-align: left;
   transition: border-color .18s ease, background-color .18s ease;
 }
 
+.wiki-portal-directory:not([open]) > summary:is(:hover, :focus-visible),
 .wiki-portal-timeline:hover,
 .wiki-portal-timeline:focus-within {
   border-color: var(--site-theme-accent);
-  background: color-mix(in srgb, var(--site-theme-accent) 5%, var(--wiki-bg-alt));
+  background: var(--portal-panel-hover);
 }
 
 /* Once Full has finished closing, ease back to the Compact track. The content
@@ -4188,6 +4188,7 @@ details[data-animated-disclosure]::details-content {
 
 .wiki-portal-timeline > summary {
   display: block;
+  min-height: 44px;
   padding: 11px var(--portal-gutter);
   cursor: pointer;
   list-style: none;
@@ -4232,7 +4233,7 @@ details[data-animated-disclosure]::details-content {
 .wiki-portal-timeline > summary em {
   margin-left: auto;
   color: var(--wiki-text-soft);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-style: normal;
   line-height: 1.35;
 }
@@ -4264,10 +4265,11 @@ details[data-animated-disclosure]::details-content {
 }
 
 .wiki-portal-news-preview small {
-  margin-top: 1px;
+  margin-top: 3px;
   color: var(--wiki-text-soft);
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 @media (max-width: 760px) {
@@ -4716,17 +4718,25 @@ details[data-animated-disclosure]::details-content {
 .wiki-portal-directory summary {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: min(100%, 620px);
-  margin-inline: auto;
-  min-height: 42px;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding-inline: var(--portal-gutter);
   color: var(--site-theme-heading);
   cursor: pointer;
   font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.22;
   list-style: none;
+}
+
+.wiki-portal-directory:not([open]) > summary span::after {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+  color: var(--site-theme-accent);
 }
 
 .wiki-portal-directory-status-row {
@@ -6189,13 +6199,14 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
 
   .wiki-search-portal {
     --wiki-search-control-size: 48px;
+    --portal-ai-space: calc(var(--wiki-search-control-size) + 10px);
     flex-wrap: wrap;
     align-items: stretch;
     gap: 10px;
   }
 
   .wiki-search-portal .wiki-search-form {
-    flex: 1 1 calc(100% - 58px);
+    flex: 1 1 calc(100% - var(--portal-ai-space));
     min-width: 0;
   }
 
@@ -6219,7 +6230,8 @@ html[data-site-palette="text"] .wiki-portal-grid-cube {
   .wiki-search-portal .wiki-search-language-select,
   .wiki-search-portal .wiki-search-language-seg {
     grid-area: lang;
-    width: 100%;
+    width: calc(100% + var(--portal-ai-space));
+    margin-inline-start: calc(-1 * var(--portal-ai-space));
     height: 44px;
     flex: none;
     border: 1px solid var(--wiki-border);
@@ -8198,12 +8210,25 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 .wiki-page[data-section="profile"] .wiki-body > p:has(~ .wiki-article-contents) + p {
-  padding-top: 1em;
+  padding-top: .9em;
   border-top: 1px solid var(--wiki-border-subtle);
+  line-height: 1.67;
+}
+
+.wiki-page[data-section="profile"] .wiki-body > p:has(~ .wiki-article-contents) + p:lang(zh) {
+  text-wrap: balance;
 }
 
 .wiki-page[data-section="profile"] .wiki-body > p:has(~ .wiki-article-contents) > a:first-child {
-  font-weight: 600;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: .3em;
+  font-size: clamp(19px, 1.5vw, 21px);
+  line-height: 1.35;
+  font-weight: 700;
+  text-wrap: balance;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
 }
 
 .wiki-page[data-section="profile"] .wiki-body > p:has(~ .wiki-article-contents) > a:first-child ~ strong {
@@ -8218,7 +8243,7 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 .wiki-page[data-section="research"] .wiki-body > h2:has(+ [data-research-guide]) {
-  margin-block: 1em .32em;
+  margin-block: .9em .12em;
 }
 
 @media (max-width: 580px) {
@@ -8235,6 +8260,7 @@ body:has(.wiki-page) .site-character-ocean {
 }
 
 .wiki-page[data-section="research"] .wiki-body:has(> [data-research-guide]) > p:first-child {
+  max-width: 92ch;
   text-wrap: pretty;
 }
 
@@ -9031,7 +9057,8 @@ section[data-footnotes] .publication-resource-icon {
   font: 500 .91rem/1.5 var(--font-sans);
 }
 .topic-path { gap: .3rem 1.25rem; margin-block: .4rem .7rem; }
-.topic-path a { display: inline-flex; align-items: center; min-height: 32px; }
+.topic-path a { display: inline-flex; align-items: center; min-height: 32px; gap: .55em; }
+.topic-path-label { color: var(--wiki-text-soft); font-weight: 650; flex: none; }
 .wiki-body > p:has(> a[href*="/wiki/Projects"]):last-child { margin-block: 1.25rem; }
 .wiki-page[data-projects] .wiki-body > ul { margin-bottom: 1.5rem; }
 .wiki-page[data-projects] .wiki-body > ul li { padding-block: .15rem; }
