@@ -65,7 +65,7 @@
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr);
   /* Title transition spans are inline-block. Their baseline is the last line. */
-  --headline-line: 1.55rem;
+  --headline-line: 26px;
   align-items: start;
   gap: 12px;
   padding: 15px 0;
@@ -86,7 +86,7 @@
 .headline {
   display: block;
   width: fit-content;
-  font-size: 1.04rem;
+  font-size: max(17px, 1.125rem);
   line-height: var(--headline-line);
   font-weight: 650;
   overflow-wrap: anywhere;
@@ -94,11 +94,11 @@
 }
 
 .toolbar + .year .list li:first-child {
-  --headline-line: 1.85rem;
+  --headline-line: 30px;
 }
 
 .toolbar + .year .list li:first-child .headline {
-  font-size: 1.28rem;
+  font-size: max(20px, 1.28rem);
 }
 
 .list li p {
