@@ -10,10 +10,10 @@ tags:
   - navigation
   - wiki-index
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-12-26T18:13:49.530Z'
-content_hash: 'sha256:0bd7d3758432b826bebf8c38588a6587d812d153db759185dcf30d145d62ea55'
-reviewed_at: '2026-12-26T18:13:51.948Z'
-review_due: '2027-12-26'
+modified: '2026-12-29T18:52:48.999Z'
+content_hash: 'sha256:1e86744caeaa3e0dc6ee15a4536705bb155b58ab81e15b0edafb87c0f8e46b79'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-12-29'
 name: Site index
 summary: >-
   Research areas, topics and related concepts, with links to projects, papers
@@ -37,7 +37,8 @@ show_summary: false
 
 ### [[AI_and_Networks|AI and Networks]]
 
-- **AI for Networks** · Routing and resource allocation
+- **AI for Networks**
+  - Routing and resource allocation
 - **Networks for AI**
   - [[Distributed_Learning|Distributed learning]]
     - [[Data_Silos|Data silos]]
@@ -47,22 +48,29 @@ show_summary: false
 ### [[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]
 
 - **Data Acquisition**
-  - [[Collaborative_Evaluation|Collaborative evaluation]] · [[Synthetic_Data_and_Model_Collapse|Synthetic data and model collapse]]
-    - [[Synthetic_Data|Synthetic data and its uses]] · [[Recursive_Synthetic_Data_Training|Recursive training on synthetic data]] · [[Model_Collapse|Model collapse]]
+  - [[Collaborative_Evaluation|Collaborative evaluation]]
+  - [[Synthetic_Data_and_Model_Collapse|Synthetic data and model collapse]]
+    - [[Synthetic_Data|Synthetic data and its uses]]
+    - [[Recursive_Synthetic_Data_Training|Recursive training on synthetic data]]
+    - [[Model_Collapse|Model collapse]]
 - **Data Use**
   - [[Data_Selection|Sample selection and weighting]]
-    - [[Sample_Selection_Bias|Sample selection bias]] · [[Influence_Functions|Influence functions]]
+    - [[Sample_Selection_Bias|Sample selection bias]]
+    - [[Influence_Functions|Influence functions]]
 - **Data Deletion**
   - [[Machine_Unlearning|Machine unlearning]]
-    - [[Certified_Data_Removal|Certified data removal]] · [[Random_Forest|Random forests]]
+    - [[Certified_Data_Removal|Certified data removal]]
+    - [[Random_Forest|Random forests]]
 
 ### [[Trustworthy_AI|Trustworthy AI]]
 
 - **Reliability**
-  - [[LLM_Reliability|Language model reliability]] · [[Fairness_and_Robustness|Fairness and robustness]]
+  - [[LLM_Reliability|Language model reliability]]
+  - [[Fairness_and_Robustness|Fairness and robustness]]
 - **Interpretability**
   - [[Interpretability|Training data attribution and tests of explanations]]
-- **Controllability** · Targeted changes to model behavior and their effects
+- **Controllability**
+  - Targeted changes to model behavior and their effects
 
 ## Paper entries
 

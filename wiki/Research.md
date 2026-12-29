@@ -2,24 +2,22 @@
 type: Research overview
 title: Research
 description: >-
-  Xinbao Qiao studies distributed optimization, the influence of training data
-  and the reliability of language models across AI and Networks, Data-Centric
-  Machine Learning and Trustworthy AI.
+  Xinbao Qiao studies how communication and data choices shape collaborative
+  learning and when people can rely on the resulting models.
 tags:
   - en
   - research
   - overview
   - research-overview
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.718Z'
-content_hash: 'sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T18:52:49.048Z'
+content_hash: 'sha256:a6f39af9dbf466baf9ad762b2a1019f579623827a17445905036ab6b8881c8c5'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-03-29'
 name: Research
 summary: >-
-  Xinbao Qiao studies distributed optimization, the influence of training data
-  and the reliability of language models across AI and Networks, Data-Centric
-  Machine Learning and Trustworthy AI.
+  Xinbao Qiao studies how communication and data choices shape collaborative
+  learning and when people can rely on the resulting models.
 occupation: Research overview
 research_guide:
   areas:
@@ -29,9 +27,11 @@ research_guide:
         - id: ai-for-networks
           label: AI for Networks
           overview: >-
-            Traffic forecasts inform routing and resource allocation. The
-            practical value of a forecast depends on how its errors affect
-            congestion, end-to-end delay and network utilization.
+            A missed surge can leave packets waiting in a queue, while a false
+            alarm can send them on a long detour. Forecasts with the same
+            average error may therefore produce very different delays.
+            Evaluating a forecast through the routing decisions it informs
+            reveals which errors matter most.
           image: /topics/network-routing.webp?v=15a126d74784
           problems: []
           alt: >-
@@ -41,9 +41,11 @@ research_guide:
         - id: networks-for-ai
           label: Networks for AI
           overview: >-
-            Distributed training and inference depend on communication among
-            devices. Network topology, message content and exchange frequency
-            affect both communication costs and agreement among nodes.
+            Requiring every device to exchange messages at the same rate can
+            make participation difficult for those with slow connections. A more
+            flexible system would weigh both the urgency of a message and how
+            much it adds, giving even an occasional contributor a chance to
+            share knowledge others lack.
           image: Distributed_Learning
           problems:
             - Distributed_Learning
@@ -54,9 +56,11 @@ research_guide:
         - id: data-acquisition
           label: Data Acquisition
           overview: >-
-            Synthetic data can supplement scarce observations. A representative
-            reference helps distinguish generation errors from valid examples
-            that are rare in the observed data.
+            A record unlike anything in a collection might be a mistake or the
+            first observation of a blind spot. Independent observations from
+            other settings can help tell the two apart. A useful test of a
+            collection effort is which previously unfamiliar situations the
+            model can now handle.
           image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
@@ -64,19 +68,21 @@ research_guide:
         - id: data-use
           label: Data Use
           overview: >-
-            Sample selection and weighting determine which observations shape a
-            model. Estimating each example’s influence on accuracy and
-            group-specific errors reveals potential conflicts between these
-            objectives.
+            The same record can improve predictions for one group and increase
+            errors for another. Choosing how much weight to give it requires
+            understanding who gains, who bears the additional errors and whether
+            that tradeoff still makes sense when conditions change.
           image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
           label: Data Deletion
           overview: >-
-            Machine unlearning aims to remove the influence of specified records
-            from a trained model. Retraining on the remaining data provides a
-            reference for assessing the update.
+            Deleting a record can leave what a model learned from it intact. The
+            challenge is to distinguish the influence unique to that record from
+            knowledge supported by many others. Ideally, the person requesting
+            deletion would also have a way to verify that the relevant influence
+            is gone.
           image: Machine_Unlearning
           problems:
             - Machine_Unlearning
@@ -86,10 +92,11 @@ research_guide:
         - id: reliability
           label: Reliability
           overview: >-
-            Reliability studies examine model judgments under distribution
-            shifts, incomplete evidence and misleading advice. They distinguish
-            errors in independent reasoning from those transmitted through
-            interaction.
+            A model may perform consistently in familiar settings yet make
+            frequent mistakes for a new population or when a peer offers
+            misleading advice. Identifying these conditions helps people decide
+            which tasks to delegate and which judgments call for an independent
+            check.
           image: LLM_Reliability
           problems:
             - LLM_Reliability
@@ -97,18 +104,21 @@ research_guide:
         - id: interpretability
           label: Interpretability
           overview: >-
-            Interpretability research traces a prediction to training examples,
-            input evidence or internal representations. Interventions test
-            whether an explanation predicts changes in model behavior.
+            A plausible explanation can miss what drove a judgment. If a model
+            cites a particular piece of evidence, changing that evidence should
+            have a predictable effect on the conclusion. Testing that prediction
+            can help a user decide which information to investigate.
           image: Data_Selection
           problems: []
           example: Training data attribution and tests of explanations
         - id: controllability
           label: Controllability
           overview: >-
-            Controllability research examines how changing the influence of
-            training data or the use of peer advice affects a targeted behavior
-            and other model capabilities.
+            A model that ignores advice can avoid some misleading suggestions
+            but also loses chances to correct mistakes. Finer control would let
+            users make a model more sensitive to the quality of evidence and
+            check that correcting one behavior leaves other useful abilities
+            intact.
           image: Fairness_and_Robustness
           problems: []
           example: Targeted changes to model behavior and their effects
@@ -317,10 +327,10 @@ research_guide:
         harmful conformity in tests on five models.
 show_summary: false
 ---
-[[Xinbao_Qiao|Xinbao Qiao]] studies collaborative learning under data and computing constraints. Participants often observe different samples and can exchange only limited information. His research examines how communication affects distributed optimization, how training examples influence predictions and how errors propagate among language model agents.
+A situation rarely seen at one institution may be routine at another. That difference gives the two a reason to collaborate. Yet a shared model can improve on average while becoming less accurate in the very cases that matter most to the smaller institution. [[Xinbao_Qiao|Xinbao Qiao]] studies how information travels between participants, how it shapes learning and who ultimately benefits.
 
 ## Research areas
 
-1. **[[AI_and_Networks|AI and Networks]]** covers machine learning for network optimization and communication for distributed training and inference.
-2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** examines how the acquisition, selection and removal of training data affect model behavior.
-3. **[[Trustworthy_AI|Trustworthy AI]]** examines the reliability of model judgments, the evidence behind them and the extent to which targeted interventions can change them.
+1. **[[AI_and_Networks|AI and Networks]]** Consider a group of devices predicting network congestion. A device with very little data may be the first to detect trouble. Its warning matters only if the network can deliver it while others still have time to act. A longer-term goal is to let learning guide the allocation of bandwidth so that messages with the greatest potential to change a decision arrive in time.
+2. **[[Data_Centric_Machine_Learning|Data-Centric Machine Learning]]** One site may have years of records of an event that another has just encountered for the first time. Those records could fill a gap in local experience, yet differences between the sites can make a pattern learned in one misleading in the other. Ideally, participants could trace which data helped whom, recognize when that knowledge grew stale and revise its influence as conditions changed.
+3. **[[Trustworthy_AI|Trustworthy AI]]** Three models may report a failed link because each detected a separate sign of trouble or because all three quoted the same outdated report. Their agreement carries very different weight in the two cases. A goal for collaborative AI is to trace the sources of evidence, make unresolved disagreements visible and refer a decision to a person when crucial evidence is missing.

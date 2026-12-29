@@ -2,8 +2,8 @@
 type: Research area
 title: AI and Networks
 description: >-
-  AI and Networks studies machine learning for network optimization and
-  communication for distributed training and inference.
+  Learning helps networks anticipate demand. Network capacity in turn limits
+  what devices can learn from each other.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - area
   - research-area
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.616Z'
-content_hash: 'sha256:ff7a220b43989c2196af40087316e61ca59193cd0dce53b4c08eae131e149fb2'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:48.929Z'
+content_hash: 'sha256:e5234d24775c8a264a3bb0e2c8185c89536006d0a4d14ff047469d1df4d60004'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 name: AI and Networks
 summary: >-
-  AI and Networks studies machine learning for network optimization and
-  communication for distributed training and inference.
+  Learning helps networks anticipate demand. Network capacity in turn limits
+  what devices can learn from each other.
 occupation: Research area
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: >-
@@ -29,7 +29,7 @@ research_parent: Research
 short_title: AI and Networks
 show_summary: false
 ---
-[[Xinbao_Qiao|Xinbao Qiao]] studies two kinds of decisions in **AI and Networks**. Network operators allocate resources before they know the demand. Devices learning together must decide when to communicate, which neighbors to contact and what to send.[^sources]
+A network carries the observations that devices use to learn. What they learn can, in turn, change how the network carries the next observation. In **AI and Networks**, [[Xinbao_Qiao|Xinbao Qiao]] studies both directions of this relationship. One way to judge a network is to ask whose observations can influence a shared decision. Even a device at the edge of the network that connects only occasionally may hold the observation that changes what everyone else should do.[^sources]
 
 ## AI for Networks
 

@@ -1,17 +1,17 @@
 ---
 type: 研究方向
 title: 以数据为中心的机器学习
-description: 从合成数据生成到训练数据删除，乔鑫宝研究样本的选择和权重如何改变预测，以及如何消除特定记录的影响。
+description: 训练数据的取舍决定模型能学到什么、哪些群体的经验能得到体现，以及哪些影响会在训练后持续存在。
 tags:
   - zh
   - research
   - area
   - 研究方向
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T14:27:50.890Z'
-content_hash: 'sha256:102bca2b6784986678a0504edcdcc37d1a3b9bffc049ef6e76329237d71a176b'
-reviewed_at: '2026-12-27T14:27:55.210Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:48.942Z'
+content_hash: 'sha256:c019cc84966616116a6ee65f01c9a2cd544b180201bf05996c0feac83d35bd8a'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 language: zh
 aliases:
   - Data-Centric Machine Learning
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:27:55.210Z'
-  reviewDue: '2027-06-25'
+  reviewedAt: '2026-12-29T18:53:22.421Z'
+  reviewDue: '2027-06-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -35,7 +35,7 @@ source_ids:
   - src-998b6c4324199ad3
 source_path: wiki/Data_Centric_Machine_Learning_zh.md
 ---
-**以数据为中心的机器学习**研究训练数据的质量、构成及其对模型行为的影响。[乔鑫宝](./Qiao_Xinbao_zh.md)的研究涵盖数据获取、使用与删除，重点是识别样本选择带来的偏差，量化单条记录对预测的影响，并在模型训练后调整或消除这种影响。
+一份训练集反映了人们选择观察什么、纳入谁的经验，又纠正了哪些错误。[乔鑫宝](./Qiao_Xinbao_zh.md)从**以数据为中心的机器学习**视角研究这些选择怎样影响预测。一个长期目标是让人们在模型投入使用后仍有机会改变这些选择。例如，一个在原始数据中代表性不足的群体，可以指出遗漏的情形、补充更合适的证据，并核实模型对这一群体的判断是否真的有所改善。
 
 ## 数据获取
 

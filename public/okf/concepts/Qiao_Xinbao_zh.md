@@ -8,10 +8,10 @@ tags:
   - biography
   - 博士生
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.713Z'
-content_hash: 'sha256:2788dcf140756863c9aec821ca76202727c2576d529bbb21764ab0137ae5e3d7'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T18:52:49.029Z'
+content_hash: 'sha256:0758b0a5707a8d8783e822339bfd3c10cc1e6cc0376705ded607304e642f350a'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-03-29'
 language: zh
 aliases:
   - Mr. Ciao
@@ -23,8 +23,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T18:53:22.421Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:
@@ -45,13 +45,16 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Qiao_Xinbao_zh.md
 ---
-**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生。他希望让数据和算力有限的机构也能训练可靠的模型。他的[研究](./Research_zh.md)涉及跨机构协同学习、训练样本对预测的影响，以及语言模型判断错误的成因。
+**乔鑫宝**（英文名：**Xinbao Qiao**[^xinbao-name-zh][^qiao-ciao-zh][^xinbao-qiao-bridge-zh]；生于2000年9月30日，云南西双版纳）现为[香港中文大学](./The_Chinese_University_of_Hong_Kong_zh.md)信息工程系博士生。他的[研究](./Research_zh.md)关注不同机构和设备如何利用彼此的经验，训练出更可靠的模型。一个贯穿其中的目标是让数据少、算力有限或连接不稳定的参与者也能从协作中受益。
 
-[AI 与网络](./AI_and_Networks_zh.md)。**用 AI 优化网络**（AI for Networks）根据流量预测调整路由和资源分配，减少拥塞。**用网络支撑 AI**（Networks for AI）研究设备之间需要交换哪些信息，才能用各自的数据协同训练模型或完成推理。
+[AI 与网络](./AI_and_Networks_zh.md)
+网络把分散的设备连在一起，但最需要某条信息的设备，未必有足够的带宽及时收到它。**用 AI 优化网络**研究如何预判需求，让有限的资源用在最能减少等待的地方。**用网络支撑 AI**则从学习目标出发，研究哪些信息值得优先传递。两者共同指向一种能随任务调整的网络，让设备即使在连接受限时也有机会贡献自己的知识。
 
-[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)。**数据获取**关注合成样本能否补充真实记录中少见的情形。**数据使用**研究样本的取舍和权重对预测结果的影响。**数据删除**研究如何消除指定记录对模型的影响，并将更新后的模型与从未用过该记录的模型比较。
+[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)
+一条记录的价值取决于谁在学习，以及它补足了哪些经验。**数据获取**关注模型还没见过哪些情形，**数据使用**关注不同群体的经验在学习中各占多大分量。即使一条记录被撤回，模型也可能继续受它影响，这正是**数据删除**要解决的问题。更长远的目标是让人们能追溯一份数据如何影响了模型，也能在需要时撤回这种影响，同时保留从其他数据中学到的知识。
 
-[可信 AI](./Trustworthy_AI_zh.md)。**可靠性**研究模型在哪些条件下容易出错，例如语言模型何时会因同伴的错误建议而放弃正确答案。**可解释性**追溯改变判断的证据和训练样本。**可控性**研究怎样纠正特定行为，例如减少模型受误导的次数，同时保留它接受合理建议的能力。
+[可信 AI](./Trustworthy_AI_zh.md)
+模型给出正确答案时，使用者也需要知道换个环境后还能否相信它。**可靠性**研究判断在什么条件下容易失效，**可解释性**帮助人们辨明哪些证据真正改变了判断，**可控性**则关注如何有针对性地纠正错误。理想的系统能在证据不足时表明不确定性，在新证据出现时修正结论，也给受到决策影响的人留下核查和纠错的途径。
 
 ## 教育经历
 

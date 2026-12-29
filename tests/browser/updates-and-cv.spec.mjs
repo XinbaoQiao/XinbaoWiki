@@ -562,7 +562,7 @@ for (const width of [1440, 390, 320]) {
     const latestFirstPage = latestAcceptance.locator('[data-paper-image="first-page"] img');
     const detailedImageWidth = (await latestFirstPage.boundingBox()).width;
     if (width === 1440) {
-      const track = (await page.locator('.wiki-search-portal .wiki-search-fields').boundingBox()).width - (await page.locator('.wiki-search-portal .wiki-search-submit').boundingBox()).width;
+      const track = (await page.locator('.wiki-portal-search').boundingBox()).width;
       expect(compactWidth).toBeCloseTo(track, 0);
       const availableWidth = (await page.locator('.wiki-main').boundingBox()).width;
       expect(detailedWidth).toBeCloseTo(Math.min(1084, availableWidth), 0);
@@ -749,10 +749,14 @@ for (const zh of [false, true]) {
           const formats = await areaLinks.evaluateAll(links => links.map(link => {
             const style = getComputedStyle(link);
             const block = link.parentElement;
+            const firstLabel = block.querySelector('strong');
             return [block.firstChild === link, Math.round(link.getBoundingClientRect().x),
-              style.color, style.fontFamily, style.fontSize, style.fontWeight, getComputedStyle(block).paddingTop];
+              style.color, style.fontFamily, style.fontSize, style.fontWeight, getComputedStyle(block).paddingTop,
+              style.display === 'block' && parseFloat(style.fontSize) > parseFloat(getComputedStyle(block).fontSize)
+                && link.getBoundingClientRect().bottom <= firstLabel.getBoundingClientRect().top];
           }));
           expect(formats[0][0]).toBe(true);
+          expect(formats[0].at(-1)).toBe(true);
           for (const format of formats.slice(1)) expect(format).toEqual(formats[0]);
           const labels = page.locator('.wiki-body > p:has(~ .wiki-article-contents) > a:first-child ~ strong');
           await expect(labels).toHaveCount(8);
@@ -1128,7 +1132,26 @@ for (const width of [320, 390, 768, 1440]) {
       for (const [index, count] of [2, 3, 3].entries()) {
         const area = guide.locator('[data-guide-area]').nth(index);
         const summary = area.locator('summary');
-        await expect(summary).toContainText(String(count));
+        await expect(summary).toHaveAccessibleName(new RegExp('^' + count + ' '));
+        const labels = await area.locator('[data-subarea] h4').allTextContents();
+        const topics = summary.locator('span > span:visible');
+        await expect(topics).toHaveText(labels);
+        await expect(topics.locator('svg[aria-hidden=true]:visible')).toHaveCount(count);
+        const aligned = await topics.evaluateAll(nodes => nodes.every((node, index) => {
+          const mark = node.querySelector('svg').getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(node.lastChild);
+          const text = range.getBoundingClientRect();
+          if (index > 0) {
+            range.selectNodeContents(nodes[index - 1].lastChild);
+            const previous = range.getBoundingClientRect();
+            if (previous.bottom > text.top && text.left - previous.right < 8) return false;
+          }
+          return mark.bottom <= text.top + 1 && Math.abs(mark.left + mark.width / 2 - text.left - text.width / 2) <= 1
+            && getComputedStyle(node, '::before').content === 'none' && node.scrollWidth <= node.clientWidth + 1;
+        }));
+        expect(aligned).toBe(true);
+        if (!suffix) await expect(area.locator('h3 + p')).toHaveText(/^[A-Z].*\.$/);
         await summary.click();
         await expect(area.locator('[data-subarea]:visible')).toHaveCount(count);
         await expect(guide.locator('details[open]')).toHaveCount(index + 1);

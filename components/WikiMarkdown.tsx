@@ -253,7 +253,7 @@ export async function WikiMarkdown({ language, markdown, section, highlight, gui
                 <div className="topic-path">
                   {topicContext.projects.map(item =>
                     <WikiLink className="wiki-subject-paper" key={item.id} href={pathWithBasePath(item.href)}>
-                      {language === 'zh' ? '项目 · ' : 'Project · '}{item.label}
+                      <span className="topic-path-label">{language === 'zh' ? '项目' : 'Project'}</span>{' '}{item.label}
                     </WikiLink>)}
                 </div>
               </>;

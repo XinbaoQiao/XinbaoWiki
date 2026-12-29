@@ -151,8 +151,8 @@ html[data-site-palette="text"] .wiki-portal-name-text {
   ['app/layout.tsx', "import { pathWithBasePath } from '@/lib/wiki';\n", "import { pathWithBasePath } from '@/lib/wiki';\nimport { siteConfig } from '@/lib/site-config';\n"],
   ['app/layout.tsx', /^const siteDescription = .*;$/m, 'const siteDescription = siteConfig.description;'],
   ['app/layout.tsx', '<span className="wiki-logo-subtitle">The Academic Wiki</span>', '<span className="wiki-logo-subtitle">{siteConfig.subtitle}</span>'],
-  ['app/layout.tsx', /( *)<a className="external" href="mailto:you@example\.com">Email<\/a>\n *\{' · '\}\n *<a className="external" href="https:\/\/github\.com\/your-username" target="_blank" rel="noreferrer">GitHub<\/a>/,
-    "$1{siteConfig.footerLinks.map((link, index) => (\n$1  <span key={link.href}>\n$1    {index > 0 ? ' · ' : null}\n$1    <a className=\"external\" href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{link.label}</a>\n$1  </span>\n$1))}"],
+  ['app/layout.tsx', /( *)<a className="external" href="mailto:you@example\.com">Email<\/a>\n *<a className="external" href="https:\/\/github\.com\/your-username" target="_blank" rel="noreferrer">GitHub<\/a>/,
+    "$1{siteConfig.footerLinks.map(link => (\n$1  <a key={link.href} className=\"external\" href={link.href} {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>{link.label}</a>\n$1))}"],
   // Sample news: replaces only the event data, so the Updates logic keeps tracking main.
   ['lib/site-updates.ts', /\/\/ Canonical ordered event data[\s\S]*?\nconst siteUpdateEvents: readonly SiteUpdateEvent\[\] = \[[\s\S]*?\n\];\n/, () => SAMPLE_UPDATE_EVENTS],
 ];

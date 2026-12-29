@@ -5,7 +5,7 @@
     {
       "slug": "AI_and_Networks",
       "title": "AI and Networks",
-      "summary": "AI and Networks studies machine learning for network optimization and communication for distributed training and inference.",
+      "summary": "Learning helps networks anticipate demand. Network capacity in turn limits what devices can learn from each other.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -16,10 +16,10 @@
         "research-area"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.616Z",
-      "contentHash": "sha256:ff7a220b43989c2196af40087316e61ca59193cd0dce53b4c08eae131e149fb2",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:48.929Z",
+      "contentHash": "sha256:e5234d24775c8a264a3bb0e2c8185c89536006d0a4d14ff047469d1df4d60004",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-5ffca2a581311c27",
         "src-766234e11681dad2",
@@ -37,7 +37,7 @@
       "retrieval": {
         "documentId": "wiki:AI_and_Networks",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ff7a220b43989c2196af40087316e61ca59193cd0dce53b4c08eae131e149fb2",
+        "contentHash": "sha256:e5234d24775c8a264a3bb0e2c8185c89536006d0a4d14ff047469d1df4d60004",
         "textFields": [
           "title",
           "aliases",
@@ -431,7 +431,7 @@
     {
       "slug": "Data_Centric_Machine_Learning",
       "title": "Data-Centric Machine Learning",
-      "summary": "From synthetic data generation to data deletion, Xinbao Qiao studies how individual examples affect predictions and how to remove their influence.",
+      "summary": "The choice of training data shapes what a model learns, whose experience it reflects and which influences persist after training.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -441,10 +441,10 @@
         "research-area"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T14:27:50.891Z",
-      "contentHash": "sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4",
-      "reviewedAt": "2026-12-27T14:27:55.210Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:48.944Z",
+      "contentHash": "sha256:edfe9ad004d529b5ed6583165de876b190f14c38b24178c7ce6fd465bfeea2fb",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-766234e11681dad2",
@@ -459,7 +459,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4",
+        "contentHash": "sha256:edfe9ad004d529b5ed6583165de876b190f14c38b24178c7ce6fd465bfeea2fb",
         "textFields": [
           "title",
           "aliases",
@@ -1561,7 +1561,7 @@
     {
       "slug": "Research",
       "title": "Research",
-      "summary": "Xinbao Qiao studies distributed optimization, the influence of training data and the reliability of language models across AI and Networks, Data-Centric Machine Learning and Trustworthy AI.",
+      "summary": "Xinbao Qiao studies how communication and data choices shape collaborative learning and when people can rely on the resulting models.",
       "language": "en",
       "type": "Research overview",
       "tags": [
@@ -1571,17 +1571,17 @@
         "research-overview"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.718Z",
-      "contentHash": "sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "modifiedAt": "2026-12-29T18:52:49.048Z",
+      "contentHash": "sha256:a6f39af9dbf466baf9ad762b2a1019f579623827a17445905036ab6b8881c8c5",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-03-29",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Research",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3ade0f468698ab4e7247a4af133b2a576f59960d719e3ace1d5ffbd16284a012",
+        "contentHash": "sha256:a6f39af9dbf466baf9ad762b2a1019f579623827a17445905036ab6b8881c8c5",
         "textFields": [
           "title",
           "aliases",
@@ -1757,17 +1757,17 @@
         "wiki-index"
       ],
       "timestamp": "2026-05-07T17:34:07+08:00",
-      "modifiedAt": "2026-12-26T18:13:49.530Z",
-      "contentHash": "sha256:0bd7d3758432b826bebf8c38588a6587d812d153db759185dcf30d145d62ea55",
-      "reviewedAt": "2026-12-26T18:13:51.948Z",
-      "reviewDue": "2027-12-26",
+      "modifiedAt": "2026-12-29T18:52:48.999Z",
+      "contentHash": "sha256:1e86744caeaa3e0dc6ee15a4536705bb155b58ab81e15b0edafb87c0f8e46b79",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-12-29",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:index",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0bd7d3758432b826bebf8c38588a6587d812d153db759185dcf30d145d62ea55",
+        "contentHash": "sha256:1e86744caeaa3e0dc6ee15a4536705bb155b58ab81e15b0edafb87c0f8e46b79",
         "textFields": [
           "title",
           "aliases",
@@ -1979,7 +1979,7 @@
     {
       "slug": "Trustworthy_AI",
       "title": "Trustworthy AI",
-      "summary": "Xinbao Qiao studies biases in language model judgments, error propagation among agents and interventions that correct specific behaviors.",
+      "summary": "When models learn from one another, reliable decisions depend on distinguishing useful evidence from repeated mistakes.",
       "language": "en",
       "type": "Research area",
       "tags": [
@@ -1990,10 +1990,10 @@
         "research-area"
       ],
       "timestamp": "2026-05-05T20:55:21+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.727Z",
-      "contentHash": "sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:49.064Z",
+      "contentHash": "sha256:095229a61d45348f5a2401958a98639d094c750998c7c5a7d3600a9118af6485",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-998b6c4324199ad3",
         "src-b005562340a1c871",
@@ -2008,7 +2008,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c",
+        "contentHash": "sha256:095229a61d45348f5a2401958a98639d094c750998c7c5a7d3600a9118af6485",
         "textFields": [
           "title",
           "aliases",
@@ -2139,10 +2139,10 @@
         "phd-student"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.732Z",
-      "contentHash": "sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "modifiedAt": "2026-12-29T18:52:49.069Z",
+      "contentHash": "sha256:f1ce029a89f27d5268d39f4a1980aa0c7098f3baee61276c203073efcfb25a98",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-03-29",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2182,7 +2182,7 @@
       "retrieval": {
         "documentId": "wiki:Xinbao_Qiao",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a",
+        "contentHash": "sha256:f1ce029a89f27d5268d39f4a1980aa0c7098f3baee61276c203073efcfb25a98",
         "textFields": [
           "title",
           "aliases",
@@ -2251,7 +2251,7 @@
     {
       "slug": "AI_and_Networks_zh",
       "title": "AI 与网络",
-      "summary": "AI 与网络研究机器学习在网络优化中的应用，以及网络如何支持分布式训练和推理。",
+      "summary": "学习能帮助网络预判需求，网络的通信能力又影响设备能从彼此那里学到多少。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -2262,10 +2262,10 @@
         "研究方向"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.613Z",
-      "contentHash": "sha256:95e7cbd178251c3eae8b110833c4c98516a6de3fa3c9e71091fcb6923fa53f70",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:48.913Z",
+      "contentHash": "sha256:727a643bccd51c2b96c13a1fe0aacb4b5f9aae7cb7c8af19602db23af3b029f7",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-5ffca2a581311c27",
         "src-766234e11681dad2",
@@ -2283,7 +2283,7 @@
       "retrieval": {
         "documentId": "wiki:AI_and_Networks_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:95e7cbd178251c3eae8b110833c4c98516a6de3fa3c9e71091fcb6923fa53f70",
+        "contentHash": "sha256:727a643bccd51c2b96c13a1fe0aacb4b5f9aae7cb7c8af19602db23af3b029f7",
         "textFields": [
           "title",
           "aliases",
@@ -2774,10 +2774,10 @@
         "博士生"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.713Z",
-      "contentHash": "sha256:2788dcf140756863c9aec821ca76202727c2576d529bbb21764ab0137ae5e3d7",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "modifiedAt": "2026-12-29T18:52:49.029Z",
+      "contentHash": "sha256:0758b0a5707a8d8783e822339bfd3c10cc1e6cc0376705ded607304e642f350a",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-03-29",
       "sourceIds": [
         "src-264e39cbec8d2f89",
         "src-30f33d3201c476ab",
@@ -2817,7 +2817,7 @@
       "retrieval": {
         "documentId": "wiki:Qiao_Xinbao_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2788dcf140756863c9aec821ca76202727c2576d529bbb21764ab0137ae5e3d7",
+        "contentHash": "sha256:0758b0a5707a8d8783e822339bfd3c10cc1e6cc0376705ded607304e642f350a",
         "textFields": [
           "title",
           "aliases",
@@ -2838,7 +2838,7 @@
     {
       "slug": "Data_Centric_Machine_Learning_zh",
       "title": "以数据为中心的机器学习",
-      "summary": "从合成数据生成到训练数据删除，乔鑫宝研究样本的选择和权重如何改变预测，以及如何消除特定记录的影响。",
+      "summary": "训练数据的取舍决定模型能学到什么、哪些群体的经验能得到体现，以及哪些影响会在训练后持续存在。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -2848,10 +2848,10 @@
         "研究方向"
       ],
       "timestamp": "2026-05-27T17:56:27+08:00",
-      "modifiedAt": "2026-12-27T14:27:50.890Z",
-      "contentHash": "sha256:102bca2b6784986678a0504edcdcc37d1a3b9bffc049ef6e76329237d71a176b",
-      "reviewedAt": "2026-12-27T14:27:55.210Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:48.942Z",
+      "contentHash": "sha256:c019cc84966616116a6ee65f01c9a2cd544b180201bf05996c0feac83d35bd8a",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-508cc93a8723d9eb",
         "src-766234e11681dad2",
@@ -2866,7 +2866,7 @@
       "retrieval": {
         "documentId": "wiki:Data_Centric_Machine_Learning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:102bca2b6784986678a0504edcdcc37d1a3b9bffc049ef6e76329237d71a176b",
+        "contentHash": "sha256:c019cc84966616116a6ee65f01c9a2cd544b180201bf05996c0feac83d35bd8a",
         "textFields": [
           "title",
           "aliases",
@@ -2897,17 +2897,17 @@
         "wiki-索引"
       ],
       "timestamp": "2026-05-07T17:34:07+08:00",
-      "modifiedAt": "2026-12-26T18:13:49.529Z",
-      "contentHash": "sha256:bc2a2b301008d4e38b2149a4c9d1185230b3a141bfe7d305980508847d40b403",
-      "reviewedAt": "2026-12-26T18:13:51.948Z",
-      "reviewDue": "2027-12-26",
+      "modifiedAt": "2026-12-29T18:52:48.990Z",
+      "contentHash": "sha256:735bce3e0e916005a66753587a28f8ee91ef412e24d42b725e22fa0b971fab15",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-12-29",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:index_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:bc2a2b301008d4e38b2149a4c9d1185230b3a141bfe7d305980508847d40b403",
+        "contentHash": "sha256:735bce3e0e916005a66753587a28f8ee91ef412e24d42b725e22fa0b971fab15",
         "textFields": [
           "title",
           "aliases",
@@ -3118,7 +3118,7 @@
     {
       "slug": "Trustworthy_AI_zh",
       "title": "可信 AI",
-      "summary": "乔鑫宝研究语言模型的推断偏差、错误在多智能体系统中的传播，以及纠正特定行为的干预方法。",
+      "summary": "模型在听取其他模型的建议时，需要区分新的证据和反复出现的错误，才能作出可靠判断。",
       "language": "zh",
       "type": "研究方向",
       "tags": [
@@ -3129,10 +3129,10 @@
         "研究方向"
       ],
       "timestamp": "2026-05-05T23:25:14+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.727Z",
-      "contentHash": "sha256:80946d55d6715df551184486df9af44f81b7b4019bc7969ea3bc80c6d54e41c9",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-06-25",
+      "modifiedAt": "2026-12-29T18:52:49.063Z",
+      "contentHash": "sha256:49f909abc20abe67599b253a15511a2062e3f5bf2588d50f636e5f4dbbb833b5",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-06-27",
       "sourceIds": [
         "src-998b6c4324199ad3",
         "src-b005562340a1c871",
@@ -3147,7 +3147,7 @@
       "retrieval": {
         "documentId": "wiki:Trustworthy_AI_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:80946d55d6715df551184486df9af44f81b7b4019bc7969ea3bc80c6d54e41c9",
+        "contentHash": "sha256:49f909abc20abe67599b253a15511a2062e3f5bf2588d50f636e5f4dbbb833b5",
         "textFields": [
           "title",
           "aliases",
@@ -3946,7 +3946,7 @@
     {
       "slug": "Research_zh",
       "title": "研究",
-      "summary": "乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。",
+      "summary": "乔鑫宝研究通信条件和数据选择如何影响协同学习，以及如何判断模型的预测是否可靠。",
       "language": "zh",
       "type": "研究概览",
       "tags": [
@@ -3956,17 +3956,17 @@
         "研究概览"
       ],
       "timestamp": "2026-06-13T20:46:02+08:00",
-      "modifiedAt": "2026-12-27T14:25:16.716Z",
-      "contentHash": "sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "modifiedAt": "2026-12-29T18:52:49.043Z",
+      "contentHash": "sha256:5e0b3bf3ffeaed6e5ecd2e7d3ebda0aba646d8968789400c3e59d1e9b5915752",
+      "reviewedAt": "2026-12-29T18:53:22.421Z",
+      "reviewDue": "2027-03-29",
       "sourceIds": [],
       "citationSourceIds": [],
       "footnoteSourceIds": [],
       "retrieval": {
         "documentId": "wiki:Research_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127",
+        "contentHash": "sha256:5e0b3bf3ffeaed6e5ecd2e7d3ebda0aba646d8968789400c3e59d1e9b5915752",
         "textFields": [
           "title",
           "aliases",

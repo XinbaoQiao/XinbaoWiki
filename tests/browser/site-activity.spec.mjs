@@ -269,7 +269,7 @@ test('homepage visitor atlas is scoped, accessible, bilingual, and responsive', 
   const map = activity.locator('svg[role="img"]');
   await expect(activity).toHaveAttribute('open', '');
   await expect(map).toBeVisible();
-  await expect(activity.locator('summary')).toContainText('7 browsers · all history');
+  await expect(activity.locator('summary')).toContainText('7 browsers in total');
   await expect(map).toHaveAccessibleName('Visitor activity world map');
   await expect(activity.locator('.wiki-visitor-atlas-cluster')).toHaveCount(3);
   await expect(activity.locator('.wiki-visitor-atlas-legend')).toContainText('Not public');
@@ -292,7 +292,7 @@ test('homepage visitor atlas is scoped, accessible, bilingual, and responsive', 
 
   await page.getByRole('group', { name: 'Page language', exact: true }).getByRole('button', { name: '中文', exact: true }).click();
   await expect(map).toHaveAccessibleName('访问足迹世界地图');
-  await expect(activity.locator('summary')).toContainText('约 7 个浏览器 · 全部历史');
+  await expect(activity.locator('summary')).toContainText('累计约 7 个浏览器');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
 
   await page.setViewportSize({ width: 320, height: 720 });

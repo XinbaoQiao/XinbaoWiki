@@ -201,7 +201,7 @@ const SearchOption = memo(function SearchOption({ item, terms, selected, generat
       titleMorphDestTitle={item.title}
     >
       <span className="wiki-search-result-excerpt">
-        <span className="wiki-search-result-meta">{resultType(item)} · </span>
+        <span className="wiki-search-result-meta">{resultType(item)}</span>{' '}
         {highlighted(resultExcerpt(item, terms), terms)}
       </span>
     </WikiLink>

@@ -11,10 +11,10 @@ tags:
   - biography
   - phd-student
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.732Z'
-content_hash: 'sha256:4ce7297817093e8b5fc33aa5a88ccca3f00dd845fc0805d882f1b57170280e1a'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T18:52:49.069Z'
+content_hash: 'sha256:f1ce029a89f27d5268d39f4a1980aa0c7098f3baee61276c203073efcfb25a98'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-03-29'
 language: en
 aliases:
   - Mr. Ciao
@@ -25,8 +25,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T18:53:22.421Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:
@@ -47,13 +47,16 @@ source_ids:
   - src-e1d67502167d29ad
 source_path: wiki/Xinbao_Qiao.md
 ---
-**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) aims to help institutions with limited data and computing resources train reliable models. He studies how sites learn together, how individual records influence predictions and why language models make errors of judgment.
+**Xinbao Qiao**[^xinbao-name][^qiao-ciao][^xinbao-qiao-bridge] (Chinese: **乔鑫宝**; born September 2000 in Xishuangbanna, Yunnan) is a Chinese PhD student in the Department of Information Engineering at [The Chinese University of Hong Kong](./The_Chinese_University_of_Hong_Kong.md). His [research](./Research.md) examines how institutions and devices can learn from one another to build more reliable models. A common goal is to make collaboration worthwhile even for participants with little data, limited computing power or unreliable connections.
 
-[AI and Networks](./AI_and_Networks.md). **AI for Networks** uses traffic forecasts to guide routing and resource allocation as demand shifts. **Networks for AI** studies which information devices need to exchange to train a model or make predictions together.
+[AI and Networks](./AI_and_Networks.md)
+The device that most needs an update may have the least bandwidth to receive it. **AI for Networks** explores how networks can anticipate demand and allocate capacity where it would reduce delays most. **Networks for AI** starts with the learning task and asks which information is worth sending first. Together, these perspectives suggest networks that adapt to the task so that even poorly connected devices can contribute what they know.
 
-[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md). **Data Acquisition** examines whether synthetic examples can fill gaps in observed data. **Data Use** traces changes in predictions to the selection and weighting of training examples. **Data Deletion** studies how to remove a record’s influence and verify the result against a model trained without it.
+[Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md)
+The value of a record depends on who learns from it and what they would otherwise miss. **Data Acquisition** concerns gaps in what a model sees. **Data Use** determines how strongly different groups’ experiences shape what it learns. **Data Deletion** addresses the influence a record can retain after someone corrects or withdraws it. A longer-term goal is to let people trace and reverse that influence while preserving what the model learned from other data.
 
-[Trustworthy AI](./Trustworthy_AI.md). **Reliability** examines when models make mistakes, such as abandoning a correct answer after receiving poor advice. **Interpretability** traces a decision to the evidence and training examples that influenced it. **Controllability** studies how to correct a particular behavior while preserving other abilities, such as learning from sound advice.
+[Trustworthy AI](./Trustworthy_AI.md)
+A correct answer gives little assurance that a model will perform as well in a new setting. **Reliability** research identifies where judgments break down. **Interpretability** helps uncover which evidence changed a decision, and **Controllability** explores how to correct specific errors. The broader aim is to build systems that acknowledge uncertainty, revise their conclusions in light of new evidence and give people affected by a decision a way to challenge it.
 
 ## Education
 

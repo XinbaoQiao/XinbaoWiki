@@ -1,20 +1,20 @@
 ---
 type: 研究概览
 title: 研究
-description: 乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。
+description: 乔鑫宝研究通信条件和数据选择如何影响协同学习，以及如何判断模型的预测是否可靠。
 tags:
   - zh
   - research
   - overview
   - 研究概览
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.716Z'
-content_hash: 'sha256:df8eec04ab026bd2ed88f3118156f0a528c0250da971b9841b41a9d7a4a9c127'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T18:52:49.043Z'
+content_hash: 'sha256:5e0b3bf3ffeaed6e5ecd2e7d3ebda0aba646d8968789400c3e59d1e9b5915752'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-03-29'
 name: 研究
 language: zh
-summary: 乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。
+summary: 乔鑫宝研究通信条件和数据选择如何影响协同学习，以及如何判断模型的预测是否可靠。
 occupation: 研究概览
 research_guide:
   areas:
@@ -23,14 +23,16 @@ research_guide:
       subareas:
         - id: ai-for-networks
           label: 用 AI 优化网络
-          overview: 网络流量预测为路由和资源分配提供依据。研究重点是预测误差如何影响拥塞、端到端时延和网络资源利用率。
+          overview: >-
+            一次漏报可能让数据包长时间排队，一次误报则可能让它们绕远。即使两种预测的平均误差相同，使用者经历的延迟也可能相差很大。把预测放回实际的路由决策中，才能判断哪些误差最值得减少。
           image: /topics/network-routing.webp?v=15a126d74784
           problems: []
           alt: 两条线路连接相同的端点，数据包沿负载较低的下方线路传输。
           example: 流量变化下的路由与资源分配
         - id: networks-for-ai
           label: 用网络支撑 AI
-          overview: 分布式学习与推理依赖设备间的通信。网络拓扑、消息内容和通信频率共同决定协作成本，也影响各节点学习结果的一致性。
+          overview: >-
+            如果每台设备都必须以相同频率交换消息，连接最慢的设备可能难以参与。更灵活的协作方式需要兼顾消息的时效和信息的独特性，让偶尔上线的设备也有机会补充其他参与者缺少的经验。
           image: Distributed_Learning
           problems:
             - Distributed_Learning
@@ -40,20 +42,23 @@ research_guide:
       subareas:
         - id: data-acquisition
           label: 数据获取
-          overview: 合成数据可以补充稀缺的真实样本。参考数据的代表性决定了筛选器能否区分生成错误和真实分布中的少见样本。
+          overview: >-
+            筛选新数据时，最不像已有样本的记录既可能是错误，也可能恰好填补了盲区。来自不同环境的独立观测能帮助区分两者。衡量一次采集是否值得，还要看它让模型学会了处理哪些原本不会处理的情形。
           image: Collaborative_Evaluation
           problems:
             - Collaborative_Evaluation
             - Synthetic_Data_and_Model_Collapse
         - id: data-use
           label: 数据使用
-          overview: 样本选择与加权决定各类数据在训练中的作用。估计单个样本对准确率和群体误差的影响，有助于识别这两项目标之间的冲突。
+          overview: >-
+            同一条记录可能改善一个群体的预测，却让另一个群体更容易被误判。为数据分配权重时，需要弄清谁从准确率的提高中获益、谁承担了新增的错误，以及这种取舍在环境变化后是否仍然合适。
           image: Distributed_Wasserstein_Barycenter
           problems:
             - Data_Selection
         - id: data-deletion
           label: 数据删除
-          overview: 机器遗忘旨在消除指定记录对已训练模型的影响。用剩余数据重新训练得到的模型是评估遗忘效果的基准。
+          overview: >-
+            删除原始记录后，模型仍可能沿用从中学到的规律。真正困难的是区分这条记录独有的影响和许多记录共同支持的知识。理想的删除机制还应让提出请求的人有办法核实，模型是否已经消除了应当撤回的影响。
           image: Machine_Unlearning
           problems:
             - Machine_Unlearning
@@ -62,20 +67,23 @@ research_guide:
       subareas:
         - id: reliability
           label: 可靠性
-          overview: 可靠性研究考察模型在数据分布变化、证据不完整或同伴建议有误时的判断表现，区分独立推断中的错误与交互中传播的错误。
+          overview: >-
+            同一个模型在熟悉的环境里可能表现稳定，一旦输入来自新的群体，或同伴给出误导性建议，错误就可能集中出现。识别这些条件有助于决定哪些任务可以交给模型，哪些判断仍需额外核查。
           image: LLM_Reliability
           problems:
             - LLM_Reliability
             - Fairness_and_Robustness
         - id: interpretability
           label: 可解释性
-          overview: 可解释性研究追溯影响模型判断的训练样本、输入证据和内部表征。通过干预这些因素，可以检验解释能否预测模型行为的变化。
+          overview: >-
+            一个听起来合理的解释未必说中了判断的依据。如果模型声称依赖某条证据，改变这条证据时，它的结论也应当发生可以预期的变化。这样的检验能帮助使用者找到值得核查的信息。
           image: Data_Selection
           problems: []
           example: 训练数据归因与解释验证
         - id: controllability
           label: 可控性
-          overview: 可控性研究通过调整训练数据的影响或模型采纳建议的方式，纠正特定行为，并检验干预对其他能力的影响。
+          overview: >-
+            让模型一律忽略同伴的建议，可以避开一部分误导，也会失去纠错的机会。更精细的控制应让模型学会区分证据的强弱，并允许使用者修正一种错误行为后，检查其他有用能力是否仍然保留。
           image: Fairness_and_Robustness
           problems: []
           example: 模型行为的定向调整与效果评估
@@ -238,10 +246,10 @@ research_guide:
 show_summary: false
 translation_of: Research
 ---
-[[Xinbao_Qiao|乔鑫宝]]研究数据和算力受限条件下的协同学习。各参与方掌握的样本不同，能够交换的信息也有限。他的研究考察通信方式对分布式优化的影响、训练样本对预测的作用，以及多智能体协作中判断错误的传播。
+一个机构很少遇到的情况，在另一个机构可能很常见。正因为各方的经验有所不同，协作才有价值。可即使共同训练的模型在总体上表现得更好，它也可能更难识别小机构最关心的情形。[[Xinbao_Qiao|乔鑫宝]]研究信息怎样在各方之间传递、怎样影响学习，以及如何判断协作究竟帮到了谁。
 
 ## 研究方向
 
-1. **[[AI_and_Networks|AI 与网络]]** 研究机器学习在网络优化中的应用，以及支撑分布式训练与推理的通信机制。
-2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 研究训练数据的获取、选择与删除，以及这些操作对模型行为的影响。
-3. **[[Trustworthy_AI|可信 AI]]** 研究模型判断的可靠性、决策依据的可解释性和模型行为的可控性。
+1. **[[AI_and_Networks|AI 与网络]]** 设想一组设备共同预测网络拥塞。最早发现异常的设备可能只掌握很少的数据，却能在其他设备作出决定前提供关键线索。网络需要为这条消息及时让出带宽，学习系统也要能判断它有多重要。一个长远目标是让通信与学习相互配合，让最有可能改变决策的消息赶在决策作出前到达。
+2. **[[Data_Centric_Machine_Learning|以数据为中心的机器学习]]** 一个站点首次遇到的异常，在另一个站点可能已有丰富记录。引入这些记录能补足经验，但如果两地的环境不同，照搬其中的规律也会带来偏差。理想的数据管理方式应当让参与者知道，哪些数据改善了哪些人的预测，哪些影响已经过时，以及如何在情况变化后修正这些影响。
+3. **[[Trustworthy_AI|可信 AI]]** 三个模型都报告一条链路出现故障，可能是因为它们各自观测到了异常，也可能是因为它们都引用了同一份过时的报告。两种情况下，三票赞同的分量很不一样。一个值得追求的目标是让协作系统能追溯证据的来源，识别仍有分歧的地方，并在关键证据缺失时把决定交给人来复核。

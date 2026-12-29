@@ -2,8 +2,8 @@
 type: Research area
 title: Trustworthy AI
 description: >-
-  Xinbao Qiao studies biases in language model judgments, error propagation
-  among agents and interventions that correct specific behaviors.
+  When models learn from one another, reliable decisions depend on
+  distinguishing useful evidence from repeated mistakes.
 tags:
   - en
   - research
@@ -11,14 +11,14 @@ tags:
   - area
   - research-area
 timestamp: '2026-05-05T20:55:21+08:00'
-modified: '2026-12-27T14:25:16.727Z'
-content_hash: 'sha256:3d723b05473c15333428e26b09603f93cf512bd956ae37c30362ce2e670be96c'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:49.064Z'
+content_hash: 'sha256:095229a61d45348f5a2401958a98639d094c750998c7c5a7d3600a9118af6485'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 name: Trustworthy AI
 summary: >-
-  Xinbao Qiao studies biases in language model judgments, error propagation
-  among agents and interventions that correct specific behaviors.
+  When models learn from one another, reliable decisions depend on
+  distinguishing useful evidence from repeated mistakes.
 occupation: Research area
 image: /topics/trustworthy-ai.webp?v=b961b5591406
 image_alt: >-
@@ -29,7 +29,7 @@ research_parent: Research
 short_title: Trustworthy AI
 show_summary: false
 ---
-**Trustworthy AI** examines the reliability, interpretability and controllability of AI systems. [[Xinbao_Qiao|Xinbao Qiao]] studies how language models judge incomplete or conflicting evidence and how agents propagate or correct one another’s errors.
+The people who rely on a model and those affected by its decisions both need to know when to question it. In **Trustworthy AI**, [[Xinbao_Qiao|Xinbao Qiao]] studies when models make errors, what evidence drives their judgments and how those judgments can be corrected. A broader goal is to make review meaningful in practice. People should be able to locate a questionable assumption, supply evidence to challenge it and see whether the decision changes for the right reason.
 
 ## Reliability
 

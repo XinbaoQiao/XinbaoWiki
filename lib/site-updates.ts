@@ -102,14 +102,14 @@ const siteUpdateEvents: readonly SiteUpdateEvent[] = [
     dateTime: '2026-12-17',
     en: {
       headline: 'Two papers accepted at ICLR 2027',
-      detail: 'The papers introduce a decentralized solver for free-support Wasserstein barycenters and EviCon, a framework for measuring beneficial and harmful conformity among language model agents.',
+      detail: 'Nodes can compute a Wasserstein barycenter without a fixed grid by sharing information with neighbors. EviCon measures how often peer advice corrects or misleads language models.',
       href: '/wiki/Publications/',
       title: '“Decentralized Free-Support Wasserstein Barycenter” and “EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems” accepted at ICLR 2027',
       papers: [dwbFirstPage, eviconFirstPage]
     },
     zh: {
       headline: '两篇论文获 ICLR 2027 录用',
-      detail: '两篇论文分别提出了自由支撑 Wasserstein 重心的去中心化求解算法，以及量化语言模型智能体有益与有害从众行为的 EviCon 评估框架。',
+      detail: '节点只需与邻居通信，就能在不预设网格的情况下共同求解 Wasserstein 重心。另一项研究用 EviCon 分别衡量同伴建议帮助语言模型纠错和引入新错误的频率。',
       href: '/wiki/Publications_zh/',
       title: '《Decentralized Free-Support Wasserstein Barycenter》和《EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems》获 ICLR 2027 录用',
       papers: [dwbFirstPage, eviconFirstPage]

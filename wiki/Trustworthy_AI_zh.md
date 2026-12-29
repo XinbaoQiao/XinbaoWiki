@@ -1,7 +1,7 @@
 ---
 type: 研究方向
 title: 可信 AI
-description: 乔鑫宝研究语言模型的推断偏差、错误在多智能体系统中的传播，以及纠正特定行为的干预方法。
+description: 模型在听取其他模型的建议时，需要区分新的证据和反复出现的错误，才能作出可靠判断。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.727Z'
-content_hash: 'sha256:80946d55d6715df551184486df9af44f81b7b4019bc7969ea3bc80c6d54e41c9'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:49.063Z'
+content_hash: 'sha256:49f909abc20abe67599b253a15511a2062e3f5bf2588d50f636e5f4dbbb833b5'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 name: 可信 AI
 language: zh
-summary: 乔鑫宝研究语言模型的推断偏差、错误在多智能体系统中的传播，以及纠正特定行为的干预方法。
+summary: 模型在听取其他模型的建议时，需要区分新的证据和反复出现的错误，才能作出可靠判断。
 occupation: 研究方向
 image: /topics/trustworthy-ai.webp?v=b961b5591406
 image_alt: 放大镜下，金色菱形通过深蓝色连线与周围的青色圆点相连。
@@ -25,7 +25,7 @@ short_title: 可信 AI
 show_summary: false
 translation_of: Trustworthy_AI
 ---
-**可信 AI** 研究模型的可靠性、可解释性和可控性。[[Xinbao_Qiao|乔鑫宝]]关注语言模型在证据不足或相互矛盾时的判断偏差，以及多智能体协作中错误的传播与纠正。
+使用模型的人和受到决策影响的人，都需要知道何时应当质疑模型。[[Xinbao_Qiao|乔鑫宝]]的**可信 AI** 研究关注模型在什么条件下会出错、哪些证据影响判断，以及怎样纠正错误。更长远的目标是让复核真正发挥作用。人们应当能找到值得质疑的前提，提供反驳它的证据，并看出模型是否因为这条证据而改变了决定。
 
 ## 可靠性
 

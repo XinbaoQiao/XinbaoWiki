@@ -2884,12 +2884,12 @@ assert.ok(updatesPage.includes('siteUpdates[language].map') && updatesPage.inclu
 assert.ok(updatesStyles.includes('.edition:lang(zh-CN):not(:target)') && updatesStyles.includes('@media (max-width: 760px)') && updatesPage.includes('years.map'), 'the archive selects an edition by fragment and groups events by year');
 assert.ok(sitemapRoute.includes("SITE_URL + '/updates/'"), 'sitemap includes the readable updates archive');
 assert.match(homepagePortal, /className="wiki-portal-disclosures"[\s\S]*className="wiki-portal-news wiki-portal-timeline"[\s\S]*className="wiki-portal-directory"[\s\S]*<VisitorAtlasDisclosure/, 'homepage places Updates, Browse, and Site activity as sibling disclosure sections in that order');
-assert.match(styles, /\.wiki-portal-disclosures \{[\s\S]*--portal-search-width: 690px;[\s\S]*--portal-search-leading-width: 50px;[\s\S]*--portal-search-submit-width: 96px;[\s\S]*max-width: 920px;/, 'homepage restores the original 920px expanded Browse container while retaining search measurements');
+assert.match(styles, /\.wiki-portal \{\s*--portal-search-width: 690px;[\s\S]*\.wiki-portal-search \{[^}]*max-width: var\(--portal-search-width\);[\s\S]*\.wiki-portal-disclosures \{[^}]*--portal-updates-track-width: min\(100%, var\(--portal-search-width\)\);[^}]*max-width: 920px;/, 'search and collapsed sections share a responsive width while the expanded directory has room to grow');
 assert.match(styles, /\.wiki-portal-disclosures > details \{[\s\S]*interpolate-size: allow-keywords;[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details::details-content \{[\s\S]*block-size: 0;[\s\S]*opacity: 0;[\s\S]*transition:[\s\S]*block-size \.42s[\s\S]*opacity \.34s[\s\S]*\}[\s\S]*\.wiki-portal-disclosures > details\[open\]::details-content \{[\s\S]*block-size: auto;[\s\S]*opacity: 1;/, 'homepage disclosures animate their content smoothly in both directions');
 assert.doesNotMatch(styles, /\.wiki-portal-disclosures > details::details-content \{[^}]*content-visibility/s, 'homepage disclosure animation avoids the Chromium details-content visibility deadlock');
 assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.wiki-portal-disclosures > details::details-content,[\s\S]*\.wiki-portal-directory summary span::after,[\s\S]*\.wiki-portal-timeline-heading::after,[\s\S]*\.wiki-portrait-gallery-frame \.wiki-portrait-gallery-arrow,[\s\S]*\.wiki-portrait-gallery-frame \.wiki-portrait-gallery-count \{[\s\S]*transition: none;/, 'homepage disclosure, indicator, and portrait-control animations honor reduced-motion settings');
 assert.match(styles, /prefers-reduced-motion: reduce[\s\S]*wiki-portal-name-logos[\s\S]*animation: none/, 'homepage name motion honors reduced-motion settings');
-assert.match(styles, /\.wiki-portal-timeline \{[\s\S]*width: var\(--portal-updates-track-width\);[\s\S]*margin-left: var\(--portal-updates-track-offset\);[\s\S]*border-left: 4px solid var\(--site-theme-accent\);[\s\S]*border-radius: 2px;[\s\S]*background: color-mix/, 'homepage Updates consumes the shared track that keeps it and fixed cube faces centered under the search field');
+assert.match(styles, /\.wiki-portal-timeline \{[\s\S]*width: var\(--portal-updates-track-width\);[\s\S]*margin-left: var\(--portal-updates-track-offset\);[\s\S]*border-left: 4px solid var\(--site-theme-accent\);[\s\S]*border-radius: 2px;[\s\S]*background: var\(--portal-panel\)/, 'homepage Updates consumes the shared track that keeps it and fixed cube faces centered under the search field');
 assert.doesNotMatch(styles, /\.wiki-portal-timeline \{[^}]*radial-gradient|\.wiki-portal-timeline \{[^}]*box-shadow:/, 'homepage timelines avoid wide promotional-card effects');
 assert.match(styles, /\.wiki-portal-news-preview \{[^}]*margin-top: 8px;[^}]*padding-top: 8px;/, 'collapsed Latest Updates previews the newest dated item');
 assert.match(homepagePortal, /latestUpdate\.date[\s\S]*latestUpdate\.title[\s\S]*latestUpdate\.detail/, 'the collapsed list offers one dated preview');
@@ -2900,7 +2900,7 @@ assert.match(styles, /\.wiki-portal-news-list \{[^}]*grid-template-columns: minm
 assert.match(styles, /\.wiki-portal-news-preview,\s*\.wiki-portal-news-list li \{[^}]*grid-template-columns: 86px minmax\(0, 1fr\);[^}]*gap: 10px;/, 'collapsed and expanded updates share their date column');
 assert.match(styles, /\.wiki-portal-news-list li \{[^}]*padding: 14px 0;/, 'expanded updates retain row spacing');
 assert.match(styles, /@media \(max-width: 760px\) \{\s*\.wiki-portal-news-preview,\s*\.wiki-portal-timeline \.wiki-portal-news-list li \{[^}]*grid-template-columns: minmax\(0, 1fr\);/, 'both states move the date above the headline at the same width');
-assert.match(styles, /\.wiki-portal-directory \{[\s\S]*width: 100%;[\s\S]*\}[\s\S]*\.wiki-portal-directory summary \{[\s\S]*width: min\(100%, 620px\);[\s\S]*margin-inline: auto;/, 'homepage Browse restores a 920px expanded directory while retaining its original centered 620px summary');
+assert.match(styles, /\.wiki-portal-directory:not\(\[open\]\) > summary,\s*\.wiki-portal-timeline \{[^}]*width: var\(--portal-updates-track-width\);[^}]*margin-left: var\(--portal-updates-track-offset\);/, 'Browse uses the same margins as Updates and Site activity until opened');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-timeline \{[\s\S]*width: 100%;[\s\S]*margin-inline: 0;/, 'homepage timelines use the available width on small screens instead of inheriting narrow desktop search controls');
 assert.match(styles, /\.wiki-visitor-atlas-map \{[\s\S]*width: 100%;[\s\S]*height: auto;[\s\S]*aspect-ratio: 672 \/ 276;[\s\S]*overflow: hidden;/, 'visitor atlas uses one responsive, overflow-safe static map surface');
 assert.match(styles, /\.wiki-visitor-atlas-cluster\.level-1[\s\S]*opacity: \.42;[\s\S]*\.wiki-visitor-atlas-cluster\.level-2[\s\S]*opacity: \.68;[\s\S]*\.wiki-visitor-atlas-cluster\.level-3[\s\S]*opacity: \.92;/, 'visitor atlas encodes only three restrained theme-native public intensity levels');
@@ -3106,7 +3106,9 @@ for (const suffix of ['', '_zh']) {
   for (const [i, area] of guide.areas.entries()) {
     const name = '[[' + area.slug + '|' + area.label + ']]';
     const block = lead[i + 1];
-    assert.ok(block.startsWith(name + (suffix ? '。' : '. ')), profileFile + ' starts the paragraph with ' + name);
+    const [heading, ...description] = block.split(/\r?\n/);
+    assert.equal(heading, name, profileFile + ' starts each area with a standalone link');
+    assert.ok(description.join(' ').trim(), profileFile + ' explains the area below its heading');
     const page = area.slug + suffix + '.md';
     assert.equal(frontmatterData(page).type, suffix ? '研究方向' : 'Research area');
     assert.equal(frontmatterData(page).title, area.label, page + ' uses the full area name');

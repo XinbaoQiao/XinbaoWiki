@@ -10,18 +10,18 @@ tags:
   - navigation
   - wiki-index
 timestamp: '2026-05-07T17:34:07+08:00'
-modified: '2026-12-26T18:13:49.530Z'
-content_hash: 'sha256:0bd7d3758432b826bebf8c38588a6587d812d153db759185dcf30d145d62ea55'
-reviewed_at: '2026-12-26T18:13:51.948Z'
-review_due: '2027-12-26'
+modified: '2026-12-29T18:52:48.999Z'
+content_hash: 'sha256:1e86744caeaa3e0dc6ee15a4536705bb155b58ab81e15b0edafb87c0f8e46b79'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-12-29'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:13:51.948Z'
-  reviewDue: '2027-12-26'
+  reviewedAt: '2026-12-29T18:53:22.421Z'
+  reviewDue: '2027-12-29'
   pendingReview: false
   overdue: false
 retrieval:
@@ -46,7 +46,8 @@ source_path: wiki/index.md
 
 ### [AI and Networks](./AI_and_Networks.md)
 
-- **AI for Networks** · Routing and resource allocation
+- **AI for Networks**
+  - Routing and resource allocation
 - **Networks for AI**
   - [Distributed learning](./Distributed_Learning.md)
     - [Data silos](./Data_Silos.md)
@@ -56,22 +57,29 @@ source_path: wiki/index.md
 ### [Data-Centric Machine Learning](./Data_Centric_Machine_Learning.md)
 
 - **Data Acquisition**
-  - [Collaborative evaluation](./Collaborative_Evaluation.md) · [Synthetic data and model collapse](./Synthetic_Data_and_Model_Collapse.md)
-    - [Synthetic data and its uses](./Synthetic_Data.md) · [Recursive training on synthetic data](./Recursive_Synthetic_Data_Training.md) · [Model collapse](./Model_Collapse.md)
+  - [Collaborative evaluation](./Collaborative_Evaluation.md)
+  - [Synthetic data and model collapse](./Synthetic_Data_and_Model_Collapse.md)
+    - [Synthetic data and its uses](./Synthetic_Data.md)
+    - [Recursive training on synthetic data](./Recursive_Synthetic_Data_Training.md)
+    - [Model collapse](./Model_Collapse.md)
 - **Data Use**
   - [Sample selection and weighting](./Data_Selection.md)
-    - [Sample selection bias](./Sample_Selection_Bias.md) · [Influence functions](./Influence_Functions.md)
+    - [Sample selection bias](./Sample_Selection_Bias.md)
+    - [Influence functions](./Influence_Functions.md)
 - **Data Deletion**
   - [Machine unlearning](./Machine_Unlearning.md)
-    - [Certified data removal](./Certified_Data_Removal.md) · [Random forests](./Random_Forest.md)
+    - [Certified data removal](./Certified_Data_Removal.md)
+    - [Random forests](./Random_Forest.md)
 
 ### [Trustworthy AI](./Trustworthy_AI.md)
 
 - **Reliability**
-  - [Language model reliability](./LLM_Reliability.md) · [Fairness and robustness](./Fairness_and_Robustness.md)
+  - [Language model reliability](./LLM_Reliability.md)
+  - [Fairness and robustness](./Fairness_and_Robustness.md)
 - **Interpretability**
   - [Training data attribution and tests of explanations](./Interpretability.md)
-- **Controllability** · Targeted changes to model behavior and their effects
+- **Controllability**
+  - Targeted changes to model behavior and their effects
 
 ## Paper entries
 

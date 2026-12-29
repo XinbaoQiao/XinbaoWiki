@@ -121,11 +121,11 @@ const copy = {
     ownerHistoryPending: 'This browser identity is not registered for the total correction. Refresh while excluded to register it.',
     retry: 'Retry',
     summaryFallback: 'All history',
-    summaryLoading: 'All history · loading',
-    summaryUnavailable: 'Activity map · unavailable',
+    summaryLoading: 'Loading history',
+    summaryUnavailable: 'Activity map unavailable',
     title: 'Site activity',
     unavailable: 'Statistics are unavailable.',
-    uniqueBrowsers: (count: number) => `≈ ${count.toLocaleString('en')} browsers · all history`
+    uniqueBrowsers: (count: number) => `≈ ${count.toLocaleString('en')} browsers in total`
   },
   zh: {
     error: '访问地图暂时无法获取。',
@@ -166,11 +166,11 @@ const copy = {
     ownerHistoryPending: '当前浏览器身份尚未登记总数校正，保持排除状态后刷新即可登记。',
     retry: '重试',
     summaryFallback: '全部历史',
-    summaryLoading: '全部历史 · 正在载入',
-    summaryUnavailable: '访问地图 · 暂不可用',
+    summaryLoading: '正在载入历史记录',
+    summaryUnavailable: '访问地图暂不可用',
     title: '访问足迹',
     unavailable: '统计暂不可用。',
-    uniqueBrowsers: (count: number) => `约 ${count.toLocaleString('zh-CN')} 个浏览器 · 全部历史`
+    uniqueBrowsers: (count: number) => `累计约 ${count.toLocaleString('zh-CN')} 个浏览器`
   }
 } satisfies Record<SearchLanguage, VisitorAtlasCopy>;
 

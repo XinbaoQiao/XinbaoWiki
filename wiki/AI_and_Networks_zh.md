@@ -1,7 +1,7 @@
 ---
 type: 研究方向
 title: AI 与网络
-description: AI 与网络研究机器学习在网络优化中的应用，以及网络如何支持分布式训练和推理。
+description: 学习能帮助网络预判需求，网络的通信能力又影响设备能从彼此那里学到多少。
 tags:
   - zh
   - research
@@ -9,13 +9,13 @@ tags:
   - area
   - 研究方向
 timestamp: '2026-06-13T20:46:02+08:00'
-modified: '2026-12-27T14:25:16.613Z'
-content_hash: 'sha256:95e7cbd178251c3eae8b110833c4c98516a6de3fa3c9e71091fcb6923fa53f70'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:48.913Z'
+content_hash: 'sha256:727a643bccd51c2b96c13a1fe0aacb4b5f9aae7cb7c8af19602db23af3b029f7'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 name: AI 与网络
 language: zh
-summary: AI 与网络研究机器学习在网络优化中的应用，以及网络如何支持分布式训练和推理。
+summary: 学习能帮助网络预判需求，网络的通信能力又影响设备能从彼此那里学到多少。
 occupation: 研究方向
 image: /topics/ai-and-networks.webp?v=58ebd4a2992f
 image_alt: 三部手机的屏幕分别显示圆点、三角形和方块，箭头将三部手机连成一圈。
@@ -25,7 +25,7 @@ short_title: AI 与网络
 show_summary: false
 translation_of: AI_and_Networks
 ---
-[[Xinbao_Qiao|乔鑫宝]]在**AI 与网络**方向研究两类决策。网络运营者需要在流量到来之前分配资源，参与分布式学习的设备则需要决定何时通信、与谁通信、交换哪些信息。[^sources]
+网络传递设备用来学习的观测结果，设备学到的规律又会改变网络下一次分配资源的方式。[[Xinbao_Qiao|乔鑫宝]]在**AI 与网络**方向研究这种双向关系。衡量一个网络的价值，可以看它让哪些参与者有机会影响共同决策。即使一台位于网络边缘的设备只能偶尔上线，也可能恰好掌握足以改变各方决定的关键线索。[^sources]
 
 ## 用 AI 优化网络（AI for Networks）
 
@@ -55,4 +55,4 @@ translation_of: AI_and_Networks
 - [[Data_Silos|数据孤岛]]
 - [[Wasserstein_Geometry|Wasserstein 几何]]
 
-[^sources]: [香港中文大学信息工程系简介](https://www.ie.cuhk.edu.hk/about-the-department/) · [ICML 2026 会议日程](https://icml.cc/Conferences/2026)。
+[^sources]: [香港中文大学信息工程系简介](https://www.ie.cuhk.edu.hk/about-the-department/)、[ICML 2026 会议日程](https://icml.cc/Conferences/2026)。

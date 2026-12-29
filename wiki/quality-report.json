@@ -170,17 +170,17 @@
         "slug": "index",
         "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-26T18:13:49.530Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.999Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "index_zh",
         "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-26T18:13:49.529Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.990Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Influence_Functions",
@@ -266,17 +266,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.718Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.048Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.716Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.043Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -403,17 +403,17 @@
         "slug": "index",
         "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-26T18:13:49.530Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.999Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "index_zh",
         "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-26T18:13:49.529Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.990Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Influence_Functions",
@@ -499,17 +499,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.718Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.048Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.716Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.043Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -579,17 +579,17 @@
         "slug": "AI_and_Networks",
         "title": "AI and Networks",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.616Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:48.929Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "AI_and_Networks_zh",
         "title": "AI 与网络",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.613Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:48.913Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "Angela_Yingjun_Zhang",
@@ -659,17 +659,17 @@
         "slug": "Data_Centric_Machine_Learning",
         "title": "Data-Centric Machine Learning",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:27:50.891Z",
-        "reviewedAt": "2026-12-27T14:27:55.210Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:48.944Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "Data_Centric_Machine_Learning_zh",
         "title": "以数据为中心的机器学习",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:27:50.890Z",
-        "reviewedAt": "2026-12-27T14:27:55.210Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:48.942Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "Data_Selection",
@@ -867,17 +867,17 @@
         "slug": "index",
         "title": "Site index",
         "language": "en",
-        "modifiedAt": "2026-12-26T18:13:49.530Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.999Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "index_zh",
         "title": "全站索引",
         "language": "zh",
-        "modifiedAt": "2026-12-26T18:13:49.529Z",
-        "reviewedAt": "2026-12-26T18:13:51.948Z",
-        "reviewDue": "2027-12-26"
+        "modifiedAt": "2026-12-29T18:52:48.990Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Influence_Functions",
@@ -1059,9 +1059,9 @@
         "slug": "Qiao_Xinbao_zh",
         "title": "乔鑫宝",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.713Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.029Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Random_Forest",
@@ -1099,17 +1099,17 @@
         "slug": "Research",
         "title": "Research",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.718Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.048Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Research_zh",
         "title": "研究",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.716Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.043Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Sample_Selection_Bias",
@@ -1211,17 +1211,17 @@
         "slug": "Trustworthy_AI",
         "title": "Trustworthy AI",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.727Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:49.064Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "Trustworthy_AI_zh",
         "title": "可信 AI",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.727Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-06-25"
+        "modifiedAt": "2026-12-29T18:52:49.063Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-06-27"
       },
       {
         "slug": "Wasserstein_Geometry",
@@ -1259,9 +1259,9 @@
         "slug": "Xinbao_Qiao",
         "title": "Xinbao Qiao",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.732Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T18:52:49.069Z",
+        "reviewedAt": "2026-12-29T18:53:22.421Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Zhejiang_University",

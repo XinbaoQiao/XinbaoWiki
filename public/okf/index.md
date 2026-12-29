@@ -84,9 +84,9 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Research area
 
-- [AI and Networks](concepts/AI_and_Networks.md) - AI and Networks studies machine learning for network optimization and communication for distributed training and inference.
-- [Data-Centric Machine Learning](concepts/Data_Centric_Machine_Learning.md) - From synthetic data generation to data deletion, Xinbao Qiao studies how individual examples affect predictions and how to remove their influence.
-- [Trustworthy AI](concepts/Trustworthy_AI.md) - Xinbao Qiao studies biases in language model judgments, error propagation among agents and interventions that correct specific behaviors.
+- [AI and Networks](concepts/AI_and_Networks.md) - Learning helps networks anticipate demand. Network capacity in turn limits what devices can learn from each other.
+- [Data-Centric Machine Learning](concepts/Data_Centric_Machine_Learning.md) - The choice of training data shapes what a model learns, whose experience it reflects and which influences persist after training.
+- [Trustworthy AI](concepts/Trustworthy_AI.md) - When models learn from one another, reliable decisions depend on distinguishing useful evidence from repeated mistakes.
 
 ### Research concept
 
@@ -112,7 +112,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### Research overview
 
-- [Research](concepts/Research.md) - Xinbao Qiao studies distributed optimization, the influence of training data and the reliability of language models across AI and Networks, Data-Centric Machine Learning and Trustworthy AI.
+- [Research](concepts/Research.md) - Xinbao Qiao studies how communication and data choices shape collaborative learning and when people can rely on the resulting models.
 
 ### Research topic
 
@@ -172,9 +172,9 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 研究方向
 
-- [AI 与网络](concepts/AI_and_Networks_zh.md) - AI 与网络研究机器学习在网络优化中的应用，以及网络如何支持分布式训练和推理。
-- [以数据为中心的机器学习](concepts/Data_Centric_Machine_Learning_zh.md) - 从合成数据生成到训练数据删除，乔鑫宝研究样本的选择和权重如何改变预测，以及如何消除特定记录的影响。
-- [可信 AI](concepts/Trustworthy_AI_zh.md) - 乔鑫宝研究语言模型的推断偏差、错误在多智能体系统中的传播，以及纠正特定行为的干预方法。
+- [AI 与网络](concepts/AI_and_Networks_zh.md) - 学习能帮助网络预判需求，网络的通信能力又影响设备能从彼此那里学到多少。
+- [以数据为中心的机器学习](concepts/Data_Centric_Machine_Learning_zh.md) - 训练数据的取舍决定模型能学到什么、哪些群体的经验能得到体现，以及哪些影响会在训练后持续存在。
+- [可信 AI](concepts/Trustworthy_AI_zh.md) - 模型在听取其他模型的建议时，需要区分新的证据和反复出现的错误，才能作出可靠判断。
 
 ### 研究概念
 
@@ -192,7 +192,7 @@ Recommended attribution: "Xinbao Qiao and Xinbaopedia contributors, Xinbaopedia,
 
 ### 研究概览
 
-- [研究](concepts/Research_zh.md) - 乔鑫宝的研究涉及 AI 与网络、以数据为中心的机器学习和可信 AI，关注分布式优化、训练数据的影响及语言模型的可靠性。
+- [研究](concepts/Research_zh.md) - 乔鑫宝研究通信条件和数据选择如何影响协同学习，以及如何判断模型的预测是否可靠。
 
 ### 研究经历
 

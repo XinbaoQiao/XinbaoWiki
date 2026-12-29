@@ -104,9 +104,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <FooterNote />
             <p className={footer.links}>
               <SiteIndexLink />
-              {' · '}
               <a className="external" href="mailto:xinbaoqiao@link.cuhk.edu.hk">Email</a>
-              {' · '}
               <a className="external" href="https://github.com/XinbaoQiao" target="_blank" rel="noreferrer">GitHub</a>
             </p>
           </footer>

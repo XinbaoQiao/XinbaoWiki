@@ -2,18 +2,18 @@
 type: Research area
 title: Data-Centric Machine Learning
 description: >-
-  From synthetic data generation to data deletion, Xinbao Qiao studies how
-  individual examples affect predictions and how to remove their influence.
+  The choice of training data shapes what a model learns, whose experience it
+  reflects and which influences persist after training.
 tags:
   - en
   - research
   - area
   - research-area
 timestamp: '2026-05-27T17:56:27+08:00'
-modified: '2026-12-27T14:27:50.891Z'
-content_hash: 'sha256:f2bf8d0ef6e43e0a7e1204a0d59ed6f8be21b33ba01fa4d73e55db078449b1a4'
-reviewed_at: '2026-12-27T14:27:55.210Z'
-review_due: '2027-06-25'
+modified: '2026-12-29T18:52:48.944Z'
+content_hash: 'sha256:edfe9ad004d529b5ed6583165de876b190f14c38b24178c7ce6fd465bfeea2fb'
+reviewed_at: '2026-12-29T18:53:22.421Z'
+review_due: '2027-06-27'
 language: en
 aliases:
   - Data-Centric Machine Learning
@@ -24,8 +24,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:27:55.210Z'
-  reviewDue: '2027-06-25'
+  reviewedAt: '2026-12-29T18:53:22.421Z'
+  reviewDue: '2027-06-27'
   pendingReview: false
   overdue: false
 retrieval:
@@ -37,7 +37,7 @@ source_ids:
   - src-998b6c4324199ad3
 source_path: wiki/Data_Centric_Machine_Learning.md
 ---
-**Data-Centric Machine Learning** studies how the quality and composition of training data shape model behavior. [Xinbao Qiao](./Xinbao_Qiao.md) examines the acquisition, use and deletion of training data. His work addresses selection bias and methods for measuring, modifying or removing an individual example’s influence on a trained model.
+A training set reflects choices about what to observe, whose experiences to include and which mistakes to correct. In **Data-Centric Machine Learning**, [Xinbao Qiao](./Xinbao_Qiao.md) studies how those choices shape predictions. One long-term aim is to let people revise them throughout a model’s life. A community poorly represented in the original data could then identify what is missing, contribute better evidence and check whether the model now serves it better.
 
 ## Data Acquisition
 
