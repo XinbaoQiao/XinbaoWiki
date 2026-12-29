@@ -2,8 +2,8 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  Interpolation-Then-Gossip combines local optimal transport with neighbor
-  averaging to learn Wasserstein barycenter support locations.
+  Nodes exchange support point locations with neighbors so the Wasserstein
+  barycenter can capture fine detail without a dense grid.
 tags:
   - en
   - publication
@@ -11,18 +11,18 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T14:25:16.631Z'
-content_hash: 'sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T08:49:35.640Z'
+content_hash: 'sha256:c5cec3af738d9d69e87203b8ca2b4a1fa71071e6f19127ae6be40a7f15b70830'
+reviewed_at: '2026-12-29T08:50:50.045Z'
+review_due: '2027-03-29'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T08:50:50.045Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:
@@ -30,6 +30,8 @@ retrieval:
   chunking: markdown-heading-v1
 source_ids:
   - src-3c6b6ab4b4a87fc0
+  - src-4315b09c330f62fd
+  - src-9bd352fd2eef9167
   - src-9c87e838427e2bfd
   - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter.md

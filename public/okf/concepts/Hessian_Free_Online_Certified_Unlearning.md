@@ -2,8 +2,8 @@
 type: publication
 title: Hessian-Free Online Certified Unlearning
 description: >-
-  Trajectory-based corrections and calibrated noise enable certified online
-  unlearning without constructing or inverting the full Hessian.
+  Precomputing each record’s influence from the training trajectory reduces the
+  work needed for each certified deletion.
 tags:
   - en
   - publication
@@ -11,18 +11,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T14:25:16.647Z'
-content_hash: 'sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:05:53.843Z'
+content_hash: 'sha256:2dab84522e20499c0a369d31bae1eb8d5ad1dc879578c246427241d0f69736e8'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:

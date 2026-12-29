@@ -2,8 +2,8 @@
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
 description: >-
-  Interpolation-Then-Gossip combines local optimal transport with neighbor
-  averaging to learn Wasserstein barycenter support locations.
+  Nodes exchange support point locations with neighbors so the Wasserstein
+  barycenter can capture fine detail without a dense grid.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T14:25:16.631Z'
-content_hash: 'sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T08:49:35.640Z'
+content_hash: 'sha256:c5cec3af738d9d69e87203b8ca2b4a1fa71071e6f19127ae6be40a7f15b70830'
+reviewed_at: '2026-12-29T08:50:50.045Z'
+review_due: '2027-03-29'
 name: Decentralized Free-Support Wasserstein Barycenter
 summary: >-
-  Interpolation-Then-Gossip combines local optimal transport with neighbor
-  averaging to learn Wasserstein barycenter support locations.
+  Nodes exchange support point locations with neighbors so the Wasserstein
+  barycenter can capture fine detail without a dense grid.
 occupation: Conference paper
 dates: 26-30 April 2027
 authors:
@@ -38,16 +38,20 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+  - label: arXiv
+    url: 'https://arxiv.org/abs/2612.35021'
+  - label: PDF
+    url: 'https://arxiv.org/pdf/2612.35021'
   - label: Code
     url: >-
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
-    Fixed support grids limit how closely a Wasserstein barycenter can fit the
-    geometry of the input distributions. Interpolation-Then-Gossip alternates
-    local transport updates with neighbor averaging to learn the support
-    locations. In experiments, it reduced both the transport objective and
-    communication cost relative to the fixed-support baselines.
+    A Wasserstein barycenter can capture fine geometric detail without a dense
+    grid. With Interpolation-Then-Gossip, each node uses local optimal transport
+    to move its support points and shares only their positions with neighbors.
+    In experiments, the method achieved lower transport costs with less
+    communication than the fixed-grid methods tested.
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
   image_alt: >-
     The fixed grid on the left limits where the distribution can put mass. On

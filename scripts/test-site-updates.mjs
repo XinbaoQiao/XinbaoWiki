@@ -35,12 +35,15 @@ for (const lang of ['en', 'zh']) {
     assert.equal(item.date, lang === 'en' ? 'Dec 2026' : '2026年12月');
     assert.deepEqual(item.papers.map(({ slug }) => slug), ['Decentralized_Free_Support_Wasserstein_Barycenter', 'EviCon'], 'Both author-cleared first pages retain the published order');
     assert.equal(item.papers[0].pageKind, undefined);
+    assert.equal(item.papers[0].pdf, 'https://arxiv.org/pdf/2612.35021');
+    assert.equal(item.papers[0].pdfKind, 'arxiv-preprint', 'The public arXiv download is distinct from the camera-ready cover');
     assert.equal(item.papers[1].pageKind, 'first-page', 'The unchanged EviCon snapshot is not identified as camera-ready');
+    assert.equal(item.papers[1].pdf, undefined, 'No private EviCon PDF is exposed');
     for (const paper of item.papers) {
-      assert.equal(paper.pdf, undefined, 'No full private PDF is exposed');
       const data = matter(fs.readFileSync('wiki/' + paper.slug + (lang === 'zh' ? '_zh' : '') + '.md', 'utf8')).data;
       assert.equal(data.title, paper.title, 'The disclosure uses the verified publication title');
       assert.equal(data.venue, 'ICLR 2027');
+      if (paper.pdf) assert.ok(data.links.some(link => link.url === paper.pdf));
     }
     assert.ok(fs.existsSync(item.href.slice(1, -1) + '.md'));
   }
@@ -58,10 +61,11 @@ for (const item of siteUpdates.en) {
   assert.equal(localized?.date, year + '年' + Number(month) + '月', 'Chinese month/year is uniform even when the exact day is known');
 }
 const iclr = siteUpdates.en.find(item => item.dateTime === '2025-01');
+const iclr2027Papers = siteUpdates.en.find(item => item.dateTime === '2026-12-17').papers;
 assert.deepEqual(iclr.papers.map(paper => paper.slug), ['Hessian_Free_Online_Certified_Unlearning', 'DynFrs'], 'Shared acceptances retain the specified left-to-right paper order');
 for (const paper of papers) {
   if (paper.pdf) assert.ok(new URL(paper.pdf).protocol === 'https:');
-  else assert.ok(['Decentralized_Free_Support_Wasserstein_Barycenter', 'EviCon'].includes(paper.slug));
+  else assert.equal(paper.slug, 'EviCon');
   const image = fs.readFileSync(`public${paper.image}`);
   const metadata = await sharp(image).metadata();
   assert.equal(metadata.format, 'webp');
@@ -69,7 +73,7 @@ for (const paper of papers) {
   assert.equal(metadata.height, paper.height);
   assert.ok(metadata.width >= 1200, 'A full-page preview remains readable when enlarged');
   assert.ok(fs.existsSync(`wiki/${paper.slug}.md`) && fs.existsSync(`wiki/${paper.slug}_zh.md`));
-  if (!paper.pdf) {
+  if (iclr2027Papers.includes(paper)) {
     const thumb = await sharp('public' + paper.image.replace(/\.webp$/, '-720.webp')).metadata();
     assert.equal(thumb.width, 720);
     assert.equal(thumb.format, 'webp');
@@ -99,7 +103,7 @@ for (const paper of papers) {
       assert.ok(media.width >= 800, 'Supporting figures retain original labels for in-page enlargement');
     }
     assert.equal(Boolean(highlight.poster), ['When_Sample_Selection_Bias_Precipitates_Model_Collapse', 'Hessian_Free_Online_Certified_Unlearning', 'DynFrs'].includes(paper.slug), 'Use approved posters where available, otherwise a source-backed framework');
-    if (!paper.pdf) {
+    if (iclr2027Papers.includes(paper)) {
       assert.equal(new Set([highlight.image, ...highlight.figures.map(({ image }) => image)]).size, 4, 'The new displays use four distinct, genuine figures');
       for (const { image } of [highlight, ...highlight.figures]) {
         const thumb = await sharp('public' + image.replace(/\.webp$/, '-720.webp')).metadata();

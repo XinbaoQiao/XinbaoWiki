@@ -4,9 +4,8 @@ title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 description: >-
-  EviCon separates peer-assisted correction from harmful conformity. ARBITER
-  reduces susceptibility to misleading advice by evaluating answers and evidence
-  independently.
+  A misleading explanation can make a wrong answer more persuasive, even to a
+  language model that initially got it right.
 tags:
   - en
   - publication
@@ -14,17 +13,16 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-27T14:25:16.641Z'
-content_hash: 'sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.251Z'
+content_hash: 'sha256:5a1c7af69e79690e9bbd8beb368b547a028c82132ef43bc1fc444e400dac92f4'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 summary: >-
-  EviCon separates peer-assisted correction from harmful conformity. ARBITER
-  reduces susceptibility to misleading advice by evaluating answers and evidence
-  independently.
+  A misleading explanation can make a wrong answer more persuasive, even to a
+  language model that initially got it right.
 dates: 26-30 April 2027
 authors:
   - Xin Liu
@@ -47,11 +45,11 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    EviCon measures how five language models revise their judgments when peers
-    provide only an answer, grounded evidence or erroneous evidence. Grounded
-    evidence generally improved correction, while erroneous evidence could
-    amplify harmful conformity. ARBITER evaluates peer answers and evidence
-    separately to reduce harmful revisions while preserving useful corrections.
+    Agreement among language models can conceal mistakes introduced by peer
+    advice. Across five models, EviCon found that sound evidence generally
+    helped correct errors, while misleading evidence could overturn correct
+    answers. ARBITER checked answers and evidence separately, reducing harmful
+    revisions while preserving useful corrections.
   image: /papers/evicon-iclr-2027/framework.webp
   image_alt: >-
     In the hiring example, the peer’s choice of candidate and the evidence it

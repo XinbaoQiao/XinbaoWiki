@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
+description: 各节点与邻居交换支撑点位置，让 Wasserstein 重心无需稠密网格也能保留几何细节。
 tags:
   - zh
   - publication
@@ -9,18 +9,18 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T14:25:16.629Z'
-content_hash: 'sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T08:49:35.626Z'
+content_hash: 'sha256:1306babda6a4fccbae4b722f74f9776e784743ffd7e4c9d1f72eb3b934c85a47'
+reviewed_at: '2026-12-29T08:50:50.045Z'
+review_due: '2027-03-29'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T08:50:50.045Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:
@@ -28,6 +28,8 @@ retrieval:
   chunking: markdown-heading-v1
 source_ids:
   - src-3c6b6ab4b4a87fc0
+  - src-4315b09c330f62fd
+  - src-9bd352fd2eef9167
   - src-9c87e838427e2bfd
   - src-ea6243f5808c707b
 source_path: wiki/Decentralized_Free_Support_Wasserstein_Barycenter_zh.md

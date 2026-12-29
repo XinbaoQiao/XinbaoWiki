@@ -3,7 +3,7 @@ type: publication
 title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
-description: EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。
+description: 同伴为错误答案附上误导性解释，可能诱使原本答对的语言模型放弃正确答案。
 tags:
   - zh
   - publication
@@ -11,15 +11,15 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-27T14:25:16.640Z'
-content_hash: 'sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:05:53.823Z'
+content_hash: 'sha256:2d27283f07c83b1d472e74d4b4a9c49e6aaf922da3bd7fa2d8b3d473e5c9774a'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 language: zh
-summary: EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。
+summary: 同伴为错误答案附上误导性解释，可能诱使原本答对的语言模型放弃正确答案。
 dates: 2027年4月26日至30日
 authors:
   - Xin Liu
@@ -42,8 +42,9 @@ links:
     url: 'https://openreview.net/forum?id=hPMK4TNqK6'
 paper_highlight:
   tldr: >-
-    EviCon 在五个语言模型上比较同伴只给答案、提供可靠证据及提供错误证据三种条件，分别量化纠错和误导。研究据此提出
-    ARBITER，将同伴答案与支持证据分开评估，在减少有害从众的同时保留纠错能力。
+    仅看模型间的一致率，很难分辨同伴是在纠错还是在传播错误。EviCon
+    在五个语言模型上发现，可靠证据通常有助于纠错，误导性证据却可能让模型放弃正确答案。ARBITER
+    分开核查同伴的答案和证据，减少了有害从众，同时保留了同伴纠错的作用。
   image: /papers/evicon-iclr-2027/framework.webp
   image_alt: 招聘案例中，同伴选了谁、引用的依据是否属实可以分别改变。下方两组图分别追踪偏见加深和得到纠正的过程。
   width: 1200

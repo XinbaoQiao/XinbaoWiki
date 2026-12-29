@@ -2,8 +2,8 @@
 type: publication
 title: When Sample Selection Bias Precipitates Model Collapse
 description: >-
-  Biased local verification can accelerate model collapse. Shared Wasserstein
-  reference distributions help preserve diversity across generations.
+  Filtering synthetic data can accelerate model collapse when each site
+  repeatedly rejects valid examples that are rare locally.
 tags:
   - en
   - publication
@@ -12,14 +12,14 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-27T14:25:16.731Z'
-content_hash: 'sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:04:49.364Z'
+content_hash: 'sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-12-29'
 name: When Sample Selection Bias Precipitates Model Collapse
 summary: >-
-  Biased local verification can accelerate model collapse. Shared Wasserstein
-  reference distributions help preserve diversity across generations.
+  Filtering synthetic data can accelerate model collapse when each site
+  repeatedly rejects valid examples that are rare locally.
 occupation: ICML 2026 paper
 dates: 6-11 July 2026
 authors:
@@ -47,11 +47,10 @@ links:
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:
   tldr: >-
-    Filtering synthetic data against a biased local reference can repeatedly
-    exclude rare but valid samples. The paper characterizes the resulting loss
-    of diversity in a Gaussian model and constructs Wasserstein reference
-    distributions across sites. In image experiments, these shared references
-    mitigated diversity loss during recursive training.
+    An example that looks unusual at one site may be common elsewhere. In
+    recursive image training, filters that relied on biased local data sometimes
+    eroded diversity faster than random sampling. Sites preserved more diversity
+    by building shared Wasserstein references without pooling their raw data.
   image: /papers/model-collapse/overview.webp
   image_alt: >-
     Each site contributes information about its local distribution. The shared

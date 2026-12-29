@@ -2,8 +2,8 @@
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 description: >-
-  DynFrs accelerates exact unlearning in random forests by restricting each
-  example to a subset of trees and rebuilding subtrees on demand.
+  DynFrs can process several deletions with one branch repair while preserving
+  the distribution of a forest retrained on the remaining data.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T14:25:16.638Z'
-content_hash: 'sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.235Z'
+content_hash: 'sha256:32977c209ec7a28f31a7c8420c787291f524f967461845df040450378dd8f00a'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 summary: >-
-  DynFrs accelerates exact unlearning in random forests by restricting each
-  example to a subset of trees and rebuilding subtrees on demand.
+  DynFrs can process several deletions with one branch repair while preserving
+  the distribution of a forest retrained on the remaining data.
 dates: 24-28 April 2025
 authors:
   - Shurong Wang
@@ -42,10 +42,10 @@ links:
     url: 'https://github.com/shurongwang/DynFrs'
 paper_highlight:
   tldr: >-
-    DynFrs assigns each training record to a fixed fraction of the trees,
-    limiting the scope of each deletion. Lazy reconstruction combines successive
-    edits to a subtree into a single repair at query time while preserving the
-    distributional guarantee of exact unlearning.
+    Several deletions can force a random forest to rebuild the same branch
+    repeatedly. DynFrs limits which trees see each record and defers repairs
+    until a prediction needs the branch. This saves repeated work while matching
+    the distribution of retraining, though the next query may take longer.
   image: /papers/dynfrs/overview.webp
   image_alt: >-
     A deletion marks the affected part of a tree. A later query triggers

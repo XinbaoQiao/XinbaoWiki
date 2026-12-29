@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。
+description: DynFrs 可以把多次删除合并为一次分支重建，并保证更新后的随机森林与用剩余数据重新训练的森林同分布。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.636Z'
-content_hash: 'sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.226Z'
+content_hash: 'sha256:7a5d73883856d657928d14cdcf5a1f121f0e751675c52b99288bff850c4cad08'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 language: zh
-summary: DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。
+summary: DynFrs 可以把多次删除合并为一次分支重建，并保证更新后的随机森林与用剩余数据重新训练的森林同分布。
 dates: 2025年4月24日至28日
 authors:
   - Shurong Wang
@@ -39,8 +39,8 @@ links:
     url: 'https://github.com/shurongwang/DynFrs'
 paper_highlight:
   tldr: >-
-    DynFrs
-    在训练时将每条记录分配给固定比例的决策树，缩小删除请求影响的范围。对于连续更新，算法先标记受影响的子树，待查询时再按需重建，在保持精确遗忘保证的同时减少重复计算。
+    连续删除记录可能让随机森林反复重建同一分支。DynFrs
+    限制每条记录参与训练的树数，等预测用到该分支时再合并处理多次修改。这样既减少了重复计算，又保证更新后的森林与重训练结果同分布，代价是触发重建的查询可能更慢。
   image: /papers/dynfrs/overview.webp
   image_alt: 删除记录后，算法标记受影响的节点。只有后续预测经过这些节点时，才需要重建相应的分支。
   width: 1008

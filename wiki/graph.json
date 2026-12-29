@@ -687,6 +687,7 @@
         "src-94b169d5c233e588",
         "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -697,7 +698,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
+      "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -707,12 +708,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T16:25:53.507Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T16:25:35.067Z",
+      "modifiedAt": "2026-12-29T09:04:49.208Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -749,6 +750,7 @@
         "src-94b169d5c233e588",
         "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -769,12 +771,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-12-27T16:25:53.507Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:6ffb1f83ed77b0f326d6f538d77bd15dbbedc15ab5a64fa8ebf72f0ba2364ff7",
+        "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
         "textFields": [
           "title",
           "aliases",
@@ -816,6 +818,7 @@
         "src-94b169d5c233e588",
         "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -826,7 +829,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
+      "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -836,12 +839,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T16:25:53.507Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T16:25:35.066Z",
+      "modifiedAt": "2026-12-29T09:04:49.196Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -878,6 +881,7 @@
         "src-94b169d5c233e588",
         "src-9add4ecb1d909f27",
         "src-9b2be44d3f13005a",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -898,12 +902,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-12-27T16:25:53.507Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade",
+        "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
         "textFields": [
           "title",
           "aliases",
@@ -1444,7 +1448,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562",
+      "contentHash": "sha256:c5cec3af738d9d69e87203b8ca2b4a1fa71071e6f19127ae6be40a7f15b70830",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter.md",
       "footnoteSourceIds": [
         "src-3c6b6ab4b4a87fc0"
@@ -1456,12 +1460,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T08:50:50.045Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.631Z",
+      "modifiedAt": "2026-12-29T08:49:35.640Z",
       "outgoing": [
         "AI_and_Networks",
         "Collaborative_Evaluation",
@@ -1474,10 +1478,12 @@
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
+        "src-4315b09c330f62fd",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-ea6243f5808c707b"
       ],
-      "summary": "Interpolation-Then-Gossip combines local optimal transport with neighbor averaging to learn Wasserstein barycenter support locations.",
+      "summary": "Nodes exchange support point locations with neighbors so the Wasserstein barycenter can capture fine detail without a dense grid.",
       "tags": [
         "en",
         "publication",
@@ -1488,12 +1494,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T08:50:50.045Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4930842514f09bef76492f5d48857a4f254b0a862de19f9a706699dd016ac562",
+        "contentHash": "sha256:c5cec3af738d9d69e87203b8ca2b4a1fa71071e6f19127ae6be40a7f15b70830",
         "textFields": [
           "title",
           "aliases",
@@ -1526,7 +1532,7 @@
       "citationSourceIds": [
         "src-3c6b6ab4b4a87fc0"
       ],
-      "contentHash": "sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b",
+      "contentHash": "sha256:1306babda6a4fccbae4b722f74f9776e784743ffd7e4c9d1f72eb3b934c85a47",
       "file": "Decentralized_Free_Support_Wasserstein_Barycenter_zh.md",
       "footnoteSourceIds": [
         "src-3c6b6ab4b4a87fc0"
@@ -1538,12 +1544,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T08:50:50.045Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.629Z",
+      "modifiedAt": "2026-12-29T08:49:35.626Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Collaborative_Evaluation_zh",
@@ -1556,10 +1562,12 @@
       "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
       "sourceIds": [
         "src-3c6b6ab4b4a87fc0",
+        "src-4315b09c330f62fd",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-ea6243f5808c707b"
       ],
-      "summary": "提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。",
+      "summary": "各节点与邻居交换支撑点位置，让 Wasserstein 重心无需稠密网格也能保留几何细节。",
       "tags": [
         "zh",
         "publication",
@@ -1570,12 +1578,12 @@
       "timestamp": "2026-08-20T00:00:00+09:00",
       "title": "Decentralized Free-Support Wasserstein Barycenter",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T08:50:50.045Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b",
+        "contentHash": "sha256:1306babda6a4fccbae4b722f74f9776e784743ffd7e4c9d1f72eb3b934c85a47",
         "textFields": [
           "title",
           "aliases",
@@ -1954,7 +1962,7 @@
       "citationSourceIds": [
         "src-3234eea5652932e1"
       ],
-      "contentHash": "sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84",
+      "contentHash": "sha256:32977c209ec7a28f31a7c8420c787291f524f967461845df040450378dd8f00a",
       "file": "DynFrs.md",
       "footnoteSourceIds": [
         "src-3234eea5652932e1"
@@ -1966,12 +1974,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.638Z",
+      "modifiedAt": "2026-12-29T09:04:49.235Z",
       "outgoing": [
         "Hessian_Free_Online_Certified_Unlearning",
         "Machine_Unlearning",
@@ -1988,7 +1996,7 @@
         "src-508cc93a8723d9eb",
         "src-da17eb3884244bd3"
       ],
-      "summary": "DynFrs accelerates exact unlearning in random forests by restricting each example to a subset of trees and rebuilding subtrees on demand.",
+      "summary": "DynFrs can process several deletions with one branch repair while preserving the distribution of a forest retrained on the remaining data.",
       "tags": [
         "en",
         "publication",
@@ -1999,12 +2007,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:DynFrs",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84",
+        "contentHash": "sha256:32977c209ec7a28f31a7c8420c787291f524f967461845df040450378dd8f00a",
         "textFields": [
           "title",
           "aliases",
@@ -2040,7 +2048,7 @@
       "citationSourceIds": [
         "src-3234eea5652932e1"
       ],
-      "contentHash": "sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69",
+      "contentHash": "sha256:7a5d73883856d657928d14cdcf5a1f121f0e751675c52b99288bff850c4cad08",
       "file": "DynFrs_zh.md",
       "footnoteSourceIds": [
         "src-3234eea5652932e1"
@@ -2052,12 +2060,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.636Z",
+      "modifiedAt": "2026-12-29T09:04:49.226Z",
       "outgoing": [
         "Hessian_Free_Online_Certified_Unlearning_zh",
         "Machine_Unlearning_zh",
@@ -2074,7 +2082,7 @@
         "src-508cc93a8723d9eb",
         "src-da17eb3884244bd3"
       ],
-      "summary": "DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。",
+      "summary": "DynFrs 可以把多次删除合并为一次分支重建，并保证更新后的随机森林与用剩余数据重新训练的森林同分布。",
       "tags": [
         "zh",
         "publication",
@@ -2085,12 +2093,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:DynFrs_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69",
+        "contentHash": "sha256:7a5d73883856d657928d14cdcf5a1f121f0e751675c52b99288bff850c4cad08",
         "textFields": [
           "title",
           "aliases",
@@ -2263,7 +2271,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b",
+      "contentHash": "sha256:5a1c7af69e79690e9bbd8beb368b547a028c82132ef43bc1fc444e400dac92f4",
       "file": "EviCon.md",
       "footnoteSourceIds": [
         "src-9add4ecb1d909f27"
@@ -2275,12 +2283,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.641Z",
+      "modifiedAt": "2026-12-29T09:04:49.251Z",
       "outgoing": [
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "LLM_Reliability",
@@ -2294,7 +2302,7 @@
         "src-9add4ecb1d909f27",
         "src-ea6243f5808c707b"
       ],
-      "summary": "EviCon separates peer-assisted correction from harmful conformity. ARBITER reduces susceptibility to misleading advice by evaluating answers and evidence independently.",
+      "summary": "A misleading explanation can make a wrong answer more persuasive, even to a language model that initially got it right.",
       "tags": [
         "en",
         "publication",
@@ -2305,12 +2313,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:EviCon",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b",
+        "contentHash": "sha256:5a1c7af69e79690e9bbd8beb368b547a028c82132ef43bc1fc444e400dac92f4",
         "textFields": [
           "title",
           "aliases",
@@ -2343,7 +2351,7 @@
       "citationSourceIds": [
         "src-9add4ecb1d909f27"
       ],
-      "contentHash": "sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f",
+      "contentHash": "sha256:2d27283f07c83b1d472e74d4b4a9c49e6aaf922da3bd7fa2d8b3d473e5c9774a",
       "file": "EviCon_zh.md",
       "footnoteSourceIds": [
         "src-9add4ecb1d909f27"
@@ -2355,12 +2363,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.640Z",
+      "modifiedAt": "2026-12-29T09:05:53.823Z",
       "outgoing": [
         "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "LLM_Reliability_zh",
@@ -2374,7 +2382,7 @@
         "src-9add4ecb1d909f27",
         "src-ea6243f5808c707b"
       ],
-      "summary": "EviCon 区分同伴建议引发的纠错与误导，ARBITER 通过独立评估答案和证据减少语言模型的有害从众。",
+      "summary": "同伴为错误答案附上误导性解释，可能诱使原本答对的语言模型放弃正确答案。",
       "tags": [
         "zh",
         "publication",
@@ -2385,12 +2393,12 @@
       "timestamp": "2026-12-17T00:00:00+08:00",
       "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:EviCon_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:5803e63e02604b2bbd118df8c8deb9c8c87b7d519c4066daaaa7f7d9799ded4f",
+        "contentHash": "sha256:2d27283f07c83b1d472e74d4b4a9c49e6aaf922da3bd7fa2d8b3d473e5c9774a",
         "textFields": [
           "title",
           "aliases",
@@ -2725,7 +2733,7 @@
       "citationSourceIds": [
         "src-a0a9b7171dc028d2"
       ],
-      "contentHash": "sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404",
+      "contentHash": "sha256:2dab84522e20499c0a369d31bae1eb8d5ad1dc879578c246427241d0f69736e8",
       "file": "Hessian_Free_Online_Certified_Unlearning.md",
       "footnoteSourceIds": [
         "src-a0a9b7171dc028d2"
@@ -2737,12 +2745,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.647Z",
+      "modifiedAt": "2026-12-29T09:05:53.843Z",
       "outgoing": [
         "Certified_Data_Removal",
         "DynFrs",
@@ -2758,7 +2766,7 @@
         "src-a0a9b7171dc028d2",
         "src-faaafad831fbefc5"
       ],
-      "summary": "Trajectory-based corrections and calibrated noise enable certified online unlearning without constructing or inverting the full Hessian.",
+      "summary": "Precomputing each record’s influence from the training trajectory reduces the work needed for each certified deletion.",
       "tags": [
         "en",
         "publication",
@@ -2769,12 +2777,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "Hessian-Free Online Certified Unlearning",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404",
+        "contentHash": "sha256:2dab84522e20499c0a369d31bae1eb8d5ad1dc879578c246427241d0f69736e8",
         "textFields": [
           "title",
           "aliases",
@@ -2813,7 +2821,7 @@
       "citationSourceIds": [
         "src-a0a9b7171dc028d2"
       ],
-      "contentHash": "sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e",
+      "contentHash": "sha256:cadd8943bbe002ed5905b28755d8e6658e14eaab584decb7819af2a5575da922",
       "file": "Hessian_Free_Online_Certified_Unlearning_zh.md",
       "footnoteSourceIds": [
         "src-a0a9b7171dc028d2"
@@ -2825,12 +2833,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.645Z",
+      "modifiedAt": "2026-12-29T09:05:53.833Z",
       "outgoing": [
         "Certified_Data_Removal_zh",
         "DynFrs_zh",
@@ -2846,7 +2854,7 @@
         "src-a0a9b7171dc028d2",
         "src-faaafad831fbefc5"
       ],
-      "summary": "利用训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需构造或求逆完整 Hessian 矩阵的在线认证遗忘。",
+      "summary": "沿训练轨迹预先估计每条记录的影响，可减少每次收到认证删除请求后要做的计算。",
       "tags": [
         "zh",
         "publication",
@@ -2857,12 +2865,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "Hessian-Free Online Certified Unlearning",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Hessian_Free_Online_Certified_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e",
+        "contentHash": "sha256:cadd8943bbe002ed5905b28755d8e6658e14eaab584decb7819af2a5575da922",
         "textFields": [
           "title",
           "aliases",
@@ -2900,7 +2908,7 @@
       "citationSourceIds": [
         "src-af06ca5886446072"
       ],
-      "contentHash": "sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf",
+      "contentHash": "sha256:fe1082256eb4696f254316a8ff9e0cd0ec5feb791740432ef08dbb76dd0df88a",
       "file": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models.md",
       "footnoteSourceIds": [
         "src-af06ca5886446072"
@@ -2912,12 +2920,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:09:39.502Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.651Z",
+      "modifiedAt": "2026-12-29T09:09:29.523Z",
       "outgoing": [
         "EviCon",
         "LLM_Reliability",
@@ -2934,7 +2942,7 @@
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703"
       ],
-      "summary": "In three experiments comparing humans and nine language models, the models often inferred stronger spurious associations. Sparse autoencoders revealed features linked to frequency bias.",
+      "summary": "Language models can mistake more coverage for a better record, even when the share of positive reports is identical.",
       "tags": [
         "en",
         "publication",
@@ -2946,12 +2954,12 @@
       "timestamp": "2026-09-25T13:49:35+09:00",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:09:39.502Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf",
+        "contentHash": "sha256:fe1082256eb4696f254316a8ff9e0cd0ec5feb791740432ef08dbb76dd0df88a",
         "textFields": [
           "title",
           "aliases",
@@ -2987,7 +2995,7 @@
       "citationSourceIds": [
         "src-af06ca5886446072"
       ],
-      "contentHash": "sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47",
+      "contentHash": "sha256:03637b1f3d55b2243f24e7877ccdaa87805103bdafee9ffc06dae08bd5950e32",
       "file": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md",
       "footnoteSourceIds": [
         "src-af06ca5886446072"
@@ -2999,12 +3007,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:09:39.502Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.649Z",
+      "modifiedAt": "2026-12-29T09:09:29.522Z",
       "outgoing": [
         "EviCon_zh",
         "LLM_Reliability_zh",
@@ -3021,7 +3029,7 @@
         "src-b005562340a1c871",
         "src-d48b0fa9ae43a703"
       ],
-      "summary": "三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。",
+      "summary": "即使正面报道占比相同，语言模型也可能把报道更多的社群或公司评价得更高。",
       "tags": [
         "zh",
         "publication",
@@ -3033,12 +3041,12 @@
       "timestamp": "2026-09-25T13:49:35+09:00",
       "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:09:39.502Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47",
+        "contentHash": "sha256:03637b1f3d55b2243f24e7877ccdaa87805103bdafee9ffc06dae08bd5950e32",
         "textFields": [
           "title",
           "aliases",
@@ -5239,6 +5247,7 @@
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
         "src-9add4ecb1d909f27",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -5249,7 +5258,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:3ff801667d4eb606e06ed006b1fa68cd0b61965d6ec1ea969e803ff88926e7c0",
+      "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5259,12 +5268,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.712Z",
+      "modifiedAt": "2026-12-29T09:05:53.876Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "DynFrs",
@@ -5293,6 +5302,7 @@
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
         "src-9add4ecb1d909f27",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -5313,12 +5323,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:3ff801667d4eb606e06ed006b1fa68cd0b61965d6ec1ea969e803ff88926e7c0",
+        "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
         "textFields": [
           "title",
           "aliases",
@@ -5357,6 +5367,7 @@
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
         "src-9add4ecb1d909f27",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -5367,7 +5378,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:47222fd708b145af4248d2c59fd99d8ab34dbc878aa41f388e0ce9acd9558ad4",
+      "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5377,12 +5388,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.711Z",
+      "modifiedAt": "2026-12-29T09:05:53.864Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
@@ -5411,6 +5422,7 @@
         "src-94b169d5c233e588",
         "src-998b6c4324199ad3",
         "src-9add4ecb1d909f27",
+        "src-9bd352fd2eef9167",
         "src-9c87e838427e2bfd",
         "src-a0a9b7171dc028d2",
         "src-a78d76c8d4e4ee84",
@@ -5431,12 +5443,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-03-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-03-29",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:47222fd708b145af4248d2c59fd99d8ab34dbc878aa41f388e0ce9acd9558ad4",
+        "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
         "textFields": [
           "title",
           "aliases",
@@ -6477,7 +6489,7 @@
       "citationSourceIds": [
         "src-0642a11373a83c47"
       ],
-      "contentHash": "sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646",
+      "contentHash": "sha256:e12849c0ebc9d254fd8d54cf5cdf2954cce462fa7effabcd06fa6e43989bf678",
       "file": "Soft_Weighted_Machine_Unlearning.md",
       "footnoteSourceIds": [
         "src-0642a11373a83c47"
@@ -6489,12 +6501,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.723Z",
+      "modifiedAt": "2026-12-29T09:04:49.345Z",
       "outgoing": [
         "Data_Selection",
         "Fairness_and_Robustness",
@@ -6512,7 +6524,7 @@
         "src-998b6c4324199ad3",
         "src-a78d76c8d4e4ee84"
       ],
-      "summary": "Soft-weighted unlearning optimizes continuous sample weights to improve fairness or adversarial robustness while bounding estimated utility loss.",
+      "summary": "Reweighting examples can narrow error gaps between groups while preserving information that outright deletion would discard.",
       "tags": [
         "en",
         "publication",
@@ -6524,12 +6536,12 @@
       "timestamp": "2026-05-05T21:39:01+08:00",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646",
+        "contentHash": "sha256:e12849c0ebc9d254fd8d54cf5cdf2954cce462fa7effabcd06fa6e43989bf678",
         "textFields": [
           "title",
           "aliases",
@@ -6568,7 +6580,7 @@
       "citationSourceIds": [
         "src-0642a11373a83c47"
       ],
-      "contentHash": "sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383",
+      "contentHash": "sha256:24ecce4126c18ed969b5e55721f4d87d69c8c7174ad9f5c750849bdb9faf854f",
       "file": "Soft_Weighted_Machine_Unlearning_zh.md",
       "footnoteSourceIds": [
         "src-0642a11373a83c47"
@@ -6580,12 +6592,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.722Z",
+      "modifiedAt": "2026-12-29T09:04:49.335Z",
       "outgoing": [
         "Data_Selection_zh",
         "Fairness_and_Robustness_zh",
@@ -6603,7 +6615,7 @@
         "src-998b6c4324199ad3",
         "src-a78d76c8d4e4ee84"
       ],
-      "summary": "将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。",
+      "summary": "调整样本权重有助于缩小群体间的错误率差距，同时保留直接删除样本会丢掉的预测信息。",
       "tags": [
         "zh",
         "publication",
@@ -6615,12 +6627,12 @@
       "timestamp": "2026-05-05T23:25:14+08:00",
       "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:Soft_Weighted_Machine_Unlearning_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383",
+        "contentHash": "sha256:24ecce4126c18ed969b5e55721f4d87d69c8c7174ad9f5c750849bdb9faf854f",
         "textFields": [
           "title",
           "aliases",
@@ -7510,7 +7522,7 @@
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
       ],
-      "contentHash": "sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3",
+      "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse.md",
       "footnoteSourceIds": [
         "src-03bf1b2f9af65762"
@@ -7522,12 +7534,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.731Z",
+      "modifiedAt": "2026-12-29T09:04:49.364Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Distributed_Wasserstein_Barycenter",
@@ -7547,7 +7559,7 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588"
       ],
-      "summary": "Biased local verification can accelerate model collapse. Shared Wasserstein reference distributions help preserve diversity across generations.",
+      "summary": "Filtering synthetic data can accelerate model collapse when each site repeatedly rejects valid examples that are rare locally.",
       "tags": [
         "en",
         "publication",
@@ -7559,12 +7571,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:e48316561cf38924e5982a85be53fdaddde2ae2c72d6bc68b54c228408401eb3",
+        "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
         "textFields": [
           "title",
           "aliases",
@@ -7610,7 +7622,7 @@
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
       ],
-      "contentHash": "sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea",
+      "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md",
       "footnoteSourceIds": [
         "src-03bf1b2f9af65762"
@@ -7622,12 +7634,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-27T14:25:16.730Z",
+      "modifiedAt": "2026-12-29T09:04:49.356Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Distributed_Wasserstein_Barycenter_zh",
@@ -7647,7 +7659,7 @@
         "src-766234e11681dad2",
         "src-94b169d5c233e588"
       ],
-      "summary": "揭示局部参照偏差加速模型坍缩的机制，并利用多个站点共同构建的 Wasserstein 参考分布缓解多样性流失。",
+      "summary": "如果各站点反复筛掉本地少见的有效样本，筛选合成数据反而可能加速模型坍缩。",
       "tags": [
         "zh",
         "publication",
@@ -7659,12 +7671,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-27T14:25:37.748Z",
-      "reviewDue": "2027-12-27",
+      "reviewedAt": "2026-12-29T09:06:14.704Z",
+      "reviewDue": "2027-12-29",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:0eaf4417f8230b1d4f348d7caed73479ca7157c2d0b1b2f069099398868aa3ea",
+        "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
         "textFields": [
           "title",
           "aliases",

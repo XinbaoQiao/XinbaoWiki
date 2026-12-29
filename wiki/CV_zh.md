@@ -8,10 +8,10 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-27T16:25:35.066Z'
-content_hash: 'sha256:8b363a212c104e2df8d44cc72ddb8b658232b27ef10e5ce345303ee3529bbade'
-reviewed_at: '2026-12-27T16:25:53.507Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.196Z'
+content_hash: 'sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: 简历
 language: zh
 summary: 乔鑫宝的学术简历。现为香港中文大学信息工程系博士生。
@@ -72,40 +72,40 @@ translation_of: CV
 
 - **Paper #1: [[Decentralized_Free_Support_Wasserstein_Barycenter|Decentralized Free-Support Wasserstein Barycenter]]**。\
   **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
-  提出 ITG 算法，交替执行局部最优传输和邻居平均，优化 Wasserstein 重心的支撑点位置。\
+  实验表明，ITG 通过移动支撑点，以比固定网格方法更少的通信量保留了更多几何细节。\
   ICLR 2027，美国加州旧金山。\
-  链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
+  链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[arXiv](https://arxiv.org/abs/2612.35021)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #2: [[EviCon|EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems]]**。\
   Xin Liu、Hao Zheng、麦佩华、**乔鑫宝**、Tianqi Shan、Fei Ma、Li Liu、Wenqi Ren。\
-  提出 EviCon 量化有益与有害从众，并设计 ARBITER 分开评估同伴答案和证据，减少错误传播。\
+  分开核查同伴的答案和证据，帮助受测模型抵御误导，同时采纳正确的建议。\
   ICLR 2027，美国加州旧金山。\
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
 - **Paper #3: [[Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models|Illusory Pattern Perception Drives Spurious Inference in Large Language Models]]**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
-  通过三项人机对照实验揭示语言模型更易推断虚假关联的倾向，并检验频次敏感特征对判断的影响。\
+  发现即使正面报道占比不变，报道总量也会影响受测模型对社群和公司的判断。\
   NeurIPS 2026，已录用。澳大利亚悉尼（主会场）。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
 - **Paper #4: [[When_Sample_Selection_Bias_Precipitates_Model_Collapse|When Sample Selection Bias Precipitates Model Collapse]]**。\
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
-  揭示局部筛选偏差加速递归训练中模型坍缩的机制，构建跨站点 Wasserstein 参考分布以缓解多样性流失。\
+  揭示有偏筛选如何加速模型坍缩，并用跨站点参考分布缓解递归训练中的多样性损失。\
   ICML 2026，韩国首尔。\
   链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
-  将二元样本删除推广为连续重加权，通过凸二次规划在预估效用损失约束下优化公平性或鲁棒性。\
+  通过调整样本权重改善公平性或对抗鲁棒性，同时限制预估的效用损失。\
   AAAI 2026，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=bCPJ6Jiqv7)、[arXiv](https://arxiv.org/abs/2505.18783)、[AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/39681)。
 - **Paper #6: [[Hessian_Free_Online_Certified_Unlearning|Hessian-Free Online Certified Unlearning]]**。\
   **乔鑫宝**、张萌†、唐茗、魏尔敏。\
-  沿训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需 Hessian 矩阵求逆的在线认证遗忘。\
+  沿训练轨迹预计算每条记录对模型的影响，降低连续处理认证删除请求的计算开销。\
   ICLR 2025，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=C3TrHWanh5)、[arXiv](https://arxiv.org/abs/2404.01712)、[GitHub](https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning)。
 - **Paper #7: [[DynFrs|DynFrs: An Efficient Framework for Machine Unlearning in Random Forest]]**。\
   汪树荣、沈卓洋、**乔鑫宝**、Tongning Zhang、张萌†。\
-  限制每条样本参与训练的决策树数量，并按需重建受影响的子树，加速随机森林的精确遗忘。\
+  将同一分支上的多次删除合并为一次重建，减少重复计算，加快随机森林的精确遗忘。\
   ICLR 2025，新加坡博览中心。\
   链接：[OpenReview](https://openreview.net/forum?id=nsCOeCLR8e)、[arXiv](https://arxiv.org/abs/2410.01588)、[GitHub](https://github.com/shurongwang/DynFrs)。
 - **Paper #8: DeCenter: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification**。\
   **乔鑫宝**、闫文静†、张颖珺。\
-  基于冻结编码器的特征和 Wasserstein 重心实现去中心化多原型分类，各节点保留本地数据，仅与邻居通信。\
+  从冻结编码器的特征中学习多个原型，刻画同一类别内部的差异，各节点保留本地数据，仅与邻居通信。\
   在审。

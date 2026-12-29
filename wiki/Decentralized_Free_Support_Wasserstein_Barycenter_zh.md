@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Decentralized Free-Support Wasserstein Barycenter
-description: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
+description: 各节点与邻居交换支撑点位置，让 Wasserstein 重心无需稠密网格也能保留几何细节。
 tags:
   - zh
   - publication
@@ -9,13 +9,13 @@ tags:
   - iclr-2027
   - wasserstein
 timestamp: '2026-08-20T00:00:00+09:00'
-modified: '2026-12-27T14:25:16.629Z'
-content_hash: 'sha256:dd50dac974f0c956497d2d11fcb0963be5f37e8439c1139f6a38236e05948f4b'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T08:49:35.626Z'
+content_hash: 'sha256:1306babda6a4fccbae4b722f74f9776e784743ffd7e4c9d1f72eb3b934c85a47'
+reviewed_at: '2026-12-29T08:50:50.045Z'
+review_due: '2027-03-29'
 name: Decentralized Free-Support Wasserstein Barycenter
 language: zh
-summary: 提出去中心化自由支撑 Wasserstein 重心算法，通过局部最优传输与邻居通信联合优化支撑点位置。
+summary: 各节点与邻居交换支撑点位置，让 Wasserstein 重心无需稠密网格也能保留几何细节。
 occupation: 会议论文
 dates: 2027年4月26日至30日
 authors:
@@ -35,13 +35,17 @@ links:
     url: 'https://iclr.cc/Conferences/2027'
   - label: OpenReview
     url: 'https://openreview.net/forum?id=F6JfzMBdJT'
+  - label: arXiv
+    url: 'https://arxiv.org/abs/2612.35021'
+  - label: PDF
+    url: 'https://arxiv.org/pdf/2612.35021'
   - label: Code
     url: >-
       https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
 paper_highlight:
   tldr: >-
-    固定支撑集限制了 Wasserstein 重心对输入分布几何结构的适应能力。Interpolation-Then-Gossip
-    交替执行局部最优传输更新和邻居平均，直接优化支撑点位置。与所比较的固定支撑算法相比，该方法在实验中降低了运输目标值和通信开销。
+    Wasserstein 重心无需稠密网格也能保留分布的几何细节。采用 Interpolation-Then-Gossip
+    时，各节点通过本地最优传输调整支撑点位置，只与邻居交换这些位置。与实验中的固定网格方法相比，该方法用更少的通信量取得了更低的运输成本。
   image: /papers/dwb-iclr-2027/fixed-vs-free-support.webp
   image_alt: 左图只能在固定网格上调整各点的权重，右图中的点可以移动，沿着数据的轮廓重新排列。
   width: 1440

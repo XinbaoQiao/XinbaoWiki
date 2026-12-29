@@ -4,9 +4,8 @@ title: >-
   EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in
   LLM-Based Multi-Agent Systems
 description: >-
-  EviCon separates peer-assisted correction from harmful conformity. ARBITER
-  reduces susceptibility to misleading advice by evaluating answers and evidence
-  independently.
+  A misleading explanation can make a wrong answer more persuasive, even to a
+  language model that initially got it right.
 tags:
   - en
   - publication
@@ -14,18 +13,18 @@ tags:
   - iclr-2027
   - llm
 timestamp: '2026-12-17T00:00:00+08:00'
-modified: '2026-12-27T14:25:16.641Z'
-content_hash: 'sha256:fdda5c641f080724f7ad24918721d0d8530d235472c812d189f5fdb2416eba6b'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.251Z'
+content_hash: 'sha256:5a1c7af69e79690e9bbd8beb368b547a028c82132ef43bc1fc444e400dac92f4'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:

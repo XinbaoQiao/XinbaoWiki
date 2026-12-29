@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
-description: 将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。
+description: 调整样本权重有助于缩小群体间的错误率差距，同时保留直接删除样本会丢掉的预测信息。
 tags:
   - zh
   - publication
@@ -10,18 +10,18 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.722Z'
-content_hash: 'sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:04:49.335Z'
+content_hash: 'sha256:24ecce4126c18ed969b5e55721f4d87d69c8c7174ad9f5c750849bdb9faf854f'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-12-29'
 language: zh
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-12-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-12-29'
   pendingReview: false
   overdue: false
 retrieval:

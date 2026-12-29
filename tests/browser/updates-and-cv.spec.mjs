@@ -323,7 +323,7 @@ for (const width of [1440, 390, 320]) {
     await expect(currentPreview.locator('[data-paper-slug="EviCon"] figcaption')).not.toContainText('Camera-Ready');
     await expect(compactPager.locator('output')).toHaveText('2 / 2');
     await compactPager.getByRole('button', { name: 'Previous paper' }).click();
-    await expect(currentPreview.locator('a[href$=".pdf"]')).toHaveCount(0);
+    await expect(currentPreview.locator('a[href="https://arxiv.org/pdf/2612.35021"]')).toHaveText('arXiv PDF');
     await expect(page.locator('#portal-news [data-paper-acceptance][open]')).toHaveCount(1);
     // srcset may serve a 720px thumbnail; check that it decodes and that the full source retains its declared resolution.
     const latestAcceptance = rows.filter({ has: page.locator('time[datetime="2026-09"]') });
@@ -447,6 +447,7 @@ for (const width of [1440, 390, 320]) {
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCSS('object-fit', 'contain');
     await expect(currentActive).toHaveAttribute('data-paper-slug', 'Decentralized_Free_Support_Wasserstein_Barycenter');
     await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('Decentralized_Free_Support_Wasserstein_Barycenter'));
+    await expect(currentActive.locator('a[href="https://arxiv.org/abs/2612.35021"]')).toHaveText('arXiv');
     await expect(currentActive.locator('[data-paper-image="framework"] img')).toHaveCount(1);
     await expect(currentActive.locator('[data-paper-supporting-images] img')).toHaveCount(3);
     await currentAcceptance.getByRole('button', { name: 'Next paper', exact: true }).click();
@@ -565,6 +566,8 @@ for (const width of [1440, 390, 320]) {
     await expect(currentAcceptance.locator('time')).toHaveText(updateDates.zh[0]);
     await expect(rows.locator('time[datetime="2026-08-01"]')).toHaveText(updateDates.zh[3]);
     await expect(currentPreview.locator('summary')).toContainText('查看论文与概览');
+    await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('Decentralized_Free_Support_Wasserstein_Barycenter_zh'));
+    await expect(currentActive.locator('a[href="https://arxiv.org/abs/2612.35021"]')).toHaveText('arXiv');
     await currentAcceptance.getByRole('button', { name: '下一篇论文', exact: true }).click();
     await expect(currentPreview.getByRole('link', { name: /^EviCon:/ })).toHaveAttribute('href', /\/wiki\/EviCon_zh\/$/);
     await expect(currentActive.locator('[data-paper-highlight]')).toContainText(synopsis('EviCon_zh'));
@@ -836,9 +839,12 @@ for (const slug of ['CV', 'CV_zh']) {
         const row = cv.locator('[data-cv-paper="' + number + '"]');
         await expect(row).toContainText('ICLR 2027');
         const resources = row.locator('a.publication-resource-link');
-        await expect(resources).toHaveCount(number === 1 ? 2 : 1);
+        await expect(resources).toHaveCount(number === 1 ? 3 : 1);
         await expect(resources.first()).toHaveAttribute('href', 'https://openreview.net/forum?id=' + id);
-        if (number === 1) await expect(resources.nth(1)).toHaveAttribute('href', 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter');
+        if (number === 1) {
+          await expect(resources.nth(1)).toHaveAttribute('href', 'https://arxiv.org/abs/2612.35021');
+          await expect(resources.nth(2)).toHaveAttribute('href', 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter');
+        }
       }
       const expectedName = slug === 'CV_zh' ? '乔鑫宝' : 'Xinbao Qiao';
       await expect(cv.locator('h2')).toContainText(expectedName);
@@ -880,6 +886,19 @@ for (const width of [320, 390, 1440]) {
     await expect(entries).toHaveCount(5);
     for (const language of ['en', 'zh']) {
       if (language === 'zh') await page.locator('.wiki-search-language-seg').getByRole('button', { name: '中文' }).click();
+      const names = news.locator('li > div > p > a.wiki-profile-link');
+      await expect(names).toHaveText(Array(2).fill(language === 'zh' ? '乔鑫宝' : 'Xinbao Qiao'));
+      for (const name of await names.all()) {
+        await expect(name).toHaveCSS('display', 'inline');
+        const sharesLine = await name.evaluate(link => {
+          const range = document.createRange();
+          range.selectNodeContents(link.nextSibling);
+          const next = range.getClientRects()[0];
+          const box = link.getBoundingClientRect();
+          return next.top < box.bottom && next.bottom > box.top;
+        });
+        expect(sharesLine, 'The profile link and the following words share the first line').toBe(true);
+      }
       const seen = new Set();
       for (const entry of await entries.all()) {
         const reader = entry.locator('[data-paper-acceptance]');

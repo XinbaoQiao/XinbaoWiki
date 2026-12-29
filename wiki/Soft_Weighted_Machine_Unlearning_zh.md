@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
-description: 将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。
+description: 调整样本权重有助于缩小群体间的错误率差距，同时保留直接删除样本会丢掉的预测信息。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.722Z'
-content_hash: 'sha256:2e3f899a57953a4de54060cfdd8ffd5979bab1d094682e63fe8589dadc221383'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:04:49.335Z'
+content_hash: 'sha256:24ecce4126c18ed969b5e55721f4d87d69c8c7174ad9f5c750849bdb9faf854f'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-12-29'
 name: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 language: zh
-summary: 将样本去留的二元决策推广为连续重加权，在估计效用损失的约束下优化模型公平性或对抗鲁棒性。
+summary: 调整样本权重有助于缩小群体间的错误率差距，同时保留直接删除样本会丢掉的预测信息。
 dates: 2026年1月20日至27日
 authors:
   - Xinbao Qiao
@@ -39,7 +39,7 @@ links:
     url: 'https://ojs.aaai.org/index.php/AAAI/article/view/39681'
 paper_highlight:
   tldr: >-
-    以公平性或对抗鲁棒性为目标时，完全删除某些训练样本可能损失有用信息。软加权遗忘通过凸二次规划联合优化样本权重，并约束预估效用损失。在所测任务中，该方法通常比二元删除保留了更多预测效用。
+    删除一条加剧偏差的样本，也可能丢掉有助于准确预测的信息。软加权遗忘在限制预估效用损失的条件下，分别调整每条样本的权重。在改善公平性或对抗鲁棒性的实验中，这种方法通常比直接删除样本更能保留模型的预测能力。
   image: /papers/soft-weighted/overview.webp
   image_alt: 两条路径从同一组影响估计出发。一条决定保留或删除每个样本，另一条先调节样本的权重，再更新模型。
   width: 1398

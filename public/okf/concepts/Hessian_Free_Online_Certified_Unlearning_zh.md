@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Hessian-Free Online Certified Unlearning
-description: 利用训练轨迹预计算样本级参数修正量，结合误差界校准噪声，实现无需构造或求逆完整 Hessian 矩阵的在线认证遗忘。
+description: 沿训练轨迹预先估计每条记录的影响，可减少每次收到认证删除请求后要做的计算。
 tags:
   - zh
   - publication
@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.645Z'
-content_hash: 'sha256:a7ad02cf6bbcad3f2b555b1bcc970257791581a20db99b54ef639339f10d2c6e'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:05:53.833Z'
+content_hash: 'sha256:cadd8943bbe002ed5905b28755d8e6658e14eaab584decb7819af2a5575da922'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:

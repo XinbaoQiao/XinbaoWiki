@@ -2,8 +2,8 @@
 type: publication
 title: Hessian-Free Online Certified Unlearning
 description: >-
-  Trajectory-based corrections and calibrated noise enable certified online
-  unlearning without constructing or inverting the full Hessian.
+  Precomputing each record’s influence from the training trajectory reduces the
+  work needed for each certified deletion.
 tags:
   - en
   - publication
@@ -11,14 +11,14 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T14:25:16.647Z'
-content_hash: 'sha256:4a2dbb5f2a6718d94d51eb75a3cbeda0843fd8f067ea80662873de7841dd5404'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:05:53.843Z'
+content_hash: 'sha256:2dab84522e20499c0a369d31bae1eb8d5ad1dc879578c246427241d0f69736e8'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 name: Hessian-Free Online Certified Unlearning
 summary: >-
-  Trajectory-based corrections and calibrated noise enable certified online
-  unlearning without constructing or inverting the full Hessian.
+  Precomputing each record’s influence from the training trajectory reduces the
+  work needed for each certified deletion.
 dates: 24-28 April 2025
 authors:
   - Xinbao Qiao
@@ -41,11 +41,12 @@ links:
     url: 'https://github.com/XinbaoQiao/Hessian-Free-Certified-Unlearning'
 paper_highlight:
   tldr: >-
-    The method precomputes a correction vector for each example from the
-    training trajectory using Hessian–vector products. At deletion time it sums
-    the relevant corrections and adds noise calibrated to the approximation
-    error bound. Under the stated assumptions, this certifies successive
-    deletions without inverting the Hessian.
+    Even when training stops before convergence, its trajectory can reveal how
+    each record shaped the model. Hessian–vector products let the method
+    precompute these effects without inverting a large matrix. Each deletion
+    then requires adding stored corrections and calibrated noise, which limits
+    how well an observer can distinguish the result from retraining under the
+    stated assumptions.
   image: /papers/hessian-free/overview.webp
   image_alt: >-
     The left side estimates the effect of a record at the end of training. The

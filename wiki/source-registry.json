@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:7656973b1670ab34964f93d87d205dd617a6f966e7583866db8dd2e472eb4387",
+  "contentHash": "sha256:b7490cb5ad56db39d4888b55098b30a30e8df352bd0d92e70e370fca0828c273",
   "sources": [
     {
       "id": "src-03b02edf8ea59d6e",
@@ -1185,6 +1185,45 @@
           "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
           "locations": [
             "frontmatter.links[2].url"
+          ],
+          "citation": false,
+          "footnote": false
+        }
+      ]
+    },
+    {
+      "id": "src-4315b09c330f62fd",
+      "url": "https://arxiv.org/pdf/2612.35021",
+      "kind": "scholarly-publication",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:4315b09c330f62fdbc9eea654ae47eb9c54dd0fe9130b2c91f5487681109f9f0"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 180
+      },
+      "pages": [
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
+          "locations": [
+            "frontmatter.links[3].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+          "locations": [
+            "frontmatter.links[3].url"
           ],
           "citation": false,
           "footnote": false
@@ -2695,6 +2734,81 @@
       ]
     },
     {
+      "id": "src-9bd352fd2eef9167",
+      "url": "https://arxiv.org/abs/2612.35021",
+      "kind": "scholarly-publication",
+      "hash": {
+        "algorithm": "sha256",
+        "scope": "canonical-url",
+        "value": "sha256:9bd352fd2eef91677758a864ef42695cf18fd869238f92849bfc0d1759c2f8df"
+      },
+      "check": {
+        "method": "scheduled-http-head-or-get",
+        "status": "not-checked",
+        "checkedAt": null,
+        "contentHash": null,
+        "maxAgeDays": 180
+      },
+      "pages": [
+        "CV",
+        "CV_zh",
+        "Decentralized_Free_Support_Wasserstein_Barycenter",
+        "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+        "Publications",
+        "Publications_zh"
+      ],
+      "evidence": [
+        {
+          "slug": "CV",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "CV_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
+          "locations": [
+            "frontmatter.links[2].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
+          "locations": [
+            "frontmatter.links[2].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "Publications",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "Publications_zh",
+          "locations": [
+            "body"
+          ],
+          "citation": true,
+          "footnote": false
+        }
+      ]
+    },
+    {
       "id": "src-9c87e838427e2bfd",
       "url": "https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter",
       "kind": "code-repository",
@@ -2740,7 +2854,7 @@
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
           "locations": [
-            "frontmatter.links[2].url"
+            "frontmatter.links[4].url"
           ],
           "citation": false,
           "footnote": false
@@ -2748,7 +2862,7 @@
         {
           "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
           "locations": [
-            "frontmatter.links[2].url"
+            "frontmatter.links[4].url"
           ],
           "citation": false,
           "footnote": false

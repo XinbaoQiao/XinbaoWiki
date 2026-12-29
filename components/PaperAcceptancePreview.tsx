@@ -127,9 +127,10 @@ export function PaperAcceptancePreview({ papers, acceptanceLinks, language, defa
             ? (language === 'zh' ? '论文首页' : 'First page')
             : copy.page;
           const label = paper.pdf && publicationResourceLabel(paper.pdf, language);
-          const resourceLabel = label === 'PDF' && paper.pageKind !== 'first-page'
-            ? (language === 'zh' ? '定稿 PDF' : 'Camera-ready PDF')
-            : label;
+          const resourceLabel = paper.pdfKind === 'arxiv-preprint' ? 'arXiv PDF'
+            : label === 'PDF' && paper.pageKind !== 'first-page'
+              ? (language === 'zh' ? '定稿 PDF' : 'Camera-ready PDF')
+              : label;
           const isActive = activePaper === index;
           return (
             <figure className={styles.paper} key={paper.slug} data-paper-slug={paper.slug} hidden={!isActive}>

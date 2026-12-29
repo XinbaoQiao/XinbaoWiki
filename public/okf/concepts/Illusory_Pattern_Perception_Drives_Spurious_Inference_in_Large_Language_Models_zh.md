@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
-description: 三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。
+description: 即使正面报道占比相同，语言模型也可能把报道更多的社群或公司评价得更高。
 tags:
   - zh
   - publication
@@ -10,18 +10,18 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-27T14:25:16.649Z'
-content_hash: 'sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:09:29.522Z'
+content_hash: 'sha256:03637b1f3d55b2243f24e7877ccdaa87805103bdafee9ffc06dae08bd5950e32'
+reviewed_at: '2026-12-29T09:09:39.502Z'
+review_due: '2027-12-29'
 language: zh
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-12-27'
+  reviewedAt: '2026-12-29T09:09:39.502Z'
+  reviewDue: '2027-12-29'
   pendingReview: false
   overdue: false
 retrieval:

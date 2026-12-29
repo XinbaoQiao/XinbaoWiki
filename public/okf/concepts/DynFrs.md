@@ -2,8 +2,8 @@
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
 description: >-
-  DynFrs accelerates exact unlearning in random forests by restricting each
-  example to a subset of trees and rebuilding subtrees on demand.
+  DynFrs can process several deletions with one branch repair while preserving
+  the distribution of a forest retrained on the remaining data.
 tags:
   - en
   - publication
@@ -11,18 +11,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T14:25:16.638Z'
-content_hash: 'sha256:84c6062535647e32e67f971594b959f847e2bb4f9593fefbdeadb3b2dc9a1d84'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.235Z'
+content_hash: 'sha256:32977c209ec7a28f31a7c8420c787291f524f967461845df040450378dd8f00a'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 language: en
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:

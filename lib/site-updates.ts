@@ -18,6 +18,8 @@ export type AcceptedPaper = AcceptedPaperLink & {
   width: number;
   height: number;
   pdf?: string;
+  // A preprint download and the approved first-page image can be different versions.
+  pdfKind?: 'arxiv-preprint';
   // An approved first-page snapshot may be shared without declaring it camera-ready.
   pageKind?: 'first-page';
 };
@@ -80,7 +82,9 @@ const dwbFirstPage = {
   title: 'Decentralized Free-Support Wasserstein Barycenter',
   image: '/papers/dwb-iclr-2027/camera-ready-first-page.webp',
   width: 1200,
-  height: 1553
+  height: 1553,
+  pdf: 'https://arxiv.org/pdf/2612.35021',
+  pdfKind: 'arxiv-preprint'
 } satisfies AcceptedPaper;
 
 const eviconFirstPage = {
@@ -93,7 +97,7 @@ const eviconFirstPage = {
 } satisfies AcceptedPaper;
 
 const siteUpdateEvents: readonly SiteUpdateEvent[] = [
-  // Same decision batch; author-approved first-page images and selected figures only.
+  // Same decision batch. Only the barycenter paper has a public preprint.
   {
     dateTime: '2026-12-17',
     en: {

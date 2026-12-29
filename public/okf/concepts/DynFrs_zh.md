@@ -1,7 +1,7 @@
 ---
 type: publication
 title: 'DynFrs: An Efficient Framework for Machine Unlearning in Random Forest'
-description: DynFrs 通过限制样本参与训练的树数和按需重建子树，降低随机森林精确遗忘的更新开销。
+description: DynFrs 可以把多次删除合并为一次分支重建，并保证更新后的随机森林与用剩余数据重新训练的森林同分布。
 tags:
   - zh
   - publication
@@ -9,18 +9,18 @@ tags:
   - iclr-2025-poster
   - iclr-2025
 timestamp: '2026-05-05T23:25:14+08:00'
-modified: '2026-12-27T14:25:16.636Z'
-content_hash: 'sha256:109fbbd3ee0be10a29a1fcf3037debe98c9ebc6a5de721a34515f583243f7d69'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-03-27'
+modified: '2026-12-29T09:04:49.226Z'
+content_hash: 'sha256:7a5d73883856d657928d14cdcf5a1f121f0e751675c52b99288bff850c4cad08'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-03-29'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-03-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-03-29'
   pendingReview: false
   overdue: false
 retrieval:

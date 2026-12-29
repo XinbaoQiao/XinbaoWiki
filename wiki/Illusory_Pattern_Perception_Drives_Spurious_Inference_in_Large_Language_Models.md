@@ -2,9 +2,8 @@
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 description: >-
-  In three experiments comparing humans and nine language models, the models
-  often inferred stronger spurious associations. Sparse autoencoders revealed
-  features linked to frequency bias.
+  Language models can mistake more coverage for a better record, even when the
+  share of positive reports is identical.
 tags:
   - en
   - publication
@@ -13,15 +12,14 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-27T14:25:16.651Z'
-content_hash: 'sha256:80194a2d0b7ae9e6b4fb0a4191c17ed4874f615f0167651a201b541e62b9f3bf'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:09:29.523Z'
+content_hash: 'sha256:fe1082256eb4696f254316a8ff9e0cd0ec5feb791740432ef08dbb76dd0df88a'
+reviewed_at: '2026-12-29T09:09:39.502Z'
+review_due: '2027-12-29'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 summary: >-
-  In three experiments comparing humans and nine language models, the models
-  often inferred stronger spurious associations. Sparse autoencoders revealed
-  features linked to frequency bias.
+  Language models can mistake more coverage for a better record, even when the
+  share of positive reports is identical.
 occupation: NeurIPS 2026 paper
 dates: 6-12 December 2026
 authors:
@@ -49,10 +47,11 @@ links:
     url: 'https://github.com/NusIoraPrivacy/illusory'
 paper_highlight:
   tldr: >-
-    Across three experiments, nine language models often inferred stronger
-    spurious associations than human participants. Most models favored the
-    company with more coverage despite equal proportions of positive reports.
-    Sparse autoencoders identified features associated with frequency bias.
+    When two companies or communities had the same share of positive reports,
+    language models tended to favor the one with more coverage. Across nine
+    models, this bias was stronger on average than in humans. In three open
+    models, changing internal features linked to frequency weakened the bias in
+    the community task.
   image: /papers/illusory-pattern/overview.webp
   image_alt: >-
     The three tasks compare judgments about communities, companies and possible

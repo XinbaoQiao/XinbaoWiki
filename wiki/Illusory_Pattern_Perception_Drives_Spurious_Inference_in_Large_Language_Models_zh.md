@@ -1,7 +1,7 @@
 ---
 type: publication
 title: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
-description: 三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。
+description: 即使正面报道占比相同，语言模型也可能把报道更多的社群或公司评价得更高。
 tags:
   - zh
   - publication
@@ -10,13 +10,13 @@ tags:
   - neurips-2026
   - llm-reliability
 timestamp: '2026-09-25T13:49:35+09:00'
-modified: '2026-12-27T14:25:16.649Z'
-content_hash: 'sha256:20b39c32ff9d0f30b29fc6e2a543a393e5a0abeccebc1661d93c3a1f60d6ae47'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:09:29.522Z'
+content_hash: 'sha256:03637b1f3d55b2243f24e7877ccdaa87805103bdafee9ffc06dae08bd5950e32'
+reviewed_at: '2026-12-29T09:09:39.502Z'
+review_due: '2027-12-29'
 name: Illusory Pattern Perception Drives Spurious Inference in Large Language Models
 language: zh
-summary: 三项人机对照实验发现，受测语言模型在多项任务中比人更容易推断出虚假关联。稀疏自编码器分析识别出与频次偏差相关的内部特征。
+summary: 即使正面报道占比相同，语言模型也可能把报道更多的社群或公司评价得更高。
 dates: 2026年12月6日至12日
 authors:
   - Peihua Mai
@@ -43,7 +43,7 @@ links:
     url: 'https://github.com/NusIoraPrivacy/illusory'
 paper_highlight:
   tldr: >-
-    三项人机对照实验发现，受测语言模型在多项任务中更容易推断出缺乏统计依据的关联。例如，正面报道占比相同时，多数模型仍偏向投资报道较多的公司。研究者用稀疏自编码器识别出与频次偏差相关的内部特征。
+    在社群评价和投资选择中，即使正面报道占比相同，九个语言模型平均也比人类更偏向报道较多的公司或社群。研究者在三个开放模型中干预了与出现频率相关的内部特征，减弱了它们在社群评价任务中的这种偏好。
   image: /papers/illusory-pattern/overview.webp
   image_alt: 三项任务分别涉及社群评价、投资选择和事件间的因果判断。研究者还分析了模型作出不同选择时内部活动的变化。
   width: 1800

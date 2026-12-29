@@ -2,8 +2,8 @@
 type: publication
 title: 'Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness'
 description: >-
-  Soft-weighted unlearning optimizes continuous sample weights to improve
-  fairness or adversarial robustness while bounding estimated utility loss.
+  Reweighting examples can narrow error gaps between groups while preserving
+  information that outright deletion would discard.
 tags:
   - en
   - publication
@@ -12,18 +12,18 @@ tags:
   - aaai-2026
   - machine-unlearning
 timestamp: '2026-05-05T21:39:01+08:00'
-modified: '2026-12-27T14:25:16.723Z'
-content_hash: 'sha256:9c375f7d48b499b13f6f3f793d97822867c557ffd8f8af8fefac213897352646'
-reviewed_at: '2026-12-27T14:25:37.748Z'
-review_due: '2027-12-27'
+modified: '2026-12-29T09:04:49.345Z'
+content_hash: 'sha256:e12849c0ebc9d254fd8d54cf5cdf2954cce462fa7effabcd06fa6e43989bf678'
+reviewed_at: '2026-12-29T09:06:14.704Z'
+review_due: '2027-12-29'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-27T14:25:37.748Z'
-  reviewDue: '2027-12-27'
+  reviewedAt: '2026-12-29T09:06:14.704Z'
+  reviewDue: '2027-12-29'
   pendingReview: false
   overdue: false
 retrieval:

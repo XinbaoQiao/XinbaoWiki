@@ -328,7 +328,7 @@
       }
     ],
     "coverage": 0.6889,
-    "registeredSources": 71
+    "registeredSources": 73
   },
   "citationCoverage": {
     "pages": 90,
@@ -643,17 +643,17 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-27T16:25:35.067Z",
-        "reviewedAt": "2026-12-27T16:25:53.507Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:04:49.208Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-27T16:25:35.066Z",
-        "reviewedAt": "2026-12-27T16:25:53.507Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:04:49.196Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Data_Centric_Machine_Learning",
@@ -707,17 +707,17 @@
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.631Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T08:49:35.640Z",
+        "reviewedAt": "2026-12-29T08:50:50.045Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "title": "Decentralized Free-Support Wasserstein Barycenter",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.629Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T08:49:35.626Z",
+        "reviewedAt": "2026-12-29T08:50:50.045Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Distributed_Learning",
@@ -755,17 +755,17 @@
         "slug": "DynFrs",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.638Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:04:49.235Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "DynFrs_zh",
         "title": "DynFrs: An Efficient Framework for Machine Unlearning in Random Forest",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.636Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:04:49.226Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Education",
@@ -787,17 +787,17 @@
         "slug": "EviCon",
         "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.641Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:04:49.251Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "EviCon_zh",
         "title": "EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.640Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:05:53.823Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Experience",
@@ -835,33 +835,33 @@
         "slug": "Hessian_Free_Online_Certified_Unlearning",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.647Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:05:53.843Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Hessian_Free_Online_Certified_Unlearning_zh",
         "title": "Hessian-Free Online Certified Unlearning",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.645Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:05:53.833Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.651Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:09:29.523Z",
+        "reviewedAt": "2026-12-29T09:09:39.502Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh",
         "title": "Illusory Pattern Perception Drives Spurious Inference in Large Language Models",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.649Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:09:29.522Z",
+        "reviewedAt": "2026-12-29T09:09:39.502Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "index",
@@ -1043,17 +1043,17 @@
         "slug": "Publications",
         "title": "Publications",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.712Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:05:53.876Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Publications_zh",
         "title": "论文",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.711Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-03-27"
+        "modifiedAt": "2026-12-29T09:05:53.864Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-03-29"
       },
       {
         "slug": "Qiao_Xinbao_zh",
@@ -1163,17 +1163,17 @@
         "slug": "Soft_Weighted_Machine_Unlearning",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.723Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:04:49.345Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Soft_Weighted_Machine_Unlearning_zh",
         "title": "Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.722Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:04:49.335Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Synthetic_Data",
@@ -1243,17 +1243,17 @@
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-27T14:25:16.731Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:04:49.364Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-27T14:25:16.730Z",
-        "reviewedAt": "2026-12-27T14:25:37.748Z",
-        "reviewDue": "2027-12-27"
+        "modifiedAt": "2026-12-29T09:04:49.356Z",
+        "reviewedAt": "2026-12-29T09:06:14.704Z",
+        "reviewDue": "2027-12-29"
       },
       {
         "slug": "Xinbao_Qiao",
