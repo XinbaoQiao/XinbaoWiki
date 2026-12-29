@@ -53,7 +53,7 @@ ol.guide[data-research-guide] {
   color: var(--wiki-text);
   text-wrap: pretty;
 }
-.guide h4 { font-size: 1.14rem; }
+.guide h4 { font-size: max(17px, 1.14rem); }
 .guide a {
   text-decoration: underline;
   text-underline-offset: .18em;

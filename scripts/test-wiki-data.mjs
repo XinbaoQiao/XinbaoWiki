@@ -2891,14 +2891,15 @@ assert.match(styles, /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*\.wiki-
 assert.match(styles, /prefers-reduced-motion: reduce[\s\S]*wiki-portal-name-logos[\s\S]*animation: none/, 'homepage name motion honors reduced-motion settings');
 assert.match(styles, /\.wiki-portal-timeline \{[\s\S]*width: var\(--portal-updates-track-width\);[\s\S]*margin-left: var\(--portal-updates-track-offset\);[\s\S]*border-left: 4px solid var\(--site-theme-accent\);[\s\S]*border-radius: 2px;[\s\S]*background: color-mix/, 'homepage Updates consumes the shared track that keeps it and fixed cube faces centered under the search field');
 assert.doesNotMatch(styles, /\.wiki-portal-timeline \{[^}]*radial-gradient|\.wiki-portal-timeline \{[^}]*box-shadow:/, 'homepage timelines avoid wide promotional-card effects');
-assert.match(styles, /\.wiki-portal-news-preview \{[\s\S]*grid-template-columns: 80px minmax\(0, 1fr\);[\s\S]*margin-top: 8px;[\s\S]*padding-top: 8px;/, 'collapsed Latest Updates previews the newest dated item');
+assert.match(styles, /\.wiki-portal-news-preview \{[^}]*margin-top: 8px;[^}]*padding-top: 8px;/, 'collapsed Latest Updates previews the newest dated item');
 assert.match(homepagePortal, /latestUpdate\.date[\s\S]*latestUpdate\.title[\s\S]*latestUpdate\.detail/, 'the collapsed list offers one dated preview');
 assert.match(styles, /\.wiki-portal-news\[open\] \.wiki-portal-news-preview \{[\s\S]*display: none;/, 'expanded Latest Updates replaces the preview with the full feed');
 assert.match(styles, /\.wiki-portal-updates-window \{[\s\S]*height: auto;[\s\S]*max-height: none;[\s\S]*overflow: visible;/, 'expanded Latest Updates grows with content and uses page scroll only');
 assert.doesNotMatch(styles, /\.wiki-portal-updates-window \{[^}]*(?:overflow-y:\s*auto|--portal-updates-window-height|scrollbar-gutter:\s*stable)/s, 'expanded Latest Updates no longer nests a fixed-height scroll window');
 assert.match(styles, /\.wiki-portal-news-list \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*padding: 0 0 4px;/, 'the compact list uses the full reading width');
-assert.match(styles, /\.wiki-portal-news-list li \{[^}]*grid-template-columns: 86px minmax\(0, 1fr\);[^}]*padding: 14px 0;/, 'desktop timeline has a separate date column');
-assert.match(styles, /\.wiki-portal-timeline \.wiki-portal-news-list li \{[^}]*grid-template-columns: minmax\(0, 1fr\);/, 'phone dates move above the headline');
+assert.match(styles, /\.wiki-portal-news-preview,\s*\.wiki-portal-news-list li \{[^}]*grid-template-columns: 86px minmax\(0, 1fr\);[^}]*gap: 10px;/, 'collapsed and expanded updates share their date column');
+assert.match(styles, /\.wiki-portal-news-list li \{[^}]*padding: 14px 0;/, 'expanded updates retain row spacing');
+assert.match(styles, /@media \(max-width: 760px\) \{\s*\.wiki-portal-news-preview,\s*\.wiki-portal-timeline \.wiki-portal-news-list li \{[^}]*grid-template-columns: minmax\(0, 1fr\);/, 'both states move the date above the headline at the same width');
 assert.match(styles, /\.wiki-portal-directory \{[\s\S]*width: 100%;[\s\S]*\}[\s\S]*\.wiki-portal-directory summary \{[\s\S]*width: min\(100%, 620px\);[\s\S]*margin-inline: auto;/, 'homepage Browse restores a 920px expanded directory while retaining its original centered 620px summary');
 assert.match(styles, /@media \(max-width: 720px\) \{[\s\S]*\.wiki-portal-timeline \{[\s\S]*width: 100%;[\s\S]*margin-inline: 0;/, 'homepage timelines use the available width on small screens instead of inheriting narrow desktop search controls');
 assert.match(styles, /\.wiki-visitor-atlas-map \{[\s\S]*width: 100%;[\s\S]*height: auto;[\s\S]*aspect-ratio: 672 \/ 276;[\s\S]*overflow: hidden;/, 'visitor atlas uses one responsive, overflow-safe static map surface');

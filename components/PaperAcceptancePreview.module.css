@@ -89,7 +89,7 @@
   margin: 0;
   color: var(--site-theme-action-ink);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: max(15px, var(--fs-ui));
   line-height: 1.35;
   text-wrap: pretty;
 }
@@ -219,6 +219,22 @@
 .announcement .navigation {
   flex: 0 0 auto;
   margin: 0 0 0 auto;
+}
+
+/* Anchor a wrapped headline to the same first line as the date and pager. */
+@media (min-width: 761px) {
+  .announcement {
+    align-items: start;
+    column-gap: 6px;
+  }
+
+  .announcement > div:first-child {
+    padding-block-start: calc((var(--paper-pager-height) - var(--news-line)) / 2);
+  }
+
+  .announcement .navigation {
+    gap: 4px;
+  }
 }
 
 .navigation {
@@ -419,8 +435,6 @@
     margin-top: 12px;
   }
 
-  .highlight .paperTitle { font-size: 16px; }
-  .highlight .tldr { font-size: 13px; }
   .paper .resources { flex-wrap: wrap; }
   .media { height: auto; grid-template-rows: auto auto; }
   .paper .leadingImage { height: auto; }
@@ -446,10 +460,10 @@
 
 .gallery:not(.detailedGallery) .paper:not([hidden]) {
   display: grid;
-  grid-template-columns: clamp(68px, 21%, 98px) minmax(0, 1fr);
-  /* Keep the page at its native ratio. The caption determines the baseline
-     even when a long title wraps or an optional resource adds another line. */
-  align-items: end;
+  /* The archive has just a title and optional link. Keep the cover and the
+     first text line together regardless of which column is taller. */
+  grid-template-columns: var(--cover-width, clamp(60px, 22%, 68px)) minmax(0, 1fr);
+  align-items: start;
   gap: 14px;
   padding: 0;
   margin: 0;
@@ -477,6 +491,30 @@
   margin-top: 5px;
 }
 
+/* Reserve the same columns across the feed, including single-paper entries
+   where the headline already contains the title. */
+.gallery:not(.detailedGallery) .paper:has(.summary) {
+  --cover-width: min(28%, 112px);
+}
+
+.gallery:not(.detailedGallery) figcaption:has(.summary),
+.gallery:not(.detailedGallery) .brief:has(.summary) {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.gallery:not(.detailedGallery) .brief:has(.summary) {
+  flex: 1;
+  gap: 5px;
+}
+
+/* A short description can leave room above the link. Longer copy flows
+   below the intact page without moving its top edge. */
+.gallery:not(.detailedGallery) .brief:has(.summary) > span {
+  margin-top: auto;
+}
+
 /* The one-sentence description stays with the current paper. */
 .gallery:not(.detailedGallery) .summary {
   margin: 0;
@@ -491,8 +529,8 @@
 
 /* Keep a readable column on phones. Let the title span the row when the
    synopsis still fits beside the page, then stack the synopsis on narrow cards. */
-@container (width < 375px) {
-  .gallery:not(.detailedGallery) .paper:not([hidden]):has(figcaption > a + .brief .summary) {
+@container (width < 400px) {
+  .gallery:not(.detailedGallery) .paper:not([hidden]):has(.summary) {
     gap: 8px 12px;
   }
 
@@ -505,13 +543,17 @@
   }
 }
 
-@container (305px < width < 375px) {
+@container (305px < width < 400px) {
   .paper figcaption:has(.summary) > a {
     grid-area: 1 / 1 / 2 / -1;
   }
 }
 
 @container (max-width: 305px) {
+  .gallery:not(.detailedGallery) .paper:has(.summary) {
+    --cover-width: 64px;
+  }
+
   .paper figcaption > a + .brief:has(.summary) {
     grid-column: 1 / -1;
   }

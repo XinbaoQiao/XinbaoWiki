@@ -159,6 +159,55 @@ async function expectResourceAlignment(links) {
   expect(errors).toEqual([]);
 }
 
+async function expectCompactAlignment(figure) {
+  await figure.locator('img').evaluate(image => image.decode());
+  const layout = await figure.evaluate(el => {
+    const img = el.querySelector('img');
+    const rect = node => node?.getBoundingClientRect().toJSON();
+    const cover = rect(img.parentElement);
+    const image = rect(img);
+    const title = rect(el.querySelector('figcaption > a'));
+    const summary = rect(el.querySelector('[data-paper-summary]'));
+    const resource = rect(el.querySelector('figcaption .publication-resource-link'));
+    return {
+      slug: el.dataset.paperSlug, row: rect(el), cover, image, title, summary, resource,
+      natural: img.naturalWidth / img.naturalHeight
+    };
+  });
+  const { slug, row, cover, image, title, summary, resource } = layout;
+  // At intermediate widths the title spans the row above the two columns.
+  // At the narrowest width the summary can instead span the row below them.
+  const adjacent = [title, summary].find(box => box && box.left > cover.right);
+  expect(adjacent, slug + ' text beside the cover').toBeTruthy();
+  expect(Math.abs(cover.top - adjacent.top), slug + ' first row alignment').toBeLessThanOrEqual(1);
+  expect(Math.abs(image.top - adjacent.top), slug + ' visible page edge').toBeLessThanOrEqual(2);
+  expect(Math.abs(image.width / image.height - layout.natural), slug + ' intact first page').toBeLessThan(0.02);
+  expect(Math.abs(cover.left - row.left)).toBeLessThanOrEqual(1);
+  if (title && summary) {
+    expect(summary.top).toBeGreaterThanOrEqual(title.bottom - 1);
+    if (title.left <= cover.right) expect(title.bottom).toBeLessThanOrEqual(cover.top);
+    if (summary.left <= cover.right) {
+      expect(summary.top).toBeGreaterThanOrEqual(cover.bottom);
+      expect(Math.abs(summary.left - row.left)).toBeLessThanOrEqual(1);
+    }
+  }
+  if (resource) {
+    const text = summary ?? title;
+    expect(resource.top).toBeGreaterThanOrEqual(text.bottom - 1);
+    expect(Math.abs(resource.left - text.left)).toBeLessThanOrEqual(1);
+    expect(resource.right).toBeLessThanOrEqual(row.right + 1);
+    if (summary && summary.left > cover.right) {
+      // Short captions keep the PDF at the foot of the page. Longer text
+      // may need more height, but it must never push the cover down.
+      expect(Math.abs(resource.bottom - row.bottom), slug + ' PDF alignment').toBeLessThanOrEqual(1);
+    }
+    const link = figure.locator('figcaption .publication-resource-link');
+    await expect(link).toHaveCSS('display', 'inline-flex');
+    await expectResourceAlignment(link);
+  }
+  return { column: adjacent.left - row.left, summaryBeside: summary && summary.left > cover.right };
+}
+
 async function expectDatedHeadlines(container, width) {
   const rows = await container.locator('li:has(> time)').evaluateAll(items => items.map(li => {
     function firstLine(el) {
@@ -167,16 +216,66 @@ async function expectDatedHeadlines(container, width) {
       return range.getClientRects()[0];
     }
     const date = firstLine(li.querySelector('time'));
-    const title = firstLine(li.querySelector('a'));
+    const link = li.querySelector('a');
+    const title = firstLine(link);
+    const intro = li.querySelector(':scope > div > p');
+    const size = el => parseFloat(getComputedStyle(el).fontSize);
     return { dy: (date.top + date.bottom - title.top - title.bottom) / 2,
+      distinct: !intro || size(link) > size(intro),
       stacked: date.bottom <= title.top && Math.abs(date.left - title.left) <= 1 };
   }));
   expect(rows.length).toBeGreaterThan(0);
   for (const row of rows) {
+    expect(row.distinct, 'Update title is larger than its introduction').toBe(true);
     if (width <= 760) expect(row.stacked).toBe(true);
     else expect(Math.abs(row.dy)).toBeLessThanOrEqual(1.5);
   }
 }
+
+test('Page titles stay above chapter headings on both sides of the responsive breakpoints', async ({ page }) => {
+  for (const slug of ['EviCon', 'EviCon_zh', 'AI_and_Networks', 'AI_and_Networks_zh']) {
+    await page.goto(basePath + '/wiki/' + slug + '/', { waitUntil: 'networkidle' });
+    for (const width of [320, 372, 390, 720, 721, 761, 965, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 950 });
+      const levels = await page.locator('article.wiki-page').evaluate(article => {
+        const size = sel => parseFloat(getComputedStyle(article.querySelector(sel)).fontSize);
+        return [size('h1'), size('.wiki-body > h2'),
+          article.querySelector('.wiki-body > h3') ? size('.wiki-body > h3') : size('.wiki-body')];
+      });
+      expect(levels[0] - levels[1], slug + ' at ' + width).toBeGreaterThanOrEqual(3);
+      expect(levels[1] - levels[2], slug + ' at ' + width).toBeGreaterThanOrEqual(2);
+      await expectNoPageOverflow(page);
+    }
+  }
+});
+
+test('The first update retains its text columns and heading order when opened', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const news = page.locator('#portal-news');
+  const toggle = news.locator('> summary');
+  const preview = news.locator('.wiki-portal-news-preview');
+  const first = news.locator('.wiki-portal-news-list > li').first();
+  const left = async el => (await el.boundingBox()).x;
+  const font = el => el.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+  for (const width of [320, 481, 540, 760, 761, 1440]) {
+    await page.setViewportSize({ width, height: 950 });
+    await expect(preview).toBeVisible();
+    // Let the closed panel finish its width transition after a viewport change.
+    await news.evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
+    const dateX = await left(preview.locator('time'));
+    const titleX = await left(preview.locator('b'));
+    await toggle.click();
+    const title = first.locator('[data-paper-announcement] a');
+    await expect(title).toBeVisible();
+    expect(Math.abs(await left(first.locator('time')) - dateX)).toBeLessThanOrEqual(1);
+    expect(Math.abs(await left(title) - titleX)).toBeLessThanOrEqual(1);
+    const paperSize = await font(first.locator('figcaption > a:visible'));
+    expect(await font(title)).toBeGreaterThan(paperSize);
+    expect(paperSize).toBeGreaterThan(await font(first.locator('[data-paper-summary]')));
+    await expectDatedHeadlines(news, width);
+    await toggle.click();
+  }
+});
 
 for (const width of [320, 390, 768, 1440]) {
   test('Archive date and paper navigation alignment at ' + width, async ({ page }) => {
@@ -192,9 +291,11 @@ for (const width of [320, 390, 768, 1440]) {
       const controls = await preview.locator('[data-paper-navigation]').boundingBox();
       expect(summary.x + summary.width).toBeLessThanOrEqual(controls.x);
       expect(Math.abs(summary.y + summary.height / 2 - controls.y - controls.height / 2)).toBeLessThanOrEqual(1);
+      await expectCompactAlignment(preview.locator('figure:visible'));
       await preview.locator('[data-paper-navigation] button').last().click();
       await expect(preview.locator('output')).toHaveText('2 / 2');
       await expect(preview.locator('figure:visible')).toHaveCount(1);
+      await expectCompactAlignment(preview.locator('figure:visible'));
       await expectNoPageOverflow(page);
     }
   });
@@ -874,7 +975,7 @@ for (const slug of ['CV', 'CV_zh']) {
   }
 }
 
-for (const width of [320, 390, 1440]) {
+for (const width of [320, 390, 450, 768, 1440]) {
   test(`Compact previews follow the selected paper and language at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 960 });
     await page.clock.setFixedTime(new Date('2026-12-18T03:00:00Z'));
@@ -900,6 +1001,7 @@ for (const width of [320, 390, 1440]) {
         expect(sharesLine, 'The profile link and the following words share the first line').toBe(true);
       }
       const seen = new Set();
+      let column;
       for (const entry of await entries.all()) {
         const reader = entry.locator('[data-paper-acceptance]');
         if (!await reader.evaluate(el => el.open)) await reader.locator('summary').click();
@@ -917,39 +1019,10 @@ for (const width of [320, 390, 1440]) {
           await expect(summary).toHaveText(data.summary);
           await expect(entry.locator('a[href$="/wiki/' + localized + '/"]')).toHaveCount(1);
           await expect(reader.locator('img')).toHaveCount(1);
-          await figure.locator('img').evaluate(image => image.decode());
-          const layout = await figure.evaluate(el => {
-            const image = el.querySelector('img').getBoundingClientRect().toJSON();
-            const summary = el.querySelector('[data-paper-summary]').getBoundingClientRect().toJSON();
-            const title = el.querySelector('figcaption > a')?.getBoundingClientRect().toJSON();
-            const caption = el.querySelector('[data-paper-summary]').parentElement.getBoundingClientRect().toJSON();
-            const thumbnail = el.querySelector('img').parentElement.getBoundingClientRect();
-            const img = el.querySelector('img');
-            return { image, summary, title, caption, cardBottom: thumbnail.bottom, ratio: img.width / img.height, natural: img.naturalWidth / img.naturalHeight };
-          });
-          const besideImage = layout.summary.left > layout.image.right;
-          const lastLine = besideImage ? layout.caption.bottom : layout.title.bottom;
-          expect(Math.abs(layout.cardBottom - lastLine), slug + ' bottom alignment').toBeLessThanOrEqual(1);
-          expect(Math.abs(layout.image.bottom - lastLine), slug + ' visible page edge').toBeLessThanOrEqual(2);
-          expect(Math.abs(layout.ratio - layout.natural), slug + ' intact first page').toBeLessThan(0.02);
-          if (width === 390 && slug === 'Decentralized_Free_Support_Wasserstein_Barycenter') expect(besideImage).toBe(true);
-          if (layout.title && width <= 480 && !besideImage) {
-            expect(layout.summary.top).toBeGreaterThanOrEqual(Math.max(layout.title.bottom, layout.image.bottom) - 1);
-            expect(Math.abs(layout.summary.left - layout.image.left)).toBeLessThanOrEqual(2);
-          } else {
-            expect(besideImage).toBe(true);
-            if (layout.title) expect(layout.summary.top).toBeGreaterThanOrEqual(layout.title.bottom - 1);
-          }
-          const resources = figure.locator('figcaption .publication-resource-link');
-          for (const link of await resources.all()) {
-            await expect(link).toHaveCSS('display', 'inline-flex');
-            const offset = await link.evaluate(el => {
-              const b = el.getBoundingClientRect();
-              const icon = el.querySelector('svg').getBoundingClientRect();
-              return Math.abs((b.top + b.bottom - icon.top - icon.bottom) / 2);
-            });
-            expect(offset).toBeLessThanOrEqual(1);
-          }
+          const layout = await expectCompactAlignment(figure);
+          column ??= layout.column;
+          expect(Math.abs(layout.column - column), slug + ' shared text column').toBeLessThanOrEqual(1);
+          if (width === 390) expect(layout.summaryBeside).toBe(true);
           seen.add(slug);
         }
       }
@@ -958,6 +1031,40 @@ for (const width of [320, 390, 1440]) {
     }
   });
 }
+
+test('Changing language keeps open paper previews and the selected paper in both views', async ({ page }) => {
+  const errors = captureErrors(page);
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const news = page.locator('#portal-news');
+  await news.locator('> summary').click();
+  const batches = news.locator('li:has([data-paper-acceptance])');
+  const selected = [batches.first(), batches.last()];
+  const slugs = ['EviCon', 'DynFrs'];
+  await selected[1].locator('summary').click();
+  for (const batch of selected) {
+    await batch.locator('figure:visible img').evaluate(img => img.decode());
+    await batch.getByRole('region').press('End');
+    await batch.locator('figure:visible img').evaluate(img => img.decode());
+  }
+  for (const [language, suffix] of [['中文', '_zh'], ['EN', '']]) {
+    if (!suffix) {
+      await news.getByRole('button', { name: '详细', exact: true }).click();
+      await expect(news).toHaveAttribute('data-updates-view', 'detailed');
+    }
+    await page.locator('.wiki-search-language-seg').getByRole('button', { name: language, exact: true }).click();
+    await expect(news.locator('[data-paper-acceptance][open]')).toHaveCount(2);
+    for (const [i, batch] of selected.entries()) {
+      const figure = batch.locator('figure:visible');
+      await expect(figure).toHaveAttribute('data-paper-slug', slugs[i]);
+      await expect(figure.locator('a[href$="/wiki/' + slugs[i] + suffix + '/"]')).toBeVisible();
+      await expect(batch.locator('output')).toHaveText('2 / 2');
+      if (suffix) await expectCompactAlignment(figure);
+      else await expect(figure.locator('[data-paper-highlight]')).toContainText(synopsis(slugs[i]));
+    }
+  }
+  await expectNoPageOverflow(page);
+  expect(errors).toEqual([]);
+});
 
 test('Updates archive retains the older bilingual events and all seven first-page previews', async ({ page }) => {
   const errors = captureErrors(page);
@@ -984,11 +1091,13 @@ test('Updates archive retains the older bilingual events and all seven first-pag
     for (const item of await edition.locator('[data-paper-acceptance]').all()) {
       const active = item.locator('figure:visible');
       await expect(active).toHaveCount(1);
+      await expectCompactAlignment(active);
       visited.add(await active.getAttribute('data-paper-slug'));
       const pager = item.locator('[data-paper-navigation]');
       if (await pager.count()) {
         await pager.getByRole('button').last().click();
         await expect(item.locator('img')).toHaveCount(1);
+        await expectCompactAlignment(active);
         visited.add(await active.getAttribute('data-paper-slug'));
       }
     }
@@ -1111,6 +1220,23 @@ for (const [width, suffix] of [[390, '_zh'], [1440, '']]) {
     await expect(note).toBeVisible();
     const year = value => filters.getByRole('button', { name: value, exact: true });
     const rows = page.locator('.publication-results tbody tr');
+    const alignment = await rows.evaluateAll(items => items.map(row => {
+      const firstLine = link => {
+        const range = document.createRange();
+        range.selectNodeContents(document.createTreeWalker(link, NodeFilter.SHOW_TEXT).nextNode());
+        const rect = range.getClientRects()[0];
+        return (rect.top + rect.bottom) / 2;
+      };
+      const title = row.cells[0].querySelector('strong a');
+      const venue = row.cells[1].querySelector('a');
+      const summary = row.cells[0].querySelector('em');
+      const size = el => parseFloat(getComputedStyle(el).fontSize);
+      return { dy: Math.abs(firstLine(title) - firstLine(venue)), distinct: size(title) > size(summary) };
+    }));
+    for (const row of alignment) {
+      expect(row.distinct).toBe(true);
+      if (width > 720) expect(row.dy).toBeLessThanOrEqual(1.5);
+    }
     if (width <= 720) {
       // Simulate a network chunk boundary between a title and its venue.
       const state = await rows.first().evaluate(row => {

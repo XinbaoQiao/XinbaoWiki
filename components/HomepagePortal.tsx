@@ -1066,9 +1066,12 @@ export function HomepagePortal({ navigation, paperHighlights, updatesAsOf }: Pro
             <ol className="wiki-portal-news-list">
               {recentUpdates.map((item) => {
                 const headline = item.headline ?? item.title;
+                // Translated headlines change on a language switch. Keep the same
+                // paper batch mounted so open rows and carousel positions survive.
+                const identity = item.papers?.map(paper => paper.slug).join(',') ?? item.title;
                 const announcement = <WikiLink href={withBasePath(item.href)} titleMorphSlug={wikiSlugFromHref(item.href)} titleMorphDestTitle={item.title}>{headline}</WikiLink>;
                 return (
-                  <li key={`${item.dateTime}-${item.title}`}>
+                  <li key={`${item.dateTime}-${identity}`}>
                     <time dateTime={item.dateTime}>{item.date}</time>
                     <div>
                       {(newsOpen || acceptanceWarm) && item.papers
