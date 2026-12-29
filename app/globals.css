@@ -4344,7 +4344,7 @@ details[data-animated-disclosure]::details-content {
   }
 }
 
-.wiki-portal-news-list a:where(:not(.publication-resource-link)) {
+.wiki-portal-news-list a:where(:not(.publication-resource-link, p a)) {
   display: block;
   font-size: 14px;
   font-weight: 700;

@@ -18,6 +18,8 @@ export type AcceptedPaper = AcceptedPaperLink & {
   width: number;
   height: number;
   pdf?: string;
+  // A preprint download and the approved first-page image can be different versions.
+  pdfKind?: 'arxiv-preprint';
   // An approved first-page snapshot may be shared without declaring it camera-ready.
   pageKind?: 'first-page';
 };
