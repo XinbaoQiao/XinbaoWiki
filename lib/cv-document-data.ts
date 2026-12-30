@@ -194,7 +194,7 @@ const en: CvDocumentModel = {
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
-        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+        { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
       ]
     },
     {
@@ -395,7 +395,7 @@ const zh: CvDocumentModel = {
       links: [
         { href: 'https://openreview.net/forum?id=FFXvnzM254', label: 'OpenReview' },
         { href: 'https://arxiv.org/abs/2606.13732', label: 'arXiv' },
-        { href: 'https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse', label: 'Code (GitHub)' }
+        { href: 'https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter', label: 'Code (GitHub)' }
       ]
     },
     {

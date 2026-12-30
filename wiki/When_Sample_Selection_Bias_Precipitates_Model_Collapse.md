@@ -12,10 +12,10 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-29T09:04:49.364Z'
-content_hash: 'sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-12-29'
+modified: '2026-12-30T14:02:35.246Z'
+content_hash: 'sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-12-30'
 name: When Sample Selection Bias Precipitates Model Collapse
 summary: >-
   Filtering synthetic data can accelerate model collapse when each site
@@ -42,7 +42,7 @@ links:
     url: 'https://arxiv.org/abs/2606.13732'
   - label: Code
     url: >-
-      https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse
+      https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
   - label: ICML 2026 conference
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:

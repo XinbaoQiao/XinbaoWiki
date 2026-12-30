@@ -260,10 +260,10 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-29T09:04:49.208Z",
-      "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "modifiedAt": "2026-12-30T14:02:35.141Z",
+      "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -272,7 +272,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -299,7 +298,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -322,7 +320,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
+        "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
         "textFields": [
           "title",
           "aliases",
@@ -1391,10 +1389,10 @@
         "publication-list"
       ],
       "timestamp": "2026-06-01T22:00:31+08:00",
-      "modifiedAt": "2026-12-29T09:05:53.876Z",
-      "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "modifiedAt": "2026-12-30T14:02:35.207Z",
+      "contentHash": "sha256:c2f38dd4068b665c542f3acfaae676234f64c58a2900a3a841d43d7fd875d3a2",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -1402,7 +1400,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -1428,7 +1425,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -1451,7 +1447,7 @@
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
+        "contentHash": "sha256:c2f38dd4068b665c542f3acfaae676234f64c58a2900a3a841d43d7fd875d3a2",
         "textFields": [
           "title",
           "aliases",
@@ -2089,15 +2085,15 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-29T09:04:49.364Z",
-      "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-12-29",
+      "modifiedAt": "2026-12-30T14:02:35.246Z",
+      "contentHash": "sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-12-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
-        "src-4144e3776ac496d0",
         "src-766234e11681dad2",
-        "src-94b169d5c233e588"
+        "src-94b169d5c233e588",
+        "src-9c87e838427e2bfd"
       ],
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
@@ -2108,7 +2104,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
+        "contentHash": "sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad",
         "textFields": [
           "title",
           "aliases",
@@ -2724,15 +2720,15 @@
         "synthetic-data"
       ],
       "timestamp": "2026-06-02T22:56:50+08:00",
-      "modifiedAt": "2026-12-29T09:04:49.356Z",
-      "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-12-29",
+      "modifiedAt": "2026-12-30T14:02:35.236Z",
+      "contentHash": "sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-12-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
-        "src-4144e3776ac496d0",
         "src-766234e11681dad2",
-        "src-94b169d5c233e588"
+        "src-94b169d5c233e588",
+        "src-9c87e838427e2bfd"
       ],
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
@@ -2743,7 +2739,7 @@
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
+        "contentHash": "sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d",
         "textFields": [
           "title",
           "aliases",
@@ -4093,10 +4089,10 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-29T09:04:49.196Z",
-      "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "modifiedAt": "2026-12-30T14:02:35.127Z",
+      "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -4105,7 +4101,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -4132,7 +4127,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -4155,7 +4149,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
+        "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
         "textFields": [
           "title",
           "aliases",
@@ -4269,10 +4263,10 @@
         "论文列表"
       ],
       "timestamp": "2026-06-01T22:04:00+08:00",
-      "modifiedAt": "2026-12-29T09:05:53.864Z",
-      "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "modifiedAt": "2026-12-30T14:02:35.194Z",
+      "contentHash": "sha256:b64a9cad24b3581cb55861dbe938a1dfb97188e3070a2761b7ab8f213b8918ad",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -4280,7 +4274,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -4306,7 +4299,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -4329,7 +4321,7 @@
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
+        "contentHash": "sha256:b64a9cad24b3581cb55861dbe938a1dfb97188e3070a2761b7ab8f213b8918ad",
         "textFields": [
           "title",
           "aliases",

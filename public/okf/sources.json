@@ -33,7 +33,7 @@
     },
     "meaning": "Registry generation proves declaration and page association, not remote availability or factual correctness"
   },
-  "contentHash": "sha256:a95a45f4fe17f6eaab461532769fa5b82c725c3479160456e20e1af5e68ed956",
+  "contentHash": "sha256:2f3d71e8b91861a5735b8c6b7984ddf4d2358e10a843689b56a002b02371d188",
   "sources": [
     {
       "id": "src-03bf1b2f9af65762",
@@ -1035,81 +1035,6 @@
           ],
           "citation": true,
           "footnote": true
-        }
-      ]
-    },
-    {
-      "id": "src-4144e3776ac496d0",
-      "url": "https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse",
-      "kind": "code-repository",
-      "hash": {
-        "algorithm": "sha256",
-        "scope": "canonical-url",
-        "value": "sha256:4144e3776ac496d0d8fe4c09bd5c494614f3e4379403fdba91d7130a64a77717"
-      },
-      "check": {
-        "method": "scheduled-http-head-or-get",
-        "status": "not-checked",
-        "checkedAt": null,
-        "contentHash": null,
-        "maxAgeDays": 90
-      },
-      "pages": [
-        "CV",
-        "CV_zh",
-        "Publications",
-        "Publications_zh",
-        "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-        "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
-      ],
-      "evidence": [
-        {
-          "slug": "CV",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
-          "footnote": false
-        },
-        {
-          "slug": "CV_zh",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
-          "footnote": false
-        },
-        {
-          "slug": "Publications",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
-          "footnote": false
-        },
-        {
-          "slug": "Publications_zh",
-          "locations": [
-            "body"
-          ],
-          "citation": true,
-          "footnote": false
-        },
-        {
-          "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
-          "locations": [
-            "frontmatter.links[2].url"
-          ],
-          "citation": false,
-          "footnote": false
-        },
-        {
-          "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
-          "locations": [
-            "frontmatter.links[2].url"
-          ],
-          "citation": false,
-          "footnote": false
         }
       ]
     },
@@ -2637,7 +2562,9 @@
         "Projects",
         "Projects_zh",
         "Publications",
-        "Publications_zh"
+        "Publications_zh",
+        "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
+        "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh"
       ],
       "evidence": [
         {
@@ -2702,6 +2629,22 @@
             "body"
           ],
           "citation": true,
+          "footnote": false
+        },
+        {
+          "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
+          "locations": [
+            "frontmatter.links[2].url"
+          ],
+          "citation": false,
+          "footnote": false
+        },
+        {
+          "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
+          "locations": [
+            "frontmatter.links[2].url"
+          ],
+          "citation": false,
           "footnote": false
         }
       ]

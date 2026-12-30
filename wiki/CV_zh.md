@@ -8,10 +8,10 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-29T09:04:49.196Z'
-content_hash: 'sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-03-29'
+modified: '2026-12-30T14:02:35.127Z'
+content_hash: 'sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-03-30'
 name: 简历
 language: zh
 summary: 乔鑫宝的学术简历。现为香港中文大学信息工程系博士生。
@@ -89,7 +89,7 @@ translation_of: CV
   **乔鑫宝**†、杜相龙、刘巍、张婧琦、麦佩华、张萌†、庞严†。\
   揭示有偏筛选如何加速模型坍缩，并用跨站点参考分布缓解递归训练中的多样性损失。\
   ICML 2026，韩国首尔。\
-  链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse)。
+  链接：[OpenReview](https://openreview.net/forum?id=FFXvnzM254)、[arXiv](https://arxiv.org/abs/2606.13732)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**。\
   **乔鑫宝**、丁宁宁、程雨诗、张萌†。\
   通过调整样本权重改善公平性或对抗鲁棒性，同时限制预估的效用损失。\

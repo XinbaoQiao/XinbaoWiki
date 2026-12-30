@@ -11,7 +11,7 @@
   "source": {
     "directory": "wiki",
     "files": 94,
-    "contentHash": "a25d02a0bdc322446b2a5c6e4ba976d99146581725c87803f62b1c87a0f9bc31",
+    "contentHash": "c938ccbeca2cf8d6a29ceed5ecf473dd90e6618063bc76535780837d2440d6cc",
     "hashAlgorithm": "sha256"
   },
   "bundle": {
@@ -19,7 +19,7 @@
     "concepts": "concepts/*.md",
     "hiddenPagesExcluded": 4,
     "publicPages": 90,
-    "sources": 65,
+    "sources": 64,
     "sourceRegistry": "sources.json"
   },
   "maintenance": {

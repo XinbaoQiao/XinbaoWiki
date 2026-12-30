@@ -328,7 +328,7 @@
       }
     ],
     "coverage": 0.6889,
-    "registeredSources": 73
+    "registeredSources": 72
   },
   "citationCoverage": {
     "pages": 90,
@@ -643,17 +643,17 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-29T09:04:49.208Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29"
+        "modifiedAt": "2026-12-30T14:02:35.141Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-29T09:04:49.196Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29"
+        "modifiedAt": "2026-12-30T14:02:35.127Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30"
       },
       {
         "slug": "Data_Centric_Machine_Learning",
@@ -1043,17 +1043,17 @@
         "slug": "Publications",
         "title": "Publications",
         "language": "en",
-        "modifiedAt": "2026-12-29T09:05:53.876Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29"
+        "modifiedAt": "2026-12-30T14:02:35.207Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30"
       },
       {
         "slug": "Publications_zh",
         "title": "论文",
         "language": "zh",
-        "modifiedAt": "2026-12-29T09:05:53.864Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29"
+        "modifiedAt": "2026-12-30T14:02:35.194Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30"
       },
       {
         "slug": "Qiao_Xinbao_zh",
@@ -1243,17 +1243,17 @@
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "en",
-        "modifiedAt": "2026-12-29T09:04:49.364Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-12-29"
+        "modifiedAt": "2026-12-30T14:02:35.246Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-12-30"
       },
       {
         "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "title": "When Sample Selection Bias Precipitates Model Collapse",
         "language": "zh",
-        "modifiedAt": "2026-12-29T09:04:49.356Z",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-12-29"
+        "modifiedAt": "2026-12-30T14:02:35.236Z",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-12-30"
       },
       {
         "slug": "Xinbao_Qiao",

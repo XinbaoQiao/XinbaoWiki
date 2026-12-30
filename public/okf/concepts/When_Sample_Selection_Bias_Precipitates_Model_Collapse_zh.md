@@ -10,10 +10,10 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-29T09:04:49.356Z'
-content_hash: 'sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-12-29'
+modified: '2026-12-30T14:02:35.236Z'
+content_hash: 'sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-12-30'
 language: zh
 aliases:
   - 样本选择偏差何以促成模型坍缩
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-29T09:06:14.704Z'
-  reviewDue: '2027-12-29'
+  reviewedAt: '2026-12-30T14:03:00.317Z'
+  reviewDue: '2027-12-30'
   pendingReview: false
   overdue: false
 retrieval:
@@ -31,9 +31,9 @@ retrieval:
   chunking: markdown-heading-v1
 source_ids:
   - src-03bf1b2f9af65762
-  - src-4144e3776ac496d0
   - src-766234e11681dad2
   - src-94b169d5c233e588
+  - src-9c87e838427e2bfd
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md
 ---
 当各站点的数据分布不同时，依据本地样本筛选合成数据可能反复剔除全局分布中的尾部样本，加速[模型坍缩](./Model_Collapse_zh.md)。本文分析了选择偏差在递归训练中的累积机制，并提出在保留原始数据的条件下跨站点构建 Wasserstein 参考分布。实验表明，这种协作筛选方法能缓解生成数据的多样性流失。

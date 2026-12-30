@@ -10,10 +10,10 @@ tags:
   - profile
   - cv-summary
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-29T09:04:49.208Z'
-content_hash: 'sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-03-29'
+modified: '2026-12-30T14:02:35.141Z'
+content_hash: 'sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-03-30'
 name: Curriculum Vitae
 summary: >-
   Academic CV of Xinbao Qiao, PhD student in Information Engineering at The
@@ -91,7 +91,7 @@ Link icons: OpenReview · arXiv · Code (GitHub) · Publisher.
   **Xinbao Qiao**†, Xianglong Du, Wei Liu, Jingqi Zhang, Peihua Mai, Meng Zhang†, Yan Pang†.\
   Shows how biased filtering can accelerate model collapse and how shared references limit diversity loss.\
   ICML 2026, Seoul, South Korea.\
-  Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse).
+  Links: [OpenReview](https://openreview.net/forum?id=FFXvnzM254), [arXiv](https://arxiv.org/abs/2606.13732), [GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter).
 - **Paper #5: [[Soft_Weighted_Machine_Unlearning|Beyond Binary Erasure: Soft-Weighted Unlearning for Fairness and Robustness]]**.\
   **Xinbao Qiao**, Ningning Ding, Yushi Cheng, Meng Zhang†.\
   Improves fairness or adversarial robustness while limiting estimated utility loss through reweighting.\

@@ -12,18 +12,18 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-29T09:04:49.364Z'
-content_hash: 'sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-12-29'
+modified: '2026-12-30T14:02:35.246Z'
+content_hash: 'sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-12-30'
 language: en
 lifecycle:
   status: confirmed
   confidence: 0.95
   review: on venue/status change
   retention: long-lived semantic memory
-  reviewedAt: '2026-12-29T09:06:14.704Z'
-  reviewDue: '2027-12-29'
+  reviewedAt: '2026-12-30T14:03:00.317Z'
+  reviewDue: '2027-12-30'
   pendingReview: false
   overdue: false
 retrieval:
@@ -31,9 +31,9 @@ retrieval:
   chunking: markdown-heading-v1
 source_ids:
   - src-03bf1b2f9af65762
-  - src-4144e3776ac496d0
   - src-766234e11681dad2
   - src-94b169d5c233e588
+  - src-9c87e838427e2bfd
 source_path: wiki/When_Sample_Selection_Bias_Precipitates_Model_Collapse.md
 ---
 When data distributions differ across sites, local filters can repeatedly discard samples from the tails of the global distribution and accelerate [model collapse](./Model_Collapse.md). The authors analyze how this bias compounds during recursive training and construct shared Wasserstein reference distributions without pooling raw data. In image experiments, these references helped preserve diversity across generations.

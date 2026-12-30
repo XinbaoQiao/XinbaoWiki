@@ -10,10 +10,10 @@ tags:
   - icml-2026
   - synthetic-data
 timestamp: '2026-06-02T22:56:50+08:00'
-modified: '2026-12-29T09:04:49.356Z'
-content_hash: 'sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08'
-reviewed_at: '2026-12-29T09:06:14.704Z'
-review_due: '2027-12-29'
+modified: '2026-12-30T14:02:35.236Z'
+content_hash: 'sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d'
+reviewed_at: '2026-12-30T14:03:00.317Z'
+review_due: '2027-12-30'
 name: When Sample Selection Bias Precipitates Model Collapse
 language: zh
 summary: 如果各站点反复筛掉本地少见的有效样本，筛选合成数据反而可能加速模型坍缩。
@@ -41,7 +41,7 @@ links:
     url: 'https://arxiv.org/abs/2606.13732'
   - label: Code
     url: >-
-      https://github.com/XinbaoQiao/When-Sample-Selection-Bias-Precipitates-Model-Collapse
+      https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter
   - label: ICML 2026 conference
     url: 'https://icml.cc/Conferences/2026'
 paper_highlight:

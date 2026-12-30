@@ -679,7 +679,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -698,7 +697,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
+      "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
       "file": "CV.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -708,12 +707,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:04:49.208Z",
+      "modifiedAt": "2026-12-30T14:02:35.141Z",
       "outgoing": [
         "AI_and_Networks",
         "Data_Centric_Machine_Learning",
@@ -742,7 +741,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -771,12 +769,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "Curriculum Vitae",
       "type": "CV summary",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:f273191e05ae6bb9240d7923ac7eb2ab89a8d277a9616e6637a56cf97ba62037",
+        "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
         "textFields": [
           "title",
           "aliases",
@@ -810,7 +808,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -829,7 +826,7 @@
         "src-da17eb3884244bd3",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
+      "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
       "file": "CV_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -839,12 +836,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:04:49.196Z",
+      "modifiedAt": "2026-12-30T14:02:35.127Z",
       "outgoing": [
         "AI_and_Networks_zh",
         "Data_Centric_Machine_Learning_zh",
@@ -873,7 +870,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
         "src-688381b8e9d8ad65",
@@ -902,12 +898,12 @@
       "timestamp": "2026-07-02T19:37:18+08:00",
       "title": "简历",
       "type": "CV 摘要",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:1f62af06371778761125b55e28bbbf452d5c89f7b4cf50368290c9ead5f2baf0",
+        "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
         "textFields": [
           "title",
           "aliases",
@@ -5239,7 +5235,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -5258,7 +5253,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
+      "contentHash": "sha256:c2f38dd4068b665c542f3acfaae676234f64c58a2900a3a841d43d7fd875d3a2",
       "file": "Publications.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5268,12 +5263,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:05:53.876Z",
+      "modifiedAt": "2026-12-30T14:02:35.207Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter",
         "DynFrs",
@@ -5294,7 +5289,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -5323,12 +5317,12 @@
       "timestamp": "2026-06-01T22:00:31+08:00",
       "title": "Publications",
       "type": "Publication list",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "retrieval": {
         "documentId": "wiki:Publications",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:637307ae013265b8d9a8564d12b2c3be3f7491867412397d2446d33271bbd99c",
+        "contentHash": "sha256:c2f38dd4068b665c542f3acfaae676234f64c58a2900a3a841d43d7fd875d3a2",
         "textFields": [
           "title",
           "aliases",
@@ -5359,7 +5353,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -5378,7 +5371,7 @@
         "src-ea6243f5808c707b",
         "src-faaafad831fbefc5"
       ],
-      "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
+      "contentHash": "sha256:b64a9cad24b3581cb55861dbe938a1dfb97188e3070a2761b7ab8f213b8918ad",
       "file": "Publications_zh.md",
       "footnoteSourceIds": [],
       "hidden": false,
@@ -5388,12 +5381,12 @@
         "confidence": 0.9,
         "review": "periodic",
         "retention": "semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-03-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-03-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:05:53.864Z",
+      "modifiedAt": "2026-12-30T14:02:35.194Z",
       "outgoing": [
         "Decentralized_Free_Support_Wasserstein_Barycenter_zh",
         "DynFrs_zh",
@@ -5414,7 +5407,6 @@
         "src-19ed8d8ac2a744f7",
         "src-3234eea5652932e1",
         "src-3c6b6ab4b4a87fc0",
-        "src-4144e3776ac496d0",
         "src-508cc93a8723d9eb",
         "src-53e1199f272a4df4",
         "src-65d81b8aca549860",
@@ -5443,12 +5435,12 @@
       "timestamp": "2026-06-01T22:04:00+08:00",
       "title": "论文",
       "type": "论文列表",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-03-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-03-30",
       "retrieval": {
         "documentId": "wiki:Publications_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:675df69f1e6856a43ecdf36abfbe4df99602fc2b2778783aea473f90d99eef6b",
+        "contentHash": "sha256:b64a9cad24b3581cb55861dbe938a1dfb97188e3070a2761b7ab8f213b8918ad",
         "textFields": [
           "title",
           "aliases",
@@ -7522,7 +7514,7 @@
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
       ],
-      "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
+      "contentHash": "sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse.md",
       "footnoteSourceIds": [
         "src-03bf1b2f9af65762"
@@ -7534,12 +7526,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-12-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-12-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:04:49.364Z",
+      "modifiedAt": "2026-12-30T14:02:35.246Z",
       "outgoing": [
         "Collaborative_Evaluation",
         "Distributed_Wasserstein_Barycenter",
@@ -7555,9 +7547,9 @@
       "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse",
       "sourceIds": [
         "src-03bf1b2f9af65762",
-        "src-4144e3776ac496d0",
         "src-766234e11681dad2",
-        "src-94b169d5c233e588"
+        "src-94b169d5c233e588",
+        "src-9c87e838427e2bfd"
       ],
       "summary": "Filtering synthetic data can accelerate model collapse when each site repeatedly rejects valid examples that are rare locally.",
       "tags": [
@@ -7571,12 +7563,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-12-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-12-30",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:ca5a9626adc7e9d574f648ab36a3f8a97cb8bbbf4e9009e6b131dbd7b7468f40",
+        "contentHash": "sha256:b26f2b74a817f369ab21f67cfc4b0c8209b23c90d8a1c5e6854f8b5e759847ad",
         "textFields": [
           "title",
           "aliases",
@@ -7622,7 +7614,7 @@
       "citationSourceIds": [
         "src-03bf1b2f9af65762"
       ],
-      "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
+      "contentHash": "sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d",
       "file": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md",
       "footnoteSourceIds": [
         "src-03bf1b2f9af65762"
@@ -7634,12 +7626,12 @@
         "confidence": 0.95,
         "review": "on venue/status change",
         "retention": "long-lived semantic memory",
-        "reviewedAt": "2026-12-29T09:06:14.704Z",
-        "reviewDue": "2027-12-29",
+        "reviewedAt": "2026-12-30T14:03:00.317Z",
+        "reviewDue": "2027-12-30",
         "pendingReview": false,
         "overdue": false
       },
-      "modifiedAt": "2026-12-29T09:04:49.356Z",
+      "modifiedAt": "2026-12-30T14:02:35.236Z",
       "outgoing": [
         "Collaborative_Evaluation_zh",
         "Distributed_Wasserstein_Barycenter_zh",
@@ -7655,9 +7647,9 @@
       "slug": "When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
       "sourceIds": [
         "src-03bf1b2f9af65762",
-        "src-4144e3776ac496d0",
         "src-766234e11681dad2",
-        "src-94b169d5c233e588"
+        "src-94b169d5c233e588",
+        "src-9c87e838427e2bfd"
       ],
       "summary": "如果各站点反复筛掉本地少见的有效样本，筛选合成数据反而可能加速模型坍缩。",
       "tags": [
@@ -7671,12 +7663,12 @@
       "timestamp": "2026-06-02T22:56:50+08:00",
       "title": "When Sample Selection Bias Precipitates Model Collapse",
       "type": "publication",
-      "reviewedAt": "2026-12-29T09:06:14.704Z",
-      "reviewDue": "2027-12-29",
+      "reviewedAt": "2026-12-30T14:03:00.317Z",
+      "reviewDue": "2027-12-30",
       "retrieval": {
         "documentId": "wiki:When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:c55c77cddf5eff3b5df0b009eeded651d27d31d834e27a6b3b58fc24a9ec3f08",
+        "contentHash": "sha256:e15759cef66287696017207eeea12cc1de1be17da4ff4846ea27c6fff2e4509d",
         "textFields": [
           "title",
           "aliases",
