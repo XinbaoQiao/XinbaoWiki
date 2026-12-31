@@ -305,6 +305,14 @@ a.external::after {
   vertical-align: baseline;
 }
 
+/* An inline word joiner keeps the arrow between the last word and its punctuation.
+   The padding reserves the same space as the 10px icon outside prose. */
+.wiki-body p a.external:not(.publication-resource-link, .wiki-link-pdf)::after {
+  display: inline;
+  content: "\2060";
+  padding-inline-end: 10px;
+  mask-size: 10px 10px;
+}
 
 /* PDF assets (/files/*.pdf) and external PDF URLs: document glyph instead of plain text. */
 a.wiki-link-pdf {
@@ -2899,13 +2907,17 @@ td:nth-child(2) > .publication-field:first-child a {
   font-size: inherit;
 }
 
-/* Separate adjacent references without changing generated footnote IDs. */
+/* Keep a reference on the preceding line without increasing that line's height. */
+.wiki-body sup:has(> a[data-footnote-ref]) {
+  line-height: 0;
+}
+
 .wiki-body sup a[data-footnote-ref] {
   text-decoration: none;
   font-size: .9em;
   font-variant-numeric: tabular-nums;
 }
-.wiki-body sup a[data-footnote-ref]::before { content: "["; }
+.wiki-body sup a[data-footnote-ref]::before { content: "\2060["; }
 .wiki-body sup a[data-footnote-ref]::after { content: "]"; }
 .wiki-body sup a[data-footnote-ref]:hover { text-decoration: underline; }
 
@@ -8681,17 +8693,22 @@ body:has(.wiki-page) .site-character-ocean {
   margin-block: .6em;
 }
 
-/* A footnote can link the full title of a paper instead of a short resource label. */
-.wiki-page[data-section="entry"] .wiki-body section[data-footnotes] a.publication-resource-link {
+/* In prose, align the label with surrounding text and position only the icon. */
+.wiki-body p a.publication-resource-link {
   display: inline;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  vertical-align: baseline;
 }
 
-section[data-footnotes] .publication-resource-icon {
+.wiki-body p a.publication-resource-link .publication-resource-icon {
   display: inline-block;
   margin-inline-end: .34em;
   vertical-align: -.1em;
+}
+
+/* A footnote can link the full title of a paper instead of a short resource label. */
+.wiki-body section[data-footnotes] a.publication-resource-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .wiki-page[data-section="entry"] .wiki-article-facts > summary {

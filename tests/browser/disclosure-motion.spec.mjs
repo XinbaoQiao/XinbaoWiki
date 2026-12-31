@@ -147,13 +147,84 @@ for (const width of [320, 390, 1440]) {
   });
 }
 
-test('long linked paper titles inside footnotes wrap on narrow screens', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 844 });
-  for (const suffix of ['', '_zh']) {
-    await page.goto(`${basePath}/wiki/Wasserstein_Geometry${suffix}/`);
-    const note = page.locator('section[data-footnotes] li').first();
-    await expect(note.locator('.publication-resource-link')).toBeVisible();
-    expect(await note.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+for (const width of [1440, 320]) {
+  test(`inline resource links align with prose and wrap long citations at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    for (const slug of ['EviCon', 'Wasserstein_Geometry', 'Projects']) {
+      for (const suffix of ['', '_zh']) {
+        await page.goto(`${basePath}/wiki/${slug}${suffix}/`);
+        const link = page.locator('.wiki-body p a.publication-resource-link').first();
+        await expect(link).toBeVisible();
+        const layout = await link.evaluate(async a => {
+          await document.fonts.ready;
+          const range = document.createRange();
+          const boxes = node => {
+            range.selectNodeContents(node);
+            return [...range.getClientRects()].filter(r => r.width > 0);
+          };
+          // Compare text fragments, since a link box also includes its icon and any wrapped lines.
+          const label = boxes(a.lastChild);
+          const icon = a.querySelector('svg').getBoundingClientRect();
+          const center = r => (r.top + r.bottom) / 2;
+          const following = a.nextSibling;
+          const adjacent = following ? boxes(following)[0] : boxes(a.previousSibling).at(-1);
+          const edge = following ? label.at(-1) : label[0];
+          // A short project link can move as a unit to the next line.
+          const lineBreak = !following && edge.top >= adjacent.bottom;
+          const step = lineBreak ? parseFloat(getComputedStyle(a.parentElement).lineHeight) : 0;
+          return {
+            textOffset: Math.abs(edge.top - adjacent.top - step),
+            iconOffset: Math.abs(center(icon) - center(label[0])),
+            wrapped: label.at(-1).top >= label[0].bottom,
+            overflow: a.parentElement.scrollWidth - a.parentElement.clientWidth,
+          };
+        });
+        expect(layout.textOffset, slug + suffix).toBeLessThanOrEqual(1);
+        expect(layout.iconOffset, slug + suffix).toBeLessThanOrEqual(1.5);
+        expect(layout.overflow, slug + suffix).toBeLessThanOrEqual(1);
+        if (width === 320) expect(layout.wrapped, slug + suffix).toBe(slug === 'Wasserstein_Geometry');
+      }
+    }
+  });
+}
+
+test('inline arrows, punctuation and reference numbers stay with the preceding text', async ({ page }) => {
+  for (const [slug, width] of [
+    ['Distributed_Learning', 960], ['Certified_Data_Removal', 540],
+    ['AI_and_Networks_zh', 390], ['Qiao_Xinbao_zh', 390],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${basePath}/wiki/${slug}/`);
+    const notes = page.locator('section[data-footnotes]');
+    await expect(notes).toBeVisible();
+    const detached = await page.locator('.wiki-body').evaluate(async body => {
+      await document.fonts.ready;
+      const glyph = (node, index) => {
+        const range = document.createRange();
+        range.setStart(node, index);
+        range.setEnd(node, index + 1);
+        return range.getBoundingClientRect();
+      };
+      const issues = [];
+      for (const link of body.querySelectorAll('p a.external:not(.publication-resource-link, .wiki-link-pdf)')) {
+        const label = link.lastChild;
+        if (label?.nodeType !== Node.TEXT_NODE) continue;
+        const last = glyph(label, label.length - 1);
+        const end = [...link.getClientRects()].at(-1);
+        if (end.top >= last.bottom || end.right < last.right + 9) issues.push(link.textContent);
+        const next = link.nextSibling;
+        if (next?.nodeType === Node.TEXT_NODE && /^[.,;:，。；：、]/u.test(next.textContent) &&
+            glyph(next, 0).top >= last.bottom) issues.push(next.textContent);
+      }
+      for (const marker of body.querySelectorAll('sup:has(> a[data-footnote-ref]), a[data-footnote-backref]')) {
+        const prev = marker.previousSibling;
+        if (prev?.nodeType !== Node.TEXT_NODE) continue;
+        const end = prev.textContent.trimEnd().length;
+        if (end && marker.getBoundingClientRect().top >= glyph(prev, end - 1).bottom) issues.push(marker.outerHTML);
+      }
+      return issues;
+    });
+    expect(detached, slug).toEqual([]);
   }
 });
 
