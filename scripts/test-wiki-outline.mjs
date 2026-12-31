@@ -33,6 +33,10 @@ assert.ok(ids.includes('section-research-evidence-2-2'));
 assert.ok(ids.includes('section-研究方向'), 'Chinese headings remain readable');
 assert.ok(ids.includes('section-a-detail'), 'subheadings support direct links');
 assert.ok(ids.includes('footnote-label'), 'generated footnote accessibility ID is preserved');
+assert.match(html, /A footnote\.\u00a0<a href="#user-content-fnref-note"/, 'the return arrow stays with the final word');
+const repeated = render('甲[^a]，乙[^a]。\n\n[^a]: [来源](https://example.com)');
+assert.equal((repeated.match(/\u00a0<a href="#user-content-fnref-a/g) ?? []).length, 2,
+  'both return links stay attached when a note ends in a link');
 const outline = html.slice(html.indexOf('<nav'), html.indexOf('</nav>'));
 assert.ok(html.indexOf('<p>Intro.') < html.indexOf('<nav'), 'the introduction precedes section navigation');
 assert.ok(html.indexOf('</nav>') < html.indexOf('<h2'), 'navigation introduces the first section');

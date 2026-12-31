@@ -17,8 +17,13 @@ export function rehypeWikiOutline({ label, gallery }: { label: string; gallery?:
     const headings: Element[] = [];
     const used = new Set<string>();
     const collect = (nodes: RootContent[]) => {
-      for (const node of nodes) {
+      for (const [index, node] of nodes.entries()) {
         if (node.type !== 'element') continue;
+        // GFM appends a space before each return link. Keep it on the last line of the note.
+        if (node.tagName === 'a' && 'dataFootnoteBackref' in node.properties) {
+          const previous = nodes[index - 1];
+          if (previous?.type === 'text') previous.value = previous.value.replace(/ $/, '\u00a0');
+        }
         if (node.properties.id) used.add(String(node.properties.id));
         if (node.tagName === 'h2' || node.tagName === 'h3') headings.push(node);
         collect(node.children);
