@@ -1816,7 +1816,8 @@ const lockedPackages = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.
 assert.equal(lockedPackages['node_modules/next'].version, packageJson.dependencies.next, 'CI installs the selected Next.js patch');
 assert.deepEqual(Object.keys(lockedPackages).filter(name => name.endsWith('node_modules/katex')), ['node_modules/katex'],
   'both Markdown plugins use the same KaTeX renderer as the bundled stylesheet');
-assert.equal(packageJson.overrides?.['js-yaml'], '3.15.2', 'package.json overrides the vulnerable transitive js-yaml release');
+assert.equal(packageJson.overrides?.['js-yaml'], '3.15.3', 'gray-matter uses the patched js-yaml release');
+assert.equal(lockedPackages['node_modules/js-yaml'].version, packageJson.overrides['js-yaml'], 'CI installs the selected js-yaml patch');
 assert.match(wikiMarkdownTsx, /import remarkMath from 'remark-math';/, 'Markdown renderer imports remark-math');
 assert.match(wikiMarkdownTsx, /import rehypeKatex from 'rehype-katex';/, 'Markdown renderer imports rehype-katex');
 assert.match(wikiMarkdownTsx, /defaultUrlTransform/, 'Markdown renderer uses react-markdown URL sanitation explicitly');
