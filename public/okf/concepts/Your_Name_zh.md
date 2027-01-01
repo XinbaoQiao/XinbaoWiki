@@ -10,8 +10,8 @@ tags:
 timestamp: '2026-01-01T00:00:00+00:00'
 modified: '2026-12-26T18:32:40.440Z'
 content_hash: 'sha256:67d7e1a38e32faa9ae98448856e6f7b27cf7cc7a20787af1ac0983c033d90f43'
-reviewed_at: '2026-12-26T18:32:42.000Z'
-review_due: '2027-03-26'
+reviewed_at: '2027-01-01T00:00:00.000Z'
+review_due: '2027-04-01'
 language: zh
 aliases:
   - 你的昵称
@@ -20,8 +20,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:32:42.000Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2027-01-01T00:00:00.000Z'
+  reviewDue: '2027-04-01'
   pendingReview: false
   overdue: false
 retrieval:

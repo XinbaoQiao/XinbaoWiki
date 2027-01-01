@@ -12,8 +12,8 @@ tags:
 timestamp: '2026-01-01T00:00:00+00:00'
 modified: '2026-12-26T18:32:40.441Z'
 content_hash: 'sha256:6af7a70c8da940a5e2a4fe156f24710bdb728c974d737e30d92ebf88ffc4a5e6'
-reviewed_at: '2026-12-26T18:32:42.000Z'
-review_due: '2027-03-26'
+reviewed_at: '2027-01-01T00:00:00.000Z'
+review_due: '2027-04-01'
 language: en
 aliases:
   - Your Nickname
@@ -22,8 +22,8 @@ lifecycle:
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-26T18:32:42.000Z'
-  reviewDue: '2027-03-26'
+  reviewedAt: '2027-01-01T00:00:00.000Z'
+  reviewDue: '2027-04-01'
   pendingReview: false
   overdue: false
 retrieval:

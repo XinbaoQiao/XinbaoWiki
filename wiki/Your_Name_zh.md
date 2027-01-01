@@ -10,8 +10,8 @@ tags:
 timestamp: '2026-01-01T00:00:00+00:00'
 modified: '2026-12-26T18:32:40.440Z'
 content_hash: 'sha256:67d7e1a38e32faa9ae98448856e6f7b27cf7cc7a20787af1ac0983c033d90f43'
-reviewed_at: '2026-12-26T18:32:42.000Z'
-review_due: '2027-03-26'
+reviewed_at: '2027-01-01T00:00:00.000Z'
+review_due: '2027-04-01'
 name: 你的名字
 summary: 示例大学博士生，研究方向一与研究方向二。请替换为你自己的一句话简介。
 aliases:
