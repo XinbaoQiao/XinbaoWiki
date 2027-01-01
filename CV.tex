@@ -75,7 +75,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{December 29, 2026}}}
+\fancyfoot[L]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont\MakeUppercase{January 1, 2027}}}
 \fancyfoot[R]{\textcolor{cvmuted}{\fontsize{7.3}{8}\selectfont 1}}
 \setlength{\footskip}{12.0pt}
 \setlength{\parindent}{0pt}
@@ -222,10 +222,10 @@
 \color{cvtext}
 \cvname{Xinbao Qiao}
 \contactline
-{\fontsize{9.65}{11.65}\selectfont\raggedright Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. He studies distributed learning, the influence of individual training records and the reliability of language model judgments.\par}
+{\fontsize{9.65}{11.65}\selectfont\raggedright Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. His research examines how data and communication shape what AI systems learn and how reliably they make decisions.\par}
 \vspace{3.5pt}
 \researcharea{AI and Networks}{Using AI to optimize networks and designing networks for efficient distributed training and inference.}
-\researcharea{Data-Centric ML}{Studying how the acquisition, use and deletion of training data shape what models learn and retain.}
+\researcharea{Data-Centric ML}{Studying how data acquisition, use and deletion affect what models learn and retain.}
 \researcharea{Trustworthy AI}{Assessing the reliability of AI systems, explaining their decisions and controlling their behavior.}
 \vspace{8pt}
 
@@ -238,15 +238,15 @@
 
 \cvsection{Experience}
 \cvrowstage{\entrytitle{Doctoral Research at The Chinese University of Hong Kong}}{\entryright{Hong Kong, Aug 2026 – present}}
-\stagebrief{Develops decentralized optimal transport methods for distribution estimation and classification.}
+\stagebrief{Develops optimal transport methods for learning across sites without pooling their data.}
 \paperitem{1}{Analyzed how communication rounds affect consensus and stationarity in barycenter estimation.}
 \paperitem{8}{Developed DeCenter to capture variation within each class using multiple prototypes.}
 \cvrowstage{\entrytitle{Full-Time Research Internship at NUS (Chongqing) Research Institute}}{\entryright{Chongqing, Jun – Dec 2025}}
-\stagebrief{Investigated selection bias in recursive training and spurious inference in language models.}
-\paperitem{4}{Characterized the decay of diversity under repeated selection with biased reference data.}
+\stagebrief{Studied why synthetic data can lose diversity over generations and when language models infer false patterns.}
+\paperitem{4}{Analyzed how bias in the reference data can reduce sample diversity over successive rounds of filtering.}
 \paperitem{3}{Compared human and model judgments across three tasks adapted from cognitive psychology.}
 \cvrowstage{\entrytitle{Master’s Research at Zhejiang University}}{\entryright{Zhejiang, Mar 2023 – Dec 2025}}
-\stagebrief{Developed machine unlearning methods for certified data removal and targeted model correction.}
+\stagebrief{Developed machine unlearning methods to reduce or remove the influence of training data on model predictions.}
 \paperitem{5}{Quantified how individual examples affect predictive utility, fairness and adversarial robustness.}
 \paperitem{6}{Analyzed approximation errors in trajectory-based corrections for certified data removal.}
 \paperitem{7}{Studied the trade-off between deletion and prediction latency in dynamic random forests.}
@@ -268,7 +268,7 @@
 \setcounter{pubnum}{0}
 \pubentry{Decentralized \red{Free-Support Wasserstein Barycenter}}
 {\textbf{Xinbao Qiao}, Bokai Hou, Peihua Mai\corrauthor, Wenqian Li, Wenjing Yan\corrauthor, Ying-Jun Angela Zhang}
-{Shows that ITG captures finer detail with less communication than the fixed-grid methods tested.}
+{Shows that movable support points preserved finer detail with less communication than the fixed grids tested.}
 {\namediconlink{https://openreview.net/forum?id=F6JfzMBdJT}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2612.35021}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter}{Code (GitHub)}{\icongithub{cvblue}}}
 {\conference{ICLR 2027}{San Francisco, CA}{United States}}
 \pubentry{\red{EviCon}: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems}
@@ -278,7 +278,7 @@
 {\conference{ICLR 2027}{San Francisco, CA}{United States}}
 \pubentry{\red{Illusory Pattern Perception} Drives Spurious Inference in Large Language Models}
 {Peihua Mai\cofirst, Zhuoyan Shao\cofirst, \textbf{Xinbao Qiao}\cofirst, Meng Zhang, Xinyue Zhou\corrauthor, Yan Pang\corrauthor}
-{Shows that coverage can sway model judgments even when the share of positive reports stays the same.}
+{Finds that language models were often more prone than humans to seeing false patterns across three tasks.}
 {\namediconlink{https://openreview.net/forum?id=VLcmdFfRQc}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2610.07791}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/NusIoraPrivacy/illusory}{Code (GitHub)}{\icongithub{cvblue}}}
 {\conference{NeurIPS 2026}{Sydney (main site)}{Australia}}
 \pubentry{When \red{Sample Selection Bias} Precipitates \red{Model Collapse}}
@@ -288,7 +288,7 @@
 {\conference{ICML 2026}{Seoul}{South Korea}}
 \pubentry{Beyond Binary Erasure: \red{Soft-Weighted Unlearning} for Fairness and Robustness}
 {\textbf{Xinbao Qiao}, Ningning Ding, Yushi Cheng, Meng Zhang\corrauthor}
-{Improves fairness or adversarial robustness while limiting estimated utility loss through reweighting.}
+{Reweights training examples to improve fairness or adversarial robustness while limiting estimated utility loss.}
 {\namediconlink{https://openreview.net/forum?id=bCPJ6Jiqv7}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2505.18783}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://ojs.aaai.org/index.php/AAAI/article/view/39681}{Publisher}{\iconpaperlink{cvblue}}}
 {\conference{AAAI 2026}{Singapore EXPO}{Singapore}}
 \pubentry{\red{Hessian-Free} Online Certified Unlearning}
@@ -298,7 +298,7 @@
 {\conference{ICLR 2025}{Singapore EXPO}{Singapore}}
 \pubentry{\red{DynFrs}: An Efficient Framework for Machine Unlearning in Random Forest}
 {Shurong Wang, Zhuoyang Shen, \textbf{Xinbao Qiao}, Tongning Zhang, Meng Zhang\corrauthor}
-{Speeds up exact unlearning by letting one branch repair account for several deletions in a random forest.}
+{Speeds up exact unlearning in random forests by grouping deletions that affect the same branch.}
 {\namediconlink{https://openreview.net/forum?id=nsCOeCLR8e}{OpenReview}{\iconopenreview{cvblue}}\plinksep\namediconlink{https://arxiv.org/abs/2410.01588}{arXiv}{\iconarxiv{cvblue}}\plinksep\namediconlink{https://github.com/shurongwang/DynFrs}{Code (GitHub)}{\icongithub{cvblue}}}
 {\conference{ICLR 2025}{Singapore EXPO}{Singapore}}
 \pubentry{\red{DeCenter}: Decentralized Learning as Optimal Transport for Barycentric Multi-Prototype Classification}

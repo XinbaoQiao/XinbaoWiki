@@ -260,10 +260,10 @@
         "cv-summary"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-30T14:02:35.141Z",
-      "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
-      "reviewedAt": "2026-12-30T14:03:00.317Z",
-      "reviewDue": "2027-03-30",
+      "modifiedAt": "2027-01-01T10:18:18.062Z",
+      "contentHash": "sha256:368a7502bb356a785156e3e2e13d607f9c839cc2e2162a1c8b0ee426f9e401d9",
+      "reviewedAt": "2027-01-01T10:18:54.918Z",
+      "reviewDue": "2027-04-01",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -320,7 +320,7 @@
       "retrieval": {
         "documentId": "wiki:CV",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:a50ec2c421a0594fc230ff1c2600aba806515b9700a2b57a000e9cb9c4299de0",
+        "contentHash": "sha256:368a7502bb356a785156e3e2e13d607f9c839cc2e2162a1c8b0ee426f9e401d9",
         "textFields": [
           "title",
           "aliases",
@@ -4089,10 +4089,10 @@
         "cv-摘要"
       ],
       "timestamp": "2026-07-02T19:37:18+08:00",
-      "modifiedAt": "2026-12-30T14:02:35.127Z",
-      "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
-      "reviewedAt": "2026-12-30T14:03:00.317Z",
-      "reviewDue": "2027-03-30",
+      "modifiedAt": "2027-01-01T10:17:25.221Z",
+      "contentHash": "sha256:740a242c976dd6ec5f2414c6b4b831ad260e80859c94c17ba43e2102bf2a619a",
+      "reviewedAt": "2027-01-01T10:18:54.918Z",
+      "reviewDue": "2027-04-01",
       "sourceIds": [
         "src-03bf1b2f9af65762",
         "src-0642a11373a83c47",
@@ -4149,7 +4149,7 @@
       "retrieval": {
         "documentId": "wiki:CV_zh",
         "chunking": "markdown-heading-v1",
-        "contentHash": "sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7",
+        "contentHash": "sha256:740a242c976dd6ec5f2414c6b4b831ad260e80859c94c17ba43e2102bf2a619a",
         "textFields": [
           "title",
           "aliases",

@@ -59,10 +59,10 @@ export type CvDocumentModel = {
 
 const en: CvDocumentModel = {
   name: 'Xinbao Qiao',
-  profile: 'Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. He studies distributed learning, the influence of individual training records and the reliability of language model judgments.',
+  profile: 'Xinbao Qiao is a PhD student in Information Engineering at The Chinese University of Hong Kong. His research examines how data and communication shape what AI systems learn and how reliably they make decisions.',
   researchAreas: [
     { slug: 'AI_and_Networks', label: 'AI and Networks', focus: 'Using AI to optimize networks and designing networks for efficient distributed training and inference.' },
-    { slug: 'Data_Centric_Machine_Learning', label: 'Data-Centric ML', focus: 'Studying how the acquisition, use and deletion of training data shape what models learn and retain.' },
+    { slug: 'Data_Centric_Machine_Learning', label: 'Data-Centric ML', focus: 'Studying how data acquisition, use and deletion affect what models learn and retain.' },
     { slug: 'Trustworthy_AI', label: 'Trustworthy AI', focus: 'Assessing the reliability of AI systems, explaining their decisions and controlling their behavior.' }
   ],
   pdfLabel: 'résumé',
@@ -102,7 +102,7 @@ const en: CvDocumentModel = {
     {
       title: 'Doctoral Research at The Chinese University of Hong Kong',
       when: 'Hong Kong, Aug 2026 – present',
-      brief: 'Develops decentralized optimal transport methods for distribution estimation and classification.',
+      brief: 'Develops optimal transport methods for learning across sites without pooling their data.',
       papers: [
         { label: 'Paper #1', text: 'Analyzed how communication rounds affect consensus and stationarity in barycenter estimation.' },
         { label: 'Paper #8', text: 'Developed DeCenter to capture variation within each class using multiple prototypes.' }
@@ -111,16 +111,16 @@ const en: CvDocumentModel = {
     {
       title: 'Full-Time Research Internship at NUS (Chongqing) Research Institute',
       when: 'Chongqing, Jun – Dec 2025',
-      brief: 'Investigated selection bias in recursive training and spurious inference in language models.',
+      brief: 'Studied why synthetic data can lose diversity over generations and when language models infer false patterns.',
       papers: [
-        { label: 'Paper #4', text: 'Characterized the decay of diversity under repeated selection with biased reference data.' },
+        { label: 'Paper #4', text: 'Analyzed how bias in the reference data can reduce sample diversity over successive rounds of filtering.' },
         { label: 'Paper #3', text: 'Compared human and model judgments across three tasks adapted from cognitive psychology.' }
       ]
     },
     {
       title: 'Master’s Research at Zhejiang University',
       when: 'Zhejiang, Mar 2023 – Dec 2025',
-      brief: 'Developed machine unlearning methods for certified data removal and targeted model correction.',
+      brief: 'Developed machine unlearning methods to reduce or remove the influence of training data on model predictions.',
       papers: [
         { label: 'Paper #5', text: 'Quantified how individual examples affect predictive utility, fairness and adversarial robustness.' },
         { label: 'Paper #6', text: 'Analyzed approximation errors in trajectory-based corrections for certified data removal.' },
@@ -143,7 +143,7 @@ const en: CvDocumentModel = {
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
       authors: 'Xinbao Qiao, Bokai Hou, Peihua Mai†, Wenqian Li, Wenjing Yan†, Ying-Jun Angela Zhang',
-      summary: 'Shows that ITG captures finer detail with less communication than the fixed-grid methods tested.',
+      summary: 'Shows that movable support points preserved finer detail with less communication than the fixed grids tested.',
       venue: 'ICLR 2027',
       location: { place: 'San Francisco, CA', country: 'United States' },
       links: [
@@ -172,7 +172,7 @@ const en: CvDocumentModel = {
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
       authors: 'Peihua Mai*, Zhuoyan Shao*, Xinbao Qiao*, Meng Zhang, Xinyue Zhou†, Yan Pang†',
-      summary: 'Shows that coverage can sway model judgments even when the share of positive reports stays the same.',
+      summary: 'Finds that language models were often more prone than humans to seeing false patterns across three tasks.',
       venue: 'NeurIPS 2026',
       location: { place: 'Sydney (main site)', country: 'Australia' },
       links: [
@@ -204,7 +204,7 @@ const en: CvDocumentModel = {
         { text: 'Beyond Binary Erasure: ' }, { text: 'Soft-Weighted Unlearning', emph: true }, { text: ' for Fairness and Robustness' }
       ],
       authors: 'Xinbao Qiao, Ningning Ding, Yushi Cheng, Meng Zhang†',
-      summary: 'Improves fairness or adversarial robustness while limiting estimated utility loss through reweighting.',
+      summary: 'Reweights training examples to improve fairness or adversarial robustness while limiting estimated utility loss.',
       venue: 'AAAI 2026',
       location: { place: 'Singapore EXPO', country: 'Singapore' },
       links: [
@@ -236,7 +236,7 @@ const en: CvDocumentModel = {
         { text: 'DynFrs', emph: true }, { text: ': An Efficient Framework for Machine Unlearning in Random Forest' }
       ],
       authors: 'Shurong Wang, Zhuoyang Shen, Xinbao Qiao, Tongning Zhang, Meng Zhang†',
-      summary: 'Speeds up exact unlearning by letting one branch repair account for several deletions in a random forest.',
+      summary: 'Speeds up exact unlearning in random forests by grouping deletions that affect the same branch.',
       venue: 'ICLR 2025',
       location: { place: 'Singapore EXPO', country: 'Singapore' },
       links: [
@@ -260,10 +260,10 @@ const en: CvDocumentModel = {
 
 const zh: CvDocumentModel = {
   name: '乔鑫宝',
-  profile: '乔鑫宝是香港中文大学信息工程系博士生。他研究分布式学习、单条训练记录对模型预测的影响，以及语言模型判断的可靠性。',
+  profile: '乔鑫宝是香港中文大学信息工程系博士生。他的研究关注数据与通信如何影响 AI 系统的学习效果和决策可靠性。',
   researchAreas: [
     { slug: 'AI_and_Networks', label: 'AI 与网络', focus: '研究如何用 AI 优化网络性能，以及如何设计支持分布式训练与推理的网络。' },
-    { slug: 'Data_Centric_Machine_Learning', label: '以数据为中心的机器学习', focus: '研究训练数据的获取、使用与删除如何影响模型学到和保留的知识。' },
+    { slug: 'Data_Centric_Machine_Learning', label: '以数据为中心的机器学习', focus: '研究数据的获取、使用与删除如何影响模型学到和保留的知识。' },
     { slug: 'Trustworthy_AI', label: '可信 AI', focus: '研究如何评估 AI 系统的可靠性、解释其决策依据并调控其行为。' }
   ],
   pdfLabel: 'résumé',
@@ -303,7 +303,7 @@ const zh: CvDocumentModel = {
     {
       title: '香港中文大学博士研究',
       when: '香港，2026 年 8 月至今',
-      brief: '研究分布估计与多原型分类中的去中心化最优传输方法。',
+      brief: '研究如何利用最优传输开展跨站点协同学习，同时将原始数据保留在本地。',
       papers: [
         { label: 'Paper #1', text: '分析去中心化重心估计中通信轮数对节点一致性及驻点保证的影响。' },
         { label: 'Paper #8', text: '将去中心化分类建模为最优传输问题，学习刻画类内差异的多个原型。' }
@@ -312,16 +312,16 @@ const zh: CvDocumentModel = {
     {
       title: '新加坡国立大学重庆研究院全职科研实习',
       when: '重庆，2025 年 6 月至 12 月',
-      brief: '研究递归训练中的样本选择偏差与语言模型中的虚假关联推断。',
+      brief: '研究合成数据为何会在多轮训练中逐渐失去多样性，以及语言模型何时会推断出虚假关联。',
       papers: [
-        { label: 'Paper #4', text: '刻画有偏参照下反复筛选合成样本导致的多样性衰减。' },
+        { label: 'Paper #4', text: '分析参考数据的偏差如何在多轮筛选中削弱合成样本的多样性。' },
         { label: 'Paper #3', text: '改编三项认知心理学实验，比较人类与语言模型的错误推断。' }
       ]
     },
     {
       title: '浙江大学硕士研究',
       when: '浙江，2023 年 3 月至 2025 年 12 月',
-      brief: '研究面向认证数据删除和模型行为修正的机器遗忘方法。',
+      brief: '研究如何通过机器遗忘减弱或消除训练数据对模型预测的影响。',
       papers: [
         { label: 'Paper #5', text: '估计单条样本对预测效用、公平性和对抗鲁棒性的影响。' },
         { label: 'Paper #6', text: '分析连续删除请求下基于训练轨迹的参数修正误差及认证条件。' },
@@ -344,7 +344,7 @@ const zh: CvDocumentModel = {
         { text: 'Decentralized ' }, { text: 'Free-Support Wasserstein Barycenter', emph: true }
       ],
       authors: '乔鑫宝、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺',
-      summary: '实验表明，ITG 通过移动支撑点，以比固定网格方法更少的通信量保留了更多几何细节。',
+      summary: '实验表明，与固定网格方法相比，移动支撑点能以更少的通信量保留更多几何细节。',
       venue: 'ICLR 2027',
       location: { place: '加州旧金山', country: '美国' },
       links: [
@@ -373,7 +373,7 @@ const zh: CvDocumentModel = {
         { text: 'Illusory Pattern Perception', emph: true }, { text: ' Drives Spurious Inference in Large Language Models' }
       ],
       authors: '麦佩华*、邵卓妍*、乔鑫宝*、张萌、周欣悅†、庞严†',
-      summary: '发现即使正面报道占比不变，报道总量也会影响受测模型对社群和公司的判断。',
+      summary: '在三项心理学任务中，受测语言模型往往比人更容易推断出缺乏证据支持的关联。',
       venue: 'NeurIPS 2026',
       location: { place: '悉尼（主会场）', country: '澳大利亚' },
       links: [

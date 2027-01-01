@@ -618,17 +618,17 @@
         "slug": "CV",
         "title": "Curriculum Vitae",
         "language": "en",
-        "modifiedAt": "2026-12-30T14:02:35.141Z",
-        "reviewedAt": "2026-12-30T14:03:00.317Z",
-        "reviewDue": "2027-03-30"
+        "modifiedAt": "2027-01-01T10:18:18.062Z",
+        "reviewedAt": "2027-01-01T10:18:54.918Z",
+        "reviewDue": "2027-04-01"
       },
       {
         "slug": "CV_zh",
         "title": "简历",
         "language": "zh",
-        "modifiedAt": "2026-12-30T14:02:35.127Z",
-        "reviewedAt": "2026-12-30T14:03:00.317Z",
-        "reviewDue": "2027-03-30"
+        "modifiedAt": "2027-01-01T10:17:25.221Z",
+        "reviewedAt": "2027-01-01T10:18:54.918Z",
+        "reviewDue": "2027-04-01"
       },
       {
         "slug": "Data_Centric_Machine_Learning",

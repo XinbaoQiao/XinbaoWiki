@@ -8,18 +8,18 @@ tags:
   - profile
   - cv-摘要
 timestamp: '2026-07-02T19:37:18+08:00'
-modified: '2026-12-30T14:02:35.127Z'
-content_hash: 'sha256:64d645ebbfc6a18e8df00dbc70f825ea706ccbd1416326ba99d369bf0063f8a7'
-reviewed_at: '2026-12-30T14:03:00.317Z'
-review_due: '2027-03-30'
+modified: '2027-01-01T10:17:25.221Z'
+content_hash: 'sha256:740a242c976dd6ec5f2414c6b4b831ad260e80859c94c17ba43e2102bf2a619a'
+reviewed_at: '2027-01-01T10:18:54.918Z'
+review_due: '2027-04-01'
 language: zh
 lifecycle:
   status: active
   confidence: 0.9
   review: periodic
   retention: semantic memory
-  reviewedAt: '2026-12-30T14:03:00.317Z'
-  reviewDue: '2027-03-30'
+  reviewedAt: '2027-01-01T10:18:54.918Z'
+  reviewDue: '2027-04-01'
   pendingReview: false
   overdue: false
 retrieval:
@@ -52,7 +52,7 @@ source_ids:
   - src-faaafad831fbefc5
 source_path: wiki/CV_zh.md
 ---
-乔鑫宝是香港中文大学信息工程系博士生。他研究分布式学习、单条训练记录对模型预测的影响，以及语言模型判断的可靠性。
+乔鑫宝是香港中文大学信息工程系博士生。他的研究关注数据与通信如何影响 AI 系统的学习效果和决策可靠性。
 
 下载英文简历 [résumé](/files/XinbaoQiao_CV.pdf)（PDF）。
 
@@ -68,7 +68,7 @@ source_path: wiki/CV_zh.md
 ## 研究兴趣
 
 - **[AI 与网络](./AI_and_Networks_zh.md)** 研究如何用 AI 优化网络性能，以及如何设计支持分布式训练与推理的网络。
-- **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究训练数据的获取、使用与删除如何影响模型学到和保留的知识。
+- **[以数据为中心的机器学习](./Data_Centric_Machine_Learning_zh.md)** 研究数据的获取、使用与删除如何影响模型学到和保留的知识。
 - **[可信 AI](./Trustworthy_AI_zh.md)** 研究如何评估 AI 系统的可靠性、解释其决策依据并调控其行为。
 
 ## 教育经历
@@ -79,13 +79,13 @@ source_path: wiki/CV_zh.md
 
 ## 研究经历
 
-- **香港中文大学博士研究**，香港，2026 年 8 月至今。研究分布估计与多原型分类中的去中心化最优传输方法。
+- **香港中文大学博士研究**，香港，2026 年 8 月至今。研究如何利用最优传输开展跨站点协同学习，同时将原始数据保留在本地。
   - 论文 #1：分析去中心化重心估计中通信轮数对节点一致性及驻点保证的影响。
   - 论文 #8：将去中心化分类建模为最优传输问题，学习刻画类内差异的多个原型。
-- **[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)全职科研实习**，重庆，2025 年 6 月至 12 月。研究递归训练中的样本选择偏差与语言模型中的虚假关联推断。
-  - 论文 #4：刻画有偏参照下反复筛选合成样本导致的多样性衰减。
+- **[新加坡国立大学重庆研究院](./NUSRI_CQ_zh.md)全职科研实习**，重庆，2025 年 6 月至 12 月。研究合成数据为何会在多轮训练中逐渐失去多样性，以及语言模型何时会推断出虚假关联。
+  - 论文 #4：分析参考数据的偏差如何在多轮筛选中削弱合成样本的多样性。
   - 论文 #3：改编三项认知心理学实验，比较人类与语言模型的错误推断。
-- **浙江大学硕士研究**，浙江，2023 年 3 月至 2025 年 12 月。研究面向认证数据删除和模型行为修正的机器遗忘方法。
+- **浙江大学硕士研究**，浙江，2023 年 3 月至 2025 年 12 月。研究如何通过机器遗忘减弱或消除训练数据对模型预测的影响。
   - 论文 #5：估计单条样本对预测效用、公平性和对抗鲁棒性的影响。
   - 论文 #6：分析连续删除请求下基于训练轨迹的参数修正误差及认证条件。
   - 论文 #7：分析动态随机森林中删除延迟与预测延迟之间的权衡。
@@ -105,7 +105,7 @@ source_path: wiki/CV_zh.md
 
 - **Paper #1: [Decentralized Free-Support Wasserstein Barycenter](./Decentralized_Free_Support_Wasserstein_Barycenter_zh.md)**。\
   **乔鑫宝**、侯博凯、麦佩华†、李文倩、闫文静†、张颖珺。\
-  实验表明，ITG 通过移动支撑点，以比固定网格方法更少的通信量保留了更多几何细节。\
+  实验表明，与固定网格方法相比，移动支撑点能以更少的通信量保留更多几何细节。\
   ICLR 2027，美国加州旧金山。\
   链接：[OpenReview](https://openreview.net/forum?id=F6JfzMBdJT)、[arXiv](https://arxiv.org/abs/2612.35021)、[GitHub](https://github.com/XinbaoQiao/Decentralized-Free-Support-Wasserstein-Barycenter)。
 - **Paper #2: [EviCon: How Evidence Quality Shapes Beneficial and Harmful Conformity in LLM-Based Multi-Agent Systems](./EviCon_zh.md)**。\
@@ -115,7 +115,7 @@ source_path: wiki/CV_zh.md
   链接：[OpenReview](https://openreview.net/forum?id=hPMK4TNqK6)。
 - **Paper #3: [Illusory Pattern Perception Drives Spurious Inference in Large Language Models](./Illusory_Pattern_Perception_Drives_Spurious_Inference_in_Large_Language_Models_zh.md)**。\
   麦佩华\*、邵卓妍\*、**乔鑫宝**\*、张萌、周欣悅†、庞严†。\
-  发现即使正面报道占比不变，报道总量也会影响受测模型对社群和公司的判断。\
+  在三项心理学任务中，受测语言模型往往比人更容易推断出缺乏证据支持的关联。\
   NeurIPS 2026，已录用。澳大利亚悉尼（主会场）。\
   链接：[OpenReview](https://openreview.net/forum?id=VLcmdFfRQc)、[arXiv](https://arxiv.org/abs/2610.07791)、[GitHub](https://github.com/NusIoraPrivacy/illusory)。
 - **Paper #4: [When Sample Selection Bias Precipitates Model Collapse](./When_Sample_Selection_Bias_Precipitates_Model_Collapse_zh.md)**。\
